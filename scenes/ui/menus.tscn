@@ -1,0 +1,780 @@
+[gd_scene format=3 uid="uid://cd6g6gbinufq1"]
+
+[ext_resource type="Script" uid="uid://d04hpi3why1m8" path="res://src/presentation/ui/burrow_menu_art.gd" id="1_6njbl"]
+[ext_resource type="Script" uid="uid://kxqwe7ih5anf" path="res://src/presentation/environment/burrow_decor.gd" id="2_xsxir"]
+[ext_resource type="Script" uid="uid://0imxndh8n340" path="res://src/presentation/characters/burrow_actor_visual.gd" id="3_m5tp0"]
+[ext_resource type="FontFile" uid="uid://b2pdi52u21k41" path="res://assets/fonts/unifraktur_cook/UnifrakturCook-Bold.ttf" id="4_o2mjy"]
+
+[ext_resource type="Script" path="res://src/ui/title_logo.gd" id="5_logo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y8rkf"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.9647059, 0.84705883, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_brkvs"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.96862745, 0.8392157, 0.6313726, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_86lrg"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.92156863, 0.7372549, 0.5019608, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5i44c"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.7490196, 0.57254905, 0.35686275, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hcymh"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.115, 0.085, 0.1, 0.98)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_35ekw"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.16078432, 0.28235295, 0.2901961, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4yivb"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.7882353, 0.8392157, 0.5686275, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="Theme" id="Theme_rhnpv"]
+default_font_size = 16
+Button/colors/font_color = Color(0.09411765, 0.21176471, 0.21960784, 1)
+Button/colors/font_focus_color = Color(0.09411765, 0.21176471, 0.21960784, 1)
+Button/colors/font_hover_color = Color(0.09411765, 0.21176471, 0.21960784, 1)
+Button/colors/font_hover_pressed_color = Color(0.09411765, 0.21176471, 0.21960784, 1)
+Button/colors/font_pressed_color = Color(0.09411765, 0.21176471, 0.21960784, 1)
+Button/styles/focus = SubResource("StyleBoxFlat_y8rkf")
+Button/styles/hover = SubResource("StyleBoxFlat_brkvs")
+Button/styles/normal = SubResource("StyleBoxFlat_86lrg")
+Button/styles/pressed = SubResource("StyleBoxFlat_5i44c")
+Label/colors/font_color = Color(0.9372549, 0.9019608, 0.80784315, 1)
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_hcymh")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_35ekw")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_4yivb")
+
+[node name="MenuInterface" type="CanvasLayer" unique_id=331107715]
+layer = 10
+
+[node name="RootUi" type="Control" parent="." unique_id=1785282699]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("Theme_rhnpv")
+
+[node name="MenuArt" type="Control" parent="RootUi" unique_id=2017987080]
+unique_name_in_owner = true
+texture_filter = 1
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("1_6njbl")
+
+[node name="Node2D1" type="Node2D" parent="RootUi/MenuArt" unique_id=92090171]
+position = Vector2(610.56, 0)
+
+[node name="Node2D1" type="Node2D" parent="RootUi/MenuArt/Node2D1" unique_id=2113696227]
+texture_filter = 1
+position = Vector2(260, 410)
+scale = Vector2(1.6, 1.6)
+script = ExtResource("2_xsxir")
+kind = "house"
+
+[node name="Node2D2" type="Node2D" parent="RootUi/MenuArt/Node2D1" unique_id=192696780]
+texture_filter = 1
+position = Vector2(75, 383)
+scale = Vector2(1.25, 1.25)
+script = ExtResource("2_xsxir")
+
+[node name="Node2D3" type="Node2D" parent="RootUi/MenuArt/Node2D1" unique_id=1287697700]
+texture_filter = 1
+position = Vector2(415, 350)
+scale = Vector2(1.25, 1.25)
+script = ExtResource("2_xsxir")
+
+[node name="Node2D4" type="Node2D" parent="RootUi/MenuArt/Node2D1" unique_id=509169038]
+texture_filter = 1
+position = Vector2(72, 474)
+scale = Vector2(1.7, 1.7)
+script = ExtResource("2_xsxir")
+kind = "mushrooms"
+
+[node name="Node2D5" type="Node2D" parent="RootUi/MenuArt/Node2D1" unique_id=1469246525]
+texture_filter = 1
+position = Vector2(390, 493)
+scale = Vector2(1.25, 1.25)
+script = ExtResource("2_xsxir")
+kind = "mushrooms"
+
+[node name="Node2D6" type="Node2D" parent="RootUi/MenuArt/Node2D1" unique_id=1967573093]
+texture_filter = 1
+position = Vector2(475, 575)
+scale = Vector2(1.8, 1.8)
+script = ExtResource("2_xsxir")
+kind = "rock"
+
+[node name="Node2D7" type="Node2D" parent="RootUi/MenuArt/Node2D1" unique_id=760960079]
+texture_filter = 1
+position = Vector2(130, 558)
+scale = Vector2(1.5, 1.5)
+script = ExtResource("2_xsxir")
+kind = "flowers"
+
+[node name="Node2D10" type="Node2D" parent="RootUi/MenuArt/Node2D1" unique_id=1997531822]
+texture_filter = 1
+position = Vector2(222, 526)
+scale = Vector2(1.4, 1.4)
+script = ExtResource("3_m5tp0")
+facing = Vector2(0, -1)
+
+[node name="Shade" type="ColorRect" parent="RootUi" unique_id=541516781]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.055, 0.035, 0.07, 0.77)
+
+[node name="MainScreen" type="Control" parent="RootUi" unique_id=1882524016]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer1" type="VBoxContainer" parent="RootUi/MainScreen" unique_id=1680304677]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 38.0
+offset_right = 513.0
+offset_bottom = 606.0
+theme_override_constants/separation = 10
+
+[node name="Label1" type="Label" parent="RootUi/MainScreen/VBoxContainer1" unique_id=378491209]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7411765, 0.5882353, 0.4745098, 1)
+theme_override_font_sizes/font_size = 12
+text = "UNA HISTORIA BAJO LAS RAÍCES"
+
+[node name="Label2" type="Label" parent="RootUi/MainScreen/VBoxContainer1" unique_id=609457551]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9372549, 0.8784314, 0.7764706, 1)
+theme_override_fonts/font = ExtResource("4_o2mjy")
+theme_override_font_sizes/font_size = 64
+text = "Cider of
+Malus and Mort"
+
+[node name="TitleLogo" type="TextureRect" parent="RootUi/MainScreen/VBoxContainer1"]
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(432, 156)
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("5_logo")
+
+[node name="Label3" type="Label" parent="RootUi/MainScreen/VBoxContainer1" unique_id=78085111]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83137256, 0.61960787, 0.4117647, 1)
+theme_override_font_sizes/font_size = 15
+text = "CAPÍTULO I  ·  LA MADRIGUERA"
+
+[node name="Label4" type="Label" parent="RootUi/MainScreen/VBoxContainer1" unique_id=1319818699]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77254903, 0.70980394, 0.65882355, 1)
+theme_override_font_sizes/font_size = 17
+text = "Acompaña a Elizabeth entre raíces,
+terrazas y secretos del reino subterráneo."
+
+[node name="Control5" type="Control" parent="RootUi/MainScreen/VBoxContainer1" unique_id=1927406027]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="ContinueButton" type="Button" parent="RootUi/MainScreen/VBoxContainer1" unique_id=131294982]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+disabled = true
+text = "Continuar"
+metadata/action = "continue_game"
+
+[node name="MainFocus" type="Button" parent="RootUi/MainScreen/VBoxContainer1" unique_id=1087147579]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Nueva partida"
+metadata/action = "start_game"
+
+[node name="Button8" type="Button" parent="RootUi/MainScreen/VBoxContainer1" unique_id=409064005]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Opciones"
+metadata/action = "open_options"
+
+[node name="Button9" type="Button" parent="RootUi/MainScreen/VBoxContainer1" unique_id=1840473401]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Salir"
+metadata/action = "exit_game"
+
+[node name="Label10" type="Label" parent="RootUi/MainScreen/VBoxContainer1" unique_id=298518814]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.67058825, 0.56078434, 0.50980395, 1)
+theme_override_font_sizes/font_size = 12
+text = "EXPLORA  ·  SALTA  ·  DESCUBRE"
+
+[node name="PauseScreen" type="Control" parent="RootUi" unique_id=843941712]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="CenterContainer1" type="CenterContainer" parent="RootUi/PauseScreen" unique_id=1321114231]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="PanelContainer1" type="PanelContainer" parent="RootUi/PauseScreen/CenterContainer1" unique_id=1982788209]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+
+[node name="VBoxContainer1" type="VBoxContainer" parent="RootUi/PauseScreen/CenterContainer1/PanelContainer1" unique_id=1060343059]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Label1" type="Label" parent="RootUi/PauseScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=875281635]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83137256, 0.61960787, 0.4117647, 1)
+theme_override_font_sizes/font_size = 12
+text = "UN RESPIRO ENTRE LAS RAÍCES"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="RootUi/PauseScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=631914084]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9372549, 0.9019608, 0.80784315, 1)
+theme_override_font_sizes/font_size = 34
+text = "En pausa"
+horizontal_alignment = 1
+
+[node name="PauseFocus" type="Button" parent="RootUi/PauseScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=659472143]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Continuar"
+metadata/action = "resume_game"
+
+[node name="Button4" type="Button" parent="RootUi/PauseScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=334016588]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Opciones"
+metadata/action = "open_options"
+
+[node name="Button5" type="Button" parent="RootUi/PauseScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=1449826843]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Volver al menú"
+metadata/action = "return_to_menu"
+
+[node name="Label6" type="Label" parent="RootUi/PauseScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=684673773]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7176471, 0.64705884, 0.6039216, 1)
+theme_override_font_sizes/font_size = 12
+text = "Tu progreso se guarda al volver al menú."
+
+[node name="OptionsScreen" type="Control" parent="RootUi" unique_id=1149173482]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="CenterContainer1" type="CenterContainer" parent="RootUi/OptionsScreen" unique_id=1406937553]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="PanelContainer1" type="PanelContainer" parent="RootUi/OptionsScreen/CenterContainer1" unique_id=1205804759]
+custom_minimum_size = Vector2(590, 0)
+layout_mode = 2
+
+[node name="VBoxContainer1" type="VBoxContainer" parent="RootUi/OptionsScreen/CenterContainer1/PanelContainer1" unique_id=223252103]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="Label1" type="Label" parent="RootUi/OptionsScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=16059003]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83137256, 0.61960787, 0.4117647, 1)
+theme_override_font_sizes/font_size = 12
+text = "CIDER OF MALUS AND MORT"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="RootUi/OptionsScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=830637345]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9372549, 0.9019608, 0.80784315, 1)
+theme_override_font_sizes/font_size = 34
+text = "Opciones"
+horizontal_alignment = 1
+
+[node name="FullscreenToggle" type="CheckButton" parent="RootUi/OptionsScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=135963715]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+text = "Pantalla completa"
+
+[node name="MinimapToggle" type="CheckButton" parent="RootUi/OptionsScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=929895687]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+text = "Mostrar minimapa"
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="RootUi/OptionsScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=1999866738]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Label1" type="Label" parent="RootUi/OptionsScreen/CenterContainer1/PanelContainer1/VBoxContainer1/HBoxContainer5" unique_id=1083308902]
+custom_minimum_size = Vector2(95, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9372549, 0.9019608, 0.80784315, 1)
+theme_override_font_sizes/font_size = 16
+text = "Música"
+
+[node name="MusicVolume" type="HSlider" parent="RootUi/OptionsScreen/CenterContainer1/PanelContainer1/VBoxContainer1/HBoxContainer5" unique_id=1145580617]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Música"
+max_value = 1.0
+step = 0.05
+
+[node name="MusicAmount" type="Label" parent="RootUi/OptionsScreen/CenterContainer1/PanelContainer1/VBoxContainer1/HBoxContainer5" unique_id=464982486]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(45, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84313726, 0.7176471, 0.5019608, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 2
+
+[node name="HBoxContainer6" type="HBoxContainer" parent="RootUi/OptionsScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=1225535732]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Label1" type="Label" parent="RootUi/OptionsScreen/CenterContainer1/PanelContainer1/VBoxContainer1/HBoxContainer6" unique_id=1334912252]
+custom_minimum_size = Vector2(95, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9372549, 0.9019608, 0.80784315, 1)
+theme_override_font_sizes/font_size = 16
+text = "Ambiente"
+
+[node name="AmbienceVolume" type="HSlider" parent="RootUi/OptionsScreen/CenterContainer1/PanelContainer1/VBoxContainer1/HBoxContainer6" unique_id=1403411234]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Ambiente"
+max_value = 1.0
+step = 0.05
+
+[node name="AmbienceAmount" type="Label" parent="RootUi/OptionsScreen/CenterContainer1/PanelContainer1/VBoxContainer1/HBoxContainer6" unique_id=1594651219]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(45, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84313726, 0.7176471, 0.5019608, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 2
+
+[node name="HBoxContainer7" type="HBoxContainer" parent="RootUi/OptionsScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=2076071973]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Label1" type="Label" parent="RootUi/OptionsScreen/CenterContainer1/PanelContainer1/VBoxContainer1/HBoxContainer7" unique_id=1135937939]
+custom_minimum_size = Vector2(95, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9372549, 0.9019608, 0.80784315, 1)
+theme_override_font_sizes/font_size = 16
+text = "Efectos"
+
+[node name="EffectsVolume" type="HSlider" parent="RootUi/OptionsScreen/CenterContainer1/PanelContainer1/VBoxContainer1/HBoxContainer7" unique_id=658253360]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Efectos"
+max_value = 1.0
+step = 0.05
+
+[node name="EffectsAmount" type="Label" parent="RootUi/OptionsScreen/CenterContainer1/PanelContainer1/VBoxContainer1/HBoxContainer7" unique_id=758467575]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(45, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84313726, 0.7176471, 0.5019608, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 2
+
+[node name="Label8" type="Label" parent="RootUi/OptionsScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=1106429628]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83137256, 0.61960787, 0.4117647, 1)
+theme_override_font_sizes/font_size = 12
+text = "CONTROLES"
+
+[node name="Label9" type="Label" parent="RootUi/OptionsScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=581026941]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9372549, 0.9019608, 0.80784315, 1)
+theme_override_font_sizes/font_size = 15
+text = "WASD / Flechas  Moverte   ·   Espacio  Saltar
+Shift: toque  Dash / mantener  Correr
+E  Hablar / Puertas / Refugios / Gatear
+Clic izquierdo  Espada hacia donde miras
+Escape  Pausa   ·   R  Volver al refugio"
+
+[node name="SettingsNotice" type="Label" parent="RootUi/OptionsScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=1376162909]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7176471, 0.64705884, 0.6039216, 1)
+theme_override_font_sizes/font_size = 12
+text = "Las preferencias se guardan en este equipo."
+
+[node name="Label11" type="Label" parent="RootUi/OptionsScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=753043857]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7176471, 0.64705884, 0.6039216, 1)
+theme_override_font_sizes/font_size = 12
+text = "Entorno: 0x72 (CC0) · Efectos: Kenney (CC0)
+Música del reino: partituras originales incluidas (CC0)
+Créditos y fuentes completos en assets/audio/CREDITS.md"
+
+[node name="Button12" type="Button" parent="RootUi/OptionsScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=1233019670]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Volver"
+metadata/action = "close_options"
+
+[node name="DialogueScreen" type="Control" parent="RootUi" unique_id=1701855245]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="CenterContainer1" type="CenterContainer" parent="RootUi/DialogueScreen" unique_id=1396657807]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="PanelContainer1" type="PanelContainer" parent="RootUi/DialogueScreen/CenterContainer1" unique_id=1779510831]
+custom_minimum_size = Vector2(720, 0)
+layout_mode = 2
+
+[node name="VBoxContainer1" type="VBoxContainer" parent="RootUi/DialogueScreen/CenterContainer1/PanelContainer1" unique_id=59980090]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Label1" type="Label" parent="RootUi/DialogueScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=140298222]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83137256, 0.61960787, 0.4117647, 1)
+theme_override_font_sizes/font_size = 12
+text = "VOCES DE LA MADRIGUERA"
+horizontal_alignment = 1
+
+[node name="DialogueTitle" type="Label" parent="RootUi/DialogueScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=853407748]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84313726, 0.7176471, 0.5019608, 1)
+theme_override_font_sizes/font_size = 25
+
+[node name="DialogueText" type="Label" parent="RootUi/DialogueScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=1844285145]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(650, 138)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9372549, 0.9019608, 0.80784315, 1)
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="DialogueButton" type="Button" parent="RootUi/DialogueScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=597227983]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Continuar"
+metadata/action = "advance_dialogue"
+
+[node name="Label5" type="Label" parent="RootUi/DialogueScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=1908709494]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7176471, 0.64705884, 0.6039216, 1)
+theme_override_font_sizes/font_size = 12
+text = "E / Enter  Continuar     ·     Esc  Cerrar"
+
+[node name="DefeatScreen" type="Control" parent="RootUi" unique_id=316095304]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="CenterContainer1" type="CenterContainer" parent="RootUi/DefeatScreen" unique_id=832419820]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="PanelContainer1" type="PanelContainer" parent="RootUi/DefeatScreen/CenterContainer1" unique_id=1664753214]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+
+[node name="VBoxContainer1" type="VBoxContainer" parent="RootUi/DefeatScreen/CenterContainer1/PanelContainer1" unique_id=961771656]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Label1" type="Label" parent="RootUi/DefeatScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=2062645118]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83137256, 0.61960787, 0.4117647, 1)
+theme_override_font_sizes/font_size = 12
+text = "LA MADRIGUERA AGUARDA"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="RootUi/DefeatScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=866197947]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9372549, 0.9019608, 0.80784315, 1)
+theme_override_font_sizes/font_size = 34
+text = "Sin corazones"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="RootUi/DefeatScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=46151475]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9372549, 0.9019608, 0.80784315, 1)
+theme_override_font_sizes/font_size = 19
+text = "Volverás al último refugio con tus hallazgos.
+El combate pendiente empezará de nuevo."
+horizontal_alignment = 1
+
+[node name="DefeatFocus" type="Button" parent="RootUi/DefeatScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=1839450045]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Volver al punto de control"
+metadata/action = "restart_game"
+
+[node name="Button5" type="Button" parent="RootUi/DefeatScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=862854775]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Volver al menú"
+metadata/action = "return_to_menu"
+
+[node name="ConfirmNewScreen" type="Control" parent="RootUi" unique_id=2025177080]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="CenterContainer1" type="CenterContainer" parent="RootUi/ConfirmNewScreen" unique_id=1344626564]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="PanelContainer1" type="PanelContainer" parent="RootUi/ConfirmNewScreen/CenterContainer1" unique_id=286366041]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+
+[node name="VBoxContainer1" type="VBoxContainer" parent="RootUi/ConfirmNewScreen/CenterContainer1/PanelContainer1" unique_id=1808663827]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Label1" type="Label" parent="RootUi/ConfirmNewScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=2016109780]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83137256, 0.61960787, 0.4117647, 1)
+theme_override_font_sizes/font_size = 12
+text = "UNA NUEVA HISTORIA"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="RootUi/ConfirmNewScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=1874460167]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9372549, 0.9019608, 0.80784315, 1)
+theme_override_font_sizes/font_size = 34
+text = "¿Empezar de nuevo?"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="RootUi/ConfirmNewScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=633930075]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9372549, 0.9019608, 0.80784315, 1)
+theme_override_font_sizes/font_size = 17
+text = "Se reemplazará el progreso guardado de este nivel."
+
+[node name="ConfirmNewFocus" type="Button" parent="RootUi/ConfirmNewScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=1633215956]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Conservar mi partida"
+metadata/action = "cancel_new_game"
+
+[node name="Button5" type="Button" parent="RootUi/ConfirmNewScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=543813414]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Empezar nueva partida"
+metadata/action = "begin_new_game"
+
+[node name="ConfirmCheckpointScreen" type="Control" parent="RootUi" unique_id=11879466]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="CenterContainer1" type="CenterContainer" parent="RootUi/ConfirmCheckpointScreen" unique_id=108934487]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="PanelContainer1" type="PanelContainer" parent="RootUi/ConfirmCheckpointScreen/CenterContainer1" unique_id=263636002]
+custom_minimum_size = Vector2(570, 0)
+layout_mode = 2
+
+[node name="VBoxContainer1" type="VBoxContainer" parent="RootUi/ConfirmCheckpointScreen/CenterContainer1/PanelContainer1" unique_id=1047988168]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Label1" type="Label" parent="RootUi/ConfirmCheckpointScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=732789373]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83137256, 0.61960787, 0.4117647, 1)
+theme_override_font_sizes/font_size = 12
+text = "VOLVER AL REFUGIO"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="RootUi/ConfirmCheckpointScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=588485685]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9372549, 0.9019608, 0.80784315, 1)
+theme_override_font_sizes/font_size = 34
+text = "¿Regresar al punto de control?"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="RootUi/ConfirmCheckpointScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=1854017182]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9372549, 0.9019608, 0.80784315, 1)
+theme_override_font_sizes/font_size = 18
+text = "Conservarás tus hallazgos. El combate pendiente
+comenzará de nuevo y recuperarás tus corazones."
+
+[node name="ConfirmCheckpointFocus" type="Button" parent="RootUi/ConfirmCheckpointScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=6429267]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Seguir explorando"
+metadata/action = "resume_game"
+
+[node name="Button5" type="Button" parent="RootUi/ConfirmCheckpointScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=738628843]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Volver al punto de control"
+metadata/action = "restart_game"
+
+[node name="VictoryScreen" type="Control" parent="RootUi" unique_id=1179266259]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="CenterContainer1" type="CenterContainer" parent="RootUi/VictoryScreen" unique_id=1515673875]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="PanelContainer1" type="PanelContainer" parent="RootUi/VictoryScreen/CenterContainer1" unique_id=615804659]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+
+[node name="VBoxContainer1" type="VBoxContainer" parent="RootUi/VictoryScreen/CenterContainer1/PanelContainer1" unique_id=1121995596]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Label1" type="Label" parent="RootUi/VictoryScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=514806403]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83137256, 0.61960787, 0.4117647, 1)
+theme_override_font_sizes/font_size = 12
+text = "CAPÍTULO I COMPLETADO"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="RootUi/VictoryScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=521947072]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9372549, 0.9019608, 0.80784315, 1)
+theme_override_font_sizes/font_size = 34
+text = "El reino vuelve a respirar"
+horizontal_alignment = 1
+
+[node name="SummaryText" type="Label" parent="RootUi/VictoryScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=1275653164]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9372549, 0.9019608, 0.80784315, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="VictoryFocus" type="Button" parent="RootUi/VictoryScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=191143041]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Volver al menú"
+metadata/action = "return_to_menu"
+
+[node name="Button5" type="Button" parent="RootUi/VictoryScreen/CenterContainer1/PanelContainer1/VBoxContainer1" unique_id=1415394100]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Nueva partida"
+metadata/action = "start_game"

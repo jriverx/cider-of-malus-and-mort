@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/zone_object.gd" id="1_wwskc"]
+[ext_resource type="Script" path="res://src/presentation/environment/kingdom_prop.gd" id="2_685yc"]
+[ext_resource type="Script" path="res://src/presentation/scene_sprite.gd" id="3_1jsok"]
+
+[node name="Well" type="Node2D" unique_id=471298644]
+z_index = 2
+script = ExtResource("1_wwskc")
+
+[node name="Presentation" type="Node2D" parent="." unique_id=1946567515]
+
+[node name="Fallback" type="Node2D" parent="Presentation" unique_id=1261840306]
+script = ExtResource("2_685yc")
+kind = "well"
+
+[node name="Art" type="AnimatedSprite2D" parent="Presentation" unique_id=847873568]
+visible = false
+script = ExtResource("3_1jsok")

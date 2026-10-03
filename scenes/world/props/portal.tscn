@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/zone_object.gd" id="1_irekg"]
+[ext_resource type="Script" path="res://src/presentation/environment/kingdom_prop.gd" id="2_sa5n2"]
+[ext_resource type="Script" path="res://src/presentation/scene_sprite.gd" id="3_opvxh"]
+
+[node name="Portal" type="Node2D" unique_id=1040970907]
+z_index = 2
+script = ExtResource("1_irekg")
+kind = "portal"
+entry = "gallery"
+
+[node name="Presentation" type="Node2D" parent="." unique_id=497342217]
+
+[node name="Fallback" type="Node2D" parent="Presentation" unique_id=1036500593]
+script = ExtResource("2_sa5n2")
+kind = "portal"
+
+[node name="Art" type="AnimatedSprite2D" parent="Presentation" unique_id=1977409490]
+visible = false
+script = ExtResource("3_opvxh")

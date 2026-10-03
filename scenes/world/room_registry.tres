@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="" format=3]
+
+[ext_resource type="Script" path="res://src/world/room_registry.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/forest.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/gallery.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/mouse_house.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/roots.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/sanctuary.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/neighborhood.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/rabbit_house.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/workshop.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/statues.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/world/zones/king.tscn" id="11"]
+
+[resource]
+script = ExtResource("1")
+rooms = Dictionary[String, PackedScene]({
+"forest": ExtResource("2"),
+"gallery": ExtResource("3"),
+"mouse_house": ExtResource("4"),
+"roots": ExtResource("5"),
+"sanctuary": ExtResource("6"),
+"neighborhood": ExtResource("7"),
+"rabbit_house": ExtResource("8"),
+"workshop": ExtResource("9"),
+"statues": ExtResource("10"),
+"king": ExtResource("11")
+})

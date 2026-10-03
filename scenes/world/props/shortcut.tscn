@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/zone_object.gd" id="1_xv2ht"]
+[ext_resource type="Script" path="res://src/presentation/environment/kingdom_prop.gd" id="2_2dfpy"]
+[ext_resource type="Script" path="res://src/presentation/scene_sprite.gd" id="3_ghbcn"]
+
+[node name="Shortcut" type="Node2D" unique_id=1266113300]
+z_index = 2
+script = ExtResource("1_xv2ht")
+kind = "shortcut"
+
+[node name="Presentation" type="Node2D" parent="." unique_id=127103025]
+
+[node name="Fallback" type="Node2D" parent="Presentation" unique_id=1849688427]
+script = ExtResource("2_2dfpy")
+kind = "shortcut"
+
+[node name="Art" type="AnimatedSprite2D" parent="Presentation" unique_id=15535944]
+visible = false
+script = ExtResource("3_ghbcn")

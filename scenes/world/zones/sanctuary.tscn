@@ -1,0 +1,318 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/kingdom_zone.gd" id="1_i5sm5"]
+[ext_resource type="Script" path="res://src/presentation/environment/kingdom_surface.gd" id="2_txphd"]
+[ext_resource type="Script" path="res://src/world/entry_marker.gd" id="3_fhl4e"]
+[ext_resource type="Script" path="res://src/world/zone_object.gd" id="4_hewn2"]
+[ext_resource type="PackedScene" path="res://scenes/actors/npcs/captive_mouse.tscn" id="4_nta2g"]
+[ext_resource type="Script" path="res://src/presentation/environment/kingdom_prop.gd" id="5_mv5xb"]
+[ext_resource type="Script" path="res://src/presentation/characters/kingdom_actor_visual.gd" id="6_i1g8a"]
+[ext_resource type="Script" path="res://src/presentation/scene_sprite.gd" id="7_pekkr"]
+[ext_resource type="Script" path="res://src/presentation/environment/burrow_decor.gd" id="8_md4xt"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/rock.tscn" id="9_nm73h"]
+[ext_resource type="Script" path="res://src/actors/enemies/kingdom_enemy.gd" id="10_ac3f5"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/roots.tscn" id="11_2q7gs"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/carrots.tscn" id="12_q0uoq"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/mushrooms.tscn" id="13_knrwu"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/torch.tscn" id="14_ky5rp"]
+[ext_resource type="PackedScene" path="res://scenes/actors/bosses/mandrake_boss.tscn" id="15_niivb"]
+[ext_resource type="Script" path="res://src/presentation/characters/actor_presentation.gd" id="17_hc005"]
+[ext_resource type="PackedScene" path="res://scenes/actors/player/kingdom_player.tscn" id="18_aevah"]
+[ext_resource type="Script" path="res://src/actors/player/kingdom_player.gd" id="19_7hoab"]
+[ext_resource type="Script" path="res://src/presentation/characters/player_shadow.gd" id="20_1hcmo"]
+[ext_resource type="Script" path="res://src/actors/player/kingdom_sword.gd" id="21_1k6t2"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/apple.tscn" id="22_417lw"]
+[ext_resource type="PackedScene" path="res://scenes/ui/level_hud.tscn" id="23_frdgm"]
+[ext_resource type="Script" path="res://src/ui/kingdom_hud.gd" id="24_ds1tg"]
+[ext_resource type="Script" path="res://src/ui/heart_row.gd" id="25_52d67"]
+[ext_resource type="Script" path="res://src/ui/kingdom_minimap.gd" id="26_yc6f8"]
+[ext_resource type="Script" path="res://src/presentation/effects/kingdom_fx.gd" id="27_mhssu"]
+[ext_resource type="Script" path="res://src/presentation/effects/kingdom_hazard_visual.gd" id="28_m1ksp"]
+[ext_resource type="Script" path="res://src/presentation/effects/kingdom_atmosphere.gd" id="29_co6m8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kaoi7"]
+radius = 42.0
+
+[sub_resource type="CircleShape2D" id="Footprint"]
+radius = 9.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ks17u"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.9647059, 0.84705883, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7wrcj"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.96862745, 0.8392157, 0.6313726, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_st600"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.92156863, 0.7372549, 0.5019608, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tl4dj"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.7490196, 0.57254905, 0.35686275, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qfbdd"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.12, 0.085, 0.12, 0.87)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.47, 0.34, 0.25, 0.45)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4lsot"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.16078432, 0.28235295, 0.2901961, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_20tkb"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.7882353, 0.8392157, 0.5686275, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="Theme" id="Theme_2t7va"]
+default_font_size = 16
+Button/colors/font_color = Color(0.09411765, 0.21176471, 0.21960784, 1)
+Button/colors/font_focus_color = Color(0.09411765, 0.21176471, 0.21960784, 1)
+Button/colors/font_hover_color = Color(0.09411765, 0.21176471, 0.21960784, 1)
+Button/colors/font_hover_pressed_color = Color(0.09411765, 0.21176471, 0.21960784, 1)
+Button/colors/font_pressed_color = Color(0.09411765, 0.21176471, 0.21960784, 1)
+Button/styles/focus = SubResource("StyleBoxFlat_ks17u")
+Button/styles/hover = SubResource("StyleBoxFlat_7wrcj")
+Button/styles/normal = SubResource("StyleBoxFlat_st600")
+Button/styles/pressed = SubResource("StyleBoxFlat_tl4dj")
+Label/colors/font_color = Color(0.9372549, 0.9019608, 0.80784315, 1)
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_qfbdd")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_4lsot")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_20tkb")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_010ek"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.23529412, 0.1882353, 0.19607843, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_266q5"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.7372549, 0.75686276, 0.5529412, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="Sanctuary" type="Node2D" unique_id=1661293959]
+script = ExtResource("1_i5sm5")
+zone_id = "sanctuary"
+zone_title = "Santuario de las flores dormidas"
+zone_bounds = Rect2(0, 0, 1536, 1152)
+arena = true
+audio_profile = "subboss"
+
+[node name="Ground" type="Node2D" parent="." unique_id=646773842]
+
+[node name="Terraza01" type="Node2D" parent="Ground" unique_id=1436571348]
+texture_filter = 1
+script = ExtResource("2_txphd")
+region = Rect2(192, 192, 1152, 816)
+
+[node name="Regions" type="Node2D" parent="." unique_id=786371031]
+
+[node name="Entries" type="Node2D" parent="." unique_id=1551420657]
+
+[node name="Door" type="Marker2D" parent="Entries" unique_id=1456811690]
+position = Vector2(768, 905)
+script = ExtResource("3_fhl4e")
+
+[node name="Checkpoint" type="Marker2D" parent="Entries" unique_id=1838896593]
+position = Vector2(768, 905)
+script = ExtResource("3_fhl4e")
+entry_id = "checkpoint"
+
+[node name="FloorDecoration" type="Node2D" parent="." unique_id=87385429]
+
+[node name="Actors" type="Node2D" parent="." unique_id=368433258]
+z_index = 30
+y_sort_enabled = true
+
+[node name="CaptiveMouse" parent="Actors" unique_id=1120534142 instance=ExtResource("4_nta2g")]
+z_index = 2
+position = Vector2(1120, 310)
+script = ExtResource("4_hewn2")
+object_id = "captive_mouse"
+kind = "npc"
+
+[node name="Decor1" parent="Actors" unique_id=1671535583 instance=ExtResource("9_nm73h")]
+z_index = 2
+position = Vector2(227, 312)
+script = ExtResource("4_hewn2")
+
+[node name="Decor2" parent="Actors" unique_id=1056120251 instance=ExtResource("9_nm73h")]
+z_index = 2
+position = Vector2(1309, 312)
+script = ExtResource("4_hewn2")
+
+[node name="Decor3" parent="Actors" unique_id=1936818995 instance=ExtResource("11_2q7gs")]
+z_index = 2
+position = Vector2(227, 512)
+script = ExtResource("4_hewn2")
+
+[node name="Decor4" parent="Actors" unique_id=268247509 instance=ExtResource("11_2q7gs")]
+z_index = 2
+position = Vector2(1309, 512)
+script = ExtResource("4_hewn2")
+
+[node name="Decor5" parent="Actors" unique_id=1156901488 instance=ExtResource("9_nm73h")]
+z_index = 2
+position = Vector2(227, 712)
+script = ExtResource("4_hewn2")
+
+[node name="Decor6" parent="Actors" unique_id=1093094915 instance=ExtResource("9_nm73h")]
+z_index = 2
+position = Vector2(1309, 712)
+script = ExtResource("4_hewn2")
+
+[node name="Decor7" parent="Actors" unique_id=1456725112 instance=ExtResource("11_2q7gs")]
+z_index = 2
+position = Vector2(227, 912)
+script = ExtResource("4_hewn2")
+
+[node name="Decor8" parent="Actors" unique_id=1622520943 instance=ExtResource("11_2q7gs")]
+z_index = 2
+position = Vector2(1309, 912)
+script = ExtResource("4_hewn2")
+
+[node name="Decor9" parent="Actors" unique_id=2123710463 instance=ExtResource("12_q0uoq")]
+z_index = 2
+position = Vector2(252, 272)
+script = ExtResource("4_hewn2")
+
+[node name="Decor10" parent="Actors" unique_id=1476110361 instance=ExtResource("13_knrwu")]
+z_index = 2
+position = Vector2(492, 272)
+script = ExtResource("4_hewn2")
+
+[node name="Decor11" parent="Actors" unique_id=768832118 instance=ExtResource("14_ky5rp")]
+z_index = 2
+position = Vector2(732, 272)
+script = ExtResource("4_hewn2")
+
+[node name="Decor12" parent="Actors" unique_id=911220186 instance=ExtResource("12_q0uoq")]
+z_index = 2
+position = Vector2(972, 272)
+script = ExtResource("4_hewn2")
+
+[node name="MandrakeBoss" parent="Actors" unique_id=1762132467 instance=ExtResource("15_niivb")]
+z_index = 2
+position = Vector2(768, 470)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("10_ac3f5")
+enemy_kind = "mandrake_boss"
+max_health = 70.0
+body_radius = 42.0
+encounter_id = "mandrake_boss"
+
+[node name="Elizabeth" parent="Actors" unique_id=132689162 instance=ExtResource("18_aevah")]
+position = Vector2(768, 905)
+collision_layer = 2
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("19_7hoab")
+
+[node name="CombatApple1" parent="Actors" unique_id=1705640928 instance=ExtResource("22_417lw")]
+z_index = 2
+position = Vector2(310, 805)
+script = ExtResource("4_hewn2")
+object_id = "sanctuary_combat_apple_1"
+kind = "apple"
+attempt_only = true
+
+[node name="CombatApple2" parent="Actors" unique_id=572130598 instance=ExtResource("22_417lw")]
+z_index = 2
+position = Vector2(1225, 805)
+script = ExtResource("4_hewn2")
+object_id = "sanctuary_combat_apple_2"
+kind = "apple"
+attempt_only = true
+
+[node name="RoomCamera" type="Camera2D" parent="." unique_id=1096558364]
+position = Vector2(768, 580)
+zoom = Vector2(0.78, 0.78)
+
+[node name="LevelHUD" parent="." unique_id=1963713152 instance=ExtResource("23_frdgm")]
+process_mode = 1
+layer = 2
+visible = false
+script = ExtResource("24_ds1tg")
+
+[node name="Effects" type="Node2D" parent="." unique_id=431458313]
+script = ExtResource("27_mhssu")
+
+[node name="Hazards" type="Node2D" parent="." unique_id=263183996]
+z_index = 25
+script = ExtResource("28_m1ksp")
+
+[node name="Atmosphere" type="Node2D" parent="." unique_id=1963689338]
+z_index = 90
+script = ExtResource("29_co6m8")

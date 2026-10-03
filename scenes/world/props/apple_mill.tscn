@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/zone_object.gd" id="1_qfuk2"]
+[ext_resource type="Script" path="res://src/presentation/environment/kingdom_prop.gd" id="2_m4thv"]
+[ext_resource type="Script" path="res://src/presentation/scene_sprite.gd" id="3_pajs7"]
+
+[node name="AppleMill" type="Node2D" unique_id=1941065376]
+z_index = 2
+script = ExtResource("1_qfuk2")
+kind = "apple"
+
+[node name="Presentation" type="Node2D" parent="." unique_id=850596622]
+
+[node name="Fallback" type="Node2D" parent="Presentation" unique_id=2077863563]
+script = ExtResource("2_m4thv")
+art_id = "props/mill"
+
+[node name="Art" type="AnimatedSprite2D" parent="Presentation" unique_id=1932096250]
+visible = false
+script = ExtResource("3_pajs7")

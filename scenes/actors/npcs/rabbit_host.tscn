@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/zone_object.gd" id="1_p656b"]
+[ext_resource type="Script" path="res://src/presentation/environment/kingdom_prop.gd" id="2_ibkvk"]
+[ext_resource type="Script" path="res://src/presentation/characters/kingdom_actor_visual.gd" id="3_qc3he"]
+[ext_resource type="Script" path="res://src/presentation/scene_sprite.gd" id="4_brt0t"]
+
+[node name="RabbitHost" type="Node2D" unique_id=2021595629]
+z_index = 2
+script = ExtResource("1_p656b")
+kind = "npc"
+
+[node name="Presentation" type="Node2D" parent="." unique_id=299026933]
+
+[node name="Fallback" type="Node2D" parent="Presentation" unique_id=26644487]
+script = ExtResource("2_ibkvk")
+kind = "rabbit_host"
+
+[node name="_Node2D_679" type="Node2D" parent="Presentation/Fallback" unique_id=1979877989]
+texture_filter = 1
+script = ExtResource("3_qc3he")
+actor_kind = "npc"
+
+[node name="Art" type="AnimatedSprite2D" parent="Presentation" unique_id=1482862210]
+visible = false
+script = ExtResource("4_brt0t")

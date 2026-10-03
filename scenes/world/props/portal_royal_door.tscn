@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/zone_object.gd" id="1_mi2x1"]
+[ext_resource type="Script" path="res://src/presentation/environment/kingdom_prop.gd" id="2_tnifj"]
+[ext_resource type="Script" path="res://src/presentation/scene_sprite.gd" id="3_l6hfu"]
+
+[node name="PortalRoyalDoor" type="Node2D" unique_id=2056680932]
+z_index = 2
+script = ExtResource("1_mi2x1")
+kind = "portal"
+
+[node name="Presentation" type="Node2D" parent="." unique_id=1964341346]
+
+[node name="Fallback" type="Node2D" parent="Presentation" unique_id=1734422119]
+script = ExtResource("2_tnifj")
+art_id = "props/royal_door"
+kind = "portal"
+
+[node name="Art" type="AnimatedSprite2D" parent="Presentation" unique_id=60198231]
+visible = false
+script = ExtResource("3_l6hfu")

@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/zone_object.gd" id="1_g7myb"]
+[ext_resource type="Script" path="res://src/presentation/environment/kingdom_prop.gd" id="2_yilbl"]
+[ext_resource type="Script" path="res://src/presentation/characters/kingdom_actor_visual.gd" id="3_6ygtp"]
+[ext_resource type="Script" path="res://src/presentation/scene_sprite.gd" id="4_5l54l"]
+
+[node name="CaptiveMouse" type="Node2D" unique_id=1120534142]
+z_index = 2
+script = ExtResource("1_g7myb")
+kind = "npc"
+
+[node name="Presentation" type="Node2D" parent="." unique_id=97639509]
+
+[node name="Fallback" type="Node2D" parent="Presentation" unique_id=1813060492]
+script = ExtResource("2_yilbl")
+kind = "captive_mouse"
+
+[node name="_Node2D_467" type="Node2D" parent="Presentation/Fallback" unique_id=1729818183]
+texture_filter = 1
+script = ExtResource("3_6ygtp")
+actor_kind = "mouse"
+
+[node name="Art" type="AnimatedSprite2D" parent="Presentation" unique_id=965490514]
+visible = false
+script = ExtResource("4_5l54l")

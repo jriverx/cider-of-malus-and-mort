@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/zone_object.gd" id="1_ehnl3"]
+[ext_resource type="Script" path="res://src/presentation/environment/kingdom_prop.gd" id="2_4euqu"]
+[ext_resource type="Script" path="res://src/presentation/scene_sprite.gd" id="3_jcyee"]
+
+[node name="Throne" type="Node2D" unique_id=1292043627]
+z_index = 2
+script = ExtResource("1_ehnl3")
+
+[node name="Presentation" type="Node2D" parent="." unique_id=113195725]
+
+[node name="Fallback" type="Node2D" parent="Presentation" unique_id=1561221147]
+script = ExtResource("2_4euqu")
+kind = "throne"
+
+[node name="Art" type="AnimatedSprite2D" parent="Presentation" unique_id=240682633]
+visible = false
+script = ExtResource("3_jcyee")

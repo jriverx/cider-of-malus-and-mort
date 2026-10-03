@@ -1,0 +1,348 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/kingdom_zone.gd" id="1_3tnvl"]
+[ext_resource type="Script" path="res://src/presentation/environment/kingdom_surface.gd" id="2_05gct"]
+[ext_resource type="Script" path="res://src/world/zone_region.gd" id="3_idmug"]
+[ext_resource type="Script" path="res://src/world/entry_marker.gd" id="4_841t6"]
+[ext_resource type="Script" path="res://src/presentation/environment/burrow_decor.gd" id="5_kh0dc"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/portal.tscn" id="6_2w6pp"]
+[ext_resource type="Script" path="res://src/world/zone_object.gd" id="6_on4dx"]
+[ext_resource type="Script" path="res://src/presentation/environment/kingdom_prop.gd" id="7_rrrl6"]
+[ext_resource type="Script" path="res://src/presentation/scene_sprite.gd" id="8_xtpsc"]
+[ext_resource type="Script" path="res://src/presentation/characters/kingdom_actor_visual.gd" id="9_6a2g8"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/refuge.tscn" id="10_fa3oi"]
+[ext_resource type="PackedScene" path="res://scenes/actors/npcs/rabbit_host.tscn" id="11_d4jgo"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/table.tscn" id="13_xpvml"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/shelf.tscn" id="14_rphk6"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/bed.tscn" id="15_xxcop"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/torch.tscn" id="16_dh3se"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/mushrooms.tscn" id="17_ebguc"]
+[ext_resource type="PackedScene" path="res://scenes/actors/player/kingdom_player.tscn" id="18_du67h"]
+[ext_resource type="Script" path="res://src/actors/player/kingdom_player.gd" id="19_kt4vq"]
+[ext_resource type="Script" path="res://src/presentation/characters/player_shadow.gd" id="20_l8g8g"]
+[ext_resource type="Script" path="res://src/actors/player/kingdom_sword.gd" id="21_pbbr8"]
+[ext_resource type="Script" path="res://src/presentation/characters/actor_presentation.gd" id="22_gmeth"]
+[ext_resource type="PackedScene" path="res://scenes/ui/level_hud.tscn" id="23_10q8c"]
+[ext_resource type="Script" path="res://src/ui/kingdom_hud.gd" id="24_yh0fy"]
+[ext_resource type="Script" path="res://src/ui/heart_row.gd" id="25_4ja3v"]
+[ext_resource type="Script" path="res://src/ui/kingdom_minimap.gd" id="26_nqtyc"]
+[ext_resource type="Script" path="res://src/presentation/effects/kingdom_fx.gd" id="27_d3xiy"]
+[ext_resource type="Script" path="res://src/presentation/effects/kingdom_hazard_visual.gd" id="28_7l5la"]
+[ext_resource type="Script" path="res://src/presentation/effects/kingdom_atmosphere.gd" id="29_j3qu8"]
+
+[sub_resource type="CircleShape2D" id="Footprint"]
+radius = 9.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ks17u"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.9647059, 0.84705883, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7wrcj"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.96862745, 0.8392157, 0.6313726, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_st600"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.92156863, 0.7372549, 0.5019608, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tl4dj"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.7490196, 0.57254905, 0.35686275, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qfbdd"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.12, 0.085, 0.12, 0.87)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.47, 0.34, 0.25, 0.45)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4lsot"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.16078432, 0.28235295, 0.2901961, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_20tkb"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.7882353, 0.8392157, 0.5686275, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="Theme" id="Theme_2t7va"]
+default_font_size = 16
+Button/colors/font_color = Color(0.09411765, 0.21176471, 0.21960784, 1)
+Button/colors/font_focus_color = Color(0.09411765, 0.21176471, 0.21960784, 1)
+Button/colors/font_hover_color = Color(0.09411765, 0.21176471, 0.21960784, 1)
+Button/colors/font_hover_pressed_color = Color(0.09411765, 0.21176471, 0.21960784, 1)
+Button/colors/font_pressed_color = Color(0.09411765, 0.21176471, 0.21960784, 1)
+Button/styles/focus = SubResource("StyleBoxFlat_ks17u")
+Button/styles/hover = SubResource("StyleBoxFlat_7wrcj")
+Button/styles/normal = SubResource("StyleBoxFlat_st600")
+Button/styles/pressed = SubResource("StyleBoxFlat_tl4dj")
+Label/colors/font_color = Color(0.9372549, 0.9019608, 0.80784315, 1)
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_qfbdd")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_4lsot")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_20tkb")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_010ek"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.23529412, 0.1882353, 0.19607843, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_266q5"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.7372549, 0.75686276, 0.5529412, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="RabbitHouse" type="Node2D" unique_id=274054349]
+script = ExtResource("1_3tnvl")
+zone_id = "rabbit_house"
+zone_title = "Casa del Señor Conejo"
+zone_bounds = Rect2(0, 0, 1152, 864)
+audio_profile = "houses"
+
+[node name="Ground" type="Node2D" parent="." unique_id=209027864]
+
+[node name="Terraza01" type="Node2D" parent="Ground" unique_id=365430789]
+texture_filter = 1
+script = ExtResource("2_05gct")
+terrain_material = "wood"
+region = Rect2(192, 144, 768, 624)
+
+[node name="Regions" type="Node2D" parent="." unique_id=979589629]
+
+[node name="Obstacle1" type="Node2D" parent="Regions" unique_id=1860628705]
+position = Vector2(907, 242)
+script = ExtResource("3_idmug")
+region = Rect2(0, 0, 36, 22)
+
+[node name="Obstacle2" type="Node2D" parent="Regions" unique_id=26646831]
+position = Vector2(209, 442)
+script = ExtResource("3_idmug")
+region = Rect2(0, 0, 36, 22)
+
+[node name="Obstacle3" type="Node2D" parent="Regions" unique_id=1908248344]
+position = Vector2(209, 642)
+script = ExtResource("3_idmug")
+region = Rect2(0, 0, 36, 22)
+
+[node name="Obstacle4" type="Node2D" parent="Regions" unique_id=1617256193]
+position = Vector2(907, 642)
+script = ExtResource("3_idmug")
+region = Rect2(0, 0, 36, 22)
+
+[node name="Obstacle5" type="Node2D" parent="Regions" unique_id=754292850]
+position = Vector2(800, 210)
+script = ExtResource("3_idmug")
+region = Rect2(0, 0, 90, 70)
+
+[node name="Obstacle6" type="Node2D" parent="Regions" unique_id=2065888957]
+position = Vector2(690, 398)
+script = ExtResource("3_idmug")
+region = Rect2(0, 0, 100, 40)
+
+[node name="Entries" type="Node2D" parent="." unique_id=1545304888]
+
+[node name="Door" type="Marker2D" parent="Entries" unique_id=236304898]
+position = Vector2(576, 680)
+script = ExtResource("4_841t6")
+
+[node name="Rescue" type="Marker2D" parent="Entries" unique_id=1021908268]
+position = Vector2(576, 570)
+script = ExtResource("4_841t6")
+entry_id = "rescue"
+
+[node name="Exit" type="Marker2D" parent="Entries" unique_id=137419177]
+position = Vector2(576, 680)
+script = ExtResource("4_841t6")
+entry_id = "exit"
+
+[node name="HomeRest" type="Marker2D" parent="Entries" unique_id=197258212]
+position = Vector2(770, 580)
+script = ExtResource("4_841t6")
+entry_id = "home_rest"
+
+[node name="FloorDecoration" type="Node2D" parent="." unique_id=946073938]
+
+[node name="_Node2D_687" type="Node2D" parent="FloorDecoration" unique_id=1171732062]
+texture_filter = 1
+position = Vector2(540, 510)
+script = ExtResource("5_kh0dc")
+kind = "rug"
+
+[node name="Actors" type="Node2D" parent="." unique_id=1510684258]
+z_index = 30
+y_sort_enabled = true
+
+[node name="Exit" parent="Actors" unique_id=1040970907 instance=ExtResource("6_2w6pp")]
+z_index = 2
+position = Vector2(576, 728)
+script = ExtResource("6_on4dx")
+object_id = "exit"
+sort_bias = -1
+kind = "portal"
+destination = "neighborhood"
+entry = "rabbit_door"
+
+[node name="HomeRest" parent="Actors" unique_id=413806324 instance=ExtResource("10_fa3oi")]
+z_index = 2
+position = Vector2(850, 550)
+script = ExtResource("6_on4dx")
+object_id = "home_rest"
+kind = "refuge"
+
+[node name="RabbitHost" parent="Actors" unique_id=2021595629 instance=ExtResource("11_d4jgo")]
+z_index = 2
+position = Vector2(560, 340)
+script = ExtResource("6_on4dx")
+object_id = "rabbit_host"
+kind = "npc"
+
+[node name="Table" parent="Actors" unique_id=156588432 instance=ExtResource("13_xpvml")]
+z_index = 2
+position = Vector2(740, 440)
+script = ExtResource("6_on4dx")
+object_id = "table"
+
+[node name="Shelf" parent="Actors" unique_id=507874284 instance=ExtResource("14_rphk6")]
+z_index = 2
+position = Vector2(300, 210)
+script = ExtResource("6_on4dx")
+object_id = "shelf"
+
+[node name="Decor5" parent="Actors" unique_id=1213155401 instance=ExtResource("14_rphk6")]
+z_index = 2
+position = Vector2(925, 264)
+script = ExtResource("6_on4dx")
+
+[node name="Decor6" parent="Actors" unique_id=1879547364 instance=ExtResource("14_rphk6")]
+z_index = 2
+position = Vector2(227, 464)
+script = ExtResource("6_on4dx")
+
+[node name="Decor7" parent="Actors" unique_id=808706696 instance=ExtResource("14_rphk6")]
+z_index = 2
+position = Vector2(227, 664)
+script = ExtResource("6_on4dx")
+
+[node name="Decor8" parent="Actors" unique_id=1452120344 instance=ExtResource("14_rphk6")]
+z_index = 2
+position = Vector2(925, 664)
+script = ExtResource("6_on4dx")
+
+[node name="Decor9" parent="Actors" unique_id=476610169 instance=ExtResource("15_xxcop")]
+z_index = 2
+position = Vector2(845, 280)
+script = ExtResource("6_on4dx")
+
+[node name="Decor10" parent="Actors" unique_id=768832118 instance=ExtResource("16_dh3se")]
+z_index = 2
+position = Vector2(290, 480)
+script = ExtResource("6_on4dx")
+
+[node name="Decor11" parent="Actors" unique_id=1960258898 instance=ExtResource("16_dh3se")]
+z_index = 2
+position = Vector2(252, 224)
+script = ExtResource("6_on4dx")
+
+[node name="Decor12" parent="Actors" unique_id=1476110361 instance=ExtResource("17_ebguc")]
+z_index = 2
+position = Vector2(492, 224)
+script = ExtResource("6_on4dx")
+
+[node name="Decor13" parent="Actors" unique_id=1645054466 instance=ExtResource("16_dh3se")]
+z_index = 2
+position = Vector2(732, 224)
+script = ExtResource("6_on4dx")
+
+[node name="Elizabeth" parent="Actors" unique_id=132689162 instance=ExtResource("18_du67h")]
+position = Vector2(576, 680)
+collision_layer = 2
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("19_kt4vq")
+
+[node name="RoomCamera" type="Camera2D" parent="." unique_id=11356484]
+position = Vector2(576, 430)
+zoom = Vector2(1.02, 1.02)
+
+[node name="LevelHUD" parent="." unique_id=1963713152 instance=ExtResource("23_10q8c")]
+process_mode = 1
+layer = 2
+visible = false
+script = ExtResource("24_yh0fy")
+
+[node name="Effects" type="Node2D" parent="." unique_id=540223388]
+script = ExtResource("27_d3xiy")
+
+[node name="Hazards" type="Node2D" parent="." unique_id=422402175]
+z_index = 25
+script = ExtResource("28_7l5la")
+
+[node name="Atmosphere" type="Node2D" parent="." unique_id=714032011]
+z_index = 90
+script = ExtResource("29_j3qu8")

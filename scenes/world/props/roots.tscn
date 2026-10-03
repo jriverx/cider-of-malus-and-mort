@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/zone_object.gd" id="1_3cavu"]
+[ext_resource type="Script" path="res://src/presentation/environment/burrow_decor.gd" id="2_elvnb"]
+[ext_resource type="Script" path="res://src/presentation/scene_sprite.gd" id="3_dk661"]
+
+[node name="Roots" type="Node2D" unique_id=1936818995]
+z_index = 2
+script = ExtResource("1_3cavu")
+
+[node name="Presentation" type="Node2D" parent="." unique_id=1957274440]
+
+[node name="Fallback" type="Node2D" parent="Presentation" unique_id=105432877]
+texture_filter = 1
+script = ExtResource("2_elvnb")
+kind = "roots"
+
+[node name="Art" type="AnimatedSprite2D" parent="Presentation" unique_id=479016134]
+visible = false
+script = ExtResource("3_dk661")
