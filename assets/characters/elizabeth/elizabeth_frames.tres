@@ -1,0 +1,333 @@
+[gd_resource type="SpriteFrames" load_steps=94 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/idle/00.png" id="idle_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/run/00.png" id="run_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/run/01.png" id="run_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/run/02.png" id="run_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/run/03.png" id="run_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/run/04.png" id="run_04"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/run/05.png" id="run_05"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/run/06.png" id="run_06"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/run/07.png" id="run_07"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/jump_start/00.png" id="jump_start_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/jump_start/01.png" id="jump_start_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/jump_start/02.png" id="jump_start_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/jump_start/03.png" id="jump_start_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/jump/00.png" id="jump_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/jump/01.png" id="jump_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/jump/02.png" id="jump_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/jump/03.png" id="jump_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/fall/00.png" id="fall_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/fall/01.png" id="fall_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/fall/02.png" id="fall_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/fall/03.png" id="fall_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/land/00.png" id="land_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/land/01.png" id="land_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/land/02.png" id="land_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/land/03.png" id="land_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/crouch_enter/00.png" id="crouch_enter_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/crouch_enter/01.png" id="crouch_enter_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/crouch_enter/02.png" id="crouch_enter_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/crouch_enter/03.png" id="crouch_enter_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/crouch_idle/00.png" id="crouch_idle_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/crawl/00.png" id="crawl_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/crawl/01.png" id="crawl_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/crawl/02.png" id="crawl_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/crawl/03.png" id="crawl_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/crawl/04.png" id="crawl_04"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/crawl/05.png" id="crawl_05"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/crawl/06.png" id="crawl_06"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/crawl/07.png" id="crawl_07"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/crouch_exit/00.png" id="crouch_exit_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/crouch_exit/01.png" id="crouch_exit_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/crouch_exit/02.png" id="crouch_exit_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/crouch_exit/03.png" id="crouch_exit_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/dash/00.png" id="dash_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/dash/01.png" id="dash_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/dash/02.png" id="dash_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/dash/03.png" id="dash_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/dash/04.png" id="dash_04"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/dash/05.png" id="dash_05"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/climb/00.png" id="climb_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/climb/01.png" id="climb_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/climb/02.png" id="climb_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/climb/03.png" id="climb_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/climb/04.png" id="climb_04"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/climb/05.png" id="climb_05"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/climb/06.png" id="climb_06"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/climb/07.png" id="climb_07"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/climb_idle/00.png" id="climb_idle_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/attack/00.png" id="attack_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/attack/01.png" id="attack_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/attack/02.png" id="attack_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/attack/03.png" id="attack_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/attack/04.png" id="attack_04"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/attack/05.png" id="attack_05"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/attack_air/00.png" id="attack_air_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/attack_air/01.png" id="attack_air_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/attack_air/02.png" id="attack_air_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/attack_air/03.png" id="attack_air_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/attack_air/04.png" id="attack_air_04"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/attack_air/05.png" id="attack_air_05"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/attack_crouch/00.png" id="attack_crouch_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/attack_crouch/01.png" id="attack_crouch_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/attack_crouch/02.png" id="attack_crouch_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/attack_crouch/03.png" id="attack_crouch_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/attack_crouch/04.png" id="attack_crouch_04"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/attack_crouch/05.png" id="attack_crouch_05"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/hurt/00.png" id="hurt_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/hurt/01.png" id="hurt_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/hurt/02.png" id="hurt_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/hurt/03.png" id="hurt_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/hurt_air/00.png" id="hurt_air_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/hurt_air/01.png" id="hurt_air_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/hurt_air/02.png" id="hurt_air_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/hurt_air/03.png" id="hurt_air_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/hurt_crouch/00.png" id="hurt_crouch_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/hurt_crouch/01.png" id="hurt_crouch_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/hurt_crouch/02.png" id="hurt_crouch_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/hurt_crouch/03.png" id="hurt_crouch_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/defeat/00.png" id="defeat_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/defeat/01.png" id="defeat_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/defeat/02.png" id="defeat_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/defeat/03.png" id="defeat_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/defeat/04.png" id="defeat_04"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/defeat/05.png" id="defeat_05"]
+
+[resource]
+resource_local_to_scene = true
+animations = [
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("idle_00")}
+],
+"loop": false,
+"name": &"idle",
+"speed": 1
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("run_00")},
+{"duration": 1.0, "texture": ExtResource("run_01")},
+{"duration": 1.0, "texture": ExtResource("run_02")},
+{"duration": 1.0, "texture": ExtResource("run_03")},
+{"duration": 1.0, "texture": ExtResource("run_04")},
+{"duration": 1.0, "texture": ExtResource("run_05")},
+{"duration": 1.0, "texture": ExtResource("run_06")},
+{"duration": 1.0, "texture": ExtResource("run_07")}
+],
+"loop": true,
+"name": &"run",
+"speed": 16
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("jump_start_00")},
+{"duration": 1.0, "texture": ExtResource("jump_start_01")},
+{"duration": 1.0, "texture": ExtResource("jump_start_02")},
+{"duration": 1.0, "texture": ExtResource("jump_start_03")}
+],
+"loop": false,
+"name": &"jump_start",
+"speed": 40
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("jump_00")},
+{"duration": 1.0, "texture": ExtResource("jump_01")},
+{"duration": 1.0, "texture": ExtResource("jump_02")},
+{"duration": 1.0, "texture": ExtResource("jump_03")}
+],
+"loop": false,
+"name": &"jump",
+"speed": 16
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("fall_00")},
+{"duration": 1.0, "texture": ExtResource("fall_01")},
+{"duration": 1.0, "texture": ExtResource("fall_02")},
+{"duration": 1.0, "texture": ExtResource("fall_03")}
+],
+"loop": false,
+"name": &"fall",
+"speed": 16
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("land_00")},
+{"duration": 1.0, "texture": ExtResource("land_01")},
+{"duration": 1.0, "texture": ExtResource("land_02")},
+{"duration": 1.0, "texture": ExtResource("land_03")}
+],
+"loop": false,
+"name": &"land",
+"speed": 32
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("crouch_enter_00")},
+{"duration": 1.0, "texture": ExtResource("crouch_enter_01")},
+{"duration": 1.0, "texture": ExtResource("crouch_enter_02")},
+{"duration": 1.0, "texture": ExtResource("crouch_enter_03")}
+],
+"loop": false,
+"name": &"crouch_enter",
+"speed": 32
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("crouch_idle_00")}
+],
+"loop": false,
+"name": &"crouch_idle",
+"speed": 1
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("crawl_00")},
+{"duration": 1.0, "texture": ExtResource("crawl_01")},
+{"duration": 1.0, "texture": ExtResource("crawl_02")},
+{"duration": 1.0, "texture": ExtResource("crawl_03")},
+{"duration": 1.0, "texture": ExtResource("crawl_04")},
+{"duration": 1.0, "texture": ExtResource("crawl_05")},
+{"duration": 1.0, "texture": ExtResource("crawl_06")},
+{"duration": 1.0, "texture": ExtResource("crawl_07")}
+],
+"loop": true,
+"name": &"crawl",
+"speed": 12
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("crouch_exit_00")},
+{"duration": 1.0, "texture": ExtResource("crouch_exit_01")},
+{"duration": 1.0, "texture": ExtResource("crouch_exit_02")},
+{"duration": 1.0, "texture": ExtResource("crouch_exit_03")}
+],
+"loop": false,
+"name": &"crouch_exit",
+"speed": 32
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("dash_00")},
+{"duration": 1.0, "texture": ExtResource("dash_01")},
+{"duration": 1.0, "texture": ExtResource("dash_02")},
+{"duration": 1.0, "texture": ExtResource("dash_03")},
+{"duration": 1.0, "texture": ExtResource("dash_04")},
+{"duration": 1.0, "texture": ExtResource("dash_05")}
+],
+"loop": false,
+"name": &"dash",
+"speed": 33.333333333333336
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("climb_00")},
+{"duration": 1.0, "texture": ExtResource("climb_01")},
+{"duration": 1.0, "texture": ExtResource("climb_02")},
+{"duration": 1.0, "texture": ExtResource("climb_03")},
+{"duration": 1.0, "texture": ExtResource("climb_04")},
+{"duration": 1.0, "texture": ExtResource("climb_05")},
+{"duration": 1.0, "texture": ExtResource("climb_06")},
+{"duration": 1.0, "texture": ExtResource("climb_07")}
+],
+"loop": true,
+"name": &"climb",
+"speed": 15
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("climb_idle_00")}
+],
+"loop": false,
+"name": &"climb_idle",
+"speed": 1
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("attack_00")},
+{"duration": 1.0, "texture": ExtResource("attack_01")},
+{"duration": 1.0, "texture": ExtResource("attack_02")},
+{"duration": 1.0, "texture": ExtResource("attack_03")},
+{"duration": 1.0, "texture": ExtResource("attack_04")},
+{"duration": 1.0, "texture": ExtResource("attack_05")}
+],
+"loop": false,
+"name": &"attack",
+"speed": 20
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("attack_air_00")},
+{"duration": 1.0, "texture": ExtResource("attack_air_01")},
+{"duration": 1.0, "texture": ExtResource("attack_air_02")},
+{"duration": 1.0, "texture": ExtResource("attack_air_03")},
+{"duration": 1.0, "texture": ExtResource("attack_air_04")},
+{"duration": 1.0, "texture": ExtResource("attack_air_05")}
+],
+"loop": false,
+"name": &"attack_air",
+"speed": 20
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("attack_crouch_00")},
+{"duration": 1.0, "texture": ExtResource("attack_crouch_01")},
+{"duration": 1.0, "texture": ExtResource("attack_crouch_02")},
+{"duration": 1.0, "texture": ExtResource("attack_crouch_03")},
+{"duration": 1.0, "texture": ExtResource("attack_crouch_04")},
+{"duration": 1.0, "texture": ExtResource("attack_crouch_05")}
+],
+"loop": false,
+"name": &"attack_crouch",
+"speed": 20
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("hurt_00")},
+{"duration": 1.0, "texture": ExtResource("hurt_01")},
+{"duration": 1.0, "texture": ExtResource("hurt_02")},
+{"duration": 1.0, "texture": ExtResource("hurt_03")}
+],
+"loop": false,
+"name": &"hurt",
+"speed": 12.5
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("hurt_air_00")},
+{"duration": 1.0, "texture": ExtResource("hurt_air_01")},
+{"duration": 1.0, "texture": ExtResource("hurt_air_02")},
+{"duration": 1.0, "texture": ExtResource("hurt_air_03")}
+],
+"loop": false,
+"name": &"hurt_air",
+"speed": 12.5
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("hurt_crouch_00")},
+{"duration": 1.0, "texture": ExtResource("hurt_crouch_01")},
+{"duration": 1.0, "texture": ExtResource("hurt_crouch_02")},
+{"duration": 1.0, "texture": ExtResource("hurt_crouch_03")}
+],
+"loop": false,
+"name": &"hurt_crouch",
+"speed": 12.5
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("defeat_00")},
+{"duration": 1.0, "texture": ExtResource("defeat_01")},
+{"duration": 1.0, "texture": ExtResource("defeat_02")},
+{"duration": 1.0, "texture": ExtResource("defeat_03")},
+{"duration": 1.0, "texture": ExtResource("defeat_04")},
+{"duration": 1.0, "texture": ExtResource("defeat_05")}
+],
+"loop": false,
+"name": &"defeat",
+"speed": 12
+}
+]

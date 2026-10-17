@@ -1,0 +1,98 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://src/characters/elizabeth.gd" id="1_controller"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/elizabeth/elizabeth_frames.tres" id="2_frames"]
+
+[sub_resource type="RectangleShape2D" id="Standing"]
+resource_local_to_scene = true
+size = Vector2(42, 144)
+
+[sub_resource type="RectangleShape2D" id="Crouching"]
+resource_local_to_scene = true
+size = Vector2(42, 96)
+
+[sub_resource type="RectangleShape2D" id="LadderSensor"]
+resource_local_to_scene = true
+size = Vector2(50, 140)
+
+[sub_resource type="RectangleShape2D" id="GroundSword"]
+resource_local_to_scene = true
+size = Vector2(90, 56)
+
+[sub_resource type="RectangleShape2D" id="AirSword"]
+resource_local_to_scene = true
+size = Vector2(90, 64)
+
+[sub_resource type="RectangleShape2D" id="LowSword"]
+resource_local_to_scene = true
+size = Vector2(80, 26.45)
+
+[node name="Elizabeth" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+floor_snap_length = 6.0
+script = ExtResource("1_controller")
+animation_frames = ExtResource("2_frames")
+standing_collision = SubResource("Standing")
+crouching_collision = SubResource("Crouching")
+
+[node name="Visual" type="Node2D" parent="."]
+scale = Vector2(0.45, 0.45)
+
+[node name="Art" type="AnimatedSprite2D" parent="Visual"]
+texture_filter = 2
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+centered = false
+offset = Vector2(-256, -448)
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0, -72)
+shape = SubResource("Standing")
+
+[node name="StandingCheck" type="ShapeCast2D" parent="."]
+position = Vector2(0, -72)
+scale = Vector2(0.96, 0.96)
+shape = SubResource("Standing")
+target_position = Vector2(0, -1)
+collision_mask = 1
+exclude_parent = true
+
+[node name="LadderDetector" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="Collision" type="CollisionShape2D" parent="LadderDetector"]
+position = Vector2(0, -70)
+shape = SubResource("LadderSensor")
+
+[node name="WeaponPivot" type="Node2D" parent="."]
+scale = Vector2(-1, 1)
+
+[node name="GroundHitbox" type="Area2D" parent="WeaponPivot"]
+position = Vector2(62, -56)
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="Collision" type="CollisionShape2D" parent="WeaponPivot/GroundHitbox"]
+shape = SubResource("GroundSword")
+
+[node name="AirHitbox" type="Area2D" parent="WeaponPivot"]
+position = Vector2(62, -68)
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="Collision" type="CollisionShape2D" parent="WeaponPivot/AirHitbox"]
+shape = SubResource("AirSword")
+
+[node name="LowHitbox" type="Area2D" parent="WeaponPivot"]
+position = Vector2(70.2, -38.475)
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="Collision" type="CollisionShape2D" parent="WeaponPivot/LowHitbox"]
+shape = SubResource("LowSword")

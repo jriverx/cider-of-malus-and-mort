@@ -1,0 +1,215 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/characters/elizabeth.tscn" id="1_elizabeth"]
+[ext_resource type="Script" path="res://src/testing/elizabeth_preview.gd" id="2_preview"]
+[ext_resource type="Script" path="res://src/testing/ladder_zone.gd" id="3_ladder"]
+[ext_resource type="PackedScene" path="res://scenes/ui/heart_hud.tscn" id="4_hearts"]
+
+[sub_resource type="RectangleShape2D" id="Floor"]
+size = Vector2(1280, 80)
+
+[sub_resource type="RectangleShape2D" id="Boundary"]
+size = Vector2(24, 900)
+
+[sub_resource type="RectangleShape2D" id="Ladder"]
+size = Vector2(84, 400)
+
+[node name="ElizabethPreview" type="Node2D"]
+script = ExtResource("2_preview")
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(640, 664)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Collision" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("Floor")
+
+[node name="Guide" type="ColorRect" parent="Floor"]
+offset_left = -640.0
+offset_top = -40.0
+offset_right = 640.0
+offset_bottom = 40.0
+mouse_filter = 2
+color = Color(0.82, 0.83, 0.82, 1)
+
+[node name="LeftBoundary" type="StaticBody2D" parent="."]
+position = Vector2(142, 300)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Collision" type="CollisionShape2D" parent="LeftBoundary"]
+shape = SubResource("Boundary")
+
+[node name="RightBoundary" type="StaticBody2D" parent="."]
+position = Vector2(1138, 300)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Collision" type="CollisionShape2D" parent="RightBoundary"]
+shape = SubResource("Boundary")
+
+[node name="LadderZone" type="Area2D" parent="." groups=["ladders"]]
+position = Vector2(900, 624)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_ladder")
+
+[node name="Collision" type="CollisionShape2D" parent="LadderZone"]
+position = Vector2(0, -200)
+shape = SubResource("Ladder")
+
+[node name="Guide" type="ColorRect" parent="LadderZone"]
+offset_left = -42.0
+offset_top = -400.0
+offset_right = 42.0
+mouse_filter = 2
+color = Color(0.38, 0.49, 0.52, 0.1)
+
+[node name="LeftRail" type="Line2D" parent="LadderZone"]
+points = PackedVector2Array(-26, -400, -26, 0)
+width = 2.0
+default_color = Color(0.42, 0.5, 0.52, 1)
+
+[node name="RightRail" type="Line2D" parent="LadderZone"]
+points = PackedVector2Array(26, -400, 26, 0)
+width = 2.0
+default_color = Color(0.42, 0.5, 0.52, 1)
+
+[node name="Rung0" type="Line2D" parent="LadderZone"]
+points = PackedVector2Array(-26, -380, 26, -380)
+width = 2.0
+default_color = Color(0.42, 0.5, 0.52, 1)
+
+[node name="Rung1" type="Line2D" parent="LadderZone"]
+points = PackedVector2Array(-26, -340, 26, -340)
+width = 2.0
+default_color = Color(0.42, 0.5, 0.52, 1)
+
+[node name="Rung2" type="Line2D" parent="LadderZone"]
+points = PackedVector2Array(-26, -300, 26, -300)
+width = 2.0
+default_color = Color(0.42, 0.5, 0.52, 1)
+
+[node name="Rung3" type="Line2D" parent="LadderZone"]
+points = PackedVector2Array(-26, -260, 26, -260)
+width = 2.0
+default_color = Color(0.42, 0.5, 0.52, 1)
+
+[node name="Rung4" type="Line2D" parent="LadderZone"]
+points = PackedVector2Array(-26, -220, 26, -220)
+width = 2.0
+default_color = Color(0.42, 0.5, 0.52, 1)
+
+[node name="Rung5" type="Line2D" parent="LadderZone"]
+points = PackedVector2Array(-26, -180, 26, -180)
+width = 2.0
+default_color = Color(0.42, 0.5, 0.52, 1)
+
+[node name="Rung6" type="Line2D" parent="LadderZone"]
+points = PackedVector2Array(-26, -140, 26, -140)
+width = 2.0
+default_color = Color(0.42, 0.5, 0.52, 1)
+
+[node name="Rung7" type="Line2D" parent="LadderZone"]
+points = PackedVector2Array(-26, -100, 26, -100)
+width = 2.0
+default_color = Color(0.42, 0.5, 0.52, 1)
+
+[node name="Rung8" type="Line2D" parent="LadderZone"]
+points = PackedVector2Array(-26, -60, 26, -60)
+width = 2.0
+default_color = Color(0.42, 0.5, 0.52, 1)
+
+[node name="Rung9" type="Line2D" parent="LadderZone"]
+points = PackedVector2Array(-26, -20, 26, -20)
+width = 2.0
+default_color = Color(0.42, 0.5, 0.52, 1)
+
+
+[node name="IntermediateRung0" type="Line2D" parent="LadderZone"]
+points = PackedVector2Array(-26, -360, 26, -360)
+width = 2.0
+default_color = Color(0.42, 0.5, 0.52, 1)
+
+[node name="IntermediateRung1" type="Line2D" parent="LadderZone"]
+points = PackedVector2Array(-26, -320, 26, -320)
+width = 2.0
+default_color = Color(0.42, 0.5, 0.52, 1)
+
+[node name="IntermediateRung2" type="Line2D" parent="LadderZone"]
+points = PackedVector2Array(-26, -280, 26, -280)
+width = 2.0
+default_color = Color(0.42, 0.5, 0.52, 1)
+
+[node name="IntermediateRung3" type="Line2D" parent="LadderZone"]
+points = PackedVector2Array(-26, -240, 26, -240)
+width = 2.0
+default_color = Color(0.42, 0.5, 0.52, 1)
+
+[node name="IntermediateRung4" type="Line2D" parent="LadderZone"]
+points = PackedVector2Array(-26, -200, 26, -200)
+width = 2.0
+default_color = Color(0.42, 0.5, 0.52, 1)
+
+[node name="IntermediateRung5" type="Line2D" parent="LadderZone"]
+points = PackedVector2Array(-26, -160, 26, -160)
+width = 2.0
+default_color = Color(0.42, 0.5, 0.52, 1)
+
+[node name="IntermediateRung6" type="Line2D" parent="LadderZone"]
+points = PackedVector2Array(-26, -120, 26, -120)
+width = 2.0
+default_color = Color(0.42, 0.5, 0.52, 1)
+
+[node name="IntermediateRung7" type="Line2D" parent="LadderZone"]
+points = PackedVector2Array(-26, -80, 26, -80)
+width = 2.0
+default_color = Color(0.42, 0.5, 0.52, 1)
+
+[node name="IntermediateRung8" type="Line2D" parent="LadderZone"]
+points = PackedVector2Array(-26, -40, 26, -40)
+width = 2.0
+default_color = Color(0.42, 0.5, 0.52, 1)
+
+[node name="Label" type="Label" parent="LadderZone"]
+offset_left = -110.0
+offset_top = -440.0
+offset_right = 110.0
+theme_override_colors/font_color = Color(0.35, 0.42, 0.43, 1)
+theme_override_font_sizes/font_size = 17
+text = "Zona técnica de escalera"
+horizontal_alignment = 1
+
+[node name="Elizabeth" parent="." instance=ExtResource("1_elizabeth")]
+position = Vector2(380, 624)
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Title" type="Label" parent="Interface"]
+offset_left = 32.0
+offset_top = 24.0
+theme_override_colors/font_color = Color(0.25, 0.28, 0.29, 1)
+theme_override_font_sizes/font_size = 22
+text = "Elizabeth · prueba de personaje"
+
+[node name="Controls" type="Label" parent="Interface"]
+offset_left = 32.0
+offset_top = 62.0
+theme_override_colors/font_color = Color(0.35, 0.38, 0.39, 1)
+theme_override_font_sizes/font_size = 17
+text = "A/D correr · Espacio saltar · S agacharse/gatear · Shift dash · J atacar · W/S escalera\nH perder un corazón · R reiniciar"
+
+[node name="HeartHUD" parent="Interface" instance=ExtResource("4_hearts")]
+offset_left = 32.0
+offset_top = 128.0
+offset_right = 140.0
+offset_bottom = 160.0
+
+[node name="Status" type="Label" parent="Interface"]
+offset_left = 32.0
+offset_top = 665.0
+theme_override_colors/font_color = Color(0.25, 0.28, 0.29, 1)
+theme_override_font_sizes/font_size = 17
+text = "Estado: idle"

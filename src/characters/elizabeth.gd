@@ -1,0 +1,551 @@
+@tool
+class_name Elizabeth
+extends CharacterBody2D
+## Personaje independiente. Los dibujos proceden únicamente de PNG y SpriteFrames.
+
+signal health_changed(current: int, maximum: int)
+signal attack_hit(target: Node, damage: int)
+signal died
+signal state_changed(state: StringName)
+
+@export_group("Movimiento")
+@export_range(1, 1500, 1) var run_speed: float = 235.0
+@export_range(1, 600, 1) var crawl_speed: float = 88.0
+@export_range(1, 600, 1) var climb_speed: float = 150.0
+@export_range(1, 10000, 1) var acceleration: float = 1800.0
+@export_range(1, 10000, 1) var braking: float = 2400.0
+@export_range(0, 1, 0.01) var air_control: float = 0.8
+@export_range(0.1, 20, 0.1) var movement_threshold: float = 1.0
+
+@export_group("Salto")
+@export_range(1, 5000, 1) var gravity: float = 1450.0
+@export_range(1, 1500, 1) var jump_speed: float = 510.0
+@export_range(1, 3000, 1) var maximum_fall_speed: float = 950.0
+@export_range(0, 0.5, 0.01) var coyote_time: float = 0.12
+@export_range(0, 0.5, 0.01) var jump_buffer_time: float = 0.12
+@export_range(0.1, 1, 0.01) var jump_release_multiplier: float = 0.5
+
+@export_group("Dash")
+@export_range(1, 2000, 1) var dash_speed: float = 650.0
+@export_range(0.05, 1, 0.01) var dash_duration: float = 0.18
+@export_range(0, 3, 0.01) var dash_cooldown: float = 0.55
+@export_range(0, 5, 1) var maximum_air_dashes: int = 1
+
+@export_group("Vida y combate")
+## Vida medida en corazones enteros; un golpe normal llama take_damage(1).
+@export_range(1, 1000, 1) var maximum_health: int = 3:
+	set(value):
+		maximum_health = maxi(1, value)
+		current_health = mini(current_health, maximum_health)
+		if is_node_ready() and not Engine.is_editor_hint():
+			health_changed.emit(current_health, maximum_health)
+@export_range(1, 100, 1) var attack_damage: int = 2
+@export_range(0, 3, 0.01) var attack_cooldown: float = 0.38
+## Índices desde cero: 2 y 3 son los fotogramas tercero y cuarto.
+@export_range(0, 63, 1) var first_damage_frame: int = 2
+@export_range(0, 63, 1) var last_damage_frame: int = 3
+@export_range(0.05, 2, 0.01) var hurt_recovery: float = 0.32
+@export_range(0, 3, 0.01) var damage_immunity: float = 0.6
+@export_range(0, 600, 1) var hurt_push: float = 180.0
+@export_range(1, 10000, 1) var hurt_braking: float = 650.0
+
+@export_group("Presentación")
+@export var animation_frames: SpriteFrames:
+	set(value):
+		animation_frames = value
+		_refresh_visual()
+@export_range(0.05, 2, 0.01) var artwork_scale: float = 0.45:
+	set(value):
+		artwork_scale = maxf(0.05, value)
+		_refresh_visual()
+@export var frame_origin: Vector2 = Vector2(256, 448):
+	set(value):
+		frame_origin = value
+		_refresh_visual()
+@export_enum("Izquierda:-1", "Derecha:1") var initial_direction: int = -1
+
+@export_group("Colisiones")
+@export var standing_collision: Shape2D:
+	set(value):
+		standing_collision = value
+		_refresh_geometry()
+@export var crouching_collision: Shape2D:
+	set(value):
+		crouching_collision = value
+		_refresh_geometry()
+@export var collision_offset: Vector2 = Vector2.ZERO:
+	set(value):
+		collision_offset = value
+		_refresh_geometry()
+
+@export_group("Acciones de entrada")
+@export var left_action: StringName = &"move_left"
+@export var right_action: StringName = &"move_right"
+@export var up_action: StringName = &"move_up"
+@export var down_action: StringName = &"move_down"
+@export var jump_action: StringName = &"jump"
+@export var attack_action: StringName = &"attack"
+@export var dash_action: StringName = &"dash"
+
+@onready var art: AnimatedSprite2D = $Visual/Art
+@onready var body: CollisionShape2D = $Body
+@onready var standing_check: ShapeCast2D = $StandingCheck
+@onready var ladder_detector: Area2D = $LadderDetector
+@onready var weapon_pivot: Node2D = $WeaponPivot
+@onready var ground_hitbox: Area2D = $WeaponPivot/GroundHitbox
+@onready var air_hitbox: Area2D = $WeaponPivot/AirHitbox
+@onready var low_hitbox: Area2D = $WeaponPivot/LowHitbox
+
+var current_health: int = 3
+var facing: int = -1
+var crouched: bool = false
+var dead: bool = false
+var air_dashes_used: int = 0
+var active_ladder: Area2D
+var action: StringName = &""
+var actual_motion: Vector2 = Vector2.ZERO
+var _spawn: Vector2
+var _coyote_left: float = 0.0
+var _jump_buffer: float = 0.0
+var _dash_left: float = 0.0
+var _dash_wait: float = 0.0
+var _attack_wait: float = 0.0
+var _hurt_left: float = 0.0
+var _immune_left: float = 0.0
+var _ladder_lock: float = 0.0
+var _dash_resume_y: float = 0.0
+var _damaged_targets: Dictionary = {}
+var _damage_window: bool = false
+var _last_pose: StringName = &""
+
+
+func _ready() -> void:
+	_refresh_geometry()
+	_refresh_visual()
+	facing = initial_direction
+	_set_facing(facing)
+	_show_static(&"idle")
+	if Engine.is_editor_hint():
+		return
+	_spawn = global_position
+	current_health = maximum_health
+	art.animation_finished.connect(_on_animation_finished)
+	art.frame_changed.connect(_on_frame_changed)
+	health_changed.emit(current_health, maximum_health)
+
+
+func _refresh_visual() -> void:
+	if not is_inside_tree() or art == null:
+		return
+	$Visual.scale = Vector2.ONE * artwork_scale
+	art.centered = false
+	art.offset = -frame_origin
+	if animation_frames != null:
+		art.sprite_frames = animation_frames
+
+
+func _refresh_geometry() -> void:
+	if not is_inside_tree() or body == null or standing_check == null or standing_collision == null or crouching_collision == null:
+		return
+	for shape: Shape2D in [standing_collision, crouching_collision]:
+		if not shape.changed.is_connected(_refresh_geometry):
+			shape.changed.connect(_refresh_geometry)
+	var selected: Shape2D = crouching_collision if crouched else standing_collision
+	body.shape = selected
+	body.position = collision_offset - Vector2(0, selected.get_rect().end.y)
+	standing_check.shape = standing_collision
+	standing_check.position = collision_offset - Vector2(0, standing_collision.get_rect().end.y)
+
+
+func _physics_process(delta: float) -> void:
+	if Engine.is_editor_hint():
+		return
+	_dash_wait = maxf(0, _dash_wait - delta)
+	_attack_wait = maxf(0, _attack_wait - delta)
+	_immune_left = maxf(0, _immune_left - delta)
+	_ladder_lock = maxf(0, _ladder_lock - delta)
+	_jump_buffer = maxf(0, _jump_buffer - delta)
+	var was_grounded: bool = is_on_floor()
+	var horizontal: float = Input.get_axis(left_action, right_action)
+	var vertical: float = Input.get_axis(up_action, down_action)
+	if was_grounded:
+		_coyote_left = coyote_time
+		air_dashes_used = 0
+	else:
+		_coyote_left = maxf(0, _coyote_left - delta)
+	if Input.is_action_just_pressed(jump_action):
+		_jump_buffer = jump_buffer_time
+
+	if dead:
+		velocity.x = move_toward(velocity.x, 0, braking * delta)
+		_apply_gravity(delta)
+		_move(delta)
+		return
+	if _is_hurt():
+		_hurt_left = maxf(0, _hurt_left - delta)
+		velocity.x = move_toward(velocity.x, 0, hurt_braking * delta)
+		_apply_gravity(delta)
+		_move(delta)
+		if _hurt_left <= 0:
+			_finish_action()
+			_choose_locomotion()
+		else:
+			var hurt_clip: StringName = _hurt_animation()
+			if action != hurt_clip:
+				var progress: float = clampf((art.frame + art.frame_progress) / art.sprite_frames.get_frame_count(action), 0, 0.9999)
+				_play_action(hurt_clip, hurt_recovery)
+				var frame_position: float = progress * art.sprite_frames.get_frame_count(hurt_clip)
+				art.set_frame_and_progress(int(frame_position), fposmod(frame_position, 1.0))
+		return
+
+	if active_ladder != null:
+		if not is_instance_valid(active_ladder):
+			active_ladder = null
+		elif Input.is_action_just_pressed(jump_action):
+			_leave_ladder()
+			_start_jump()
+		elif Input.is_action_just_pressed(dash_action) and _can_dash():
+			_leave_ladder()
+			_start_dash(horizontal)
+		else:
+			_move_on_ladder(vertical, delta)
+			return
+	elif _ladder_lock <= 0 and action == &"" and absf(vertical) > 0.1:
+		var nearby: Area2D = _available_ladder(vertical)
+		if nearby != null:
+			active_ladder = nearby
+			crouched = false
+			_refresh_geometry()
+			global_position.x = nearby.global_position.x
+			velocity = Vector2.ZERO
+			_move_on_ladder(vertical, delta)
+			return
+
+	if was_grounded and not _is_attacking() and action != &"dash":
+		_update_crouch(Input.is_action_pressed(down_action))
+	if _jump_buffer > 0 and (was_grounded or _coyote_left > 0) and not _is_attacking() and action != &"dash":
+		if not crouched or _can_stand():
+			_start_jump()
+	if Input.is_action_just_released(jump_action) and velocity.y < 0 and action != &"dash":
+		velocity.y *= jump_release_multiplier
+	if Input.is_action_just_pressed(dash_action) and _can_dash():
+		_start_dash(horizontal)
+	if Input.is_action_just_pressed(attack_action) and action != &"dash" and _attack_wait <= 0 and not _is_attacking():
+		_start_attack()
+
+	if action == &"dash":
+		_dash_left -= delta
+		velocity = Vector2(facing * dash_speed, 0)
+		if _dash_left <= 0:
+			_end_dash()
+	else:
+		var speed: float = crawl_speed if crouched else run_speed
+		var target: float = horizontal * speed
+		if action in [&"crouch_enter", &"crouch_exit", &"land"] or (_is_attacking() and was_grounded):
+			target = 0
+		var response: float = braking if is_zero_approx(target) else acceleration
+		if not was_grounded:
+			response *= air_control
+		velocity.x = move_toward(velocity.x, target, response * delta)
+		_apply_gravity(delta)
+		if absf(horizontal) > 0.1 and not _is_attacking():
+			_set_facing(1 if horizontal > 0 else -1)
+	_move(delta)
+	if action == &"dash" and is_on_wall():
+		_end_dash()
+	if is_on_ceiling() and action == &"jump_start":
+		_finish_action()
+	if not was_grounded and is_on_floor():
+		air_dashes_used = 0
+		if actual_motion.y > movement_threshold and action in [&"", &"jump_start"]:
+			_play_action(&"land")
+	if _damage_window:
+		_apply_sword_damage()
+	_choose_locomotion()
+
+
+func _apply_gravity(delta: float) -> void:
+	velocity.y = minf(velocity.y + gravity * delta, maximum_fall_speed)
+
+
+func _move(delta: float) -> void:
+	var before: Vector2 = global_position
+	move_and_slide()
+	actual_motion = (global_position - before) / maxf(delta, 0.0001)
+
+
+func _update_crouch(requested: bool) -> void:
+	if requested and not crouched:
+		crouched = true
+		_refresh_geometry()
+		_play_action(&"crouch_enter")
+	elif not requested and crouched and _can_stand():
+		crouched = false
+		_refresh_geometry()
+		_play_action(&"crouch_exit")
+
+
+func _can_stand() -> bool:
+	standing_check.force_shapecast_update()
+	return not standing_check.is_colliding()
+
+
+func _start_jump() -> void:
+	crouched = false
+	_refresh_geometry()
+	velocity.y = -jump_speed
+	_jump_buffer = 0
+	_coyote_left = 0
+	_play_action(&"jump_start")
+
+
+func _can_dash() -> bool:
+	if crouched or dead or _is_hurt() or action == &"dash" or _is_attacking() or _dash_wait > 0:
+		return false
+	var airborne: bool = not is_on_floor() or velocity.y < -0.1 or active_ladder != null
+	return not airborne or air_dashes_used < maximum_air_dashes
+
+
+func _start_dash(horizontal: float) -> void:
+	if absf(horizontal) > 0.1:
+		_set_facing(1 if horizontal > 0 else -1)
+	if not is_on_floor() or velocity.y < -0.1:
+		air_dashes_used += 1
+	_dash_resume_y = velocity.y
+	_dash_left = dash_duration
+	_dash_wait = dash_cooldown
+	_play_action(&"dash", dash_duration)
+
+
+func _end_dash() -> void:
+	_dash_left = 0
+	velocity.x = Input.get_axis(left_action, right_action) * run_speed
+	velocity.y = _dash_resume_y if not is_on_floor() else 0.0
+	_finish_action()
+
+
+func _start_attack() -> void:
+	_attack_wait = attack_cooldown
+	_damaged_targets.clear()
+	var clip: StringName = &"attack_crouch" if crouched else (&"attack_air" if not is_on_floor() or velocity.y < -0.1 else &"attack")
+	_play_action(clip)
+
+
+func _is_attacking() -> bool:
+	return action in [&"attack", &"attack_air", &"attack_crouch"]
+
+
+func _is_hurt() -> bool:
+	return action in [&"hurt", &"hurt_crouch", &"hurt_air"]
+
+
+func _hurt_animation() -> StringName:
+	if crouched:
+		return &"hurt_crouch"
+	return &"hurt_air" if not is_on_floor() or velocity.y < -0.1 else &"hurt"
+
+
+func _on_frame_changed() -> void:
+	_damage_window = _is_attacking() and art.animation == action and art.frame >= first_damage_frame and art.frame <= last_damage_frame
+
+
+func _apply_sword_damage() -> void:
+	var hitbox: Area2D = low_hitbox if action == &"attack_crouch" else (air_hitbox if action == &"attack_air" else ground_hitbox)
+	var collision: CollisionShape2D = hitbox.get_node("Collision")
+	var query = PhysicsShapeQueryParameters2D.new()
+	query.shape = collision.shape
+	query.transform = collision.global_transform
+	query.collision_mask = hitbox.collision_mask
+	query.collide_with_areas = true
+	query.exclude = [get_rid()]
+	# Query the current editable shape during the drawn strike, rather than a
+	# cached Area2D overlap list from a previous transform/physics tick.
+	for result: Dictionary in get_world_2d().direct_space_state.intersect_shape(query, 64):
+		var target: Node2D = result.collider
+		var identifier: int = target.get_instance_id()
+		if target == self or _damaged_targets.has(identifier) or not target.has_method("take_damage"):
+			continue
+		_damaged_targets[identifier] = true
+		target.call("take_damage", attack_damage)
+		attack_hit.emit(target, attack_damage)
+
+
+func _available_ladder(vertical: float) -> Area2D:
+	for area: Area2D in ladder_detector.get_overlapping_areas():
+		if not area.is_in_group("ladders") or not area.has_method("climbing_limits"):
+			continue
+		var limits: Vector2 = area.call("climbing_limits", standing_collision.get_rect().size.y)
+		if vertical > 0 and global_position.y >= limits.y - 2:
+			continue
+		return area
+	return null
+
+
+func _move_on_ladder(vertical: float, delta: float) -> void:
+	var limits: Vector2 = active_ladder.call("climbing_limits", standing_collision.get_rect().size.y)
+	var next_y: float = clampf(global_position.y + vertical * climb_speed * delta, limits.x, limits.y)
+	velocity = Vector2(0, (next_y - global_position.y) / delta)
+	_move(delta)
+	if global_position.y >= limits.y - 0.5 and vertical > 0:
+		_leave_ladder()
+		_show_static(&"idle")
+	elif absf(actual_motion.y) > movement_threshold:
+		_show_cycle(&"climb", -1.0 if actual_motion.y > 0 else 1.0)
+	else:
+		_show_static(&"climb_idle")
+
+
+func _leave_ladder() -> void:
+	active_ladder = null
+	_ladder_lock = 0.22
+	velocity = Vector2.ZERO
+
+
+func _choose_locomotion() -> void:
+	if action != &"":
+		return
+	if active_ladder != null:
+		return
+	if not is_on_floor():
+		_show_one_shot_pose(&"jump" if velocity.y < 0 else &"fall")
+	elif crouched:
+		if absf(actual_motion.x) > movement_threshold:
+			_show_cycle(&"crawl", absf(actual_motion.x) / maxf(crawl_speed, 1))
+		else:
+			_show_static(&"crouch_idle")
+	elif absf(actual_motion.x) > movement_threshold:
+		_show_cycle(&"run", absf(actual_motion.x) / maxf(run_speed, 1))
+	else:
+		_show_static(&"idle")
+
+
+func _set_facing(direction: int) -> void:
+	facing = -1 if direction < 0 else 1
+	if art != null and weapon_pivot != null:
+		art.flip_h = facing > 0 and active_ladder == null
+		weapon_pivot.scale.x = float(facing)
+
+
+func _select_clip(clip: StringName) -> bool:
+	if art.sprite_frames == null or not art.sprite_frames.has_animation(clip):
+		return false
+	# Rear-view drawings retain their braid and sword side on the ladder.
+	# Logical facing remains available for the next lateral action.
+	art.flip_h = facing > 0 and clip not in [&"climb", &"climb_idle"]
+	if _last_pose != clip:
+		_last_pose = clip
+		state_changed.emit(clip)
+	return true
+
+
+func _show_static(clip: StringName) -> void:
+	if not _select_clip(clip):
+		return
+	art.stop()
+	art.animation = clip
+	art.frame = 0
+	art.speed_scale = 1.0
+
+
+func _show_cycle(clip: StringName, speed: float) -> void:
+	if not _select_clip(clip):
+		return
+	art.speed_scale = 1.0
+	var starting: bool = art.animation != clip or not art.is_playing()
+	art.play(clip, speed, speed < 0 and starting)
+
+
+func _show_one_shot_pose(clip: StringName) -> void:
+	if not _select_clip(clip):
+		return
+	if art.animation != clip:
+		art.speed_scale = 1.0
+		art.play(clip)
+
+
+func _play_action(clip: StringName, duration: float = 0.0) -> void:
+	action = clip
+	_damage_window = false
+	if not _select_clip(clip):
+		return
+	art.stop()
+	art.speed_scale = 1.0
+	if duration > 0:
+		var frames: int = art.sprite_frames.get_frame_count(clip)
+		var fps: float = maxf(art.sprite_frames.get_animation_speed(clip), 0.01)
+		art.speed_scale = frames / fps / duration
+	art.play(clip)
+	_on_frame_changed()
+
+
+func _finish_action() -> void:
+	action = &""
+	_damage_window = false
+	art.speed_scale = 1.0
+
+
+func _on_animation_finished() -> void:
+	if art.animation != action or dead:
+		return
+	if _is_hurt():
+		return
+	if action == &"dash":
+		_end_dash()
+	else:
+		_finish_action()
+
+
+func take_damage(amount: int) -> void:
+	if dead or _immune_left > 0 or amount <= 0:
+		return
+	if action == &"dash":
+		_end_dash()
+	active_ladder = null
+	_ladder_lock = 0.22
+	_damage_window = false
+	current_health = maxi(0, current_health - amount)
+	health_changed.emit(current_health, maximum_health)
+	_immune_left = damage_immunity
+	if current_health == 0:
+		dead = true
+		velocity.x = 0
+		_play_action(&"defeat")
+		if crouched:
+			art.frame = mini(3, art.sprite_frames.get_frame_count(&"defeat") - 1)
+		died.emit()
+	else:
+		_hurt_left = hurt_recovery
+		velocity.x = -facing * hurt_push
+		_play_action(_hurt_animation(), hurt_recovery)
+
+
+func heal(amount: int) -> void:
+	if dead:
+		return
+	current_health = mini(maximum_health, current_health + maxi(0, amount))
+	health_changed.emit(current_health, maximum_health)
+
+
+func reset_to_spawn() -> void:
+	global_position = _spawn
+	velocity = Vector2.ZERO
+	actual_motion = Vector2.ZERO
+	current_health = maximum_health
+	dead = false
+	crouched = false
+	active_ladder = null
+	air_dashes_used = 0
+	_coyote_left = 0
+	_jump_buffer = 0
+	_dash_left = 0
+	_dash_wait = 0
+	_attack_wait = 0
+	_hurt_left = 0
+	_immune_left = 0
+	_ladder_lock = 0
+	_damaged_targets.clear()
+	_finish_action()
+	_set_facing(initial_direction)
+	_refresh_geometry()
+	_show_static(&"idle")
+	health_changed.emit(current_health, maximum_health)
