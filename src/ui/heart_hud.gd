@@ -20,17 +20,17 @@ extends HBoxContainer
 		heart_spacing = value
 		_refresh()
 
-var _current_health: int = 3
-var _maximum_health: int = 3
+var _current_hearts: int = 3
+var _maximum_hearts: int = 3
 
 
 func _ready() -> void:
 	_refresh()
 
 
-func set_health(current: int, maximum: int) -> void:
-	_maximum_health = maxi(1, maximum)
-	_current_health = clampi(current, 0, _maximum_health)
+func set_hearts(current: int, maximum: int) -> void:
+	_maximum_hearts = maxi(1, maximum)
+	_current_hearts = clampi(current, 0, _maximum_hearts)
 	_refresh()
 
 
@@ -42,11 +42,11 @@ func _refresh() -> void:
 	for child: Node in get_children():
 		if child is TextureRect:
 			hearts.append(child)
-	while hearts.size() > _maximum_health:
+	while hearts.size() > _maximum_hearts:
 		var unused: TextureRect = hearts.pop_back()
 		remove_child(unused)
 		unused.queue_free()
-	while hearts.size() < _maximum_health:
+	while hearts.size() < _maximum_hearts:
 		var heart = TextureRect.new()
 		heart.name = "Heart%d" % (hearts.size() + 1)
 		add_child(heart)
@@ -57,4 +57,4 @@ func _refresh() -> void:
 		heart.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		heart.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		heart.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		heart.texture = full_heart_texture if i < _current_health else empty_heart_texture
+		heart.texture = full_heart_texture if i < _current_hearts else empty_heart_texture

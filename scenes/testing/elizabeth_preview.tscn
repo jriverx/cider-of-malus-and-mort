@@ -1,9 +1,10 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/characters/elizabeth.tscn" id="1_elizabeth"]
 [ext_resource type="Script" path="res://src/testing/elizabeth_preview.gd" id="2_preview"]
 [ext_resource type="Script" path="res://src/testing/ladder_zone.gd" id="3_ladder"]
 [ext_resource type="PackedScene" path="res://scenes/ui/heart_hud.tscn" id="4_hearts"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/rabbit.tscn" id="5_rabbit"]
 
 [sub_resource type="RectangleShape2D" id="Floor"]
 size = Vector2(1280, 80)
@@ -14,13 +15,18 @@ size = Vector2(24, 900)
 [sub_resource type="RectangleShape2D" id="Ladder"]
 size = Vector2(84, 400)
 
+[sub_resource type="RectangleShape2D" id="SpawnClearance"]
+resource_local_to_scene = true
+size = Vector2(112, 84)
+
 [node name="ElizabethPreview" type="Node2D"]
 script = ExtResource("2_preview")
+enemy_scene = ExtResource("5_rabbit")
 
 [node name="Floor" type="StaticBody2D" parent="."]
 position = Vector2(640, 664)
 collision_layer = 1
-collision_mask = 2
+collision_mask = 10
 
 [node name="Collision" type="CollisionShape2D" parent="Floor"]
 shape = SubResource("Floor")
@@ -36,7 +42,7 @@ color = Color(0.82, 0.83, 0.82, 1)
 [node name="LeftBoundary" type="StaticBody2D" parent="."]
 position = Vector2(142, 300)
 collision_layer = 1
-collision_mask = 2
+collision_mask = 10
 
 [node name="Collision" type="CollisionShape2D" parent="LeftBoundary"]
 shape = SubResource("Boundary")
@@ -44,7 +50,7 @@ shape = SubResource("Boundary")
 [node name="RightBoundary" type="StaticBody2D" parent="."]
 position = Vector2(1138, 300)
 collision_layer = 1
-collision_mask = 2
+collision_mask = 10
 
 [node name="Collision" type="CollisionShape2D" parent="RightBoundary"]
 shape = SubResource("Boundary")
@@ -185,6 +191,40 @@ horizontal_alignment = 1
 [node name="Elizabeth" parent="." instance=ExtResource("1_elizabeth")]
 position = Vector2(380, 624)
 
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Rabbit" parent="Enemies" instance=ExtResource("5_rabbit")]
+position = Vector2(700, 624)
+
+[node name="EnemySpawnPoints" type="Node2D" parent="."]
+
+[node name="Center" type="Marker2D" parent="EnemySpawnPoints"]
+position = Vector2(700, 624)
+
+[node name="Clearance" type="ShapeCast2D" parent="EnemySpawnPoints/Center"]
+position = Vector2(0, -43)
+shape = SubResource("SpawnClearance")
+target_position = Vector2(0, 0)
+collision_mask = 11
+
+[node name="Right" type="Marker2D" parent="EnemySpawnPoints"]
+position = Vector2(1040, 624)
+
+[node name="Clearance" type="ShapeCast2D" parent="EnemySpawnPoints/Right"]
+position = Vector2(0, -43)
+shape = SubResource("SpawnClearance")
+target_position = Vector2(0, 0)
+collision_mask = 11
+
+[node name="Left" type="Marker2D" parent="EnemySpawnPoints"]
+position = Vector2(220, 624)
+
+[node name="Clearance" type="ShapeCast2D" parent="EnemySpawnPoints/Left"]
+position = Vector2(0, -43)
+shape = SubResource("SpawnClearance")
+target_position = Vector2(0, 0)
+collision_mask = 11
+
 [node name="Interface" type="CanvasLayer" parent="."]
 
 [node name="Title" type="Label" parent="Interface"]
@@ -192,14 +232,14 @@ offset_left = 32.0
 offset_top = 24.0
 theme_override_colors/font_color = Color(0.25, 0.28, 0.29, 1)
 theme_override_font_sizes/font_size = 22
-text = "Elizabeth · prueba de personaje"
+text = "Elizabeth · prueba de combate"
 
 [node name="Controls" type="Label" parent="Interface"]
 offset_left = 32.0
 offset_top = 62.0
 theme_override_colors/font_color = Color(0.35, 0.38, 0.39, 1)
 theme_override_font_sizes/font_size = 17
-text = "A/D correr · Espacio saltar · S agacharse/gatear · Shift dash · J atacar · W/S escalera\nH perder un corazón · R reiniciar"
+text = "A/D correr · Espacio saltar · S agacharse/gatear · Shift dash · J atacar · W/S escalera\nH simular golpe · N agregar conejo · R reiniciar"
 
 [node name="HeartHUD" parent="Interface" instance=ExtResource("4_hearts")]
 offset_left = 32.0

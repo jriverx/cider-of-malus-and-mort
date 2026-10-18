@@ -1,0 +1,55 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://src/enemies/rabbit.gd" id="1_controller"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/rabbit/rabbit_frames.tres" id="2_frames"]
+
+[sub_resource type="RectangleShape2D" id="BodyShape"]
+resource_local_to_scene = true
+size = Vector2(84, 38)
+
+[sub_resource type="CircleShape2D" id="DetectionShape"]
+resource_local_to_scene = true
+radius = 240.0
+
+[sub_resource type="RectangleShape2D" id="ContactShape"]
+resource_local_to_scene = true
+size = Vector2(72, 34)
+
+[node name="Rabbit" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 8
+collision_mask = 1
+floor_snap_length = 6.0
+script = ExtResource("1_controller")
+animation_frames = ExtResource("2_frames")
+
+[node name="Visual" type="Node2D" parent="."]
+scale = Vector2(0.45, 0.45)
+
+[node name="Art" type="AnimatedSprite2D" parent="Visual"]
+texture_filter = 2
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+centered = false
+offset = Vector2(-256, -448)
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(-4, -19)
+shape = SubResource("BodyShape")
+
+[node name="Detector" type="Area2D" parent="."]
+position = Vector2(0, -19)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Collision" type="CollisionShape2D" parent="Detector"]
+shape = SubResource("DetectionShape")
+
+[node name="Contact" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Collision" type="CollisionShape2D" parent="Contact"]
+position = Vector2(-4, -19)
+shape = SubResource("ContactShape")

@@ -3,8 +3,8 @@ class_name Elizabeth
 extends CharacterBody2D
 ## Personaje independiente. Los dibujos proceden únicamente de PNG y SpriteFrames.
 
-signal health_changed(current: int, maximum: int)
-signal attack_hit(target: Node, damage: int)
+signal hearts_changed(current: int, maximum: int)
+signal attack_hit(target: Node)
 signal died
 signal state_changed(state: StringName)
 
@@ -32,14 +32,13 @@ signal state_changed(state: StringName)
 @export_range(0, 5, 1) var maximum_air_dashes: int = 1
 
 @export_group("Vida y combate")
-## Vida medida en corazones enteros; un golpe normal llama take_damage(1).
-@export_range(1, 1000, 1) var maximum_health: int = 3:
+## Cada golpe aceptado consume exactamente un coraz?n entero.
+@export_range(1, 1000, 1) var maximum_hearts: int = 3:
 	set(value):
-		maximum_health = maxi(1, value)
-		current_health = mini(current_health, maximum_health)
+		maximum_hearts = maxi(1, value)
+		current_hearts = mini(current_hearts, maximum_hearts)
 		if is_node_ready() and not Engine.is_editor_hint():
-			health_changed.emit(current_health, maximum_health)
-@export_range(1, 100, 1) var attack_damage: int = 2
+			hearts_changed.emit(current_hearts, maximum_hearts)
 @export_range(0, 3, 0.01) var attack_cooldown: float = 0.38
 ## Índices desde cero: 2 y 3 son los fotogramas tercero y cuarto.
 @export_range(0, 63, 1) var first_damage_frame: int = 2
@@ -96,7 +95,7 @@ signal state_changed(state: StringName)
 @onready var air_hitbox: Area2D = $WeaponPivot/AirHitbox
 @onready var low_hitbox: Area2D = $WeaponPivot/LowHitbox
 
-var current_health: int = 3
+var current_hearts: int = 3
 var facing: int = -1
 var crouched: bool = false
 var dead: bool = false
@@ -128,10 +127,10 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	_spawn = global_position
-	current_health = maximum_health
+	current_hearts = maximum_hearts
 	art.animation_finished.connect(_on_animation_finished)
 	art.frame_changed.connect(_on_frame_changed)
-	health_changed.emit(current_health, maximum_health)
+	hearts_changed.emit(current_hearts, maximum_hearts)
 
 
 func _refresh_visual() -> void:
@@ -363,11 +362,11 @@ func _apply_sword_damage() -> void:
 	for result: Dictionary in get_world_2d().direct_space_state.intersect_shape(query, 64):
 		var target: Node2D = result.collider
 		var identifier: int = target.get_instance_id()
-		if target == self or _damaged_targets.has(identifier) or not target.has_method("take_damage"):
+		if target == self or _damaged_targets.has(identifier) or not target.has_method("receive_hit"):
 			continue
 		_damaged_targets[identifier] = true
-		target.call("take_damage", attack_damage)
-		attack_hit.emit(target, attack_damage)
+		if target.call("receive_hit", global_position):
+			attack_hit.emit(target)
 
 
 func _available_ladder(vertical: float) -> Area2D:
@@ -495,18 +494,22 @@ func _on_animation_finished() -> void:
 		_finish_action()
 
 
-func take_damage(amount: int) -> void:
-	if dead or _immune_left > 0 or amount <= 0:
-		return
+func receive_hit(hit_origin: Vector2 = Vector2.INF) -> bool:
+	if dead or _immune_left > 0:
+		return false
 	if action == &"dash":
 		_end_dash()
 	active_ladder = null
 	_ladder_lock = 0.22
 	_damage_window = false
-	current_health = maxi(0, current_health - amount)
-	health_changed.emit(current_health, maximum_health)
+	var push_direction: float = -float(facing)
+	if hit_origin.is_finite() and absf(global_position.x - hit_origin.x) > 0.1:
+		push_direction = signf(global_position.x - hit_origin.x)
+		_set_facing(-int(push_direction))
+	current_hearts = maxi(0, current_hearts - 1)
+	hearts_changed.emit(current_hearts, maximum_hearts)
 	_immune_left = damage_immunity
-	if current_health == 0:
+	if current_hearts == 0:
 		dead = true
 		velocity.x = 0
 		_play_action(&"defeat")
@@ -515,22 +518,23 @@ func take_damage(amount: int) -> void:
 		died.emit()
 	else:
 		_hurt_left = hurt_recovery
-		velocity.x = -facing * hurt_push
+		velocity.x = push_direction * hurt_push
 		_play_action(_hurt_animation(), hurt_recovery)
+	return true
 
 
-func heal(amount: int) -> void:
+func restore_hearts(count: int = 1) -> void:
 	if dead:
 		return
-	current_health = mini(maximum_health, current_health + maxi(0, amount))
-	health_changed.emit(current_health, maximum_health)
+	current_hearts = mini(maximum_hearts, current_hearts + maxi(0, count))
+	hearts_changed.emit(current_hearts, maximum_hearts)
 
 
 func reset_to_spawn() -> void:
 	global_position = _spawn
 	velocity = Vector2.ZERO
 	actual_motion = Vector2.ZERO
-	current_health = maximum_health
+	current_hearts = maximum_hearts
 	dead = false
 	crouched = false
 	active_ladder = null
@@ -548,4 +552,4 @@ func reset_to_spawn() -> void:
 	_set_facing(initial_direction)
 	_refresh_geometry()
 	_show_static(&"idle")
-	health_changed.emit(current_health, maximum_health)
+	hearts_changed.emit(current_hearts, maximum_hearts)
