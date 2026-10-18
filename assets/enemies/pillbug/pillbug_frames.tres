@@ -1,0 +1,306 @@
+[gd_resource type="SpriteFrames" load_steps=60 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/idle/00.png" id="1_idle_0"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/walk/00.png" id="2_walk_0"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/walk/01.png" id="3_walk_1"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/walk/02.png" id="4_walk_2"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/walk/03.png" id="5_walk_3"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/walk/04.png" id="6_walk_4"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/walk/05.png" id="7_walk_5"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/walk/06.png" id="8_walk_6"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/walk/07.png" id="9_walk_7"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/roll/00.png" id="10_roll_0"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/roll/01.png" id="11_roll_1"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/roll/02.png" id="12_roll_2"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/roll/03.png" id="13_roll_3"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/roll/04.png" id="14_roll_4"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/roll/05.png" id="15_roll_5"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/roll/06.png" id="16_roll_6"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/roll/07.png" id="17_roll_7"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/alert/00.png" id="18_alert_0"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/alert/01.png" id="19_alert_1"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/alert/02.png" id="20_alert_2"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/alert/03.png" id="21_alert_3"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/curl/00.png" id="22_curl_0"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/curl/01.png" id="23_curl_1"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/curl/02.png" id="24_curl_2"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/curl/03.png" id="25_curl_3"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/curl/04.png" id="26_curl_4"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/curl/05.png" id="27_curl_5"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/brake/00.png" id="28_brake_0"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/brake/01.png" id="29_brake_1"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/brake/02.png" id="30_brake_2"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/brake/03.png" id="31_brake_3"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/uncurl/00.png" id="32_uncurl_0"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/uncurl/01.png" id="33_uncurl_1"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/uncurl/02.png" id="34_uncurl_2"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/uncurl/03.png" id="35_uncurl_3"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/uncurl/04.png" id="36_uncurl_4"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/uncurl/05.png" id="37_uncurl_5"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/fall/00.png" id="38_fall_0"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/fall/01.png" id="39_fall_1"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/fall/02.png" id="40_fall_2"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/fall/03.png" id="41_fall_3"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/hurt/00.png" id="42_hurt_0"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/hurt/01.png" id="43_hurt_1"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/hurt/02.png" id="44_hurt_2"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/hurt/03.png" id="45_hurt_3"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/hurt_air/00.png" id="46_hurt_air_0"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/hurt_air/01.png" id="47_hurt_air_1"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/hurt_air/02.png" id="48_hurt_air_2"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/hurt_air/03.png" id="49_hurt_air_3"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/defeat/00.png" id="50_defeat_0"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/defeat/01.png" id="51_defeat_1"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/defeat/02.png" id="52_defeat_2"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/defeat/03.png" id="53_defeat_3"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/defeat/04.png" id="54_defeat_4"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/defeat/05.png" id="55_defeat_5"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/defeat_air/00.png" id="56_defeat_air_0"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/defeat_air/01.png" id="57_defeat_air_1"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/defeat_air/02.png" id="58_defeat_air_2"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pillbug/defeat_air/03.png" id="59_defeat_air_3"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_idle_0")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 1
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_walk_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_walk_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_walk_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_walk_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_walk_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_walk_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_walk_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_walk_7")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 8
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_roll_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_roll_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_roll_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_roll_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_roll_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_roll_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_roll_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_roll_7")
+}],
+"loop": true,
+"name": &"roll",
+"speed": 8
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_alert_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_alert_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_alert_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_alert_3")
+}],
+"loop": false,
+"name": &"alert",
+"speed": 16
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("22_curl_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_curl_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_curl_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_curl_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_curl_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_curl_5")
+}],
+"loop": false,
+"name": &"curl",
+"speed": 20
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_brake_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_brake_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_brake_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_brake_3")
+}],
+"loop": false,
+"name": &"brake",
+"speed": 26.666667
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("32_uncurl_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_uncurl_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_uncurl_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_uncurl_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_uncurl_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_uncurl_5")
+}],
+"loop": false,
+"name": &"uncurl",
+"speed": 20
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("38_fall_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_fall_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_fall_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_fall_3")
+}],
+"loop": false,
+"name": &"fall",
+"speed": 12
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("42_hurt_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_hurt_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_hurt_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_hurt_3")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 16
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("46_hurt_air_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_hurt_air_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_hurt_air_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_hurt_air_3")
+}],
+"loop": false,
+"name": &"hurt_air",
+"speed": 16
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("50_defeat_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_defeat_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_defeat_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_defeat_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_defeat_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_defeat_5")
+}],
+"loop": false,
+"name": &"defeat",
+"speed": 12
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("56_defeat_air_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_defeat_air_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_defeat_air_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_defeat_air_3")
+}],
+"loop": false,
+"name": &"defeat_air",
+"speed": 12
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("53_defeat_3")}, {"duration": 1.0, "texture": ExtResource("54_defeat_4")}, {"duration": 1.0, "texture": ExtResource("55_defeat_5")}],
+"loop": false,
+"name": &"defeat_land",
+"speed": 12.0
+}]

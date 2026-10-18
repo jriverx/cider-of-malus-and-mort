@@ -1,0 +1,190 @@
+[gd_resource type="SpriteFrames" load_steps=54 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/buried/00.png" id="buried_00"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/warn/00.png" id="warn_00"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/warn/01.png" id="warn_01"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/warn/02.png" id="warn_02"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/warn/03.png" id="warn_03"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/emerge/00.png" id="emerge_00"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/emerge/01.png" id="emerge_01"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/emerge/02.png" id="emerge_02"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/emerge/03.png" id="emerge_03"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/emerge/04.png" id="emerge_04"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/emerge/05.png" id="emerge_05"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/hover/00.png" id="hover_00"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/hover/01.png" id="hover_01"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/hover/02.png" id="hover_02"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/hover/03.png" id="hover_03"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/scream/00.png" id="scream_00"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/scream/01.png" id="scream_01"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/scream/02.png" id="scream_02"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/scream/03.png" id="scream_03"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/scream/04.png" id="scream_04"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/scream/05.png" id="scream_05"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/tired/00.png" id="tired_00"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/tired/01.png" id="tired_01"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/tired/02.png" id="tired_02"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/tired/03.png" id="tired_03"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/bury/00.png" id="bury_00"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/bury/01.png" id="bury_01"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/bury/02.png" id="bury_02"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/bury/03.png" id="bury_03"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/bury/04.png" id="bury_04"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/bury/05.png" id="bury_05"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/hurt_buried/00.png" id="hurt_buried_00"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/hurt_buried/01.png" id="hurt_buried_01"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/hurt_buried/02.png" id="hurt_buried_02"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/hurt_buried/03.png" id="hurt_buried_03"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/hurt_exposed/00.png" id="hurt_exposed_00"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/hurt_exposed/01.png" id="hurt_exposed_01"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/hurt_exposed/02.png" id="hurt_exposed_02"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/hurt_exposed/03.png" id="hurt_exposed_03"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/defeat_buried/00.png" id="defeat_buried_00"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/defeat_buried/01.png" id="defeat_buried_01"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/defeat_buried/02.png" id="defeat_buried_02"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/defeat_buried/03.png" id="defeat_buried_03"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/defeat_buried/04.png" id="defeat_buried_04"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/defeat_buried/05.png" id="defeat_buried_05"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/defeat_exposed/00.png" id="defeat_exposed_00"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/defeat_exposed/01.png" id="defeat_exposed_01"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/defeat_exposed/02.png" id="defeat_exposed_02"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/defeat_exposed/03.png" id="defeat_exposed_03"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/defeat_exposed/04.png" id="defeat_exposed_04"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/defeat_exposed/05.png" id="defeat_exposed_05"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/defeat_exposed/06.png" id="defeat_exposed_06"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/defeat_exposed/07.png" id="defeat_exposed_07"]
+
+[resource]
+resource_local_to_scene = true
+animations = [
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("buried_00")}
+],
+"loop": false,
+"name": &"buried",
+"speed": 1.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("warn_00")},
+{"duration": 1.0, "texture": ExtResource("warn_01")},
+{"duration": 1.0, "texture": ExtResource("warn_02")},
+{"duration": 1.0, "texture": ExtResource("warn_03")}
+],
+"loop": false,
+"name": &"warn",
+"speed": 16.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("emerge_00")},
+{"duration": 1.0, "texture": ExtResource("emerge_01")},
+{"duration": 1.0, "texture": ExtResource("emerge_02")},
+{"duration": 1.0, "texture": ExtResource("emerge_03")},
+{"duration": 1.0, "texture": ExtResource("emerge_04")},
+{"duration": 1.0, "texture": ExtResource("emerge_05")}
+],
+"loop": false,
+"name": &"emerge",
+"speed": 18.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("hover_00")},
+{"duration": 1.0, "texture": ExtResource("hover_01")},
+{"duration": 1.0, "texture": ExtResource("hover_02")},
+{"duration": 1.0, "texture": ExtResource("hover_03")}
+],
+"loop": true,
+"name": &"hover",
+"speed": 10.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("scream_00")},
+{"duration": 1.0, "texture": ExtResource("scream_01")},
+{"duration": 1.0, "texture": ExtResource("scream_02")},
+{"duration": 1.0, "texture": ExtResource("scream_03")},
+{"duration": 1.0, "texture": ExtResource("scream_04")},
+{"duration": 1.0, "texture": ExtResource("scream_05")}
+],
+"loop": true,
+"name": &"scream",
+"speed": 12.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("tired_00")},
+{"duration": 1.0, "texture": ExtResource("tired_01")},
+{"duration": 1.0, "texture": ExtResource("tired_02")},
+{"duration": 1.0, "texture": ExtResource("tired_03")}
+],
+"loop": true,
+"name": &"tired",
+"speed": 8.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("bury_00")},
+{"duration": 1.0, "texture": ExtResource("bury_01")},
+{"duration": 1.0, "texture": ExtResource("bury_02")},
+{"duration": 1.0, "texture": ExtResource("bury_03")},
+{"duration": 1.0, "texture": ExtResource("bury_04")},
+{"duration": 1.0, "texture": ExtResource("bury_05")}
+],
+"loop": false,
+"name": &"bury",
+"speed": 18.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("hurt_buried_00")},
+{"duration": 1.0, "texture": ExtResource("hurt_buried_01")},
+{"duration": 1.0, "texture": ExtResource("hurt_buried_02")},
+{"duration": 1.0, "texture": ExtResource("hurt_buried_03")}
+],
+"loop": false,
+"name": &"hurt_buried",
+"speed": 16.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("hurt_exposed_00")},
+{"duration": 1.0, "texture": ExtResource("hurt_exposed_01")},
+{"duration": 1.0, "texture": ExtResource("hurt_exposed_02")},
+{"duration": 1.0, "texture": ExtResource("hurt_exposed_03")}
+],
+"loop": false,
+"name": &"hurt_exposed",
+"speed": 16.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("defeat_buried_00")},
+{"duration": 1.0, "texture": ExtResource("defeat_buried_01")},
+{"duration": 1.0, "texture": ExtResource("defeat_buried_02")},
+{"duration": 1.0, "texture": ExtResource("defeat_buried_03")},
+{"duration": 1.0, "texture": ExtResource("defeat_buried_04")},
+{"duration": 1.0, "texture": ExtResource("defeat_buried_05")}
+],
+"loop": false,
+"name": &"defeat_buried",
+"speed": 10.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("defeat_exposed_00")},
+{"duration": 1.0, "texture": ExtResource("defeat_exposed_01")},
+{"duration": 1.0, "texture": ExtResource("defeat_exposed_02")},
+{"duration": 1.0, "texture": ExtResource("defeat_exposed_03")},
+{"duration": 1.0, "texture": ExtResource("defeat_exposed_04")},
+{"duration": 1.0, "texture": ExtResource("defeat_exposed_05")},
+{"duration": 1.0, "texture": ExtResource("defeat_exposed_06")},
+{"duration": 1.0, "texture": ExtResource("defeat_exposed_07")}
+],
+"loop": false,
+"name": &"defeat_exposed",
+"speed": 10.0
+}
+]

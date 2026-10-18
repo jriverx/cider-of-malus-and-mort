@@ -1,0 +1,75 @@
+[gd_resource type="SpriteFrames" load_steps=21 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/effects/mandrake/soil/00.png" id="soil_00"]
+[ext_resource type="Texture2D" path="res://assets/effects/mandrake/soil/01.png" id="soil_01"]
+[ext_resource type="Texture2D" path="res://assets/effects/mandrake/soil/02.png" id="soil_02"]
+[ext_resource type="Texture2D" path="res://assets/effects/mandrake/soil/03.png" id="soil_03"]
+[ext_resource type="Texture2D" path="res://assets/effects/mandrake/waves/00.png" id="waves_00"]
+[ext_resource type="Texture2D" path="res://assets/effects/mandrake/waves/01.png" id="waves_01"]
+[ext_resource type="Texture2D" path="res://assets/effects/mandrake/waves/02.png" id="waves_02"]
+[ext_resource type="Texture2D" path="res://assets/effects/mandrake/waves/03.png" id="waves_03"]
+[ext_resource type="Texture2D" path="res://assets/effects/mandrake/waves/04.png" id="waves_04"]
+[ext_resource type="Texture2D" path="res://assets/effects/mandrake/waves/05.png" id="waves_05"]
+[ext_resource type="Texture2D" path="res://assets/effects/mandrake/impact/00.png" id="impact_00"]
+[ext_resource type="Texture2D" path="res://assets/effects/mandrake/impact/01.png" id="impact_01"]
+[ext_resource type="Texture2D" path="res://assets/effects/mandrake/impact/02.png" id="impact_02"]
+[ext_resource type="Texture2D" path="res://assets/effects/mandrake/impact/03.png" id="impact_03"]
+[ext_resource type="Texture2D" path="res://assets/effects/mandrake/stun/00.png" id="stun_00"]
+[ext_resource type="Texture2D" path="res://assets/effects/mandrake/stun/01.png" id="stun_01"]
+[ext_resource type="Texture2D" path="res://assets/effects/mandrake/stun/02.png" id="stun_02"]
+[ext_resource type="Texture2D" path="res://assets/effects/mandrake/stun/03.png" id="stun_03"]
+[ext_resource type="Texture2D" path="res://assets/effects/mandrake/stun/04.png" id="stun_04"]
+[ext_resource type="Texture2D" path="res://assets/effects/mandrake/stun/05.png" id="stun_05"]
+
+[resource]
+resource_local_to_scene = true
+animations = [
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("soil_00")},
+{"duration": 1.0, "texture": ExtResource("soil_01")},
+{"duration": 1.0, "texture": ExtResource("soil_02")},
+{"duration": 1.0, "texture": ExtResource("soil_03")}
+],
+"loop": false,
+"name": &"soil",
+"speed": 12.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("waves_00")},
+{"duration": 1.0, "texture": ExtResource("waves_01")},
+{"duration": 1.0, "texture": ExtResource("waves_02")},
+{"duration": 1.0, "texture": ExtResource("waves_03")},
+{"duration": 1.0, "texture": ExtResource("waves_04")},
+{"duration": 1.0, "texture": ExtResource("waves_05")}
+],
+"loop": true,
+"name": &"waves",
+"speed": 12.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("impact_00")},
+{"duration": 1.0, "texture": ExtResource("impact_01")},
+{"duration": 1.0, "texture": ExtResource("impact_02")},
+{"duration": 1.0, "texture": ExtResource("impact_03")}
+],
+"loop": false,
+"name": &"impact",
+"speed": 20.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("stun_00")},
+{"duration": 1.0, "texture": ExtResource("stun_01")},
+{"duration": 1.0, "texture": ExtResource("stun_02")},
+{"duration": 1.0, "texture": ExtResource("stun_03")},
+{"duration": 1.0, "texture": ExtResource("stun_04")},
+{"duration": 1.0, "texture": ExtResource("stun_05")}
+],
+"loop": true,
+"name": &"stun",
+"speed": 12.0
+}
+]

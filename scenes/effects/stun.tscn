@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/effects/mandrake/effects_frames.tres" id="1_frames"]
+
+[node name="StunEffect" type="AnimatedSprite2D"]
+visible = false
+position = Vector2(0, -12)
+scale = Vector2(0.12, 0.12)
+texture_filter = 2
+sprite_frames = ExtResource("1_frames")
+animation = &"stun"

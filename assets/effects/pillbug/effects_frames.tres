@@ -1,0 +1,47 @@
+[gd_resource type="SpriteFrames" load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/effects/pillbug/dust/00.png" id="1_dust_0"]
+[ext_resource type="Texture2D" path="res://assets/effects/pillbug/dust/01.png" id="2_dust_1"]
+[ext_resource type="Texture2D" path="res://assets/effects/pillbug/dust/02.png" id="3_dust_2"]
+[ext_resource type="Texture2D" path="res://assets/effects/pillbug/dust/03.png" id="4_dust_3"]
+[ext_resource type="Texture2D" path="res://assets/effects/pillbug/armor/00.png" id="5_armor_0"]
+[ext_resource type="Texture2D" path="res://assets/effects/pillbug/armor/01.png" id="6_armor_1"]
+[ext_resource type="Texture2D" path="res://assets/effects/pillbug/armor/02.png" id="7_armor_2"]
+[ext_resource type="Texture2D" path="res://assets/effects/pillbug/armor/03.png" id="8_armor_3"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_dust_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_dust_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_dust_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_dust_3")
+}],
+"loop": false,
+"name": &"dust",
+"speed": 16
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_armor_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_armor_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_armor_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_armor_3")
+}],
+"loop": false,
+"name": &"armor",
+"speed": 20
+}]

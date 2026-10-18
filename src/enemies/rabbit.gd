@@ -84,7 +84,6 @@ func _physics_process(delta: float) -> void:
 		return
 	if state == &"hurt":
 		_step_hurt(delta)
-		_apply_contact()
 		return
 
 	var was_grounded: bool = is_on_floor()
@@ -125,7 +124,6 @@ func _physics_process(delta: float) -> void:
 		velocity.x = 0
 		_phase_left = landing_recovery
 		_play_clip(&"land", landing_recovery)
-	_apply_contact()
 
 
 func _target_in_range() -> Elizabeth:
@@ -171,20 +169,6 @@ func _step_hurt(delta: float) -> void:
 			state = &"air"
 			_hop_x = velocity.x
 			_show_air_pose()
-
-
-func _apply_contact() -> void:
-	if dead or contact_shape.disabled or contact_shape.shape == null:
-		return
-	var query := PhysicsShapeQueryParameters2D.new()
-	query.shape = contact_shape.shape
-	query.transform = contact_shape.global_transform
-	query.collision_mask = contact.collision_mask
-	query.exclude = [get_rid()]
-	for result: Dictionary in get_world_2d().direct_space_state.intersect_shape(query, 16):
-		var target: Node2D = result.collider
-		if target is Elizabeth:
-			target.receive_hit(global_position)
 
 
 func receive_hit(hit_origin: Vector2 = Vector2.INF) -> bool:

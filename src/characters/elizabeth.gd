@@ -94,6 +94,8 @@ signal state_changed(state: StringName)
 @onready var ground_hitbox: Area2D = $WeaponPivot/GroundHitbox
 @onready var air_hitbox: Area2D = $WeaponPivot/AirHitbox
 @onready var low_hitbox: Area2D = $WeaponPivot/LowHitbox
+@onready var stun_effect: AnimatedSprite2D = $StunAnchor/StunEffect
+@onready var _default_stun_frames: SpriteFrames = stun_effect.sprite_frames
 
 var current_hearts: int = 3
 var facing: int = -1
@@ -103,6 +105,7 @@ var air_dashes_used: int = 0
 var active_ladder: Area2D
 var action: StringName = &""
 var actual_motion: Vector2 = Vector2.ZERO
+var stun_remaining: float = 0.0
 var _spawn: Vector2
 var _coyote_left: float = 0.0
 var _jump_buffer: float = 0.0
@@ -164,6 +167,8 @@ func _physics_process(delta: float) -> void:
 	_immune_left = maxf(0, _immune_left - delta)
 	_ladder_lock = maxf(0, _ladder_lock - delta)
 	_jump_buffer = maxf(0, _jump_buffer - delta)
+	stun_remaining = maxf(0.0, stun_remaining - delta)
+	_update_stun_effect()
 	var was_grounded: bool = is_on_floor()
 	var horizontal: float = Input.get_axis(left_action, right_action)
 	var vertical: float = Input.get_axis(up_action, down_action)
@@ -172,7 +177,7 @@ func _physics_process(delta: float) -> void:
 		air_dashes_used = 0
 	else:
 		_coyote_left = maxf(0, _coyote_left - delta)
-	if Input.is_action_just_pressed(jump_action):
+	if Input.is_action_just_pressed(jump_action) and not is_stunned():
 		_jump_buffer = jump_buffer_time
 
 	if dead:
@@ -180,6 +185,14 @@ func _physics_process(delta: float) -> void:
 		_apply_gravity(delta)
 		_move(delta)
 		return
+	if is_stunned():
+		_jump_buffer = 0.0
+		velocity.x = 0.0
+		if not _is_hurt():
+			_apply_gravity(delta)
+			_move(delta)
+			_show_stunned_pose()
+			return
 	if _is_hurt():
 		_hurt_left = maxf(0, _hurt_left - delta)
 		velocity.x = move_toward(velocity.x, 0, hurt_braking * delta)
@@ -187,7 +200,10 @@ func _physics_process(delta: float) -> void:
 		_move(delta)
 		if _hurt_left <= 0:
 			_finish_action()
-			_choose_locomotion()
+			if is_stunned():
+				_show_stunned_pose()
+			else:
+				_choose_locomotion()
 		else:
 			var hurt_clip: StringName = _hurt_animation()
 			if action != hurt_clip:
@@ -299,7 +315,7 @@ func _start_jump() -> void:
 
 
 func _can_dash() -> bool:
-	if crouched or dead or _is_hurt() or action == &"dash" or _is_attacking() or _dash_wait > 0:
+	if crouched or dead or is_stunned() or _is_hurt() or action == &"dash" or _is_attacking() or _dash_wait > 0:
 		return false
 	var airborne: bool = not is_on_floor() or velocity.y < -0.1 or active_ladder != null
 	return not airborne or air_dashes_used < maximum_air_dashes
@@ -511,6 +527,8 @@ func receive_hit(hit_origin: Vector2 = Vector2.INF) -> bool:
 	_immune_left = damage_immunity
 	if current_hearts == 0:
 		dead = true
+		stun_remaining = 0.0
+		_update_stun_effect()
 		velocity.x = 0
 		_play_action(&"defeat")
 		if crouched:
@@ -521,6 +539,52 @@ func receive_hit(hit_origin: Vector2 = Vector2.INF) -> bool:
 		velocity.x = push_direction * hurt_push
 		_play_action(_hurt_animation(), hurt_recovery)
 	return true
+
+
+func apply_stun(duration: float, effect_frames: SpriteFrames = null) -> void:
+	if dead or duration <= 0 or not is_finite(duration):
+		return
+	var selected_frames: SpriteFrames = effect_frames if effect_frames != null else _default_stun_frames
+	if stun_effect.sprite_frames != selected_frames:
+		stun_effect.stop()
+		stun_effect.sprite_frames = selected_frames
+	if action == &"dash":
+		_end_dash()
+	active_ladder = null
+	_ladder_lock = 0.22
+	_jump_buffer = 0.0
+	_coyote_left = 0.0
+	_damage_window = false
+	velocity.x = 0.0
+	stun_remaining = maxf(stun_remaining, duration)
+	if not _is_hurt():
+		_finish_action()
+		_show_stunned_pose()
+	_update_stun_effect()
+
+
+func is_stunned() -> bool:
+	return not dead and stun_remaining > 0.0
+
+
+func _show_stunned_pose() -> void:
+	var clip: StringName = _hurt_animation()
+	_show_static(clip)
+	art.frame = art.sprite_frames.get_frame_count(clip) - 1
+
+
+func _update_stun_effect() -> void:
+	if stun_effect == null:
+		return
+	$StunAnchor.position = body.position + Vector2(0, body.shape.get_rect().position.y)
+	if is_stunned():
+		stun_effect.show()
+		if not stun_effect.is_playing():
+			stun_effect.play(&"stun")
+	else:
+		stun_effect.stop()
+		stun_effect.hide()
+		stun_effect.sprite_frames = _default_stun_frames
 
 
 func restore_hearts(count: int = 1) -> void:
@@ -545,6 +609,8 @@ func reset_to_spawn() -> void:
 	_dash_wait = 0
 	_attack_wait = 0
 	_hurt_left = 0
+	stun_remaining = 0.0
+	_update_stun_effect()
 	_immune_left = 0
 	_ladder_lock = 0
 	_damaged_targets.clear()

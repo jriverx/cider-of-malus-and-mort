@@ -1,0 +1,116 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://src/enemies/pillbug.gd" id="1_controller"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/pillbug/pillbug_frames.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/effects/pillbug/effects_frames.tres" id="3_effects"]
+[ext_resource type="Script" path="res://src/enemies/enemy_contact.gd" id="4_contact"]
+
+[sub_resource type="RectangleShape2D" id="OpenShape"]
+resource_local_to_scene = true
+size = Vector2(84, 34)
+
+[sub_resource type="CircleShape2D" id="BallShape"]
+resource_local_to_scene = true
+radius = 28.0
+
+[sub_resource type="CircleShape2D" id="DetectionShape"]
+resource_local_to_scene = true
+radius = 260.0
+
+[sub_resource type="RectangleShape2D" id="OpenContactShape"]
+resource_local_to_scene = true
+size = Vector2(80, 32)
+
+[sub_resource type="CircleShape2D" id="BallContactShape"]
+resource_local_to_scene = true
+radius = 26.0
+
+[sub_resource type="CircleShape2D" id="ClearanceShape"]
+resource_local_to_scene = true
+radius = 28.0
+
+[node name="Pillbug" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 8
+collision_mask = 1
+floor_snap_length = 6.0
+script = ExtResource("1_controller")
+animation_frames = ExtResource("2_frames")
+
+[node name="Visual" type="Node2D" parent="."]
+scale = Vector2(0.45, 0.45)
+
+[node name="Art" type="AnimatedSprite2D" parent="Visual"]
+texture_filter = 2
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+centered = false
+offset = Vector2(-256, -448)
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0, -17)
+shape = SubResource("OpenShape")
+
+[node name="BallBody" type="CollisionShape2D" parent="."]
+position = Vector2(0, -28)
+shape = SubResource("BallShape")
+disabled = true
+
+[node name="Detector" type="Area2D" parent="."]
+position = Vector2(0, -24)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Collision" type="CollisionShape2D" parent="Detector"]
+shape = SubResource("DetectionShape")
+
+[node name="Contact" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+script = ExtResource("4_contact")
+
+[node name="OpenCollision" type="CollisionShape2D" parent="Contact"]
+position = Vector2(0, -16)
+shape = SubResource("OpenContactShape")
+
+[node name="BallCollision" type="CollisionShape2D" parent="Contact"]
+position = Vector2(0, -28)
+shape = SubResource("BallContactShape")
+disabled = true
+
+[node name="GroundProbe" type="RayCast2D" parent="."]
+position = Vector2(-45, -2)
+target_position = Vector2(0, 24)
+collision_mask = 1
+
+[node name="WallProbe" type="RayCast2D" parent="."]
+position = Vector2(0, -17)
+target_position = Vector2(-45, 0)
+collision_mask = 1
+
+[node name="RollClearance" type="ShapeCast2D" parent="."]
+position = Vector2(0, -28.5)
+shape = SubResource("ClearanceShape")
+target_position = Vector2(0, 0)
+collision_mask = 1
+margin = 0.0
+
+[node name="Dust" type="AnimatedSprite2D" parent="."]
+visible = false
+position = Vector2(0, -1)
+scale = Vector2(0.16, 0.16)
+texture_filter = 2
+sprite_frames = ExtResource("3_effects")
+animation = &"dust"
+centered = false
+offset = Vector2(-256, -448)
+
+[node name="ArmorSpark" type="AnimatedSprite2D" parent="."]
+visible = false
+position = Vector2(0, -28)
+scale = Vector2(0.09, 0.09)
+texture_filter = 2
+sprite_frames = ExtResource("3_effects")
+animation = &"armor"

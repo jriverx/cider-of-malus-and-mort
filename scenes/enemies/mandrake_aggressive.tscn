@@ -1,0 +1,131 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://src/enemies/mandrake_aggressive.gd" id="1_controller"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/mandrake_aggressive/mandrake_frames.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/effects/mandrake_aggressive/effects_frames.tres" id="3_effects"]
+[ext_resource type="AudioStream" path="res://assets/audio/enemies/mandrake_aggressive_scream.wav" id="4_scream"]
+[ext_resource type="Texture2D" path="res://assets/effects/mandrake_aggressive/waves/05.png" id="5_range"]
+[ext_resource type="Script" path="res://src/enemies/enemy_contact.gd" id="6_contact"]
+
+[sub_resource type="RectangleShape2D" id="ContactShape"]
+resource_local_to_scene = true
+size = Vector2(44, 52)
+
+[sub_resource type="RectangleShape2D" id="BuriedShape"]
+resource_local_to_scene = true
+size = Vector2(88, 52)
+
+[sub_resource type="RectangleShape2D" id="ExposedShape"]
+resource_local_to_scene = true
+size = Vector2(88, 108)
+
+[sub_resource type="CircleShape2D" id="DetectionShape"]
+resource_local_to_scene = true
+radius = 440.0
+
+[sub_resource type="RectangleShape2D" id="ScreamShape"]
+resource_local_to_scene = true
+size = Vector2(320, 180)
+
+[node name="MandrakeAggressive" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 8
+collision_mask = 1
+script = ExtResource("1_controller")
+animation_frames = ExtResource("2_frames")
+
+[node name="BuriedBody" type="CollisionShape2D" parent="."]
+position = Vector2(0, -26)
+shape = SubResource("BuriedShape")
+
+[node name="ExposedBody" type="CollisionShape2D" parent="."]
+position = Vector2(0, -54)
+shape = SubResource("ExposedShape")
+disabled = true
+
+[node name="Visual" type="Node2D" parent="."]
+scale = Vector2(0.45, 0.45)
+
+[node name="Art" type="AnimatedSprite2D" parent="Visual"]
+z_index = -1
+texture_filter = 2
+sprite_frames = ExtResource("2_frames")
+animation = &"buried"
+centered = false
+offset = Vector2(-256, -448)
+
+[node name="Mouth" type="Marker2D" parent="."]
+position = Vector2(0, -54)
+
+[node name="Contact" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+script = ExtResource("6_contact")
+
+[node name="Collision" type="CollisionShape2D" parent="Contact"]
+position = Vector2(0, -26)
+shape = SubResource("ContactShape")
+
+[node name="Impact" type="AnimatedSprite2D" parent="."]
+visible = false
+position = Vector2(0, -54)
+scale = Vector2(0.12, 0.12)
+texture_filter = 2
+sprite_frames = ExtResource("3_effects")
+animation = &"impact"
+
+[node name="Detector" type="Area2D" parent="."]
+position = Vector2(0, -55)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Collision" type="CollisionShape2D" parent="Detector"]
+shape = SubResource("DetectionShape")
+
+[node name="ScreamZone" type="Area2D" parent="."]
+position = Vector2(0, -90)
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="Collision" type="CollisionShape2D" parent="ScreamZone"]
+shape = SubResource("ScreamShape")
+
+[node name="RangeHint" type="Sprite2D" parent="ScreamZone"]
+visible = false
+modulate = Color(1, 1, 1, 0.28)
+scale = Vector2(0.7017544, 0.6617647)
+texture_filter = 2
+texture = ExtResource("5_range")
+
+[node name="Waves" type="AnimatedSprite2D" parent="ScreamZone"]
+visible = false
+scale = Vector2(0.7017544, 0.6617647)
+texture_filter = 2
+sprite_frames = ExtResource("3_effects")
+animation = &"waves"
+
+[node name="Soil" type="AnimatedSprite2D" parent="."]
+visible = false
+scale = Vector2(0.16, 0.16)
+texture_filter = 2
+sprite_frames = ExtResource("3_effects")
+animation = &"soil"
+centered = false
+offset = Vector2(-256, -448)
+
+[node name="ScreamAudio" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_scream")
+volume_db = -16.0
+max_distance = 650.0
+metadata/source = "https://opengameart.org/content/cc0-deep-monster-roar"
+metadata/author = "trazzz123"
+metadata/license = "CC0"
+metadata/adaptation = "Grabacion descargada: extracto de 1,5 s con fundidos; tono original."
+[node name="GroundProbe" type="RayCast2D" parent="."]
+position = Vector2(0, -1)
+target_position = Vector2(0, 1200)
+collision_mask = 1

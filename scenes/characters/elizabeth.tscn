@@ -1,7 +1,8 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://src/characters/elizabeth.gd" id="1_controller"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/elizabeth/elizabeth_frames.tres" id="2_frames"]
+[ext_resource type="PackedScene" path="res://scenes/effects/stun.tscn" id="3_stun"]
 
 [sub_resource type="RectangleShape2D" id="Standing"]
 resource_local_to_scene = true
@@ -69,6 +70,11 @@ shape = SubResource("LadderSensor")
 
 [node name="WeaponPivot" type="Node2D" parent="."]
 scale = Vector2(-1, 1)
+
+[node name="StunAnchor" type="Node2D" parent="."]
+position = Vector2(0, -144)
+
+[node name="StunEffect" parent="StunAnchor" instance=ExtResource("3_stun")]
 
 [node name="GroundHitbox" type="Area2D" parent="WeaponPivot"]
 position = Vector2(62, -56)
