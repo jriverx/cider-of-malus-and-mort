@@ -54,7 +54,6 @@ signal died
 @onready var ground_probe: RayCast2D = $GroundProbe
 @onready var scream_shape: CollisionShape2D = $ScreamZone/Collision
 @onready var waves: AnimatedSprite2D = $ScreamZone/Waves
-@onready var range_hint: Sprite2D = $ScreamZone/RangeHint
 @onready var soil: AnimatedSprite2D = $Soil
 @onready var impact: AnimatedSprite2D = $Impact
 @onready var scream_audio: AudioStreamPlayer2D = $ScreamAudio
@@ -77,7 +76,6 @@ var _death_animation_finished: bool = false
 func _ready() -> void:
 	_refresh_visual()
 	waves.hide()
-	range_hint.hide()
 	soil.hide()
 	impact.hide()
 	if Engine.is_editor_hint():
@@ -212,7 +210,6 @@ func _begin_hover_or_fall() -> void:
 	$ScreamZone.global_position = _ground_point + _scream_offset
 	velocity = Vector2.ZERO
 	_enter_phase(&"hover", hover_time)
-	range_hint.show()
 
 
 func _move_with_gravity(delta: float) -> void:
@@ -274,7 +271,6 @@ func _set_exposed(value: bool) -> void:
 func _stop_scream() -> void:
 	waves.stop()
 	waves.hide()
-	range_hint.hide()
 	scream_audio.stop()
 
 

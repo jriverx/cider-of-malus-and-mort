@@ -45,7 +45,6 @@ signal died
 @onready var exposed_body: CollisionShape2D = $ExposedBody
 @onready var scream_shape: CollisionShape2D = $ScreamZone/Collision
 @onready var waves: AnimatedSprite2D = $ScreamZone/Waves
-@onready var range_hint: Sprite2D = $ScreamZone/RangeHint
 @onready var soil: AnimatedSprite2D = $Soil
 @onready var impact: AnimatedSprite2D = $Lift/Impact
 @onready var scream_audio: AudioStreamPlayer2D = $ScreamAudio
@@ -68,7 +67,6 @@ var _hit_players: Dictionary = {}
 func _ready() -> void:
 	_refresh_visual()
 	waves.hide()
-	range_hint.hide()
 	soil.hide()
 	impact.hide()
 	if Engine.is_editor_hint():
@@ -126,7 +124,6 @@ func _physics_process(delta: float) -> void:
 			if _phase_left <= 0:
 				_set_lift(float_height)
 				_enter_phase(&"hover", hover_time)
-				range_hint.show()
 		&"hover":
 			if _phase_left <= 0:
 				_enter_phase(&"scream", scream_time)
@@ -198,7 +195,6 @@ func _enter_bury() -> void:
 func _stop_scream() -> void:
 	waves.stop()
 	waves.hide()
-	range_hint.hide()
 	scream_audio.stop()
 
 

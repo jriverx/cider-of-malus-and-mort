@@ -1,0 +1,22 @@
+[gd_resource type="SpriteFrames" load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/rabbit_statue/idle/00.png" id="idle_0"]
+[ext_resource type="Texture2D" path="res://assets/enemies/rabbit_statue/defeat/00.png" id="defeat_0"]
+[ext_resource type="Texture2D" path="res://assets/enemies/rabbit_statue/defeat/01.png" id="defeat_1"]
+[ext_resource type="Texture2D" path="res://assets/enemies/rabbit_statue/defeat/02.png" id="defeat_2"]
+[ext_resource type="Texture2D" path="res://assets/enemies/rabbit_statue/defeat/03.png" id="defeat_3"]
+[ext_resource type="Texture2D" path="res://assets/enemies/rabbit_statue/defeat/04.png" id="defeat_4"]
+[ext_resource type="Texture2D" path="res://assets/enemies/rabbit_statue/defeat/05.png" id="defeat_5"]
+[ext_resource type="Texture2D" path="res://assets/enemies/rabbit_statue/defeat/06.png" id="defeat_6"]
+[ext_resource type="Texture2D" path="res://assets/enemies/rabbit_statue/defeat/07.png" id="defeat_7"]
+
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("idle_0")}], "loop": false, "name": &"idle", "speed": 1},
+{"frames": [{"duration": 1.0, "texture": ExtResource("idle_0")}], "loop": false, "name": &"small_prepare", "speed": 1},
+{"frames": [{"duration": 1.0, "texture": ExtResource("idle_0")}], "loop": false, "name": &"small_jump", "speed": 1},
+{"frames": [{"duration": 1.0, "texture": ExtResource("idle_0")}], "loop": false, "name": &"small_land", "speed": 1},
+{"frames": [{"duration": 1.0, "texture": ExtResource("idle_0")}], "loop": false, "name": &"charge", "speed": 1},
+{"frames": [{"duration": 1.0, "texture": ExtResource("idle_0")}], "loop": false, "name": &"big_jump", "speed": 1},
+{"frames": [{"duration": 1.0, "texture": ExtResource("idle_0")}], "loop": false, "name": &"recover", "speed": 1},
+{"frames": [{"duration": 1.0, "texture": ExtResource("idle_0")}], "loop": false, "name": &"fall", "speed": 1},
+{"frames": [{"duration": 1.0, "texture": ExtResource("defeat_0")}, {"duration": 1.0, "texture": ExtResource("defeat_1")}, {"duration": 1.0, "texture": ExtResource("defeat_2")}, {"duration": 1.0, "texture": ExtResource("defeat_3")}, {"duration": 1.0, "texture": ExtResource("defeat_4")}, {"duration": 1.0, "texture": ExtResource("defeat_5")}, {"duration": 1.0, "texture": ExtResource("defeat_6")}, {"duration": 1.0, "texture": ExtResource("defeat_7")}], "loop": false, "name": &"defeat", "speed": 10}]

@@ -1,10 +1,9 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://src/enemies/mandrake.gd" id="1_controller"]
 [ext_resource type="SpriteFrames" path="res://assets/enemies/mandrake/mandrake_frames.tres" id="2_frames"]
 [ext_resource type="SpriteFrames" path="res://assets/effects/mandrake/effects_frames.tres" id="3_effects"]
 [ext_resource type="AudioStream" path="res://assets/audio/enemies/mandrake_scream.wav" id="4_scream"]
-[ext_resource type="Texture2D" path="res://assets/effects/mandrake/waves/05.png" id="5_range"]
 [ext_resource type="Script" path="res://src/enemies/enemy_contact.gd" id="6_contact"]
 
 [sub_resource type="RectangleShape2D" id="ContactShape"]
@@ -97,13 +96,6 @@ monitorable = false
 
 [node name="Collision" type="CollisionShape2D" parent="ScreamZone"]
 shape = SubResource("ScreamShape")
-
-[node name="RangeHint" type="Sprite2D" parent="ScreamZone"]
-visible = false
-modulate = Color(1, 1, 1, 0.28)
-scale = Vector2(0.7, 0.7)
-texture_filter = 2
-texture = ExtResource("5_range")
 
 [node name="Waves" type="AnimatedSprite2D" parent="ScreamZone"]
 visible = false

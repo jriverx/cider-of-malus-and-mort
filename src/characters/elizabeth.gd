@@ -44,7 +44,9 @@ signal state_changed(state: StringName)
 @export_range(0, 63, 1) var first_damage_frame: int = 2
 @export_range(0, 63, 1) var last_damage_frame: int = 3
 @export_range(0.05, 2, 0.01) var hurt_recovery: float = 0.32
-@export_range(0, 3, 0.01) var damage_immunity: float = 0.6
+@export_range(0, 10, 0.01) var damage_immunity: float = 2.5
+@export_range(0.04, 0.5, 0.01) var damage_blink_interval: float = 0.10
+@export_range(0, 1, 0.05) var damage_blink_opacity: float = 0.20
 @export_range(0, 600, 1) var hurt_push: float = 180.0
 @export_range(1, 10000, 1) var hurt_braking: float = 650.0
 
@@ -96,6 +98,7 @@ signal state_changed(state: StringName)
 @onready var low_hitbox: Area2D = $WeaponPivot/LowHitbox
 @onready var stun_effect: AnimatedSprite2D = $StunAnchor/StunEffect
 @onready var _default_stun_frames: SpriteFrames = stun_effect.sprite_frames
+@onready var _art_opacity: float = art.self_modulate.a
 
 var current_hearts: int = 3
 var facing: int = -1
@@ -114,6 +117,7 @@ var _dash_wait: float = 0.0
 var _attack_wait: float = 0.0
 var _hurt_left: float = 0.0
 var _immune_left: float = 0.0
+var _blink_elapsed: float = 0.0
 var _ladder_lock: float = 0.0
 var _dash_resume_y: float = 0.0
 var _damaged_targets: Dictionary = {}
@@ -165,6 +169,7 @@ func _physics_process(delta: float) -> void:
 	_dash_wait = maxf(0, _dash_wait - delta)
 	_attack_wait = maxf(0, _attack_wait - delta)
 	_immune_left = maxf(0, _immune_left - delta)
+	_update_damage_blink(delta)
 	_ladder_lock = maxf(0, _ladder_lock - delta)
 	_jump_buffer = maxf(0, _jump_buffer - delta)
 	stun_remaining = maxf(0.0, stun_remaining - delta)
@@ -525,8 +530,10 @@ func receive_hit(hit_origin: Vector2 = Vector2.INF) -> bool:
 	current_hearts = maxi(0, current_hearts - 1)
 	hearts_changed.emit(current_hearts, maximum_hearts)
 	_immune_left = damage_immunity
+	_blink_elapsed = 0.0
 	if current_hearts == 0:
 		dead = true
+		_immune_left = 0.0
 		stun_remaining = 0.0
 		_update_stun_effect()
 		velocity.x = 0
@@ -538,7 +545,18 @@ func receive_hit(hit_origin: Vector2 = Vector2.INF) -> bool:
 		_hurt_left = hurt_recovery
 		velocity.x = push_direction * hurt_push
 		_play_action(_hurt_animation(), hurt_recovery)
+	_update_damage_blink()
 	return true
+
+
+func _update_damage_blink(delta: float = 0.0) -> void:
+	if not dead and _immune_left > 0.0:
+		_blink_elapsed += delta
+		var dimmed: bool = fposmod(_blink_elapsed, damage_blink_interval * 2.0) < damage_blink_interval
+		art.self_modulate.a = _art_opacity * (damage_blink_opacity if dimmed else 1.0)
+	else:
+		_blink_elapsed = 0.0
+		art.self_modulate.a = _art_opacity
 
 
 func apply_stun(duration: float, effect_frames: SpriteFrames = null) -> void:
@@ -612,6 +630,7 @@ func reset_to_spawn() -> void:
 	stun_remaining = 0.0
 	_update_stun_effect()
 	_immune_left = 0
+	_update_damage_blink()
 	_ladder_lock = 0
 	_damaged_targets.clear()
 	_finish_action()

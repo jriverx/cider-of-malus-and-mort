@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/effects/statue_shockwave.gd" id="1_controller"]
+[ext_resource type="SpriteFrames" path="res://assets/effects/rabbit_statue/effects_frames.tres" id="2_frames"]
+
+[sub_resource type="RectangleShape2D" id="WaveShape"]
+resource_local_to_scene = true
+size = Vector2(48, 24)
+
+[node name="StatueShockwave" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+script = ExtResource("1_controller")
+
+[node name="Art" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.15, 0.15)
+texture_filter = 2
+sprite_frames = ExtResource("2_frames")
+animation = &"waves"
+centered = false
+offset = Vector2(-256, -448)
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -12)
+shape = SubResource("WaveShape")
+
+[node name="GroundProbe" type="RayCast2D" parent="."]
+position = Vector2(24, -2)
+target_position = Vector2(0, 24)
+collision_mask = 1
+
+[node name="WallProbe" type="RayCast2D" parent="."]
+position = Vector2(0, -12)
+target_position = Vector2(25, 0)
+collision_mask = 1

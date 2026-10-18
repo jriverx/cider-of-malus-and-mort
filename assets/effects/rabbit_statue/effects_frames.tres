@@ -1,0 +1,21 @@
+[gd_resource type="SpriteFrames" load_steps=15 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_statue/waves/00.png" id="waves_0"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_statue/waves/01.png" id="waves_1"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_statue/waves/02.png" id="waves_2"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_statue/waves/03.png" id="waves_3"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_statue/waves/04.png" id="waves_4"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_statue/waves/05.png" id="waves_5"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_statue/impact/00.png" id="impact_0"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_statue/impact/01.png" id="impact_1"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_statue/impact/02.png" id="impact_2"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_statue/impact/03.png" id="impact_3"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_statue/ground/00.png" id="ground_0"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_statue/ground/01.png" id="ground_1"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_statue/ground/02.png" id="ground_2"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_statue/ground/03.png" id="ground_3"]
+
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("waves_0")}, {"duration": 1.0, "texture": ExtResource("waves_1")}, {"duration": 1.0, "texture": ExtResource("waves_2")}, {"duration": 1.0, "texture": ExtResource("waves_3")}, {"duration": 1.0, "texture": ExtResource("waves_4")}, {"duration": 1.0, "texture": ExtResource("waves_5")}], "loop": false, "name": &"waves", "speed": 10},
+{"frames": [{"duration": 1.0, "texture": ExtResource("impact_0")}, {"duration": 1.0, "texture": ExtResource("impact_1")}, {"duration": 1.0, "texture": ExtResource("impact_2")}, {"duration": 1.0, "texture": ExtResource("impact_3")}], "loop": false, "name": &"impact", "speed": 20},
+{"frames": [{"duration": 1.0, "texture": ExtResource("ground_0")}, {"duration": 1.0, "texture": ExtResource("ground_1")}, {"duration": 1.0, "texture": ExtResource("ground_2")}, {"duration": 1.0, "texture": ExtResource("ground_3")}], "loop": false, "name": &"ground", "speed": 12}]

@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://d2wqdjt3aui5j"]
 
 [ext_resource type="PackedScene" path="res://scenes/characters/elizabeth.tscn" id="1_elizabeth"]
-[ext_resource type="Script" uid="uid://c5gx2rfhywm1r" path="res://src/testing/elizabeth_preview.gd" id="2_preview"]
-[ext_resource type="Script" uid="uid://c4ukj6mfgi2uq" path="res://src/testing/ladder_zone.gd" id="3_ladder"]
 [ext_resource type="PackedScene" path="res://scenes/ui/heart_hud.tscn" id="4_hearts"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/rabbit.tscn" id="5_rabbit"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/mandrake.tscn" id="6_mandrake"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/mandrake_aggressive.tscn" id="7_aggressive"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/pillbug.tscn" id="8_pillbug"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/rabbit_statue.tscn" id="9_statue"]
+[ext_resource type="Script" uid="uid://c5gx2rfhywm1r" path="res://src/testing/elizabeth_preview.gd" id="2_preview"]
+[ext_resource type="Script" uid="uid://c4ukj6mfgi2uq" path="res://src/testing/ladder_zone.gd" id="3_ladder"]
 [ext_resource type="Texture2D" uid="uid://dw2j1jg68k55d" path="res://assets/characters/elizabeth/attack/00.png" id="6_pd28n"]
 [ext_resource type="Texture2D" uid="uid://ct6nd3khrjiup" path="res://assets/characters/elizabeth/attack/01.png" id="7_rdt0q"]
 [ext_resource type="Texture2D" uid="uid://ws2007ut5plo" path="res://assets/characters/elizabeth/attack/02.png" id="8_5j1n8"]
@@ -101,60 +102,6 @@
 [ext_resource type="Texture2D" uid="uid://bgm8pcvls28gv" path="res://assets/characters/elizabeth/run/05.png" id="96_k6bc4"]
 [ext_resource type="Texture2D" uid="uid://sx4vxc66uiem" path="res://assets/characters/elizabeth/run/06.png" id="97_b8v45"]
 [ext_resource type="Texture2D" uid="uid://dhtauen42eara" path="res://assets/characters/elizabeth/run/07.png" id="98_qlyjq"]
-[ext_resource type="Texture2D" uid="uid://bocs0114d1rra" path="res://assets/enemies/mandrake/buried/00.png" id="99_p5her"]
-[ext_resource type="Texture2D" uid="uid://yoojxkycnqed" path="res://assets/enemies/mandrake/bury/00.png" id="100_1nanj"]
-[ext_resource type="Texture2D" uid="uid://ck0sbn3x2rofy" path="res://assets/enemies/mandrake/bury/01.png" id="101_itll8"]
-[ext_resource type="Texture2D" uid="uid://ch073ur3nrd23" path="res://assets/enemies/mandrake/bury/02.png" id="102_h2rlw"]
-[ext_resource type="Texture2D" uid="uid://cnx8tcwa3i20a" path="res://assets/enemies/mandrake/bury/03.png" id="103_ebqrg"]
-[ext_resource type="Texture2D" uid="uid://bg0jbo4a3bw05" path="res://assets/enemies/mandrake/bury/04.png" id="104_kwf8c"]
-[ext_resource type="Texture2D" uid="uid://cc83pe2fk7anv" path="res://assets/enemies/mandrake/bury/05.png" id="105_q3751"]
-[ext_resource type="Texture2D" uid="uid://d28opmt25tuic" path="res://assets/enemies/mandrake/defeat_buried/00.png" id="106_1sgla"]
-[ext_resource type="Texture2D" uid="uid://dwsm4d4l01ofn" path="res://assets/enemies/mandrake/defeat_buried/01.png" id="107_0asrf"]
-[ext_resource type="Texture2D" uid="uid://ctyxmm2f4fo5r" path="res://assets/enemies/mandrake/defeat_buried/02.png" id="108_fjybk"]
-[ext_resource type="Texture2D" uid="uid://dgw5o6ac6mumf" path="res://assets/enemies/mandrake/defeat_buried/03.png" id="109_77j5y"]
-[ext_resource type="Texture2D" uid="uid://cvalrdl8qoph3" path="res://assets/enemies/mandrake/defeat_buried/04.png" id="110_0qgwn"]
-[ext_resource type="Texture2D" uid="uid://b1abfs773nllm" path="res://assets/enemies/mandrake/defeat_buried/05.png" id="111_nr60l"]
-[ext_resource type="Texture2D" uid="uid://b0s1pipamffjb" path="res://assets/enemies/mandrake/defeat_exposed/00.png" id="112_ymv5v"]
-[ext_resource type="Texture2D" uid="uid://8no5xuhb8v2e" path="res://assets/enemies/mandrake/defeat_exposed/01.png" id="113_8rndl"]
-[ext_resource type="Texture2D" uid="uid://dqvqpxfigpn3e" path="res://assets/enemies/mandrake/defeat_exposed/02.png" id="114_nyhbn"]
-[ext_resource type="Texture2D" uid="uid://ckyb0645ar5h5" path="res://assets/enemies/mandrake/defeat_exposed/03.png" id="115_6c7kh"]
-[ext_resource type="Texture2D" uid="uid://k30s6nksqawp" path="res://assets/enemies/mandrake/defeat_exposed/04.png" id="116_mslnv"]
-[ext_resource type="Texture2D" uid="uid://bjhfcwdjf1o5i" path="res://assets/enemies/mandrake/defeat_exposed/05.png" id="117_fg2xn"]
-[ext_resource type="Texture2D" uid="uid://bw4u3uucy4m3s" path="res://assets/enemies/mandrake/defeat_exposed/06.png" id="118_8yj7t"]
-[ext_resource type="Texture2D" uid="uid://dpuatwx06tilq" path="res://assets/enemies/mandrake/defeat_exposed/07.png" id="119_mw0lw"]
-[ext_resource type="Texture2D" uid="uid://c74l2qobowiba" path="res://assets/enemies/mandrake/emerge/00.png" id="120_bsi7c"]
-[ext_resource type="Texture2D" uid="uid://crj27umln4po7" path="res://assets/enemies/mandrake/emerge/01.png" id="121_c6iyw"]
-[ext_resource type="Texture2D" uid="uid://b56schv5opmds" path="res://assets/enemies/mandrake/emerge/02.png" id="122_dxdfh"]
-[ext_resource type="Texture2D" uid="uid://dll7c2arg1sh0" path="res://assets/enemies/mandrake/emerge/03.png" id="123_q7g24"]
-[ext_resource type="Texture2D" uid="uid://2qsqysaou7fg" path="res://assets/enemies/mandrake/emerge/04.png" id="124_o75p2"]
-[ext_resource type="Texture2D" uid="uid://vulpo7ur55fo" path="res://assets/enemies/mandrake/emerge/05.png" id="125_k6v8j"]
-[ext_resource type="Texture2D" uid="uid://bgyatrqhg35pq" path="res://assets/enemies/mandrake/hover/00.png" id="126_ics80"]
-[ext_resource type="Texture2D" uid="uid://c73c08prv18cx" path="res://assets/enemies/mandrake/hover/01.png" id="127_cbwrx"]
-[ext_resource type="Texture2D" uid="uid://cw0dujpks01gn" path="res://assets/enemies/mandrake/hover/02.png" id="128_pjop0"]
-[ext_resource type="Texture2D" uid="uid://c37ah4e50w6li" path="res://assets/enemies/mandrake/hover/03.png" id="129_lr72g"]
-[ext_resource type="Texture2D" uid="uid://cjc0ig0tf663h" path="res://assets/enemies/mandrake/hurt_buried/00.png" id="130_n4cmg"]
-[ext_resource type="Texture2D" uid="uid://d4g7s7ue7soa0" path="res://assets/enemies/mandrake/hurt_buried/01.png" id="131_rfyuh"]
-[ext_resource type="Texture2D" uid="uid://b3s8cjidkpdg3" path="res://assets/enemies/mandrake/hurt_buried/02.png" id="132_wuo1m"]
-[ext_resource type="Texture2D" uid="uid://ci1mtd31m3f60" path="res://assets/enemies/mandrake/hurt_buried/03.png" id="133_joab4"]
-[ext_resource type="Texture2D" uid="uid://cw42oyhjejnco" path="res://assets/enemies/mandrake/hurt_exposed/00.png" id="134_ab51f"]
-[ext_resource type="Texture2D" uid="uid://78lvny0v78qs" path="res://assets/enemies/mandrake/hurt_exposed/01.png" id="135_5l3kg"]
-[ext_resource type="Texture2D" uid="uid://8cc7cx8i8qs1" path="res://assets/enemies/mandrake/hurt_exposed/02.png" id="136_xlmdk"]
-[ext_resource type="Texture2D" uid="uid://e3po86j7fsal" path="res://assets/enemies/mandrake/hurt_exposed/03.png" id="137_65kj8"]
-[ext_resource type="Texture2D" uid="uid://dacmmbbbb863b" path="res://assets/enemies/mandrake/scream/00.png" id="138_vynj1"]
-[ext_resource type="Texture2D" uid="uid://d1v34qjiqerra" path="res://assets/enemies/mandrake/scream/01.png" id="139_x5vog"]
-[ext_resource type="Texture2D" uid="uid://blyeh1d3nvx4n" path="res://assets/enemies/mandrake/scream/02.png" id="140_t6p62"]
-[ext_resource type="Texture2D" uid="uid://dg1i5apqrbk33" path="res://assets/enemies/mandrake/scream/03.png" id="141_y7ski"]
-[ext_resource type="Texture2D" uid="uid://uhc8fnr6tfdt" path="res://assets/enemies/mandrake/scream/04.png" id="142_yio4c"]
-[ext_resource type="Texture2D" uid="uid://bneuod4ysl8j8" path="res://assets/enemies/mandrake/scream/05.png" id="143_wy3n5"]
-[ext_resource type="Texture2D" uid="uid://0sh3ak451vep" path="res://assets/enemies/mandrake/tired/00.png" id="144_1c86b"]
-[ext_resource type="Texture2D" uid="uid://c7pqi853kt06c" path="res://assets/enemies/mandrake/tired/01.png" id="145_q8h8g"]
-[ext_resource type="Texture2D" uid="uid://daepbcie7kx0x" path="res://assets/enemies/mandrake/tired/02.png" id="146_sqo80"]
-[ext_resource type="Texture2D" uid="uid://rwdlbaishtq3" path="res://assets/enemies/mandrake/tired/03.png" id="147_o8v21"]
-[ext_resource type="Texture2D" uid="uid://ckd2wg1wlesw8" path="res://assets/enemies/mandrake/warn/00.png" id="148_q4dh1"]
-[ext_resource type="Texture2D" uid="uid://dm2uluyarotb7" path="res://assets/enemies/mandrake/warn/01.png" id="149_0k8ca"]
-[ext_resource type="Texture2D" uid="uid://cw7ddpxq3gusm" path="res://assets/enemies/mandrake/warn/02.png" id="150_gqrra"]
-[ext_resource type="Texture2D" uid="uid://bowk2d1dcua3y" path="res://assets/enemies/mandrake/warn/03.png" id="151_7h2r4"]
-
 [sub_resource type="RectangleShape2D" id="Floor"]
 size = Vector2(5120, 80)
 
@@ -555,224 +502,6 @@ size = Vector2(42, 144)
 resource_local_to_scene = true
 size = Vector2(42, 96)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_6skim"]
-resource_local_to_scene = true
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("99_p5her")
-}],
-"loop": 0,
-"name": &"buried",
-"speed": 1.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("100_1nanj")
-}, {
-"duration": 1.0,
-"texture": ExtResource("101_itll8")
-}, {
-"duration": 1.0,
-"texture": ExtResource("102_h2rlw")
-}, {
-"duration": 1.0,
-"texture": ExtResource("103_ebqrg")
-}, {
-"duration": 1.0,
-"texture": ExtResource("104_kwf8c")
-}, {
-"duration": 1.0,
-"texture": ExtResource("105_q3751")
-}],
-"loop": 0,
-"name": &"bury",
-"speed": 18.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("106_1sgla")
-}, {
-"duration": 1.0,
-"texture": ExtResource("107_0asrf")
-}, {
-"duration": 1.0,
-"texture": ExtResource("108_fjybk")
-}, {
-"duration": 1.0,
-"texture": ExtResource("109_77j5y")
-}, {
-"duration": 1.0,
-"texture": ExtResource("110_0qgwn")
-}, {
-"duration": 1.0,
-"texture": ExtResource("111_nr60l")
-}],
-"loop": 0,
-"name": &"defeat_buried",
-"speed": 10.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("112_ymv5v")
-}, {
-"duration": 1.0,
-"texture": ExtResource("113_8rndl")
-}, {
-"duration": 1.0,
-"texture": ExtResource("114_nyhbn")
-}, {
-"duration": 1.0,
-"texture": ExtResource("115_6c7kh")
-}, {
-"duration": 1.0,
-"texture": ExtResource("116_mslnv")
-}, {
-"duration": 1.0,
-"texture": ExtResource("117_fg2xn")
-}, {
-"duration": 1.0,
-"texture": ExtResource("118_8yj7t")
-}, {
-"duration": 1.0,
-"texture": ExtResource("119_mw0lw")
-}],
-"loop": 0,
-"name": &"defeat_exposed",
-"speed": 10.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("120_bsi7c")
-}, {
-"duration": 1.0,
-"texture": ExtResource("121_c6iyw")
-}, {
-"duration": 1.0,
-"texture": ExtResource("122_dxdfh")
-}, {
-"duration": 1.0,
-"texture": ExtResource("123_q7g24")
-}, {
-"duration": 1.0,
-"texture": ExtResource("124_o75p2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("125_k6v8j")
-}],
-"loop": 0,
-"name": &"emerge",
-"speed": 18.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("126_ics80")
-}, {
-"duration": 1.0,
-"texture": ExtResource("127_cbwrx")
-}, {
-"duration": 1.0,
-"texture": ExtResource("128_pjop0")
-}, {
-"duration": 1.0,
-"texture": ExtResource("129_lr72g")
-}],
-"loop": 1,
-"name": &"hover",
-"speed": 10.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("130_n4cmg")
-}, {
-"duration": 1.0,
-"texture": ExtResource("131_rfyuh")
-}, {
-"duration": 1.0,
-"texture": ExtResource("132_wuo1m")
-}, {
-"duration": 1.0,
-"texture": ExtResource("133_joab4")
-}],
-"loop": 0,
-"name": &"hurt_buried",
-"speed": 16.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("134_ab51f")
-}, {
-"duration": 1.0,
-"texture": ExtResource("135_5l3kg")
-}, {
-"duration": 1.0,
-"texture": ExtResource("136_xlmdk")
-}, {
-"duration": 1.0,
-"texture": ExtResource("137_65kj8")
-}],
-"loop": 0,
-"name": &"hurt_exposed",
-"speed": 16.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("138_vynj1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("139_x5vog")
-}, {
-"duration": 1.0,
-"texture": ExtResource("140_t6p62")
-}, {
-"duration": 1.0,
-"texture": ExtResource("141_y7ski")
-}, {
-"duration": 1.0,
-"texture": ExtResource("142_yio4c")
-}, {
-"duration": 1.0,
-"texture": ExtResource("143_wy3n5")
-}],
-"loop": 1,
-"name": &"scream",
-"speed": 12.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("144_1c86b")
-}, {
-"duration": 1.0,
-"texture": ExtResource("145_q8h8g")
-}, {
-"duration": 1.0,
-"texture": ExtResource("146_sqo80")
-}, {
-"duration": 1.0,
-"texture": ExtResource("147_o8v21")
-}],
-"loop": 1,
-"name": &"tired",
-"speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("148_q4dh1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("149_0k8ca")
-}, {
-"duration": 1.0,
-"texture": ExtResource("150_gqrra")
-}, {
-"duration": 1.0,
-"texture": ExtResource("151_7h2r4")
-}],
-"loop": 0,
-"name": &"warn",
-"speed": 16.0
-}]
-
 [sub_resource type="RectangleShape2D" id="SpawnClearance"]
 resource_local_to_scene = true
 size = Vector2(112, 128)
@@ -783,6 +512,7 @@ enemy_scene = ExtResource("5_rabbit")
 mandrake_scene = ExtResource("6_mandrake")
 aggressive_mandrake_scene = ExtResource("7_aggressive")
 pillbug_scene = ExtResource("8_pillbug")
+statue_scene = ExtResource("9_statue")
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=1637869329]
 position = Vector2(2560, 664)
@@ -962,15 +692,8 @@ position_smoothing_speed = 6.0
 
 [node name="Enemies" type="Node2D" parent="." unique_id=660633770]
 
-[node name="Mandrake" parent="Enemies" unique_id=1170968105 instance=ExtResource("6_mandrake")]
+[node name="RabbitStatue" parent="Enemies" instance=ExtResource("9_statue")]
 position = Vector2(700, 624)
-animation_frames = SubResource("SpriteFrames_6skim")
-
-[node name="MandrakeAggressive" parent="Enemies" instance=ExtResource("7_aggressive")]
-position = Vector2(1040, 624)
-
-[node name="Pillbug" parent="Enemies" instance=ExtResource("8_pillbug")]
-position = Vector2(1460, 624)
 
 [node name="EnemySpawnPoints" type="Node2D" parent="." unique_id=727656297]
 
@@ -1121,15 +844,14 @@ offset_left = 32.0
 offset_top = 24.0
 theme_override_colors/font_color = Color(0.25, 0.28, 0.29, 1)
 theme_override_font_sizes/font_size = 22
-text = "Elizabeth · prueba de combate · recorrido ampliado"
+text = "Elizabeth · prueba de combate · estatua de conejo"
 
 [node name="Controls" type="Label" parent="Interface" unique_id=1413658681]
 offset_left = 32.0
 offset_top = 62.0
 theme_override_colors/font_color = Color(0.35, 0.38, 0.39, 1)
 theme_override_font_sizes/font_size = 17
-text = "A/D correr · Espacio saltar · S agacharse/gatear · Shift dash · J atacar · W/S escalera
-H simular golpe · N agregar conejo · M tierna · B amenazante · I insecto · R reiniciar"
+text = "A/D correr · Espacio saltar · S agacharse/gatear · Shift dash · J atacar · W/S escalera\nH simular golpe · N conejo · M tierna · B amenazante · I insecto · T estatua · R reiniciar"
 
 [node name="HeartHUD" parent="Interface" unique_id=1630924055 instance=ExtResource("4_hearts")]
 offset_left = 32.0

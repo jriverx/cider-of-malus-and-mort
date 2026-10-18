@@ -1,0 +1,215 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://src/enemies/rabbit_statue.gd" id="1_controller"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/rabbit_statue/statue_frames.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/effects/rabbit_statue/effects_frames.tres" id="3_effects"]
+[ext_resource type="SpriteFrames" path="res://assets/effects/pillbug/effects_frames.tres" id="4_reused"]
+[ext_resource type="Script" path="res://src/enemies/enemy_contact.gd" id="5_contact"]
+[ext_resource type="PackedScene" path="res://scenes/effects/statue_shockwave.tscn" id="6_wave"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/rabbit_statue/cracks/crack_frames.tres" id="7_cracks"]
+
+[sub_resource type="CapsuleShape2D" id="BodyShape"]
+resource_local_to_scene = true
+radius = 36.0
+height = 172.0
+
+[sub_resource type="CapsuleShape2D" id="ContactShape"]
+resource_local_to_scene = true
+radius = 32.0
+height = 158.0
+
+[sub_resource type="CircleShape2D" id="DetectionShape"]
+resource_local_to_scene = true
+radius = 480.0
+
+[sub_resource type="RectangleShape2D" id="SpawnShape"]
+resource_local_to_scene = true
+size = Vector2(112, 192)
+
+[sub_resource type="Animation" id="Reset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Visual:position")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(0, 0)]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Visual:modulate")
+tracks/1/interp = 1
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Color(1, 1, 1, 1)]}
+
+[sub_resource type="Animation" id="Charge"]
+resource_name = "charge"
+length = 0.12
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Visual:position")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.03, 0.06, 0.09, 0.12), "transitions": PackedFloat32Array(1, 1, 1, 1, 1), "update": 0, "values": [Vector2(0, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(0, 0)]}
+
+[sub_resource type="Animation" id="Hit"]
+resource_name = "hit"
+length = 0.12
+tracks/0/type = "value"
+tracks/0/path = NodePath("Visual/HitVisual:position")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.03, 0.06, 0.09, 0.12), "transitions": PackedFloat32Array(1, 1, 1, 1, 1), "update": 0, "values": [Vector2(-4.444444, 0), Vector2(4.444444, 0), Vector2(-4.444444, 0), Vector2(4.444444, 0), Vector2(0, 0)]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Visual/HitVisual:modulate")
+tracks/1/interp = 1
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.055, 0.08), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [Color(1.8, 1.8, 1.8, 1), Color(1.8, 1.8, 1.8, 1), Color(1, 1, 1, 1)]}
+
+[sub_resource type="Animation" id="HitReset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Visual/HitVisual:position")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(0, 0)]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Visual/HitVisual:modulate")
+tracks/1/interp = 1
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Color(1, 1, 1, 1)]}
+
+[sub_resource type="AnimationLibrary" id="HitLibrary"]
+_data = {&"RESET": SubResource("HitReset"), &"hit": SubResource("Hit")}
+
+[sub_resource type="Animation" id="Vanish"]
+resource_name = "vanish"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/path = NodePath("Visual:modulate")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.25), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]}
+
+[sub_resource type="AnimationLibrary" id="MotionLibrary"]
+_data = {&"RESET": SubResource("Reset"), &"charge": SubResource("Charge"), &"vanish": SubResource("Vanish")}
+
+[node name="RabbitStatue" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 8
+collision_mask = 1
+floor_snap_length = 6.0
+script = ExtResource("1_controller")
+animation_frames = ExtResource("2_frames")
+shockwave_scene = ExtResource("6_wave")
+
+[node name="Visual" type="Node2D" parent="."]
+scale = Vector2(0.45, 0.45)
+
+[node name="HitVisual" type="Node2D" parent="Visual"]
+
+[node name="Art" type="AnimatedSprite2D" parent="Visual/HitVisual"]
+texture_filter = 2
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+centered = false
+offset = Vector2(-256, -448)
+
+[node name="Cracks" type="AnimatedSprite2D" parent="Visual/HitVisual"]
+visible = false
+texture_filter = 2
+sprite_frames = ExtResource("7_cracks")
+animation = &"damage"
+centered = false
+offset = Vector2(-256, -448)
+
+[node name="HitReaction" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("HitLibrary")}
+
+[node name="Motion" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("MotionLibrary")}
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0, -86)
+shape = SubResource("BodyShape")
+
+[node name="Detector" type="Area2D" parent="."]
+position = Vector2(0, -86)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Collision" type="CollisionShape2D" parent="Detector"]
+shape = SubResource("DetectionShape")
+
+[node name="Contact" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+script = ExtResource("5_contact")
+
+[node name="Collision" type="CollisionShape2D" parent="Contact"]
+position = Vector2(0, -79)
+shape = SubResource("ContactShape")
+
+[node name="LandingProbe" type="RayCast2D" parent="."]
+position = Vector2(0, -32)
+target_position = Vector2(0, 128)
+collision_mask = 1
+
+[node name="LandingClearance" type="ShapeCast2D" parent="."]
+position = Vector2(0, -87)
+shape = SubResource("BodyShape")
+target_position = Vector2(0, 0)
+collision_mask = 1
+margin = 0.0
+
+[node name="UpClearance" type="ShapeCast2D" parent="."]
+position = Vector2(0, -87)
+shape = SubResource("BodyShape")
+target_position = Vector2(0, -223)
+collision_mask = 1
+margin = 0.0
+
+[node name="PathProbe" type="ShapeCast2D" parent="."]
+position = Vector2(0, -87)
+shape = SubResource("BodyShape")
+target_position = Vector2(65, 0)
+collision_mask = 1
+margin = 0.0
+
+[node name="SpawnClearance" type="ShapeCast2D" parent="."]
+position = Vector2(0, -97)
+shape = SubResource("SpawnShape")
+target_position = Vector2(0, 0)
+collision_mask = 11
+collide_with_areas = true
+enabled = false
+
+[node name="Dust" type="AnimatedSprite2D" parent="."]
+visible = false
+scale = Vector2(0.16, 0.16)
+texture_filter = 2
+sprite_frames = ExtResource("4_reused")
+animation = &"dust"
+centered = false
+offset = Vector2(-256, -448)
+
+[node name="GroundCracks" type="AnimatedSprite2D" parent="."]
+visible = false
+position = Vector2(0, 8)
+scale = Vector2(0.25, 0.25)
+texture_filter = 2
+sprite_frames = ExtResource("3_effects")
+animation = &"ground"
+centered = false
+offset = Vector2(-256, -448)
+
+[node name="Impact" type="AnimatedSprite2D" parent="."]
+visible = false
+position = Vector2(0, -54)
+scale = Vector2(0.18, 0.18)
+texture_filter = 2
+sprite_frames = ExtResource("3_effects")
+animation = &"impact"
+
+[node name="ArmorSpark" type="AnimatedSprite2D" parent="."]
+visible = false
+position = Vector2(0, -54)
+scale = Vector2(0.09, 0.09)
+texture_filter = 2
+sprite_frames = ExtResource("4_reused")
+animation = &"armor"
+
+[node name="Waves" type="Node2D" parent="."]
