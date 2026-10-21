@@ -448,6 +448,7 @@ func _drop_healing_pickup() -> void:
 	if healing_pickup_scene == null:
 		return
 	var pickup: Node2D = healing_pickup_scene.instantiate() as Node2D
+	pickup.set("cleanup_y", cleanup_y)
 	var scene: Node = get_tree().current_scene
 	var container: Node = scene.get_node_or_null("Pickups") if scene != null else null
 	if container == null:

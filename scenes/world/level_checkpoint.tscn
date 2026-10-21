@@ -1,0 +1,14 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/world/level_checkpoint.gd" id="script"]
+[sub_resource type="RectangleShape2D" id="zone"]
+size = Vector2(192, 192)
+[node name="LevelCheckpoint" type="Area2D" groups=["level_checkpoints"]]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("script")
+[node name="Zone" type="CollisionShape2D" parent="."]
+position = Vector2(0, -96)
+shape = SubResource("zone")
+[node name="Respawn" type="Marker2D" parent="."]
+position = Vector2(0, -0.1)

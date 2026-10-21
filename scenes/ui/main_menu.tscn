@@ -70,6 +70,20 @@ focus_neighbor_top = NodePath("../Quit")
 focus_neighbor_bottom = NodePath("../Options")
 
 
+[node name="Continue" type="Button" parent="Home/Columns/Buttons"]
+visible = false
+script = ExtResource("button")
+custom_minimum_size = Vector2(336, 88)
+layout_mode = 2
+text = "Continuar"
+
+[node name="NewGame" type="Button" parent="Home/Columns/Buttons"]
+visible = false
+script = ExtResource("button")
+custom_minimum_size = Vector2(336, 88)
+layout_mode = 2
+text = "Nueva partida"
+
 [node name="Options" type="Button" parent="Home/Columns/Buttons"]
 script = ExtResource("button")
 custom_minimum_size = Vector2(336, 88)
@@ -102,3 +116,48 @@ layout_mode = 1
 [node name="Options" parent="." instance=ExtResource("options")]
 visible = false
 layout_mode = 1
+
+[node name="NewGameConfirmation" type="Control" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+[node name="Shade" type="ColorRect" parent="NewGameConfirmation"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.01, 0.008, 0.01, 0.85)
+[node name="Center" type="CenterContainer" parent="NewGameConfirmation"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+[node name="Panel" type="PanelContainer" parent="NewGameConfirmation/Center"]
+layout_mode = 2
+[node name="List" type="VBoxContainer" parent="NewGameConfirmation/Center/Panel"]
+custom_minimum_size = Vector2(680, 0)
+layout_mode = 2
+theme_override_constants/separation = 20
+[node name="Text" type="Label" parent="NewGameConfirmation/Center/Panel/List"]
+custom_minimum_size = Vector2(680, 90)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Se borrará la partida guardada. ¿Quieres empezar una nueva?"
+autowrap_mode = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+[node name="Cancel" type="Button" parent="NewGameConfirmation/Center/Panel/List"]
+script = ExtResource("button")
+custom_minimum_size = Vector2(336, 88)
+layout_mode = 2
+text = "Cancelar"
+focus_neighbor_top = NodePath("../Confirm")
+focus_neighbor_bottom = NodePath("../Confirm")
+[node name="Confirm" type="Button" parent="NewGameConfirmation/Center/Panel/List"]
+script = ExtResource("button")
+custom_minimum_size = Vector2(336, 88)
+layout_mode = 2
+text = "Empezar de nuevo"
+focus_neighbor_top = NodePath("../Cancel")
+focus_neighbor_bottom = NodePath("../Cancel")

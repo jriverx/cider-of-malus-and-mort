@@ -707,12 +707,16 @@ func _update_healing_icon() -> void:
 
 
 func reset_to_spawn() -> void:
+	respawn_at(_spawn, maximum_hearts, mini(initial_healing_charges, maximum_healing_charges))
+
+
+func respawn_at(spawn_position: Vector2, hearts: int, healing_charges: int) -> void:
 	_cancel_heal()
-	global_position = _spawn
+	global_position = spawn_position
 	velocity = Vector2.ZERO
 	actual_motion = Vector2.ZERO
-	current_hearts = maximum_hearts
-	current_healing_charges = mini(initial_healing_charges, maximum_healing_charges)
+	current_hearts = clampi(hearts, 1, maximum_hearts)
+	current_healing_charges = clampi(healing_charges, 0, maximum_healing_charges)
 	dead = false
 	crouched = false
 	active_ladder = null

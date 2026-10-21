@@ -1,0 +1,154 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/house/interior.png" id="interior"]
+[ext_resource type="PackedScene" path="res://scenes/world/burrow_door.tscn" id="door"]
+
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/house/terrain/fill.png" id="house_fill"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/house/terrain/edge.png" id="house_edge"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/house/terrain/corner.png" id="house_corner"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/burrow_rabbit.tscn" id="rabbit"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/level_checkpoint.tscn" id="checkpoint"]
+
+[sub_resource type="RectangleShape2D" id="Block13"]
+resource_local_to_scene = true
+size = Vector2(673.2754, 24)
+
+[sub_resource type="RectangleShape2D" id="Block14"]
+resource_local_to_scene = true
+size = Vector2(673.2754, 24)
+
+[sub_resource type="RectangleShape2D" id="Block15"]
+resource_local_to_scene = true
+size = Vector2(24, 352.4638)
+
+[sub_resource type="RectangleShape2D" id="Block16"]
+resource_local_to_scene = true
+size = Vector2(24, 352.4638)
+
+[node name="RabbitHouse" type="Node2D"]
+metadata/sketch_rect = Rect2(428, 216, 105, 57)
+metadata/room_size = Vector2(649.2754, 352.4638)
+
+[node name="Background" type="TextureRect" parent="."]
+z_index = -10
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 637.2754
+offset_bottom = 340.4638
+mouse_filter = 2
+texture = ExtResource("interior")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Floor1" type="StaticBody2D" parent="."]
+position = Vector2(324.6377, 352.4638)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Floor1"]
+shape = SubResource("Block13")
+
+[node name="Geometry" type="Polygon2D" parent="Floor1"]
+polygon = PackedVector2Array(-336.6377, -12, 336.6377, -12, 336.6377, 12, -336.6377, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("house_edge")
+uv = PackedVector2Array(0, 0, 7181.6043, 0, 7181.6043, 256, 0, 256)
+
+[node name="Ceiling1" type="StaticBody2D" parent="."]
+position = Vector2(324.6377, 0)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Ceiling1"]
+shape = SubResource("Block14")
+
+[node name="Geometry" type="Polygon2D" parent="Ceiling1"]
+polygon = PackedVector2Array(-336.6377, -12, 336.6377, -12, 336.6377, 12, -336.6377, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("house_edge")
+uv = PackedVector2Array(0, 256, 7181.6043, 256, 7181.6043, 0, 0, 0)
+
+[node name="LeftWall1" type="StaticBody2D" parent="."]
+position = Vector2(0, 176.2319)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="LeftWall1"]
+shape = SubResource("Block15")
+
+[node name="Geometry" type="Polygon2D" parent="LeftWall1"]
+polygon = PackedVector2Array(-12, -176.2319, 12, -176.2319, 12, 176.2319, -12, 176.2319)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("house_edge")
+uv = PackedVector2Array(0, 256, 0, 0, 3759.6139, 0, 3759.6139, 256)
+
+[node name="RightWall1" type="StaticBody2D" parent="."]
+position = Vector2(649.2754, 176.2319)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="RightWall1"]
+shape = SubResource("Block16")
+
+[node name="Geometry" type="Polygon2D" parent="RightWall1"]
+polygon = PackedVector2Array(-12, -176.2319, 12, -176.2319, 12, 176.2319, -12, 176.2319)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("house_edge")
+uv = PackedVector2Array(0, 0, 0, 256, 3759.6139, 256, 3759.6139, 0)
+
+[node name="ExitDoor" parent="." instance=ExtResource("door")]
+position = Vector2(110, 340.4638)
+
+[node name="Facade" parent="ExitDoor" index="1"]
+visible = false
+
+[node name="Arrival" type="Marker2D" parent="."]
+position = Vector2(186, 340.3638)
+
+[node name="ViewCenter" type="Marker2D" parent="."]
+position = Vector2(324.6377, 176.2319)
+
+[editable path="ExitDoor"]
+
+[node name="TimberMass" type="Sprite2D" parent="."]
+position = Vector2(-72, -72)
+z_index = -20
+scale = Vector2(0.4, 0.4)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("house_fill")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1983.1885, 1241.1595)
+
+[node name="Rabbit" parent="." instance=ExtResource("rabbit")]
+position = Vector2(440, 340.4638)
+[node name="TopLeftCorner" type="Sprite2D" parent="."]
+position = Vector2(-12, -12)
+scale = Vector2(0.0469, 0.0469)
+texture = ExtResource("house_corner")
+centered = false
+[node name="TopRightCorner" type="Sprite2D" parent="."]
+position = Vector2(661.2754, -12)
+scale = Vector2(-0.0469, 0.0469)
+texture = ExtResource("house_corner")
+centered = false
+[node name="BottomLeftCorner" type="Sprite2D" parent="."]
+position = Vector2(-12, 364.4638)
+scale = Vector2(0.0469, -0.0469)
+texture = ExtResource("house_corner")
+centered = false
+[node name="BottomRightCorner" type="Sprite2D" parent="."]
+position = Vector2(661.2754, 364.4638)
+scale = Vector2(-0.0469, -0.0469)
+texture = ExtResource("house_corner")
+centered = false
+
+[node name="HouseCheckpoint" parent="." instance=ExtResource("checkpoint")]
+position = Vector2(440, 340.4638)
+checkpoint_id = &"house"
+activation_distance = 96.0
+[node name="Respawn" parent="HouseCheckpoint" index="1"]
+position = Vector2(-254, -0.1)
+[editable path="HouseCheckpoint"]

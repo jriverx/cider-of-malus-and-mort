@@ -1,0 +1,49 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/world/burrow_gate.gd" id="gate"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/props/royal_door.png" id="art"]
+[sub_resource type="RectangleShape2D" id="block"]
+size = Vector2(32, 260)
+[sub_resource type="Animation" id="reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Leaf:position")
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(0, 0)]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Leaf:visible")
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [true]}
+[sub_resource type="Animation" id="open"]
+resource_name = "open"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Leaf:position")
+tracks/0/keys = {"times": PackedFloat32Array(0, 1), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(0, 0), Vector2(0, -280)]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Leaf:visible")
+tracks/1/keys = {"times": PackedFloat32Array(0, 1), "transitions": PackedFloat32Array(1, 1), "update": 1, "values": [true, false]}
+[sub_resource type="Animation" id="close"]
+resource_name = "close"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Leaf:position")
+tracks/0/keys = {"times": PackedFloat32Array(0, 1), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(0, -280), Vector2(0, 0)]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Leaf:visible")
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [true]}
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {&"RESET": SubResource("reset"), &"open": SubResource("open"), &"close": SubResource("close")}
+[node name="RoyalDoor" type="StaticBody2D"]
+collision_mask = 2
+script = ExtResource("gate")
+opening_duration = 0.65
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -130)
+shape = SubResource("block")
+[node name="Leaf" type="Sprite2D" parent="."]
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("art")
+centered = false
+offset = Vector2(-128, -508)
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("library")}
+[node name="HintAnchor" type="Marker2D" parent="."]
+position = Vector2(0, -286)

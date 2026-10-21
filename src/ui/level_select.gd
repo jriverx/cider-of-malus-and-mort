@@ -3,7 +3,7 @@ extends Control
 signal level_selected(scene_path: String)
 signal back_requested
 
-@export_file("*.tscn") var level_scene_path: String = "res://scenes/testing/elizabeth_preview.tscn"
+@export_file("*.tscn") var level_scene_path: String = "res://scenes/levels/rabbit_burrow.tscn"
 
 
 func _ready() -> void:

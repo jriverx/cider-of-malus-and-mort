@@ -1,0 +1,1980 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/rabbit_burrow.gd" id="level"]
+[ext_resource type="Script" path="res://src/world/ladder_zone.gd" id="ladder"]
+[ext_resource type="PackedScene" path="res://scenes/characters/elizabeth.tscn" id="hero"]
+[ext_resource type="PackedScene" path="res://scenes/ui/heart_hud.tscn" id="hearts"]
+[ext_resource type="Texture2D" path="res://assets/ui/hearts/heart_full.png" id="heal"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pause"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/background.png" id="forest"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/cave/background.png" id="cave"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/background.png" id="royal"]
+[ext_resource type="PackedScene" path="res://scenes/levels/rabbit_house.tscn" id="house"]
+[ext_resource type="PackedScene" path="res://scenes/world/burrow_door.tscn" id="door"]
+
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/terrain/soil.png" id="forest_soil"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/terrain/grass.png" id="forest_grass"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/terrain/wall.png" id="forest_wall"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/terrain/corner.png" id="forest_corner"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/cave/terrain/fill.png" id="cave_fill"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/cave/terrain/edge.png" id="cave_edge"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/cave/terrain/corner.png" id="cave_corner"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/terrain/fill.png" id="royal_fill"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/terrain/edge.png" id="royal_edge"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/terrain/corner.png" id="royal_corner"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/props/ladder.png" id="ladder_art"]
+[ext_resource type="PackedScene" path="res://scenes/world/burrow_entrance.tscn" id="entrance"]
+[ext_resource type="PackedScene" path="res://scenes/world/burrow_hatch.tscn" id="hatch"]
+[ext_resource type="PackedScene" path="res://scenes/world/royal_door.tscn" id="royal_door"]
+[ext_resource type="PackedScene" path="res://scenes/world/royal_key.tscn" id="key_scene"]
+[ext_resource type="PackedScene" path="res://scenes/ui/interaction_hint.tscn" id="hint"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/props/royal_key.png" id="key_art"]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/rabbit.tscn" id="enemy_rabbit"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/mandrake.tscn" id="enemy_mandrake"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/mandrake_aggressive.tscn" id="enemy_mandrake_aggressive"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/pillbug.tscn" id="enemy_pillbug"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/rabbit_statue.tscn" id="enemy_rabbit_statue"]
+[ext_resource type="PackedScene" path="res://scenes/world/mandrake_foliage.tscn" id="foliage"]
+[ext_resource type="PackedScene" path="res://scenes/world/cracked_rabbit_statue.tscn" id="cracked_statue"]
+[ext_resource type="PackedScene" path="res://scenes/world/level_checkpoint.tscn" id="checkpoint"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/rabbit_king_arena.tscn" id="arena"]
+[ext_resource type="Texture2D" path="res://assets/enemies/mandrake_aggressive/buried/00.png" id="red_leaves"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/button_normal.png" id="notice_frame"]
+
+[sub_resource type="RectangleShape2D" id="Block1"]
+resource_local_to_scene = true
+size = Vector2(440.5024, 24)
+
+[sub_resource type="RectangleShape2D" id="Block2"]
+resource_local_to_scene = true
+size = Vector2(360.1159, 24)
+
+[sub_resource type="RectangleShape2D" id="Block3"]
+resource_local_to_scene = true
+size = Vector2(24, 256)
+
+[sub_resource type="RectangleShape2D" id="Block4"]
+resource_local_to_scene = true
+size = Vector2(24, 256)
+
+[sub_resource type="RectangleShape2D" id="Block5"]
+resource_local_to_scene = true
+size = Vector2(24, 395.7488)
+
+[sub_resource type="RectangleShape2D" id="Block6"]
+resource_local_to_scene = true
+size = Vector2(24, 395.7488)
+
+[sub_resource type="RectangleShape2D" id="Block7"]
+resource_local_to_scene = true
+size = Vector2(171.3044, 24)
+
+[sub_resource type="RectangleShape2D" id="Block8"]
+resource_local_to_scene = true
+size = Vector2(981.0434, 24)
+
+[sub_resource type="RectangleShape2D" id="Block9"]
+resource_local_to_scene = true
+size = Vector2(75.3044, 24)
+
+[sub_resource type="RectangleShape2D" id="Block10"]
+resource_local_to_scene = true
+size = Vector2(1077.0434, 24)
+
+[sub_resource type="RectangleShape2D" id="Block11"]
+resource_local_to_scene = true
+size = Vector2(24, 618.3575)
+
+[sub_resource type="RectangleShape2D" id="Block12"]
+resource_local_to_scene = true
+size = Vector2(24, 618.3575)
+
+[sub_resource type="RectangleShape2D" id="Block17"]
+resource_local_to_scene = true
+size = Vector2(1863.8261, 24)
+
+[sub_resource type="RectangleShape2D" id="Block18"]
+resource_local_to_scene = true
+size = Vector2(146.5701, 24)
+
+[sub_resource type="RectangleShape2D" id="Block19"]
+resource_local_to_scene = true
+size = Vector2(1729.256, 24)
+
+[sub_resource type="RectangleShape2D" id="Block20"]
+resource_local_to_scene = true
+size = Vector2(24, 692.5604)
+
+[sub_resource type="RectangleShape2D" id="Block21"]
+resource_local_to_scene = true
+size = Vector2(24, 406.0096)
+
+[sub_resource type="RectangleShape2D" id="Block22"]
+resource_local_to_scene = true
+size = Vector2(2089.7391, 24)
+
+[sub_resource type="RectangleShape2D" id="Block23"]
+resource_local_to_scene = true
+size = Vector2(2305.7391, 24)
+
+[sub_resource type="RectangleShape2D" id="Block24"]
+resource_local_to_scene = true
+size = Vector2(24, 412.1932)
+
+[sub_resource type="RectangleShape2D" id="Block25"]
+resource_local_to_scene = true
+size = Vector2(24, 412.1932)
+
+[sub_resource type="RectangleShape2D" id="Block26"]
+resource_local_to_scene = true
+size = Vector2(560.9275, 24)
+
+[sub_resource type="RectangleShape2D" id="Block27"]
+resource_local_to_scene = true
+size = Vector2(81.488, 24)
+
+[sub_resource type="RectangleShape2D" id="Block28"]
+resource_local_to_scene = true
+size = Vector2(846.4155, 24)
+
+[sub_resource type="RectangleShape2D" id="Block29"]
+resource_local_to_scene = true
+size = Vector2(24, 22.6279)
+
+[sub_resource type="RectangleShape2D" id="Block30"]
+resource_local_to_scene = true
+size = Vector2(24, 290.628)
+
+[sub_resource type="RectangleShape2D" id="Block31"]
+resource_local_to_scene = true
+size = Vector2(12, 24)
+
+[sub_resource type="RectangleShape2D" id="Block32"]
+resource_local_to_scene = true
+size = Vector2(763.1498, 24)
+
+[sub_resource type="RectangleShape2D" id="Block33"]
+resource_local_to_scene = true
+size = Vector2(656.5604, 24)
+
+[sub_resource type="RectangleShape2D" id="Block34"]
+resource_local_to_scene = true
+size = Vector2(118.5894, 24)
+
+[sub_resource type="RectangleShape2D" id="Block35"]
+resource_local_to_scene = true
+size = Vector2(24, 53.5459)
+
+[sub_resource type="RectangleShape2D" id="Block36"]
+resource_local_to_scene = true
+size = Vector2(24, 321.5459)
+
+[sub_resource type="RectangleShape2D" id="Block37"]
+resource_local_to_scene = true
+size = Vector2(1117.4492, 24)
+
+[sub_resource type="RectangleShape2D" id="Block38"]
+resource_local_to_scene = true
+size = Vector2(990.4735, 24)
+
+[sub_resource type="RectangleShape2D" id="Block39"]
+resource_local_to_scene = true
+size = Vector2(2311.9227, 24)
+
+[sub_resource type="RectangleShape2D" id="Block40"]
+resource_local_to_scene = true
+size = Vector2(24, 480.2125)
+
+[sub_resource type="RectangleShape2D" id="Block41"]
+resource_local_to_scene = true
+size = Vector2(24, 28.8116)
+
+[sub_resource type="RectangleShape2D" id="Block42"]
+resource_local_to_scene = true
+size = Vector2(24, 445.5845)
+
+[sub_resource type="RectangleShape2D" id="Block43"]
+resource_local_to_scene = true
+size = Vector2(1529.913, 24)
+
+[sub_resource type="RectangleShape2D" id="Block44"]
+resource_local_to_scene = true
+size = Vector2(1637.913, 24)
+
+[sub_resource type="RectangleShape2D" id="Block45"]
+resource_local_to_scene = true
+size = Vector2(24, 507.0531)
+
+[sub_resource type="RectangleShape2D" id="Block46"]
+resource_local_to_scene = true
+size = Vector2(24, 239.0531)
+
+[sub_resource type="RectangleShape2D" id="Block47"]
+resource_local_to_scene = true
+size = Vector2(2476, 24)
+
+[sub_resource type="RectangleShape2D" id="Block48"]
+resource_local_to_scene = true
+size = Vector2(118.5893, 24)
+
+[sub_resource type="RectangleShape2D" id="Block49"]
+resource_local_to_scene = true
+size = Vector2(2369.4107, 24)
+
+[sub_resource type="RectangleShape2D" id="Block50"]
+resource_local_to_scene = true
+size = Vector2(24, 1026.4734)
+
+[sub_resource type="RectangleShape2D" id="Block51"]
+resource_local_to_scene = true
+size = Vector2(24, 758.4734)
+
+[sub_resource type="RectangleShape2D" id="Block52"]
+resource_local_to_scene = true
+size = Vector2(2476, 24)
+
+[sub_resource type="RectangleShape2D" id="Block53"]
+resource_local_to_scene = true
+size = Vector2(2584, 24)
+
+[sub_resource type="RectangleShape2D" id="Block54"]
+resource_local_to_scene = true
+size = Vector2(24, 1067.6522)
+
+[sub_resource type="RectangleShape2D" id="Block55"]
+resource_local_to_scene = true
+size = Vector2(24, 1348.0193)
+
+[sub_resource type="RectangleShape2D" id="Ladder06To07Shape"]
+resource_local_to_scene = true
+size = Vector2(64, 601.5845)
+
+[sub_resource type="RectangleShape2D" id="Block56"]
+resource_local_to_scene = true
+size = Vector2(160, 8)
+
+[sub_resource type="StyleBoxTexture" id="NoticeFrame"]
+texture = ExtResource("notice_frame")
+texture_margin_left = 100.0
+texture_margin_top = 16.0
+texture_margin_right = 100.0
+texture_margin_bottom = 16.0
+content_margin_left = 60.0
+content_margin_top = 20.0
+content_margin_right = 60.0
+content_margin_bottom = 20.0
+
+[node name="RabbitBurrow" type="Node2D"]
+process_physics_priority = 10
+script = ExtResource("level")
+recovery_bounds = Rect2(900, 0, 8900, 4699)
+metadata/sketch_size = Vector2(1584, 756)
+metadata/sketch_scale = 6.1836
+
+[node name="Backdrop" type="CanvasLayer" parent="."]
+layer = -100
+
+[node name="Outside" type="ColorRect" parent="Backdrop"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.075, 0.066, 0.057, 1)
+
+[node name="Entry" type="Node2D" parent="."]
+
+
+[node name="ForestBackground" type="Sprite2D" parent="Entry"]
+position = Vector2(912, 0)
+z_index = -10
+modulate = Color(0.85, 0.85, 0.85, 1)
+scale = Vector2(0.75, 0.75)
+texture_filter = 2
+texture_repeat = 3
+texture = ExtResource("forest")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 117.0757, 2217.9452, 906.9243)
+
+[node name="ShaftBackground" type="Sprite2D" parent="Entry"]
+position = Vector2(1479.343, 680.1932)
+z_index = -10
+modulate = Color(0.85, 0.85, 0.85, 1)
+scale = Vector2(0.65, 0.65)
+texture_filter = 2
+texture_repeat = 3
+texture = ExtResource("cave")
+centered = false
+region_enabled = true
+region_rect = Rect2(2275.9123, 1046.4511, 147.6923, 645.7674)
+
+[node name="SurfaceLeft" type="StaticBody2D" parent="Entry"]
+position = Vector2(1259.0918, 692.1932)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Entry/SurfaceLeft"]
+shape = SubResource("Block1")
+
+[node name="Geometry" type="Polygon2D" parent="Entry/SurfaceLeft"]
+polygon = PackedVector2Array(-220.2512, -12, 220.2512, -12, 220.2512, 12, -220.2512, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("forest_grass")
+uv = PackedVector2Array(0, 0, 4698.6923, 0, 4698.6923, 256, 0, 256)
+
+[node name="SurfaceRight" type="StaticBody2D" parent="Entry"]
+position = Vector2(1755.401, 692.1932)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Entry/SurfaceRight"]
+shape = SubResource("Block2")
+
+[node name="Geometry" type="Polygon2D" parent="Entry/SurfaceRight"]
+polygon = PackedVector2Array(-180.058, -12, 180.058, -12, 180.058, 12, -180.058, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("forest_grass")
+uv = PackedVector2Array(5722.6923, 0, 9563.9296, 0, 9563.9296, 256, 5722.6923, 256)
+
+[node name="LeftBoundary" type="StaticBody2D" parent="Entry"]
+position = Vector2(1026.8406, 552.1932)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Entry/LeftBoundary"]
+shape = SubResource("Block3")
+
+[node name="Geometry" type="Polygon2D" parent="Entry/LeftBoundary"]
+polygon = PackedVector2Array(-12, -128, 12, -128, 12, 128, -12, 128)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("forest_wall")
+uv = PackedVector2Array(256, 0, 0, 0, 0, 2730.6667, 256, 2730.6667)
+
+[node name="RightBoundary" type="StaticBody2D" parent="Entry"]
+position = Vector2(1947.4589, 552.1932)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Entry/RightBoundary"]
+shape = SubResource("Block4")
+
+[node name="Geometry" type="Polygon2D" parent="Entry/RightBoundary"]
+polygon = PackedVector2Array(-12, -128, 12, -128, 12, 128, -12, 128)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("forest_wall")
+uv = PackedVector2Array(0, 0, 256, 0, 256, 2730.6667, 0, 2730.6667)
+
+[node name="ShaftLeft" type="StaticBody2D" parent="Entry"]
+position = Vector2(1467.343, 878.0676)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Entry/ShaftLeft"]
+shape = SubResource("Block5")
+
+[node name="Geometry" type="Polygon2D" parent="Entry/ShaftLeft"]
+polygon = PackedVector2Array(-12, -197.8744, 12, -197.8744, 12, 197.8744, -12, 197.8744)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 256, 0, 0, 4221.3205, 0, 4221.3205, 256)
+
+[node name="ShaftRight" type="StaticBody2D" parent="Entry"]
+position = Vector2(1587.343, 878.0676)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Entry/ShaftRight"]
+shape = SubResource("Block6")
+
+[node name="Geometry" type="Polygon2D" parent="Entry/ShaftRight"]
+polygon = PackedVector2Array(-12, -197.8744, 12, -197.8744, 12, 197.8744, -12, 197.8744)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 0, 0, 256, 4221.3205, 256, 4221.3205, 0)
+
+[node name="Rooms" type="Node2D" parent="."]
+
+
+[node name="Room01" type="Node2D" parent="Rooms"]
+position = Vector2(1416.0386, 1075.942)
+metadata/sketch_rect = Rect2(229, 174, 198, 100)
+metadata/room_size = Vector2(1224.3478, 618.3575)
+
+[node name="Background" type="Sprite2D" parent="Rooms/Room01"]
+position = Vector2(0, 0)
+z_index = -10
+modulate = Color(0.85, 0.85, 0.85, 1)
+scale = Vector2(0.65, 0.65)
+texture_filter = 2
+texture_repeat = 3
+texture = ExtResource("cave")
+centered = false
+region_enabled = true
+region_rect = Rect2(2178.5209, 1655.2954, 1883.612, 951.3192)
+
+[node name="Floor1" type="StaticBody2D" parent="Rooms/Room01"]
+position = Vector2(73.6522, 618.3575)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room01/Floor1"]
+shape = SubResource("Block7")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room01/Floor1"]
+polygon = PackedVector2Array(-85.6522, -12, 85.6522, -12, 85.6522, 12, -85.6522, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 0, 1827.2469, 0, 1827.2469, 256, 0, 256)
+
+[node name="Floor2" type="StaticBody2D" parent="Rooms/Room01"]
+position = Vector2(745.8261, 618.3575)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room01/Floor2"]
+shape = SubResource("Block8")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room01/Floor2"]
+polygon = PackedVector2Array(-490.5217, -12, 490.5217, -12, 490.5217, 12, -490.5217, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 0, 10464.4629, 0, 10464.4629, 256, 0, 256)
+
+[node name="Ceiling1" type="StaticBody2D" parent="Rooms/Room01"]
+position = Vector2(25.6522, 0)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room01/Ceiling1"]
+shape = SubResource("Block9")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room01/Ceiling1"]
+polygon = PackedVector2Array(-37.6522, -12, 37.6522, -12, 37.6522, 12, -37.6522, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 256, 803.2469, 256, 803.2469, 0, 0, 0)
+
+[node name="Ceiling2" type="StaticBody2D" parent="Rooms/Room01"]
+position = Vector2(697.8261, 0)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room01/Ceiling2"]
+shape = SubResource("Block10")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room01/Ceiling2"]
+polygon = PackedVector2Array(-538.5217, -12, 538.5217, -12, 538.5217, 12, -538.5217, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 256, 11488.4629, 256, 11488.4629, 0, 0, 0)
+
+[node name="LeftWall1" type="StaticBody2D" parent="Rooms/Room01"]
+position = Vector2(0, 309.1788)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room01/LeftWall1"]
+shape = SubResource("Block11")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room01/LeftWall1"]
+polygon = PackedVector2Array(-12, -309.1788, 12, -309.1788, 12, 309.1788, -12, 309.1788)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 256, 0, 0, 6595.8144, 0, 6595.8144, 256)
+
+[node name="RightWall1" type="StaticBody2D" parent="Rooms/Room01"]
+position = Vector2(1224.3478, 309.1788)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room01/RightWall1"]
+shape = SubResource("Block12")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room01/RightWall1"]
+polygon = PackedVector2Array(-12, -309.1788, 12, -309.1788, 12, 309.1788, -12, 309.1788)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 0, 0, 256, 6595.8144, 256, 6595.8144, 0)
+
+[node name="Room02" parent="Rooms" instance=ExtResource("house")]
+position = Vector2(2646.57, 1335.6522)
+visible = false
+
+[node name="Room03" type="Node2D" parent="Rooms"]
+position = Vector2(1440.7729, 1694.2995)
+metadata/sketch_rect = Rect2(233, 274, 315, 112)
+metadata/room_size = Vector2(1947.8261, 692.5604)
+
+[node name="Background" type="Sprite2D" parent="Rooms/Room03"]
+position = Vector2(0, 0)
+z_index = -10
+modulate = Color(0.85, 0.85, 0.85, 1)
+scale = Vector2(0.65, 0.65)
+texture_filter = 2
+texture_repeat = 3
+texture = ExtResource("cave")
+centered = false
+region_enabled = true
+region_rect = Rect2(2216.5737, 2606.6146, 2996.6555, 1065.4775)
+
+[node name="Floor1" type="StaticBody2D" parent="Rooms/Room03"]
+position = Vector2(919.9131, 692.5604)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room03/Floor1"]
+shape = SubResource("Block17")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room03/Floor1"]
+polygon = PackedVector2Array(-931.9131, -12, 931.9131, -12, 931.9131, 12, -931.9131, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 0, 19880.8128, 0, 19880.8128, 256, 0, 256)
+
+[node name="Ceiling1" type="StaticBody2D" parent="Rooms/Room03"]
+position = Vector2(61.2851, 0)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room03/Ceiling1"]
+shape = SubResource("Block18")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room03/Ceiling1"]
+polygon = PackedVector2Array(-73.2851, -12, 73.2851, -12, 73.2851, 12, -73.2851, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 256, 1563.4155, 256, 1563.4155, 0, 0, 0)
+
+[node name="Ceiling2" type="StaticBody2D" parent="Rooms/Room03"]
+position = Vector2(1095.1981, 0)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room03/Ceiling2"]
+shape = SubResource("Block19")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room03/Ceiling2"]
+polygon = PackedVector2Array(-864.628, -12, 864.628, -12, 864.628, 12, -864.628, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 256, 18445.3973, 256, 18445.3973, 0, 0, 0)
+
+[node name="LeftWall1" type="StaticBody2D" parent="Rooms/Room03"]
+position = Vector2(0, 346.2802)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room03/LeftWall1"]
+shape = SubResource("Block20")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room03/LeftWall1"]
+polygon = PackedVector2Array(-12, -346.2802, 12, -346.2802, 12, 346.2802, -12, 346.2802)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 256, 0, 0, 7387.3109, 0, 7387.3109, 256)
+
+[node name="RightWall1" type="StaticBody2D" parent="Rooms/Room03"]
+position = Vector2(1947.8261, 203.0048)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room03/RightWall1"]
+shape = SubResource("Block21")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room03/RightWall1"]
+polygon = PackedVector2Array(-12, -203.0048, 12, -203.0048, 12, 203.0048, -12, 203.0048)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 0, 0, 256, 4330.7691, 256, 4330.7691, 0)
+
+[node name="Room04" type="Node2D" parent="Rooms"]
+position = Vector2(3400.9662, 1688.1159)
+metadata/sketch_rect = Rect2(550, 273, 369, 110)
+metadata/room_size = Vector2(2281.7391, 680.1932)
+
+[node name="Background" type="Sprite2D" parent="Rooms/Room04"]
+position = Vector2(0, 0)
+z_index = -10
+modulate = Color(0.85, 0.85, 0.85, 1)
+scale = Vector2(0.65, 0.65)
+texture_filter = 2
+texture_repeat = 3
+texture = ExtResource("cave")
+centered = false
+region_enabled = true
+region_rect = Rect2(5232.2557, 2597.1014, 3510.3678, 1046.4511)
+
+[node name="Floor1" type="StaticBody2D" parent="Rooms/Room04"]
+position = Vector2(1140.8695, 680.1932)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room04/Floor1"]
+shape = SubResource("Block22")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room04/Floor1"]
+polygon = PackedVector2Array(-1044.8695, -12, 1044.8695, -12, 1044.8695, 12, -1044.8695, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 0, 22290.5493, 0, 22290.5493, 256, 0, 256)
+
+[node name="Ceiling1" type="StaticBody2D" parent="Rooms/Room04"]
+position = Vector2(1140.8695, 0)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room04/Ceiling1"]
+shape = SubResource("Block23")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room04/Ceiling1"]
+polygon = PackedVector2Array(-1152.8695, -12, 1152.8695, -12, 1152.8695, 12, -1152.8695, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 256, 24594.5493, 256, 24594.5493, 0, 0, 0)
+
+[node name="LeftWall1" type="StaticBody2D" parent="Rooms/Room04"]
+position = Vector2(0, 206.0966)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room04/LeftWall1"]
+shape = SubResource("Block24")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room04/LeftWall1"]
+polygon = PackedVector2Array(-12, -206.0966, 12, -206.0966, 12, 206.0966, -12, 206.0966)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 256, 0, 0, 4396.7275, 0, 4396.7275, 256)
+
+[node name="RightWall1" type="StaticBody2D" parent="Rooms/Room04"]
+position = Vector2(2281.7391, 206.0966)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room04/RightWall1"]
+shape = SubResource("Block25")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room04/RightWall1"]
+polygon = PackedVector2Array(-12, -206.0966, 12, -206.0966, 12, 206.0966, -12, 206.0966)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 0, 0, 256, 4396.7275, 256, 4396.7275, 0)
+
+[node name="Room05" type="Node2D" parent="Rooms"]
+position = Vector2(5688.8889, 2077.6812)
+metadata/sketch_rect = Rect2(920, 336, 133, 47)
+metadata/room_size = Vector2(822.4155, 290.628)
+
+[node name="Background" type="Sprite2D" parent="Rooms/Room05"]
+position = Vector2(0, 0)
+z_index = -10
+modulate = Color(0.85, 0.85, 0.85, 1)
+scale = Vector2(0.65, 0.65)
+texture_filter = 2
+texture_repeat = 3
+texture = ExtResource("cave")
+centered = false
+region_enabled = true
+region_rect = Rect2(8752.1368, 3196.4326, 1265.2546, 447.12)
+
+[node name="Floor1" type="StaticBody2D" parent="Rooms/Room05"]
+position = Vector2(376.4637, 290.628)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room05/Floor1"]
+shape = SubResource("Block26")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room05/Floor1"]
+polygon = PackedVector2Array(-280.4637, -12, 280.4637, -12, 280.4637, 12, -280.4637, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 0, 5983.2256, 0, 5983.2256, 256, 0, 256)
+
+[node name="Floor2" type="StaticBody2D" parent="Rooms/Room05"]
+position = Vector2(793.6715, 290.628)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room05/Floor2"]
+shape = SubResource("Block27")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room05/Floor2"]
+polygon = PackedVector2Array(-40.744, -12, 40.744, -12, 40.744, 12, -40.744, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 0, 869.2053, 0, 869.2053, 256, 0, 256)
+
+[node name="Ceiling1" type="StaticBody2D" parent="Rooms/Room05"]
+position = Vector2(411.2078, 0)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room05/Ceiling1"]
+shape = SubResource("Block28")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room05/Ceiling1"]
+polygon = PackedVector2Array(-423.2078, -12, 423.2078, -12, 423.2078, 12, -423.2078, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 256, 9028.4331, 256, 9028.4331, 0, 0, 0)
+
+[node name="LeftWall1" type="StaticBody2D" parent="Rooms/Room05"]
+position = Vector2(0, 11.3139)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room05/LeftWall1"]
+shape = SubResource("Block29")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room05/LeftWall1"]
+polygon = PackedVector2Array(-12, -11.3139, 12, -11.3139, 12, 11.3139, -12, 11.3139)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 256, 0, 0, 241.3632, 0, 241.3632, 256)
+
+[node name="RightWall1" type="StaticBody2D" parent="Rooms/Room05"]
+position = Vector2(822.4155, 145.314)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room05/RightWall1"]
+shape = SubResource("Block30")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room05/RightWall1"]
+polygon = PackedVector2Array(-12, -145.314, 12, -145.314, 12, 145.314, -12, 145.314)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 0, 0, 256, 3100.032, 256, 3100.032, 0)
+
+[node name="Room06" type="Node2D" parent="Rooms"]
+position = Vector2(5701.256, 2374.4928)
+metadata/sketch_rect = Rect2(922, 384, 137, 52)
+metadata/room_size = Vector2(847.1498, 321.5459)
+
+[node name="Background" type="Sprite2D" parent="Rooms/Room06"]
+position = Vector2(0, 0)
+z_index = -10
+modulate = Color(0.85, 0.85, 0.85, 1)
+scale = Vector2(0.65, 0.65)
+texture_filter = 2
+texture_repeat = 3
+texture = ExtResource("cave")
+centered = false
+region_enabled = true
+region_rect = Rect2(8771.1631, 3653.0658, 1303.3074, 494.686)
+
+[node name="Floor1" type="StaticBody2D" parent="Rooms/Room06"]
+position = Vector2(-6, 321.5459)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room06/Floor1"]
+shape = SubResource("Block31")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room06/Floor1"]
+polygon = PackedVector2Array(-6, -12, 6, -12, 6, 12, -6, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 0, 128, 0, 128, 256, 0, 256)
+
+[node name="Floor2" type="StaticBody2D" parent="Rooms/Room06"]
+position = Vector2(477.5749, 321.5459)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room06/Floor2"]
+shape = SubResource("Block32")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room06/Floor2"]
+polygon = PackedVector2Array(-381.5749, -12, 381.5749, -12, 381.5749, 12, -381.5749, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 0, 8140.2645, 0, 8140.2645, 256, 0, 256)
+
+[node name="Ceiling1" type="StaticBody2D" parent="Rooms/Room06"]
+position = Vector2(316.2802, 0)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room06/Ceiling1"]
+shape = SubResource("Block33")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room06/Ceiling1"]
+polygon = PackedVector2Array(-328.2802, -12, 328.2802, -12, 328.2802, 12, -328.2802, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 256, 7003.3109, 256, 7003.3109, 0, 0, 0)
+
+[node name="Ceiling2" type="StaticBody2D" parent="Rooms/Room06"]
+position = Vector2(799.8551, 0)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room06/Ceiling2"]
+shape = SubResource("Block34")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room06/Ceiling2"]
+polygon = PackedVector2Array(-59.2947, -12, 59.2947, -12, 59.2947, 12, -59.2947, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 256, 1264.9536, 256, 1264.9536, 0, 0, 0)
+
+[node name="LeftWall1" type="StaticBody2D" parent="Rooms/Room06"]
+position = Vector2(0, 26.773)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room06/LeftWall1"]
+shape = SubResource("Block35")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room06/LeftWall1"]
+polygon = PackedVector2Array(-12, -26.773, 12, -26.773, 12, 26.773, -12, 26.773)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 256, 0, 0, 571.1573, 0, 571.1573, 256)
+
+[node name="RightWall1" type="StaticBody2D" parent="Rooms/Room06"]
+position = Vector2(847.1498, 160.773)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room06/RightWall1"]
+shape = SubResource("Block36")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room06/RightWall1"]
+polygon = PackedVector2Array(-12, -160.773, 12, -160.773, 12, 160.773, -12, 160.773)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 0, 0, 256, 3429.824, 256, 3429.824, 0)
+
+[node name="Room07" type="Node2D" parent="Rooms"]
+position = Vector2(3407.1498, 2399.2271)
+metadata/sketch_rect = Rect2(551, 388, 370, 122)
+metadata/room_size = Vector2(2287.9227, 754.3961)
+
+[node name="Background" type="Sprite2D" parent="Rooms/Room07"]
+position = Vector2(0, 0)
+z_index = -10
+modulate = Color(0.85, 0.85, 0.85, 1)
+scale = Vector2(0.65, 0.65)
+texture_filter = 2
+texture_repeat = 3
+texture = ExtResource("cave")
+centered = false
+region_enabled = true
+region_rect = Rect2(5241.7689, 3691.1186, 3519.8811, 1160.6094)
+
+[node name="Floor1" type="StaticBody2D" parent="Rooms/Room07"]
+position = Vector2(654.7246, 754.3961)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room07/Floor1"]
+shape = SubResource("Block37")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room07/Floor1"]
+polygon = PackedVector2Array(-558.7246, -12, 558.7246, -12, 558.7246, 12, -558.7246, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 0, 11919.4581, 0, 11919.4581, 256, 0, 256)
+
+[node name="Floor2" type="StaticBody2D" parent="Rooms/Room07"]
+position = Vector2(1804.686, 754.3961)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room07/Floor2"]
+shape = SubResource("Block38")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room07/Floor2"]
+polygon = PackedVector2Array(-495.2368, -12, 495.2368, -12, 495.2368, 12, -495.2368, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 0, 10565.0517, 0, 10565.0517, 256, 0, 256)
+
+[node name="Ceiling1" type="StaticBody2D" parent="Rooms/Room07"]
+position = Vector2(1143.9614, 0)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room07/Ceiling1"]
+shape = SubResource("Block39")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room07/Ceiling1"]
+polygon = PackedVector2Array(-1155.9614, -12, 1155.9614, -12, 1155.9614, 12, -1155.9614, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 256, 24660.5099, 256, 24660.5099, 0, 0, 0)
+
+[node name="LeftWall1" type="StaticBody2D" parent="Rooms/Room07"]
+position = Vector2(0, 240.1063)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room07/LeftWall1"]
+shape = SubResource("Block40")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room07/LeftWall1"]
+polygon = PackedVector2Array(-12, -240.1063, 12, -240.1063, 12, 240.1063, -12, 240.1063)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 256, 0, 0, 5122.2677, 0, 5122.2677, 256)
+
+[node name="RightWall1" type="StaticBody2D" parent="Rooms/Room07"]
+position = Vector2(2287.9227, 14.4058)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room07/RightWall1"]
+shape = SubResource("Block41")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room07/RightWall1"]
+polygon = PackedVector2Array(-12, -14.4058, 12, -14.4058, 12, 14.4058, -12, 14.4058)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 0, 0, 256, 307.3237, 256, 307.3237, 0)
+
+[node name="RightWall2" type="StaticBody2D" parent="Rooms/Room07"]
+position = Vector2(2287.9227, 531.6038)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room07/RightWall2"]
+shape = SubResource("Block42")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room07/RightWall2"]
+polygon = PackedVector2Array(-12, -222.7922, 12, -222.7922, 12, 222.7922, -12, 222.7922)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 0, 0, 256, 4752.9003, 256, 4752.9003, 0)
+
+[node name="Room08" type="Node2D" parent="Rooms"]
+position = Vector2(1787.0531, 2640.3865)
+metadata/sketch_rect = Rect2(289, 427, 261, 82)
+metadata/room_size = Vector2(1613.913, 507.0531)
+
+[node name="Background" type="Sprite2D" parent="Rooms/Room08"]
+position = Vector2(0, 0)
+z_index = -10
+modulate = Color(0.85, 0.85, 0.85, 1)
+scale = Vector2(0.65, 0.65)
+texture_filter = 2
+texture_repeat = 3
+texture = ExtResource("cave")
+centered = false
+region_enabled = true
+region_rect = Rect2(2749.3125, 4062.1331, 2482.9431, 780.0817)
+
+[node name="Floor1" type="StaticBody2D" parent="Rooms/Room08"]
+position = Vector2(752.9565, 507.0531)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room08/Floor1"]
+shape = SubResource("Block43")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room08/Floor1"]
+polygon = PackedVector2Array(-764.9565, -12, 764.9565, -12, 764.9565, 12, -764.9565, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 0, 16319.072, 0, 16319.072, 256, 0, 256)
+
+[node name="Ceiling1" type="StaticBody2D" parent="Rooms/Room08"]
+position = Vector2(806.9565, 0)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room08/Ceiling1"]
+shape = SubResource("Block44")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room08/Ceiling1"]
+polygon = PackedVector2Array(-818.9565, -12, 818.9565, -12, 818.9565, 12, -818.9565, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 256, 17471.072, 256, 17471.072, 0, 0, 0)
+
+[node name="LeftWall1" type="StaticBody2D" parent="Rooms/Room08"]
+position = Vector2(0, 253.5266)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room08/LeftWall1"]
+shape = SubResource("Block45")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room08/LeftWall1"]
+polygon = PackedVector2Array(-12, -253.5266, 12, -253.5266, 12, 253.5266, -12, 253.5266)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 256, 0, 0, 5408.5675, 0, 5408.5675, 256)
+
+[node name="RightWall1" type="StaticBody2D" parent="Rooms/Room08"]
+position = Vector2(1613.913, 119.5266)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room08/RightWall1"]
+shape = SubResource("Block46")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room08/RightWall1"]
+polygon = PackedVector2Array(-12, -119.5266, 12, -119.5266, 12, 119.5266, -12, 119.5266)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 0, 0, 256, 2549.9008, 256, 2549.9008, 0)
+
+[node name="Room09" type="Node2D" parent="Rooms"]
+position = Vector2(4514.0097, 3159.8068)
+metadata/sketch_rect = Rect2(730, 511, 414, 166)
+metadata/room_size = Vector2(2560, 1026.4734)
+
+[node name="Background" type="Sprite2D" parent="Rooms/Room09"]
+position = Vector2(0, 0)
+z_index = -10
+modulate = Color(0.85, 0.85, 0.85, 1)
+scale = Vector2(1.4, 1.4)
+texture_filter = 2
+texture_repeat = 3
+texture = ExtResource("royal")
+centered = false
+region_enabled = true
+region_rect = Rect2(3224.2926, 220.842, 1828.5714, 733.1953)
+
+[node name="Floor1" type="StaticBody2D" parent="Rooms/Room09"]
+position = Vector2(1226, 1026.4734)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room09/Floor1"]
+shape = SubResource("Block47")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room09/Floor1"]
+polygon = PackedVector2Array(-1238, -12, 1238, -12, 1238, 12, -1238, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("royal_edge")
+uv = PackedVector2Array(0, 0, 26410.6667, 0, 26410.6667, 256, 0, 256)
+
+[node name="Ceiling1" type="StaticBody2D" parent="Rooms/Room09"]
+position = Vector2(47.2947, 0)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room09/Ceiling1"]
+shape = SubResource("Block48")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room09/Ceiling1"]
+polygon = PackedVector2Array(-59.2947, -12, 59.2947, -12, 59.2947, 12, -59.2947, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("royal_edge")
+uv = PackedVector2Array(0, 256, 1264.9536, 256, 1264.9536, 0, 0, 0)
+
+[node name="Ceiling2" type="StaticBody2D" parent="Rooms/Room09"]
+position = Vector2(1387.2947, 0)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room09/Ceiling2"]
+shape = SubResource("Block49")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room09/Ceiling2"]
+polygon = PackedVector2Array(-1184.7053, -12, 1184.7053, -12, 1184.7053, 12, -1184.7053, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("royal_edge")
+uv = PackedVector2Array(0, 256, 25273.7131, 256, 25273.7131, 0, 0, 0)
+
+[node name="LeftWall1" type="StaticBody2D" parent="Rooms/Room09"]
+position = Vector2(0, 513.2367)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room09/LeftWall1"]
+shape = SubResource("Block50")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room09/LeftWall1"]
+polygon = PackedVector2Array(-12, -513.2367, 12, -513.2367, 12, 513.2367, -12, 513.2367)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("royal_edge")
+uv = PackedVector2Array(0, 256, 0, 0, 10949.0496, 0, 10949.0496, 256)
+
+[node name="RightWall1" type="StaticBody2D" parent="Rooms/Room09"]
+position = Vector2(2560, 379.2367)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room09/RightWall1"]
+shape = SubResource("Block51")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room09/RightWall1"]
+polygon = PackedVector2Array(-12, -379.2367, 12, -379.2367, 12, 379.2367, -12, 379.2367)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("royal_edge")
+uv = PackedVector2Array(0, 0, 0, 256, 8090.3829, 256, 8090.3829, 0)
+
+[node name="Room10" type="Node2D" parent="Rooms"]
+position = Vector2(7086.3768, 2850.628)
+metadata/sketch_rect = Rect2(1146, 461, 414, 218)
+metadata/room_size = Vector2(2560, 1348.0193)
+
+[node name="Background" type="Sprite2D" parent="Rooms/Room10"]
+position = Vector2(0, 0)
+z_index = -10
+modulate = Color(0.85, 0.85, 0.85, 1)
+scale = Vector2(1.4, 1.4)
+texture_filter = 2
+texture_repeat = 3
+texture = ExtResource("royal")
+centered = false
+region_enabled = true
+region_rect = Rect2(5061.6977, 0, 1828.5714, 962.8709)
+
+[node name="Floor1" type="StaticBody2D" parent="Rooms/Room10"]
+position = Vector2(1334, 1348.0193)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room10/Floor1"]
+shape = SubResource("Block52")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room10/Floor1"]
+polygon = PackedVector2Array(-1238, -12, 1238, -12, 1238, 12, -1238, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("royal_edge")
+uv = PackedVector2Array(0, 0, 26410.6667, 0, 26410.6667, 256, 0, 256)
+
+[node name="Ceiling1" type="StaticBody2D" parent="Rooms/Room10"]
+position = Vector2(1280, 0)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room10/Ceiling1"]
+shape = SubResource("Block53")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room10/Ceiling1"]
+polygon = PackedVector2Array(-1292, -12, 1292, -12, 1292, 12, -1292, 12)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("royal_edge")
+uv = PackedVector2Array(0, 256, 27562.6667, 256, 27562.6667, 0, 0, 0)
+
+[node name="LeftWall1" type="StaticBody2D" parent="Rooms/Room10"]
+position = Vector2(0, 533.8261)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room10/LeftWall1"]
+shape = SubResource("Block54")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room10/LeftWall1"]
+polygon = PackedVector2Array(-12, -533.8261, 12, -533.8261, 12, 533.8261, -12, 533.8261)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("royal_edge")
+uv = PackedVector2Array(0, 256, 0, 0, 11388.2901, 0, 11388.2901, 256)
+
+[node name="RightWall1" type="StaticBody2D" parent="Rooms/Room10"]
+position = Vector2(2560, 674.0097)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Rooms/Room10/RightWall1"]
+shape = SubResource("Block55")
+
+[node name="Geometry" type="Polygon2D" parent="Rooms/Room10/RightWall1"]
+polygon = PackedVector2Array(-12, -674.0097, 12, -674.0097, 12, 674.0097, -12, 674.0097)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("royal_edge")
+uv = PackedVector2Array(0, 0, 0, 256, 14378.8736, 256, 14378.8736, 0)
+
+[node name="Connections" type="Node2D" parent="."]
+
+
+[node name="Backgrounds" type="Node2D" parent="Connections"]
+
+
+[node name="Drop01To03" type="Sprite2D" parent="Connections/Backgrounds"]
+position = Vector2(1575.343, 1682.2995)
+z_index = -10
+modulate = Color(0.85, 0.85, 0.85, 1)
+scale = Vector2(0.65, 0.65)
+texture_filter = 2
+texture_repeat = 3
+texture = ExtResource("cave")
+centered = false
+region_enabled = true
+region_rect = Rect2(2423.6046, 2588.1531, 147.6923, 55.3846)
+
+[node name="Drop05To06" type="Sprite2D" parent="Connections/Backgrounds"]
+position = Vector2(6345.8164, 2356.3092)
+z_index = -10
+modulate = Color(0.85, 0.85, 0.85, 1)
+scale = Vector2(0.65, 0.65)
+texture_filter = 2
+texture_repeat = 3
+texture = ExtResource("cave")
+centered = false
+region_enabled = true
+region_rect = Rect2(9762.7945, 3625.0911, 147.6923, 64.8978)
+
+[node name="Drop07To09" type="Sprite2D" parent="Connections/Backgrounds"]
+position = Vector2(4620.599, 3141.6232)
+z_index = -10
+modulate = Color(0.85, 0.85, 0.85, 1)
+scale = Vector2(0.65, 0.65)
+texture_filter = 2
+texture_repeat = 3
+texture = ExtResource("cave")
+centered = false
+region_enabled = true
+region_rect = Rect2(7108.6138, 4833.2665, 147.6923, 64.8978)
+
+[node name="Passage03To04" type="Sprite2D" parent="Connections/Backgrounds"]
+position = Vector2(3376.599, 2076.3091)
+z_index = -10
+modulate = Color(0.85, 0.85, 0.85, 1)
+scale = Vector2(0.65, 0.65)
+texture_filter = 2
+texture_repeat = 3
+texture = ExtResource("cave")
+centered = false
+region_enabled = true
+region_rect = Rect2(5194.7677, 3194.3217, 55.9495, 467.6923)
+
+[node name="Passage04To05" type="Sprite2D" parent="Connections/Backgrounds"]
+position = Vector2(5670.7053, 2076.3091)
+z_index = -10
+modulate = Color(0.85, 0.85, 0.85, 1)
+scale = Vector2(0.65, 0.65)
+texture_filter = 2
+texture_repeat = 3
+texture = ExtResource("cave")
+centered = false
+region_enabled = true
+region_rect = Rect2(8724.162, 3194.3217, 46.4363, 467.6923)
+
+[node name="Passage07To08" type="Sprite2D" parent="Connections/Backgrounds"]
+position = Vector2(3388.9661, 2855.4396)
+z_index = -10
+modulate = Color(0.85, 0.85, 0.85, 1)
+scale = Vector2(0.65, 0.65)
+texture_filter = 2
+texture_repeat = 3
+texture = ExtResource("cave")
+centered = false
+region_enabled = true
+region_rect = Rect2(5213.794, 4392.984, 46.4365, 467.6923)
+
+[node name="Passage09To10" type="Sprite2D" parent="Connections/Backgrounds"]
+position = Vector2(7062.0097, 3894.2802)
+z_index = -10
+modulate = Color(0.85, 0.85, 0.85, 1)
+scale = Vector2(1.4, 1.4)
+texture_filter = 2
+texture_repeat = 3
+texture = ExtResource("royal")
+centered = false
+region_enabled = true
+region_rect = Rect2(5044.2926, 745.4659, 25.9765, 217.1429)
+
+[node name="Ladder06To07" type="Sprite2D" parent="Connections/Backgrounds"]
+position = Vector2(5683.0725, 2404.0387)
+z_index = -10
+modulate = Color(0.85, 0.85, 0.85, 1)
+scale = Vector2(0.65, 0.65)
+texture_filter = 2
+texture_repeat = 3
+texture = ExtResource("cave")
+centered = false
+region_enabled = true
+region_rect = Rect2(8743.1885, 3698.5211, 46.4362, 467.6923)
+
+[node name="DropEntry" type="Node2D" parent="Connections"]
+position = Vector2(1527.343, 680.1932)
+metadata/opening_width = 96.0
+metadata/upper_room = "Surface"
+metadata/lower_room = "Room01"
+
+[node name="Top" type="Marker2D" parent="Connections/DropEntry"]
+
+
+[node name="Bottom" type="Marker2D" parent="Connections/DropEntry"]
+position = Vector2(0, 1002.1063)
+
+[node name="Drop01To03" type="Node2D" parent="Connections"]
+position = Vector2(1623.343, 1682.2995)
+metadata/opening_width = 96.0
+metadata/upper_room = "Room01"
+metadata/lower_room = "Room03"
+
+[node name="Top" type="Marker2D" parent="Connections/Drop01To03"]
+
+
+[node name="Bottom" type="Marker2D" parent="Connections/Drop01To03"]
+position = Vector2(0, 692.5604)
+
+[node name="Drop05To06" type="Node2D" parent="Connections"]
+position = Vector2(6393.8164, 2356.3092)
+metadata/opening_width = 96.0
+metadata/upper_room = "Room05"
+metadata/lower_room = "Room06"
+
+[node name="Top" type="Marker2D" parent="Connections/Drop05To06"]
+
+
+[node name="Bottom" type="Marker2D" parent="Connections/Drop05To06"]
+position = Vector2(0, 327.7295)
+
+[node name="Drop07To09" type="Node2D" parent="Connections"]
+position = Vector2(4668.599, 3141.6232)
+metadata/opening_width = 96.0
+metadata/upper_room = "Room07"
+metadata/lower_room = "Room09"
+
+[node name="Top" type="Marker2D" parent="Connections/Drop07To09"]
+
+
+[node name="Bottom" type="Marker2D" parent="Connections/Drop07To09"]
+position = Vector2(0, 1032.657)
+
+[node name="Passage03To04" type="StaticBody2D" parent="Connections"]
+position = Vector2(3292.599, 2374.8599)
+collision_mask = 10
+
+[node name="Collision" type="CollisionPolygon2D" parent="Connections/Passage03To04"]
+polygon = PackedVector2Array(0, 0, 204.3672, -18.5508, 204.3672, 5.4492, 0, 24)
+
+[node name="Geometry" type="Polygon2D" parent="Connections/Passage03To04"]
+polygon = PackedVector2Array(0, 0, 204.3672, -18.5508, 204.3672, 5.4492, 0, 24)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 0, 2179.9168, 0, 2179.9168, 256, 0, 256)
+
+[node name="Passage03To04Ceiling" type="StaticBody2D" parent="Connections"]
+position = Vector2(3388.599, 2076.3091)
+collision_mask = 10
+
+[node name="Collision" type="CollisionPolygon2D" parent="Connections/Passage03To04Ceiling"]
+polygon = PackedVector2Array(0, 0, 12.3672, 0, 12.3672, 24, 0, 24)
+
+[node name="Geometry" type="Polygon2D" parent="Connections/Passage03To04Ceiling"]
+polygon = PackedVector2Array(0, 0, 12.3672, 0, 12.3672, 24, 0, 24)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 256, 131.9168, 256, 131.9168, 0, 0, 0)
+
+[node name="Passage04To05" type="StaticBody2D" parent="Connections"]
+position = Vector2(5586.7053, 2356.3091)
+collision_mask = 10
+
+[node name="Collision" type="CollisionPolygon2D" parent="Connections/Passage04To05"]
+polygon = PackedVector2Array(0, 0, 198.1836, 0.0001, 198.1836, 24.0001, 0, 24)
+
+[node name="Geometry" type="Polygon2D" parent="Connections/Passage04To05"]
+polygon = PackedVector2Array(0, 0, 198.1836, 0.0001, 198.1836, 24.0001, 0, 24)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 0, 2113.9584, 0, 2113.9584, 256, 0, 256)
+
+[node name="Passage04To05Ceiling" type="StaticBody2D" parent="Connections"]
+position = Vector2(5682.7053, 2076.3091)
+collision_mask = 10
+
+[node name="Collision" type="CollisionPolygon2D" parent="Connections/Passage04To05Ceiling"]
+polygon = PackedVector2Array(0, 0, 6.1836, 0, 6.1836, 24, 0, 24)
+
+[node name="Geometry" type="Polygon2D" parent="Connections/Passage04To05Ceiling"]
+polygon = PackedVector2Array(0, 0, 6.1836, 0, 6.1836, 24, 0, 24)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 256, 65.9584, 256, 65.9584, 0, 0, 0)
+
+[node name="Ladder06To07Landing" type="StaticBody2D" parent="Connections"]
+position = Vector2(5631.0725, 2684.0387)
+collision_mask = 10
+
+[node name="Collision" type="CollisionPolygon2D" parent="Connections/Ladder06To07Landing"]
+polygon = PackedVector2Array(0, 0, 166.1835, 0, 166.1835, 24, 0, 24)
+
+[node name="Geometry" type="Polygon2D" parent="Connections/Ladder06To07Landing"]
+polygon = PackedVector2Array(0, 0, 166.1835, 0, 166.1835, 24, 0, 24)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 0, 1772.624, 0, 1772.624, 256, 0, 256)
+
+[node name="Passage07To08" type="StaticBody2D" parent="Connections"]
+position = Vector2(3304.9661, 3135.4396)
+collision_mask = 10
+
+[node name="Collision" type="CollisionPolygon2D" parent="Connections/Passage07To08"]
+polygon = PackedVector2Array(0, 0, 198.1837, 6.1836, 198.1837, 30.1836, 0, 24)
+
+[node name="Geometry" type="Polygon2D" parent="Connections/Passage07To08"]
+polygon = PackedVector2Array(0, 0, 198.1837, 6.1836, 198.1837, 30.1836, 0, 24)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 0, 2113.9595, 0, 2113.9595, 256, 0, 256)
+
+[node name="Passage07To08Ceiling" type="StaticBody2D" parent="Connections"]
+position = Vector2(3400.9661, 2855.4396)
+collision_mask = 10
+
+[node name="Collision" type="CollisionPolygon2D" parent="Connections/Passage07To08Ceiling"]
+polygon = PackedVector2Array(0, 0, 6.1837, 0, 6.1837, 24, 0, 24)
+
+[node name="Geometry" type="Polygon2D" parent="Connections/Passage07To08Ceiling"]
+polygon = PackedVector2Array(0, 0, 6.1837, 0, 6.1837, 24, 0, 24)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 256, 65.9595, 256, 65.9595, 0, 0, 0)
+
+[node name="Passage09To10" type="StaticBody2D" parent="Connections"]
+position = Vector2(6978.0097, 4174.2802)
+collision_mask = 10
+
+[node name="Collision" type="CollisionPolygon2D" parent="Connections/Passage09To10"]
+polygon = PackedVector2Array(0, 0, 204.3671, 12.3671, 204.3671, 36.3671, 0, 24)
+
+[node name="Geometry" type="Polygon2D" parent="Connections/Passage09To10"]
+polygon = PackedVector2Array(0, 0, 204.3671, 12.3671, 204.3671, 36.3671, 0, 24)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("royal_edge")
+uv = PackedVector2Array(0, 0, 2179.9157, 0, 2179.9157, 256, 0, 256)
+
+[node name="Passage09To10Ceiling" type="StaticBody2D" parent="Connections"]
+position = Vector2(7074.0097, 3894.2802)
+collision_mask = 10
+
+[node name="Collision" type="CollisionPolygon2D" parent="Connections/Passage09To10Ceiling"]
+polygon = PackedVector2Array(0, 0, 12.3671, 0, 12.3671, 24, 0, 24)
+
+[node name="Geometry" type="Polygon2D" parent="Connections/Passage09To10Ceiling"]
+polygon = PackedVector2Array(0, 0, 12.3671, 0, 12.3671, 24, 0, 24)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("royal_edge")
+uv = PackedVector2Array(0, 256, 131.9157, 256, 131.9157, 0, 0, 0)
+
+[node name="Ladder06To07" type="Area2D" parent="Connections" groups=["ladders"]]
+position = Vector2(5551.0725, 3141.6232)
+collision_layer = 4
+collision_mask = 2
+process_physics_priority = -5
+script = ExtResource("ladder")
+metadata/upper_room = "Room06"
+metadata/lower_room = "Room07"
+metadata/exit_direction = 1
+
+[node name="Collision" type="CollisionShape2D" parent="Connections/Ladder06To07"]
+position = Vector2(0, -300.7922)
+shape = SubResource("Ladder06To07Shape")
+
+[node name="TopPlatform" type="StaticBody2D" parent="Connections/Ladder06To07"]
+position = Vector2(0, -453.5845)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Connections/Ladder06To07/TopPlatform"]
+shape = SubResource("Block56")
+one_way_collision = true
+one_way_collision_margin = 4.0
+
+[node name="Geometry" type="Polygon2D" parent="Connections/Ladder06To07/TopPlatform"]
+polygon = PackedVector2Array(-80, -4, 80, -4, 80, 4, -80, 4)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_edge")
+uv = PackedVector2Array(0, 0, 1706.6667, 0, 1706.6667, 85.3333, 0, 85.3333)
+
+[node name="Top" type="Marker2D" parent="Connections/Ladder06To07"]
+position = Vector2(0, -457.5845)
+
+[node name="TopLanding" type="Marker2D" parent="Connections/Ladder06To07"]
+position = Vector2(200, -457.5845)
+
+[node name="Bottom" type="Marker2D" parent="Connections/Ladder06To07"]
+
+
+[node name="HouseDoor" parent="Rooms/Room01" instance=ExtResource("door")]
+position = Vector2(1032.3478, 606.3575)
+
+[node name="HouseArrival" type="Marker2D" parent="Rooms/Room01"]
+position = Vector2(956.3478, 606.2575)
+
+[node name="Start" type="Marker2D" parent="."]
+position = Vector2(1113.0435, 680.1932)
+
+[node name="Elizabeth" parent="Start" instance=ExtResource("hero")]
+initial_direction = 1
+
+[node name="Camera2D" type="Camera2D" parent="Start/Elizabeth"]
+position = Vector2(0, -264)
+limit_left = 912
+limit_top = 0
+limit_right = 9774
+limit_bottom = 4295
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+limit_smoothed = true
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+
+[node name="HUD" type="HBoxContainer" parent="Interface"]
+offset_left = 32.0
+offset_top = 24.0
+offset_right = 240.0
+offset_bottom = 56.0
+mouse_filter = 2
+theme_override_constants/separation = 22
+
+[node name="HeartHUD" parent="Interface/HUD" instance=ExtResource("hearts")]
+layout_mode = 2
+
+[node name="HealingStatus" type="HBoxContainer" parent="Interface/HUD"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="Interface/HUD/HealingStatus"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("heal")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Count" type="Label" parent="Interface/HUD/HealingStatus"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.10, 0.08, 0.07, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "× 2"
+
+[node name="PauseMenu" parent="." instance=ExtResource("pause")]
+
+
+[node name="TerrainBodies" type="Node2D" parent="."]
+
+[node name="CaveMass" type="Sprite2D" parent="TerrainBodies"]
+position = Vector2(912, 680.1932)
+z_index = -20
+scale = Vector2(0.4, 0.4)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("cave_fill")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 22155, 10049.517)
+
+[node name="ForestSoil" type="Sprite2D" parent="TerrainBodies"]
+position = Vector2(912, 680.1932)
+z_index = -20
+scale = Vector2(0.4, 0.4)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("forest_soil")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4500, 480)
+
+[node name="RoyalMass" type="Sprite2D" parent="TerrainBodies"]
+position = Vector2(4442.0097, 3159.8068)
+z_index = -20
+scale = Vector2(0.4, 0.4)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("royal_fill")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 6760, 4000)
+
+[node name="RoyalRightMass" type="Sprite2D" parent="TerrainBodies"]
+position = Vector2(7062.3768, 2778.628)
+z_index = -20
+scale = Vector2(0.4, 0.4)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("royal_fill")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 6760, 4750)
+
+[node name="TreeEntrance" parent="Entry" instance=ExtResource("entrance")]
+position = Vector2(1527.343, 680.1932)
+[node name="Hatch" parent="Connections/Drop01To03" instance=ExtResource("hatch")]
+[node name="Hatch" parent="Connections/Drop07To09" instance=ExtResource("hatch")]
+[node name="RoyalKey" parent="Rooms/Room08" instance=ExtResource("key_scene")]
+position = Vector2(160, 471.0531)
+[node name="RoyalDoor" parent="Connections" instance=ExtResource("royal_door")]
+position = Vector2(7080.1933, 4180.4638)
+[node name="InteractionHint" parent="." instance=ExtResource("hint")]
+[node name="KeyIcon" type="TextureRect" parent="Interface/HUD"]
+visible = false
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("key_art")
+expand_mode = 1
+stretch_mode = 5
+[node name="LadderArt" type="Sprite2D" parent="Connections/Ladder06To07"]
+position = Vector2(-32, -521.5845)
+z_index = -1
+scale = Vector2(0.5, 0.5)
+texture_repeat = 3
+texture_filter = 2
+texture = ExtResource("ladder_art")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 1043.169)
+
+[node name="TopLeftCorner" type="Sprite2D" parent="Rooms/Room01"]
+position = Vector2(-12, -12)
+scale = Vector2(0.0469, 0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="TopRightCorner" type="Sprite2D" parent="Rooms/Room01"]
+position = Vector2(1236.3478, -12)
+scale = Vector2(-0.0469, 0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="BottomLeftCorner" type="Sprite2D" parent="Rooms/Room01"]
+position = Vector2(-12, 630.3575)
+scale = Vector2(0.0469, -0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="BottomRightCorner" type="Sprite2D" parent="Rooms/Room01"]
+position = Vector2(1236.3478, 630.3575)
+scale = Vector2(-0.0469, -0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="TopLeftCorner" type="Sprite2D" parent="Rooms/Room03"]
+position = Vector2(-12, -12)
+scale = Vector2(0.0469, 0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="TopRightCorner" type="Sprite2D" parent="Rooms/Room03"]
+position = Vector2(1959.8261, -12)
+scale = Vector2(-0.0469, 0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="BottomLeftCorner" type="Sprite2D" parent="Rooms/Room03"]
+position = Vector2(-12, 704.5604)
+scale = Vector2(0.0469, -0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="BottomRightCorner" type="Sprite2D" parent="Rooms/Room03"]
+position = Vector2(1959.8261, 704.5604)
+scale = Vector2(-0.0469, -0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="TopLeftCorner" type="Sprite2D" parent="Rooms/Room04"]
+position = Vector2(-12, -12)
+scale = Vector2(0.0469, 0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="TopRightCorner" type="Sprite2D" parent="Rooms/Room04"]
+position = Vector2(2293.7391, -12)
+scale = Vector2(-0.0469, 0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="BottomLeftCorner" type="Sprite2D" parent="Rooms/Room04"]
+position = Vector2(-12, 692.1932)
+scale = Vector2(0.0469, -0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="BottomRightCorner" type="Sprite2D" parent="Rooms/Room04"]
+position = Vector2(2293.7391, 692.1932)
+scale = Vector2(-0.0469, -0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="TopLeftCorner" type="Sprite2D" parent="Rooms/Room05"]
+position = Vector2(-12, -12)
+scale = Vector2(0.0469, 0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="TopRightCorner" type="Sprite2D" parent="Rooms/Room05"]
+position = Vector2(834.4155, -12)
+scale = Vector2(-0.0469, 0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="BottomLeftCorner" type="Sprite2D" parent="Rooms/Room05"]
+position = Vector2(-12, 302.628)
+scale = Vector2(0.0469, -0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="BottomRightCorner" type="Sprite2D" parent="Rooms/Room05"]
+position = Vector2(834.4155, 302.628)
+scale = Vector2(-0.0469, -0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="TopLeftCorner" type="Sprite2D" parent="Rooms/Room06"]
+position = Vector2(-12, -12)
+scale = Vector2(0.0469, 0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="TopRightCorner" type="Sprite2D" parent="Rooms/Room06"]
+position = Vector2(859.1498, -12)
+scale = Vector2(-0.0469, 0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="BottomLeftCorner" type="Sprite2D" parent="Rooms/Room06"]
+position = Vector2(-12, 333.5459)
+scale = Vector2(0.0469, -0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="BottomRightCorner" type="Sprite2D" parent="Rooms/Room06"]
+position = Vector2(859.1498, 333.5459)
+scale = Vector2(-0.0469, -0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="TopLeftCorner" type="Sprite2D" parent="Rooms/Room07"]
+position = Vector2(-12, -12)
+scale = Vector2(0.0469, 0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="TopRightCorner" type="Sprite2D" parent="Rooms/Room07"]
+position = Vector2(2299.9227, -12)
+scale = Vector2(-0.0469, 0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="BottomLeftCorner" type="Sprite2D" parent="Rooms/Room07"]
+position = Vector2(-12, 766.3961)
+scale = Vector2(0.0469, -0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="BottomRightCorner" type="Sprite2D" parent="Rooms/Room07"]
+position = Vector2(2299.9227, 766.3961)
+scale = Vector2(-0.0469, -0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="TopLeftCorner" type="Sprite2D" parent="Rooms/Room08"]
+position = Vector2(-12, -12)
+scale = Vector2(0.0469, 0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="TopRightCorner" type="Sprite2D" parent="Rooms/Room08"]
+position = Vector2(1625.913, -12)
+scale = Vector2(-0.0469, 0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="BottomLeftCorner" type="Sprite2D" parent="Rooms/Room08"]
+position = Vector2(-12, 519.0531)
+scale = Vector2(0.0469, -0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="BottomRightCorner" type="Sprite2D" parent="Rooms/Room08"]
+position = Vector2(1625.913, 519.0531)
+scale = Vector2(-0.0469, -0.0469)
+texture = ExtResource("cave_corner")
+centered = false
+[node name="TopLeftCorner" type="Sprite2D" parent="Rooms/Room09"]
+position = Vector2(-12, -12)
+scale = Vector2(0.0469, 0.0469)
+texture = ExtResource("royal_corner")
+centered = false
+[node name="TopRightCorner" type="Sprite2D" parent="Rooms/Room09"]
+position = Vector2(2572, -12)
+scale = Vector2(-0.0469, 0.0469)
+texture = ExtResource("royal_corner")
+centered = false
+[node name="BottomLeftCorner" type="Sprite2D" parent="Rooms/Room09"]
+position = Vector2(-12, 1038.4734)
+scale = Vector2(0.0469, -0.0469)
+texture = ExtResource("royal_corner")
+centered = false
+[node name="BottomRightCorner" type="Sprite2D" parent="Rooms/Room09"]
+position = Vector2(2572, 1038.4734)
+scale = Vector2(-0.0469, -0.0469)
+texture = ExtResource("royal_corner")
+centered = false
+[node name="TopLeftCorner" type="Sprite2D" parent="Rooms/Room10"]
+position = Vector2(-12, -12)
+scale = Vector2(0.0469, 0.0469)
+texture = ExtResource("royal_corner")
+centered = false
+[node name="TopRightCorner" type="Sprite2D" parent="Rooms/Room10"]
+position = Vector2(2572, -12)
+scale = Vector2(-0.0469, 0.0469)
+texture = ExtResource("royal_corner")
+centered = false
+[node name="BottomLeftCorner" type="Sprite2D" parent="Rooms/Room10"]
+position = Vector2(-12, 1360.0193)
+scale = Vector2(0.0469, -0.0469)
+texture = ExtResource("royal_corner")
+centered = false
+[node name="BottomRightCorner" type="Sprite2D" parent="Rooms/Room10"]
+position = Vector2(2572, 1360.0193)
+scale = Vector2(-0.0469, -0.0469)
+texture = ExtResource("royal_corner")
+centered = false
+[node name="RootCorner" type="Sprite2D" parent="Entry"]
+position = Vector2(1455.343, 680.1932)
+scale = Vector2(0.046875, 0.046875)
+texture = ExtResource("forest_corner")
+centered = false
+
+[node name="Enemies" type="Node2D" parent="Rooms/Room03"]
+[node name="Enemy01" parent="Rooms/Room03/Enemies" instance=ExtResource("enemy_rabbit")]
+position = Vector2(350.6087, 680.4604)
+cleanup_y = 4955.0
+[node name="Enemy02" parent="Rooms/Room03/Enemies" instance=ExtResource("enemy_mandrake")]
+position = Vector2(681.7391, 680.4604)
+[node name="Enemy03" parent="Rooms/Room03/Enemies" instance=ExtResource("enemy_pillbug")]
+position = Vector2(1032.3478, 680.4604)
+cleanup_y = 4955.0
+[node name="Enemy04" parent="Rooms/Room03/Enemies" instance=ExtResource("enemy_rabbit")]
+position = Vector2(1460.8696, 680.4604)
+cleanup_y = 4955.0
+[node name="Foliage" type="Node2D" parent="Rooms/Room03"]
+[node name="Leaves1" parent="Rooms/Room03/Foliage" instance=ExtResource("foliage")]
+position = Vector2(155.8261, 680.5604)
+[node name="Leaves2" parent="Rooms/Room03/Foliage" instance=ExtResource("foliage")]
+position = Vector2(837.5652, 680.5604)
+texture = ExtResource("red_leaves")
+[node name="Leaves3" parent="Rooms/Room03/Foliage" instance=ExtResource("foliage")]
+position = Vector2(1714.087, 680.5604)
+
+[node name="Enemies" type="Node2D" parent="Rooms/Room04"]
+[node name="Enemy01" parent="Rooms/Room04/Enemies" instance=ExtResource("enemy_pillbug")]
+position = Vector2(593.2522, 668.0932)
+cleanup_y = 4955.0
+[node name="Enemy02" parent="Rooms/Room04/Enemies" instance=ExtResource("enemy_mandrake_aggressive")]
+position = Vector2(1072.4174, 668.0932)
+cleanup_y = 4955.0
+[node name="Enemy03" parent="Rooms/Room04/Enemies" instance=ExtResource("enemy_rabbit")]
+position = Vector2(1642.8522, 668.0932)
+cleanup_y = 4955.0
+[node name="Foliage" type="Node2D" parent="Rooms/Room04"]
+[node name="Leaves1" parent="Rooms/Room04/Foliage" instance=ExtResource("foliage")]
+position = Vector2(273.8087, 668.1932)
+[node name="Leaves2" parent="Rooms/Room04/Foliage" instance=ExtResource("foliage")]
+position = Vector2(1346.2261, 668.1932)
+texture = ExtResource("red_leaves")
+[node name="Leaves3" parent="Rooms/Room04/Foliage" instance=ExtResource("foliage")]
+position = Vector2(1962.2956, 668.1932)
+
+[node name="Enemies" type="Node2D" parent="Rooms/Room05"]
+[node name="Enemy01" parent="Rooms/Room05/Enemies" instance=ExtResource("enemy_mandrake")]
+position = Vector2(205.6039, 278.528)
+[node name="Enemy02" parent="Rooms/Room05/Enemies" instance=ExtResource("enemy_pillbug")]
+position = Vector2(485.2251, 278.528)
+cleanup_y = 4955.0
+[node name="Foliage" type="Node2D" parent="Rooms/Room05"]
+[node name="Leaves1" parent="Rooms/Room05/Foliage" instance=ExtResource("foliage")]
+position = Vector2(74.0174, 278.628)
+[node name="Leaves2" parent="Rooms/Room05/Foliage" instance=ExtResource("foliage")]
+position = Vector2(345.4145, 278.628)
+texture = ExtResource("red_leaves")
+[node name="Leaves3" parent="Rooms/Room05/Foliage" instance=ExtResource("foliage")]
+position = Vector2(583.915, 278.628)
+
+[node name="Enemies" type="Node2D" parent="Rooms/Room06"]
+[node name="Enemy01" parent="Rooms/Room06/Enemies" instance=ExtResource("enemy_rabbit")]
+position = Vector2(423.5749, 309.4459)
+cleanup_y = 4955.0
+[node name="Foliage" type="Node2D" parent="Rooms/Room06"]
+[node name="Leaves1" parent="Rooms/Room06/Foliage" instance=ExtResource("foliage")]
+position = Vector2(118.601, 309.5459)
+[node name="Leaves2" parent="Rooms/Room06/Foliage" instance=ExtResource("foliage")]
+position = Vector2(271.0879, 309.5459)
+texture = ExtResource("red_leaves")
+[node name="Leaves3" parent="Rooms/Room06/Foliage" instance=ExtResource("foliage")]
+position = Vector2(669.2483, 309.5459)
+
+[node name="Enemies" type="Node2D" parent="Rooms/Room07"]
+[node name="Enemy01" parent="Rooms/Room07/Enemies" instance=ExtResource("enemy_rabbit")]
+position = Vector2(228.7923, 742.2961)
+cleanup_y = 4955.0
+[node name="Enemy02" parent="Rooms/Room07/Enemies" instance=ExtResource("enemy_mandrake_aggressive")]
+position = Vector2(709.256, 742.2961)
+cleanup_y = 4955.0
+[node name="Enemy03" parent="Rooms/Room07/Enemies" instance=ExtResource("enemy_pillbug")]
+position = Vector2(1441.3913, 742.2961)
+cleanup_y = 4955.0
+[node name="Enemy04" parent="Rooms/Room07/Enemies" instance=ExtResource("enemy_mandrake")]
+position = Vector2(1830.3382, 742.2961)
+[node name="Foliage" type="Node2D" parent="Rooms/Room07"]
+[node name="Leaves1" parent="Rooms/Room07/Foliage" instance=ExtResource("foliage")]
+position = Vector2(366.0676, 742.3961)
+[node name="Leaves2" parent="Rooms/Room07/Foliage" instance=ExtResource("foliage")]
+position = Vector2(915.1691, 742.3961)
+texture = ExtResource("red_leaves")
+[node name="Leaves3" parent="Rooms/Room07/Foliage" instance=ExtResource("foliage")]
+position = Vector2(2196.4058, 742.3961)
+
+[node name="Enemies" type="Node2D" parent="Rooms/Room08"]
+[node name="Enemy01" parent="Rooms/Room08/Enemies" instance=ExtResource("enemy_rabbit")]
+position = Vector2(322.7826, 494.9531)
+cleanup_y = 4955.0
+[node name="Enemy02" parent="Rooms/Room08/Enemies" instance=ExtResource("enemy_pillbug")]
+position = Vector2(710.1217, 494.9531)
+cleanup_y = 4955.0
+[node name="Enemy03" parent="Rooms/Room08/Enemies" instance=ExtResource("enemy_mandrake")]
+position = Vector2(1162.0174, 494.9531)
+[node name="Foliage" type="Node2D" parent="Rooms/Room08"]
+[node name="Leaves1" parent="Rooms/Room08/Foliage" instance=ExtResource("foliage")]
+position = Vector2(516.4522, 495.0531)
+[node name="Leaves2" parent="Rooms/Room08/Foliage" instance=ExtResource("foliage")]
+position = Vector2(936.0695, 495.0531)
+texture = ExtResource("red_leaves")
+[node name="Leaves3" parent="Rooms/Room08/Foliage" instance=ExtResource("foliage")]
+position = Vector2(1452.5217, 495.0531)
+
+[node name="Enemies" type="Node2D" parent="Rooms/Room09"]
+[node name="Guardian01" parent="Rooms/Room09/Enemies" instance=ExtResource("enemy_rabbit_statue")]
+position = Vector2(742.4, 1014.3734)
+cleanup_y = 4955.0
+[node name="Guardian02" parent="Rooms/Room09/Enemies" instance=ExtResource("enemy_rabbit_statue")]
+position = Vector2(1280, 1014.3734)
+cleanup_y = 4955.0
+[node name="Guardian03" parent="Rooms/Room09/Enemies" instance=ExtResource("enemy_rabbit_statue")]
+position = Vector2(1766.4, 1014.3734)
+cleanup_y = 4955.0
+[node name="CrackedStatues" type="Node2D" parent="Rooms/Room07"]
+[node name="Statue1" parent="Rooms/Room07/CrackedStatues" instance=ExtResource("cracked_statue")]
+position = Vector2(503.343, 742.3961)
+[node name="Statue2" parent="Rooms/Room07/CrackedStatues" instance=ExtResource("cracked_statue")]
+position = Vector2(1075.3237, 742.3961)
+[node name="Statue3" parent="Rooms/Room07/CrackedStatues" instance=ExtResource("cracked_statue")]
+position = Vector2(2013.372, 742.3961)
+[node name="KeyCheckpoint" parent="Rooms/Room08" instance=ExtResource("checkpoint")]
+position = Vector2(64, 495.0531)
+checkpoint_id = &"key_refuge"
+monitoring = false
+[node name="StatueCheckpoint" parent="Rooms/Room09" instance=ExtResource("checkpoint")]
+position = Vector2(154.5893, 1014.4734)
+checkpoint_id = &"statue_hall"
+[node name="BossCheckpoint" parent="Rooms/Room10" instance=ExtResource("checkpoint")]
+position = Vector2(128, 1336.0193)
+checkpoint_id = &"king_arena"
+activation_distance = 64.0
+[node name="RabbitKingArena" parent="Rooms/Room10" instance=ExtResource("arena")]
+position = Vector2(1280, 1336.0193)
+[node name="Pickups" type="Node2D" parent="."]
+[node name="Notice" type="PanelContainer" parent="Interface"]
+visible = false
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_top = -132.0
+offset_right = 360.0
+offset_bottom = -48.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("NoticeFrame")
+[node name="Text" type="Label" parent="Interface/Notice"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.82, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1

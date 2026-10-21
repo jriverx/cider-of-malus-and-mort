@@ -5,6 +5,9 @@ extends Control
 @onready var options: Control = $Options
 @onready var play: Button = $Home/Columns/Buttons/Play
 @onready var settings: Button = $Home/Columns/Buttons/Options
+@onready var continue_button: Button = $Home/Columns/Buttons/Continue
+@onready var new_game_button: Button = $Home/Columns/Buttons/NewGame
+@onready var confirmation: Control = $NewGameConfirmation
 
 var _changing_scene: bool = false
 
@@ -12,12 +15,17 @@ var _changing_scene: bool = false
 func _ready() -> void:
 	get_tree().paused = false
 	play.pressed.connect(_show_levels)
+	continue_button.pressed.connect(func(): _start_level(SaveManager.level_path()))
+	new_game_button.pressed.connect(_show_new_game_confirmation)
+	$NewGameConfirmation/Center/Panel/List/Cancel.pressed.connect(_cancel_new_game)
+	$NewGameConfirmation/Center/Panel/List/Confirm.pressed.connect(_confirm_new_game)
 	settings.pressed.connect(_show_options)
 	$Home/Columns/Buttons/Quit.pressed.connect(func() -> void: get_tree().quit())
 	levels.back_requested.connect(_back_from_levels)
 	levels.level_selected.connect(_start_level)
 	options.back_requested.connect(_back_from_options)
-	play.grab_focus()
+	_refresh_save_buttons()
+	_first_button().grab_focus()
 
 
 func _show_levels() -> void:
@@ -38,7 +46,8 @@ func _back_from_levels() -> void:
 		return
 	levels.hide()
 	home.show()
-	play.grab_focus()
+	_refresh_save_buttons()
+	_first_button().grab_focus()
 
 
 func _back_from_options() -> void:
@@ -61,3 +70,44 @@ func _start_level(scene_path: String) -> void:
 	if error != OK:
 		_changing_scene = false
 		push_error("No se pudo abrir el nivel: %s" % error_string(error))
+
+func _first_button() -> Button:
+	return continue_button if SaveManager.has_save() else play
+
+func _refresh_save_buttons() -> void:
+	var exists: bool = SaveManager.has_save()
+	play.visible = not exists
+	continue_button.visible = exists
+	new_game_button.visible = exists
+	var buttons: Array[Button] = []
+	if exists:
+		buttons.assign([continue_button, new_game_button, settings, $Home/Columns/Buttons/Quit])
+	else:
+		buttons.assign([play, settings, $Home/Columns/Buttons/Quit])
+	for i: int in buttons.size():
+		buttons[i].focus_neighbor_top = buttons[i].get_path_to(buttons[(i - 1 + buttons.size()) % buttons.size()])
+		buttons[i].focus_neighbor_bottom = buttons[i].get_path_to(buttons[(i + 1) % buttons.size()])
+
+func _show_new_game_confirmation() -> void:
+	home.hide()
+	confirmation.show()
+	$NewGameConfirmation/Center/Panel/List/Text.text = "Se borrará la partida guardada. ¿Quieres empezar una nueva?"
+	$NewGameConfirmation/Center/Panel/List/Cancel.grab_focus()
+
+func _cancel_new_game() -> void:
+	confirmation.hide()
+	home.show()
+	new_game_button.grab_focus()
+
+func _confirm_new_game() -> void:
+	if not SaveManager.clear_game():
+		$NewGameConfirmation/Center/Panel/List/Text.text = "No se pudo borrar la partida. Inténtalo de nuevo."
+		return
+	confirmation.hide()
+	_refresh_save_buttons()
+	_show_levels()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if confirmation.visible and event.is_action_pressed("ui_cancel") and not event.is_echo():
+		get_viewport().set_input_as_handled()
+		_cancel_new_game()
