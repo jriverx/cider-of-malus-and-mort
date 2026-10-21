@@ -53,6 +53,10 @@ signal heavy_landing
 	set(value):
 		frame_origin = value
 		if is_node_ready(): art.offset = -frame_origin
+@export_range(-32, 32, 0.5) var ground_offset: float = 8.0:
+	set(value):
+		ground_offset = value
+		if is_node_ready(): presentation.position.y = ground_offset - exit_height * vertical_fraction
 
 @onready var art: AnimatedSprite2D = $Presentation/Facing/HitVisual/Art
 @onready var presentation: Node2D = $Presentation
@@ -100,10 +104,11 @@ var _defeat_texture: Texture2D
 var vertical_fraction: float = 0.0:
 	set(value):
 		vertical_fraction = value
-		if is_node_ready(): presentation.position.y = -exit_height * value
+		if is_node_ready(): presentation.position.y = ground_offset - exit_height * value
 
 func _ready() -> void:
 	presentation.scale = Vector2.ONE * artwork_scale
+	presentation.position.y = ground_offset - exit_height * vertical_fraction
 	art.offset = -frame_origin
 	facing.scale = Vector2.ONE
 	_frames_cache[&"idle"] = art.sprite_frames

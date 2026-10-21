@@ -137,6 +137,7 @@ wave_scene = ExtResource("wave")
 liberated_scene = ExtResource("npc")
 animation_clips = Array[ExtResource("clip_script")]([SubResource("Clip_idle"), SubResource("Clip_raise_left"), SubResource("Clip_raise_right"), SubResource("Clip_slam_left"), SubResource("Clip_slam_right"), SubResource("Clip_recover_left"), SubResource("Clip_recover_right"), SubResource("Clip_bite_prepare_left"), SubResource("Clip_bite_prepare_right"), SubResource("Clip_bite_left"), SubResource("Clip_bite_right"), SubResource("Clip_bite_recover_left"), SubResource("Clip_bite_recover_right"), SubResource("Clip_exhaustion"), SubResource("Clip_tired"), SubResource("Clip_jump_prepare"), SubResource("Clip_jump"), SubResource("Clip_fall"), SubResource("Clip_double_slam"), SubResource("Clip_double_recover"), SubResource("Clip_defeat_front"), SubResource("Clip_defeat_left"), SubResource("Clip_defeat_right"), SubResource("Clip_defeat_tired")])
 [node name="Presentation" type="Node2D" parent="."]
+position = Vector2(0, 8)
 scale = Vector2(0.65, 0.65)
 [node name="Facing" type="Node2D" parent="Presentation"]
 [node name="HitVisual" type="Node2D" parent="Presentation/Facing"]
