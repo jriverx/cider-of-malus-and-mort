@@ -1,0 +1,32 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/effects/statue_shockwave.gd" id="controller"]
+[ext_resource type="SpriteFrames" path="res://assets/effects/rabbit_king/frames.tres" id="frames"]
+[sub_resource type="RectangleShape2D" id="Shape"]
+resource_local_to_scene = true
+size = Vector2(56, 28)
+[node name="RabbitKingWave" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+script = ExtResource("controller")
+speed = 360.0
+maximum_distance = 1280.0
+[node name="Art" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.16, 0.16)
+texture_filter = 2
+sprite_frames = ExtResource("frames")
+animation = &"waves"
+centered = false
+offset = Vector2(-256, -448)
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -14)
+shape = SubResource("Shape")
+[node name="GroundProbe" type="RayCast2D" parent="."]
+position = Vector2(28, -2)
+target_position = Vector2(0, 24)
+collision_mask = 1
+[node name="WallProbe" type="RayCast2D" parent="."]
+position = Vector2(0, -14)
+target_position = Vector2(29, 0)
+collision_mask = 1

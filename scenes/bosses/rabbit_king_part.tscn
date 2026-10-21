@@ -1,0 +1,13 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/bosses/rabbit_king_part.gd" id="controller"]
+[sub_resource type="RectangleShape2D" id="Shape"]
+resource_local_to_scene = true
+size = Vector2(210, 146)
+[node name="RabbitKingPart" type="Area2D"]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+script = ExtResource("controller")
+receiver_path = NodePath("../../../..")
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("Shape")

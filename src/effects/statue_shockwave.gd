@@ -2,7 +2,7 @@ class_name StatueShockwave
 extends Area2D
 
 @export_range(1, 1500, 1) var speed: float = 320.0
-@export_range(1, 1000, 1) var maximum_distance: float = 200.0
+@export_range(1, 3000, 1) var maximum_distance: float = 200.0
 @export_range(0, 1, 0.01) var fade_time: float = 0.08
 
 @onready var art: AnimatedSprite2D = $Art

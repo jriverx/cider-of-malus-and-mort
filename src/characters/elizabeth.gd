@@ -4,6 +4,7 @@ extends CharacterBody2D
 ## Personaje independiente. Los dibujos proceden únicamente de PNG y SpriteFrames.
 
 signal hearts_changed(current: int, maximum: int)
+signal healing_charges_changed(current: int, maximum: int)
 signal attack_hit(target: Node)
 signal died
 signal state_changed(state: StringName)
@@ -50,6 +51,16 @@ signal state_changed(state: StringName)
 @export_range(0, 600, 1) var hurt_push: float = 180.0
 @export_range(1, 10000, 1) var hurt_braking: float = 650.0
 
+@export_group("Curación")
+@export_range(0, 20, 1) var maximum_healing_charges: int = 2:
+	set(value):
+		maximum_healing_charges = maxi(0, value)
+		current_healing_charges = mini(current_healing_charges, maximum_healing_charges)
+		if is_node_ready() and not Engine.is_editor_hint():
+			healing_charges_changed.emit(current_healing_charges, maximum_healing_charges)
+@export_range(0, 20, 1) var initial_healing_charges: int = 2
+@export_range(0.1, 10, 0.05) var healing_duration: float = 1.25
+
 @export_group("Presentación")
 @export var animation_frames: SpriteFrames:
 	set(value):
@@ -87,6 +98,7 @@ signal state_changed(state: StringName)
 @export var jump_action: StringName = &"jump"
 @export var attack_action: StringName = &"attack"
 @export var dash_action: StringName = &"dash"
+@export var healing_action: StringName = &"heal"
 
 @onready var art: AnimatedSprite2D = $Visual/Art
 @onready var body: CollisionShape2D = $Body
@@ -99,8 +111,12 @@ signal state_changed(state: StringName)
 @onready var stun_effect: AnimatedSprite2D = $StunAnchor/StunEffect
 @onready var _default_stun_frames: SpriteFrames = stun_effect.sprite_frames
 @onready var _art_opacity: float = art.self_modulate.a
+@onready var healing_icon: Sprite2D = $StunAnchor/HealingIcon
+@onready var _healing_icon_position: Vector2 = healing_icon.position
 
 var current_hearts: int = 3
+var current_healing_charges: int = 2
+var healing_remaining: float = 0.0
 var facing: int = -1
 var crouched: bool = false
 var dead: bool = false
@@ -135,9 +151,12 @@ func _ready() -> void:
 		return
 	_spawn = global_position
 	current_hearts = maximum_hearts
+	current_healing_charges = mini(initial_healing_charges, maximum_healing_charges)
 	art.animation_finished.connect(_on_animation_finished)
 	art.frame_changed.connect(_on_frame_changed)
 	hearts_changed.emit(current_hearts, maximum_hearts)
+	healing_charges_changed.emit(current_healing_charges, maximum_healing_charges)
+	_update_healing_icon()
 
 
 func _refresh_visual() -> void:
@@ -217,6 +236,31 @@ func _physics_process(delta: float) -> void:
 				var frame_position: float = progress * art.sprite_frames.get_frame_count(hurt_clip)
 				art.set_frame_and_progress(int(frame_position), fposmod(frame_position, 1.0))
 		return
+
+	if Input.is_action_just_pressed(healing_action):
+		start_heal()
+	if action == &"heal":
+		var posture_change: bool = Input.is_action_pressed(down_action) != crouched and (not crouched or _can_stand())
+		if not was_grounded or absf(horizontal) > 0.1 or vertical < -0.1 or posture_change or Input.is_action_just_pressed(jump_action) or Input.is_action_just_pressed(dash_action) or Input.is_action_just_pressed(attack_action):
+			_cancel_heal()
+		else:
+			velocity.x = 0.0
+			_apply_gravity(delta)
+			_move(delta)
+			if not is_on_floor():
+				_cancel_heal()
+			else:
+				healing_remaining = maxf(0.0, healing_remaining - delta)
+				if healing_remaining <= 0.0:
+					if current_healing_charges > 0 and current_hearts < maximum_hearts:
+						current_healing_charges -= 1
+						restore_hearts(1)
+						healing_charges_changed.emit(current_healing_charges, maximum_healing_charges)
+					_cancel_heal()
+				else:
+					_show_static(&"crouch_idle" if crouched else &"idle")
+				_update_healing_icon()
+				return
 
 	if active_ladder != null:
 		if not is_instance_valid(active_ladder):
@@ -382,12 +426,17 @@ func _apply_sword_damage() -> void:
 	# cached Area2D overlap list from a previous transform/physics tick.
 	for result: Dictionary in get_world_2d().direct_space_state.intersect_shape(query, 64):
 		var target: Node2D = result.collider
-		var identifier: int = target.get_instance_id()
-		if target == self or _damaged_targets.has(identifier) or not target.has_method("receive_hit"):
+		if target == self or not target.has_method("receive_hit"):
+			continue
+		var receiver: Node2D = target.call("get_hit_receiver") if target.has_method("get_hit_receiver") else target
+		if not is_instance_valid(receiver):
+			continue
+		var identifier: int = receiver.get_instance_id()
+		if _damaged_targets.has(identifier):
 			continue
 		_damaged_targets[identifier] = true
 		if target.call("receive_hit", global_position):
-			attack_hit.emit(target)
+			attack_hit.emit(receiver)
 
 
 func _available_ladder(vertical: float) -> Area2D:
@@ -518,6 +567,7 @@ func _on_animation_finished() -> void:
 func receive_hit(hit_origin: Vector2 = Vector2.INF) -> bool:
 	if dead or _immune_left > 0:
 		return false
+	_cancel_heal()
 	if action == &"dash":
 		_end_dash()
 	active_ladder = null
@@ -562,6 +612,7 @@ func _update_damage_blink(delta: float = 0.0) -> void:
 func apply_stun(duration: float, effect_frames: SpriteFrames = null) -> void:
 	if dead or duration <= 0 or not is_finite(duration):
 		return
+	_cancel_heal()
 	var selected_frames: SpriteFrames = effect_frames if effect_frames != null else _default_stun_frames
 	if stun_effect.sprite_frames != selected_frames:
 		stun_effect.stop()
@@ -612,11 +663,56 @@ func restore_hearts(count: int = 1) -> void:
 	hearts_changed.emit(current_hearts, maximum_hearts)
 
 
+func start_heal() -> bool:
+	if dead or is_stunned() or action != &"" or active_ladder != null or not is_on_floor():
+		return false
+	if current_healing_charges <= 0 or current_hearts >= maximum_hearts or absf(velocity.x) > movement_threshold:
+		return false
+	if absf(Input.get_axis(left_action, right_action)) > 0.1:
+		return false
+	if Input.is_action_just_pressed(jump_action) or Input.is_action_just_pressed(attack_action) or Input.is_action_just_pressed(dash_action):
+		return false
+	action = &"heal"
+	healing_remaining = healing_duration
+	_damage_window = false
+	_jump_buffer = 0.0
+	_show_static(&"crouch_idle" if crouched else &"idle")
+	_update_healing_icon()
+	return true
+
+
+func restore_healing_charges(count: int = 1) -> bool:
+	if dead or count <= 0 or current_healing_charges >= maximum_healing_charges:
+		return false
+	current_healing_charges = mini(maximum_healing_charges, current_healing_charges + count)
+	healing_charges_changed.emit(current_healing_charges, maximum_healing_charges)
+	return true
+
+
+func _cancel_heal() -> void:
+	if action != &"heal":
+		return
+	_finish_action()
+	healing_remaining = 0.0
+	_update_healing_icon()
+
+
+func _update_healing_icon() -> void:
+	if healing_icon == null:
+		return
+	healing_icon.visible = action == &"heal" and not dead
+	var progress: float = clampf(1.0 - healing_remaining / maxf(healing_duration, 0.001), 0.0, 1.0)
+	healing_icon.position = _healing_icon_position + Vector2(0, -8 * progress)
+	healing_icon.modulate.a = lerpf(0.35, 1.0, progress)
+
+
 func reset_to_spawn() -> void:
+	_cancel_heal()
 	global_position = _spawn
 	velocity = Vector2.ZERO
 	actual_motion = Vector2.ZERO
 	current_hearts = maximum_hearts
+	current_healing_charges = mini(initial_healing_charges, maximum_healing_charges)
 	dead = false
 	crouched = false
 	active_ladder = null
@@ -638,3 +734,4 @@ func reset_to_spawn() -> void:
 	_refresh_geometry()
 	_show_static(&"idle")
 	hearts_changed.emit(current_hearts, maximum_hearts)
+	healing_charges_changed.emit(current_healing_charges, maximum_healing_charges)

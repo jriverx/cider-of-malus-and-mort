@@ -32,6 +32,10 @@ signal died
 @export_range(0.05, 3, 0.01) var uncurl_time: float = 0.30
 @export_range(0.05, 5, 0.01) var flee_time: float = 2.0
 
+@export_group("Caída y recompensa")
+@export_range(1, 600, 1) var drop_bounce_speed: float = 180.0
+@export var healing_pickup_scene: PackedScene
+
 @export_group("Presentación")
 @export var animation_frames: SpriteFrames:
 	set(value):
@@ -68,6 +72,9 @@ var _phase_left: float = 0.0
 var _walk_direction: int = -1
 var _player: Elizabeth
 var _death_animation_finished: bool = false
+var arena_exiting: bool = false
+var _ceiling_bounced: bool = false
+var _exit_cleanup_y: float = 1800.0
 
 
 func _ready() -> void:
@@ -101,6 +108,23 @@ func _physics_process(delta: float) -> void:
 		return
 	if global_position.y > cleanup_y:
 		queue_free()
+		return
+	if arena_exiting:
+		_move_with_gravity(delta)
+		if global_position.y > _exit_cleanup_y:
+			queue_free()
+		return
+	if state == &"ceiling_drop":
+		velocity.x = 0.0
+		_move_with_gravity(delta)
+		if is_on_floor():
+			if not _ceiling_bounced:
+				_ceiling_bounced = true
+				velocity.y = -drop_bounce_speed
+			else:
+				floor_snap_length = 6.0
+				_player = _target_in_range()
+				_enter_uncurl()
 		return
 	if dead:
 		_step_defeat(delta)
@@ -303,7 +327,7 @@ func _update_locomotion() -> void:
 
 
 func receive_hit(hit_origin: Vector2 = Vector2.INF) -> bool:
-	if dead or remaining_hits <= 0:
+	if dead or arena_exiting or is_queued_for_deletion() or remaining_hits <= 0:
 		return false
 	if armored:
 		armor_spark.position = _spark_origin
@@ -324,12 +348,61 @@ func receive_hit(hit_origin: Vector2 = Vector2.INF) -> bool:
 		_death_animation_finished = false
 		_play_clip(&"defeat" if is_on_floor() else &"defeat_air")
 		state = art.animation
+		_drop_healing_pickup()
 		died.emit()
 	else:
 		state = &"hurt"
 		_phase_left = hurt_recovery
 		_play_clip(&"hurt" if is_on_floor() else &"hurt_air", hurt_recovery)
 	return true
+
+
+func begin_ceiling_drop() -> void:
+	if dead or arena_exiting:
+		return
+	_ceiling_bounced = false
+	state = &"ceiling_drop"
+	velocity = Vector2.ZERO
+	floor_snap_length = 0.0
+	_set_closed(true)
+	armored = true
+	art.stop()
+	art.speed_scale = 1.0
+	art.play(&"roll")
+
+
+func begin_arena_fall() -> void:
+	if arena_exiting:
+		return
+	arena_exiting = true
+	_exit_cleanup_y = global_position.y + 600.0
+	collision_layer = 0
+	collision_mask = 0
+	floor_snap_length = 0.0
+	$Contact.active = false
+	velocity = Vector2(0, 80)
+	_player = null
+	dust.hide()
+	armor_spark.hide()
+	if not dead:
+		state = &"arena_fall"
+		_play_clip(&"fall")
+
+
+func can_deal_contact_damage() -> bool:
+	return not dead and not arena_exiting
+
+
+func _drop_healing_pickup() -> void:
+	if healing_pickup_scene == null:
+		return
+	var pickup: Node2D = healing_pickup_scene.instantiate() as Node2D
+	var scene: Node = get_tree().current_scene
+	var container: Node = scene.get_node_or_null("Pickups") if scene != null else null
+	if container == null:
+		container = scene if scene != null and scene != self else get_parent()
+	container.add_child(pickup)
+	pickup.global_position = global_position
 
 
 func _step_hurt(delta: float) -> void:

@@ -1,9 +1,10 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://src/enemies/pillbug.gd" id="1_controller"]
 [ext_resource type="SpriteFrames" path="res://assets/enemies/pillbug/pillbug_frames.tres" id="2_frames"]
 [ext_resource type="SpriteFrames" path="res://assets/effects/pillbug/effects_frames.tres" id="3_effects"]
 [ext_resource type="Script" path="res://src/enemies/enemy_contact.gd" id="4_contact"]
+[ext_resource type="PackedScene" path="res://scenes/items/healing_pickup.tscn" id="pickup"]
 
 [sub_resource type="RectangleShape2D" id="OpenShape"]
 resource_local_to_scene = true
@@ -35,6 +36,7 @@ collision_mask = 1
 floor_snap_length = 6.0
 script = ExtResource("1_controller")
 animation_frames = ExtResource("2_frames")
+healing_pickup_scene = ExtResource("pickup")
 
 [node name="Visual" type="Node2D" parent="."]
 scale = Vector2(0.45, 0.45)

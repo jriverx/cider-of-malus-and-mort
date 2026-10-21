@@ -1,0 +1,40 @@
+[gd_resource type="SpriteFrames" load_steps=19 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_king/waves/00.png" id="waves_0"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_king/waves/01.png" id="waves_1"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_king/waves/02.png" id="waves_2"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_king/waves/03.png" id="waves_3"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_king/waves/04.png" id="waves_4"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_king/waves/05.png" id="waves_5"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_king/impact/00.png" id="impact_0"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_king/impact/01.png" id="impact_1"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_king/impact/02.png" id="impact_2"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_king/impact/03.png" id="impact_3"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_king/soul/00.png" id="soul_0"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_king/soul/01.png" id="soul_1"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_king/soul/02.png" id="soul_2"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_king/soul/03.png" id="soul_3"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_king/soul/04.png" id="soul_4"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_king/soul/05.png" id="soul_5"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_king/soul/06.png" id="soul_6"]
+[ext_resource type="Texture2D" path="res://assets/effects/rabbit_king/soul/07.png" id="soul_7"]
+
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("waves_0")},
+{"duration": 1.0, "texture": ExtResource("waves_1")},
+{"duration": 1.0, "texture": ExtResource("waves_2")},
+{"duration": 1.0, "texture": ExtResource("waves_3")},
+{"duration": 1.0, "texture": ExtResource("waves_4")},
+{"duration": 1.0, "texture": ExtResource("waves_5")}], "loop": true, "name": &"waves", "speed": 20.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("impact_0")},
+{"duration": 1.0, "texture": ExtResource("impact_1")},
+{"duration": 1.0, "texture": ExtResource("impact_2")},
+{"duration": 1.0, "texture": ExtResource("impact_3")}], "loop": false, "name": &"impact", "speed": 20.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("soul_0")},
+{"duration": 1.0, "texture": ExtResource("soul_1")},
+{"duration": 1.0, "texture": ExtResource("soul_2")},
+{"duration": 1.0, "texture": ExtResource("soul_3")},
+{"duration": 1.0, "texture": ExtResource("soul_4")},
+{"duration": 1.0, "texture": ExtResource("soul_5")},
+{"duration": 1.0, "texture": ExtResource("soul_6")},
+{"duration": 1.0, "texture": ExtResource("soul_7")}], "loop": false, "name": &"soul", "speed": 20.0}]

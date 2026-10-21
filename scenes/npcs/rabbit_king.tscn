@@ -1,0 +1,27 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/npcs/rabbit_king.gd" id="controller"]
+[ext_resource type="SpriteFrames" path="res://assets/npcs/rabbit_king/frames.tres" id="frames"]
+[node name="LiberatedRabbitKing" type="Node2D"]
+script = ExtResource("controller")
+[node name="Art" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.45, 0.45)
+texture_filter = 2
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+centered = false
+offset = Vector2(-256, -448)
+[node name="Dialogue" type="CanvasLayer" parent="."]
+layer = 2
+[node name="Text" type="Label" parent="Dialogue"]
+visible = false
+offset_left = 230.0
+offset_top = 384.0
+offset_right = 1050.0
+offset_bottom = 464.0
+theme_override_colors/font_color = Color(0.26, 0.16, 0.26, 1)
+theme_override_colors/font_shadow_color = Color(0.94, 0.94, 0.925, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+autowrap_mode = 2

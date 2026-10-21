@@ -13,6 +13,11 @@ extends Node2D
 @onready var enemies: Node2D = $Enemies
 @onready var spawn_points: Node2D = $EnemySpawnPoints
 @onready var camera: Camera2D = $Elizabeth/Camera2D
+@onready var arena: RabbitKingArena = $RabbitKingArena
+@onready var title: Label = $Interface/Title
+@onready var controls: Label = $Interface/Controls
+@onready var healing_status: HBoxContainer = $Interface/HealingStatus
+@onready var healing_count: Label = $Interface/HealingStatus/Count
 
 var _spawn_notice: String = ""
 
@@ -20,13 +25,20 @@ var _spawn_notice: String = ""
 func _ready() -> void:
 	elizabeth.hearts_changed.connect(hearts.set_hearts)
 	hearts.set_hearts(elizabeth.current_hearts, elizabeth.maximum_hearts)
+	elizabeth.healing_charges_changed.connect(_update_healing_status)
+	_update_healing_status(elizabeth.current_healing_charges, elizabeth.maximum_healing_charges)
+	arena.encounter_started.connect(_compact_interface)
+	arena.encounter_finished.connect(_restore_interface)
 
 func _process(_delta: float) -> void:
+	healing_status.position.y = hearts.position.y
 	if Input.is_action_just_pressed("preview_reset") or elizabeth.position.y > 1100:
 		get_tree().reload_current_scene()
 		return
 	if Input.is_action_just_pressed("preview_damage"):
 		elizabeth.receive_hit()
+	if Input.is_action_just_pressed("preview_start_king"):
+		if arena.start(elizabeth, enemies): _spawn_notice = ""
 	if Input.is_action_just_pressed("preview_spawn_enemy"):
 		spawn_enemy()
 	if Input.is_action_just_pressed("preview_spawn_mandrake"):
@@ -58,10 +70,17 @@ func _process(_delta: float) -> void:
 		mandrakes += int(enemy is MandrakeEnemy or enemy is AggressiveMandrakeEnemy)
 		pillbugs += int(enemy is PillbugEnemy)
 		statues += int(enemy is RabbitStatueEnemy)
+	if arena.active:
+		status.text = "Rey Conejo · Fase %d · Insectos: %d · R reiniciar" % [arena.boss.phase, arena.insects.get_child_count()]
+		if elizabeth.dead: status.text = "Elizabeth ha caído · R reiniciar"
+		elif arena.boss.dead: status.text = "La corrupción se desvanece…"
+		return
 	status.text = "Estado: %s%s    ·    Dash aéreo: %d / %d    ·    Conejos: %d · Mandrágoras: %d · Insectos: %d · Estatuas: %d%s" % [elizabeth.art.animation, " (aturdida)" if elizabeth.is_stunned() else "", elizabeth.air_dashes_used, elizabeth.maximum_air_dashes, rabbits, mandrakes, pillbugs, statues, _spawn_notice]
 
 
 func spawn_enemy(scene: PackedScene = null) -> Node2D:
+	if arena.active:
+		return null
 	var chosen: PackedScene = scene if scene != null else enemy_scene
 	if chosen == null:
 		_spawn_notice = "    ·    Asigna una escena de enemigo en el Inspector"
@@ -112,8 +131,10 @@ func spawn_enemy(scene: PackedScene = null) -> Node2D:
 
 
 func _spawn_point_visible(clearance: ShapeCast2D, transform: Transform2D) -> bool:
-	var half_width: float = get_viewport_rect().size.x / (2.0 * camera.zoom.x)
-	var center_x: float = camera.get_screen_center_position().x
+	var current_camera: Camera2D = get_viewport().get_camera_2d()
+	if current_camera == null: return false
+	var half_width: float = get_viewport_rect().size.x / (2.0 * current_camera.zoom.x)
+	var center_x: float = current_camera.get_screen_center_position().x
 	var bounds: Rect2 = transform * clearance.shape.get_rect()
 	return bounds.position.x >= center_x - half_width and bounds.end.x <= center_x + half_width
 
@@ -129,3 +150,21 @@ func _enemy_overlaps(enemy: Node2D, rect: Rect2) -> bool:
 			if rect.intersects(bounds):
 				return true
 	return false
+
+
+func _compact_interface() -> void:
+	title.text = "Rey Conejo"
+	controls.text = "A/D · Espacio · Shift · J    |    F curar · R reiniciar"
+	controls.add_theme_font_size_override("font_size", 15)
+	hearts.position.y = 92
+
+
+func _restore_interface() -> void:
+	title.text = "Rey Conejo liberado"
+	controls.text = "E conversar cerca del rey · R reiniciar · N/M/B/I/T añadir enemigos"
+	controls.add_theme_font_size_override("font_size", 17)
+	hearts.position.y = 128
+
+
+func _update_healing_status(current: int, _maximum: int) -> void:
+	healing_count.text = "× %d" % current

@@ -1,0 +1,233 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/bosses/rabbit_king.gd" id="controller"]
+[ext_resource type="SpriteFrames" path="res://assets/bosses/rabbit_king/animations/idle/frames.tres" id="frames"]
+[ext_resource type="SpriteFrames" path="res://assets/effects/rabbit_king/frames.tres" id="effects"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/rabbit_king_part.tscn" id="part"]
+[ext_resource type="PackedScene" path="res://scenes/effects/rabbit_king_wave.tscn" id="wave"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/rabbit_king.tscn" id="npc"]
+[ext_resource type="SpriteFrames" path="res://assets/effects/pillbug/effects_frames.tres" id="dust"]
+[ext_resource type="SpriteFrames" path="res://assets/effects/rabbit_statue/effects_frames.tres" id="ground"]
+[ext_resource type="AnimationLibrary" path="res://assets/bosses/rabbit_king/timelines.tres" id="timelines"]
+[ext_resource type="Script" path="res://src/bosses/rabbit_king_clip.gd" id="clip_script"]
+[sub_resource type="Resource" id="Clip_idle"]
+script = ExtResource("clip_script")
+clip_name = &"idle"
+sprite_frames_path = "res://assets/bosses/rabbit_king/animations/idle/frames.tres"
+[sub_resource type="Resource" id="Clip_raise_left"]
+script = ExtResource("clip_script")
+clip_name = &"raise_left"
+sprite_frames_path = "res://assets/bosses/rabbit_king/animations/raise_left/frames.tres"
+[sub_resource type="Resource" id="Clip_raise_right"]
+script = ExtResource("clip_script")
+clip_name = &"raise_right"
+sprite_frames_path = "res://assets/bosses/rabbit_king/animations/raise_right/frames.tres"
+[sub_resource type="Resource" id="Clip_slam_left"]
+script = ExtResource("clip_script")
+clip_name = &"slam_left"
+sprite_frames_path = "res://assets/bosses/rabbit_king/animations/slam_left/frames.tres"
+[sub_resource type="Resource" id="Clip_slam_right"]
+script = ExtResource("clip_script")
+clip_name = &"slam_right"
+sprite_frames_path = "res://assets/bosses/rabbit_king/animations/slam_right/frames.tres"
+[sub_resource type="Resource" id="Clip_recover_left"]
+script = ExtResource("clip_script")
+clip_name = &"recover_left"
+sprite_frames_path = "res://assets/bosses/rabbit_king/animations/recover_left/frames.tres"
+[sub_resource type="Resource" id="Clip_recover_right"]
+script = ExtResource("clip_script")
+clip_name = &"recover_right"
+sprite_frames_path = "res://assets/bosses/rabbit_king/animations/recover_right/frames.tres"
+[sub_resource type="Resource" id="Clip_bite_prepare_left"]
+script = ExtResource("clip_script")
+clip_name = &"bite_prepare_left"
+sprite_frames_path = "res://assets/bosses/rabbit_king/animations/bite_prepare_left/frames.tres"
+[sub_resource type="Resource" id="Clip_bite_prepare_right"]
+script = ExtResource("clip_script")
+clip_name = &"bite_prepare_right"
+sprite_frames_path = "res://assets/bosses/rabbit_king/animations/bite_prepare_right/frames.tres"
+[sub_resource type="Resource" id="Clip_bite_left"]
+script = ExtResource("clip_script")
+clip_name = &"bite_left"
+sprite_frames_path = "res://assets/bosses/rabbit_king/animations/bite_left/frames.tres"
+[sub_resource type="Resource" id="Clip_bite_right"]
+script = ExtResource("clip_script")
+clip_name = &"bite_right"
+sprite_frames_path = "res://assets/bosses/rabbit_king/animations/bite_right/frames.tres"
+[sub_resource type="Resource" id="Clip_bite_recover_left"]
+script = ExtResource("clip_script")
+clip_name = &"bite_recover_left"
+sprite_frames_path = "res://assets/bosses/rabbit_king/animations/bite_recover_left/frames.tres"
+[sub_resource type="Resource" id="Clip_bite_recover_right"]
+script = ExtResource("clip_script")
+clip_name = &"bite_recover_right"
+sprite_frames_path = "res://assets/bosses/rabbit_king/animations/bite_recover_right/frames.tres"
+[sub_resource type="Resource" id="Clip_exhaustion"]
+script = ExtResource("clip_script")
+clip_name = &"exhaustion"
+sprite_frames_path = "res://assets/bosses/rabbit_king/animations/exhaustion/frames.tres"
+[sub_resource type="Resource" id="Clip_tired"]
+script = ExtResource("clip_script")
+clip_name = &"tired"
+sprite_frames_path = "res://assets/bosses/rabbit_king/animations/tired/frames.tres"
+[sub_resource type="Resource" id="Clip_jump_prepare"]
+script = ExtResource("clip_script")
+clip_name = &"jump_prepare"
+sprite_frames_path = "res://assets/bosses/rabbit_king/animations/jump_prepare/frames.tres"
+[sub_resource type="Resource" id="Clip_jump"]
+script = ExtResource("clip_script")
+clip_name = &"jump"
+sprite_frames_path = "res://assets/bosses/rabbit_king/animations/jump/frames.tres"
+[sub_resource type="Resource" id="Clip_fall"]
+script = ExtResource("clip_script")
+clip_name = &"fall"
+sprite_frames_path = "res://assets/bosses/rabbit_king/animations/fall/frames.tres"
+[sub_resource type="Resource" id="Clip_double_slam"]
+script = ExtResource("clip_script")
+clip_name = &"double_slam"
+sprite_frames_path = "res://assets/bosses/rabbit_king/animations/double_slam/frames.tres"
+[sub_resource type="Resource" id="Clip_double_recover"]
+script = ExtResource("clip_script")
+clip_name = &"double_recover"
+sprite_frames_path = "res://assets/bosses/rabbit_king/animations/double_recover/frames.tres"
+[sub_resource type="Resource" id="Clip_defeat_front"]
+script = ExtResource("clip_script")
+clip_name = &"defeat_front"
+sprite_frames_path = "res://assets/bosses/rabbit_king/animations/defeat_front/frames.tres"
+[sub_resource type="Resource" id="Clip_defeat_left"]
+script = ExtResource("clip_script")
+clip_name = &"defeat_left"
+sprite_frames_path = "res://assets/bosses/rabbit_king/animations/defeat_left/frames.tres"
+[sub_resource type="Resource" id="Clip_defeat_right"]
+script = ExtResource("clip_script")
+clip_name = &"defeat_right"
+sprite_frames_path = "res://assets/bosses/rabbit_king/animations/defeat_right/frames.tres"
+[sub_resource type="Resource" id="Clip_defeat_tired"]
+script = ExtResource("clip_script")
+clip_name = &"defeat_tired"
+sprite_frames_path = "res://assets/bosses/rabbit_king/animations/defeat_tired/frames.tres"
+[sub_resource type="Animation" id="Hit"]
+resource_name = "hit"
+length = 0.12
+tracks/0/type = "value"
+tracks/0/path = NodePath("Presentation/Facing/HitVisual/Art:self_modulate")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.08, 0.12), "transitions": PackedFloat32Array(1, 1, 1), "update": 1, "values": [Color(1.6, 1.6, 1.6, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Presentation/Facing/HitVisual:position")
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.03, 0.06, 0.09, 0.12), "transitions": PackedFloat32Array(1, 1, 1, 1, 1), "update": 1, "values": [Vector2(-3, 0), Vector2(3, 0), Vector2(-3, 0), Vector2(3, 0), Vector2(0, 0)]}
+[sub_resource type="AnimationLibrary" id="Hits"]
+_data = {&"hit": SubResource("Hit")}
+[sub_resource type="RectangleShape2D" id="HeadShape"]
+resource_local_to_scene = true
+size = Vector2(240, 210)
+[sub_resource type="RectangleShape2D" id="MouthShape"]
+resource_local_to_scene = true
+size = Vector2(180, 125)
+
+[sub_resource type="Animation" id="DefeatFade"]
+length = 1.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Presentation/Facing/HitVisual:modulate")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0.0, 0.75, 1.0), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]}
+[sub_resource type="AnimationLibrary" id="Release"]
+_data = {&"defeat": SubResource("DefeatFade")}
+[node name="RabbitKing" type="Node2D"]
+script = ExtResource("controller")
+wave_scene = ExtResource("wave")
+liberated_scene = ExtResource("npc")
+animation_clips = Array[ExtResource("clip_script")]([SubResource("Clip_idle"), SubResource("Clip_raise_left"), SubResource("Clip_raise_right"), SubResource("Clip_slam_left"), SubResource("Clip_slam_right"), SubResource("Clip_recover_left"), SubResource("Clip_recover_right"), SubResource("Clip_bite_prepare_left"), SubResource("Clip_bite_prepare_right"), SubResource("Clip_bite_left"), SubResource("Clip_bite_right"), SubResource("Clip_bite_recover_left"), SubResource("Clip_bite_recover_right"), SubResource("Clip_exhaustion"), SubResource("Clip_tired"), SubResource("Clip_jump_prepare"), SubResource("Clip_jump"), SubResource("Clip_fall"), SubResource("Clip_double_slam"), SubResource("Clip_double_recover"), SubResource("Clip_defeat_front"), SubResource("Clip_defeat_left"), SubResource("Clip_defeat_right"), SubResource("Clip_defeat_tired")])
+[node name="Presentation" type="Node2D" parent="."]
+scale = Vector2(0.65, 0.65)
+[node name="Facing" type="Node2D" parent="Presentation"]
+[node name="HitVisual" type="Node2D" parent="Presentation/Facing"]
+[node name="Art" type="AnimatedSprite2D" parent="Presentation/Facing/HitVisual"]
+z_index = -5
+texture_filter = 2
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+centered = false
+offset = Vector2(-768, -960)
+
+[node name="LeftHand" parent="Presentation/Facing/HitVisual" instance=ExtResource("part")]
+position = Vector2(-350, -48)
+
+[node name="RightHand" parent="Presentation/Facing/HitVisual" instance=ExtResource("part")]
+position = Vector2(387, -48)
+
+[node name="Head" parent="Presentation/Facing/HitVisual" instance=ExtResource("part")]
+position = Vector2(19.5, -545.74)
+
+[node name="Collision" parent="Presentation/Facing/HitVisual/Head" index="0"]
+shape = SubResource("HeadShape")
+
+[node name="Mouth" type="Area2D" parent="Presentation/Facing/HitVisual"]
+position = Vector2(19.5, -437.66)
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+[node name="Collision" type="CollisionShape2D" parent="Presentation/Facing/HitVisual/Mouth"]
+shape = SubResource("MouthShape")
+[node name="PoseTracks" type="AnimationPlayer" parent="."]
+libraries = {&"": ExtResource("timelines")}
+[node name="HitReaction" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("Hits")}
+[node name="ReleaseTracks" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("Release")}
+[node name="Waves" type="Node2D" parent="."]
+[node name="LeftImpact" type="Marker2D" parent="."]
+position = Vector2(-260, 0)
+[node name="RightImpact" type="Marker2D" parent="."]
+position = Vector2(260, 0)
+[node name="Impact" type="AnimatedSprite2D" parent="."]
+visible = false
+scale = Vector2(0.22, 0.22)
+texture_filter = 2
+sprite_frames = ExtResource("effects")
+animation = &"impact"
+[node name="Soul" type="AnimatedSprite2D" parent="."]
+visible = false
+scale = Vector2(0.45, 0.45)
+texture_filter = 2
+sprite_frames = ExtResource("effects")
+animation = &"soul"
+centered = false
+offset = Vector2(-256, -448)
+
+[node name="LeftDust" type="AnimatedSprite2D" parent="."]
+visible = false
+scale = Vector2(0.28, 0.28)
+texture_filter = 2
+sprite_frames = ExtResource("dust")
+animation = &"dust"
+centered = false
+offset = Vector2(-256, -448)
+
+[node name="RightDust" type="AnimatedSprite2D" parent="."]
+visible = false
+scale = Vector2(0.28, 0.28)
+texture_filter = 2
+sprite_frames = ExtResource("dust")
+animation = &"dust"
+centered = false
+offset = Vector2(-256, -448)
+
+[node name="LeftCracks" type="AnimatedSprite2D" parent="."]
+visible = false
+scale = Vector2(0.42, 0.42)
+texture_filter = 2
+sprite_frames = ExtResource("ground")
+animation = &"ground"
+centered = false
+offset = Vector2(-256, -448)
+
+[node name="RightCracks" type="AnimatedSprite2D" parent="."]
+visible = false
+scale = Vector2(0.42, 0.42)
+texture_filter = 2
+sprite_frames = ExtResource("ground")
+animation = &"ground"
+centered = false
+offset = Vector2(-256, -448)
+
+[editable path="Presentation/Facing/HitVisual/Head"]
