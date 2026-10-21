@@ -1,0 +1,130 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/ui/menu_button.gd" id="button"]
+[ext_resource type="Script" path="res://src/ui/options_menu.gd" id="script"]
+[ext_resource type="Theme" path="res://assets/ui/menu/menu_theme.tres" id="theme"]
+
+[node name="Options" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Settings" type="VBoxContainer" parent="Center"]
+custom_minimum_size = Vector2(680, 0)
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="Music" type="HBoxContainer" parent="Center/Settings"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Label" type="Label" parent="Center/Settings/Music"]
+custom_minimum_size = Vector2(230, 48)
+layout_mode = 2
+text = "Música"
+
+[node name="Slider" type="HSlider" parent="Center/Settings/Music"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 2
+step = 1.0
+value = 100.0
+
+[node name="Value" type="Label" parent="Center/Settings/Music"]
+custom_minimum_size = Vector2(80, 48)
+layout_mode = 2
+text = "100 %"
+horizontal_alignment = 2
+
+[node name="Game" type="HBoxContainer" parent="Center/Settings"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Label" type="Label" parent="Center/Settings/Game"]
+custom_minimum_size = Vector2(230, 48)
+layout_mode = 2
+text = "Sonidos del juego"
+
+[node name="Slider" type="HSlider" parent="Center/Settings/Game"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 2
+step = 1.0
+value = 100.0
+
+[node name="Value" type="Label" parent="Center/Settings/Game"]
+custom_minimum_size = Vector2(80, 48)
+layout_mode = 2
+text = "100 %"
+horizontal_alignment = 2
+
+[node name="Video" type="VBoxContainer" parent="Center/Settings"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Mode" type="HBoxContainer" parent="Center/Settings/Video"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Label" type="Label" parent="Center/Settings/Video/Mode"]
+custom_minimum_size = Vector2(270, 64)
+layout_mode = 2
+text = "Pantalla"
+
+[node name="Choice" type="OptionButton" parent="Center/Settings/Video/Mode"]
+script = ExtResource("button")
+custom_minimum_size = Vector2(386, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+item_count = 2
+selected = 0
+popup/item_0/text = "Ventana"
+popup/item_0/id = 0
+popup/item_1/text = "Pantalla completa"
+popup/item_1/id = 1
+
+[node name="Resolution" type="HBoxContainer" parent="Center/Settings/Video"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Label" type="Label" parent="Center/Settings/Video/Resolution"]
+custom_minimum_size = Vector2(270, 64)
+layout_mode = 2
+text = "Resolución de ventana"
+
+[node name="Choice" type="OptionButton" parent="Center/Settings/Video/Resolution"]
+script = ExtResource("button")
+custom_minimum_size = Vector2(386, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+item_count = 3
+selected = 0
+popup/item_0/text = "1280 × 720"
+popup/item_0/id = 0
+popup/item_1/text = "1600 × 900"
+popup/item_1/id = 1
+popup/item_2/text = "1920 × 1080"
+popup/item_2/id = 2
+
+[node name="Back" type="Button" parent="Center/Settings"]
+script = ExtResource("button")
+custom_minimum_size = Vector2(336, 88)
+layout_mode = 2
+text = "Volver"
+size_flags_horizontal = 4

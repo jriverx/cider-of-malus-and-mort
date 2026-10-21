@@ -1,0 +1,110 @@
+[gd_resource type="Theme" load_steps=12 format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/UnifrakturCook-Bold.ttf" id="font"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/button_normal.png" id="normal"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/button_highlight.png" id="highlight"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/button_pressed.png" id="pressed"]
+
+[sub_resource type="StyleBoxTexture" id="normal"]
+texture = ExtResource("normal")
+texture_margin_left = 100.0
+texture_margin_top = 16.0
+texture_margin_right = 100.0
+texture_margin_bottom = 16.0
+content_margin_left = 48.0
+content_margin_top = 16.0
+content_margin_right = 48.0
+content_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="highlight"]
+texture = ExtResource("highlight")
+texture_margin_left = 100.0
+texture_margin_top = 16.0
+texture_margin_right = 100.0
+texture_margin_bottom = 16.0
+content_margin_left = 48.0
+content_margin_top = 16.0
+content_margin_right = 48.0
+content_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="pressed"]
+texture = ExtResource("pressed")
+texture_margin_left = 100.0
+texture_margin_top = 16.0
+texture_margin_right = 100.0
+texture_margin_bottom = 16.0
+content_margin_left = 48.0
+content_margin_top = 16.0
+content_margin_right = 48.0
+content_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxEmpty" id="focus"]
+
+[sub_resource type="StyleBoxFlat" id="track"]
+bg_color = Color(0.19, 0.18, 0.18, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5, 0.48, 0.46, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+corner_radius_bottom_right = 3
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="fill"]
+bg_color = Color(0.48, 0.025, 0.035, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+corner_radius_bottom_right = 3
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="popup"]
+bg_color = Color(0.045, 0.04, 0.045, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.65, 0.62, 0.59, 1)
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+
+[resource]
+default_font_size = 22
+Button/fonts/font = ExtResource("font")
+Button/font_sizes/font_size = 38
+Button/colors/font_color = Color(0.89, 0.87, 0.84, 1)
+Button/colors/font_hover_color = Color(1, 0.97, 0.92, 1)
+Button/colors/font_focus_color = Color(1, 0.97, 0.92, 1)
+Button/colors/font_pressed_color = Color(0.95, 0.82, 0.79, 1)
+Button/colors/font_outline_color = Color(0.02, 0.01, 0.01, 1)
+Button/constants/outline_size = 4
+Button/styles/normal = SubResource("normal")
+Button/styles/hover = SubResource("highlight")
+Button/styles/pressed = SubResource("pressed")
+Button/styles/hover_pressed = SubResource("pressed")
+Button/styles/focus = SubResource("focus")
+Button/styles/disabled = SubResource("normal")
+Label/colors/font_color = Color(0.88, 0.86, 0.83, 1)
+OptionButton/styles/normal = SubResource("normal")
+OptionButton/styles/hover = SubResource("highlight")
+OptionButton/styles/pressed = SubResource("pressed")
+OptionButton/styles/focus = SubResource("focus")
+OptionButton/styles/disabled = SubResource("normal")
+OptionButton/colors/font_color = Color(0.92, 0.89, 0.85, 1)
+OptionButton/colors/font_disabled_color = Color(0.45, 0.43, 0.42, 1)
+OptionButton/constants/arrow_margin = 22
+PopupMenu/styles/panel = SubResource("popup")
+PopupMenu/styles/hover = SubResource("fill")
+PopupMenu/colors/font_color = Color(0.92, 0.89, 0.85, 1)
+PopupMenu/colors/font_hover_color = Color(1, 0.97, 0.92, 1)
+PopupMenu/font_sizes/font_size = 22
+HSlider/styles/slider = SubResource("track")
+HSlider/styles/grabber_area = SubResource("fill")
+HSlider/styles/grabber_area_highlight = SubResource("fill")

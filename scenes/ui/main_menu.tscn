@@ -1,0 +1,104 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/ui/menu_button.gd" id="button"]
+[ext_resource type="Script" path="res://src/ui/main_menu.gd" id="script"]
+[ext_resource type="Theme" path="res://assets/ui/menu/menu_theme.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/logo.jpeg" id="logo"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/burrow_background.png" id="backdrop"]
+[ext_resource type="PackedScene" path="res://scenes/ui/level_select.tscn" id="levels"]
+[ext_resource type="PackedScene" path="res://scenes/ui/options_menu.tscn" id="options"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("backdrop")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="OptionsShade" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.008, 0.006, 0.01, 0.38)
+
+[node name="Home" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 64
+
+[node name="Columns" type="HBoxContainer" parent="Home"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Buttons" type="VBoxContainer" parent="Home/Columns"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+
+[node name="Play" type="Button" parent="Home/Columns/Buttons"]
+script = ExtResource("button")
+custom_minimum_size = Vector2(336, 88)
+layout_mode = 2
+text = "Jugar"
+focus_neighbor_top = NodePath("../Quit")
+focus_neighbor_bottom = NodePath("../Options")
+
+
+[node name="Options" type="Button" parent="Home/Columns/Buttons"]
+script = ExtResource("button")
+custom_minimum_size = Vector2(336, 88)
+layout_mode = 2
+text = "Opciones"
+focus_neighbor_top = NodePath("../Play")
+focus_neighbor_bottom = NodePath("../Quit")
+
+
+[node name="Quit" type="Button" parent="Home/Columns/Buttons"]
+script = ExtResource("button")
+custom_minimum_size = Vector2(336, 88)
+layout_mode = 2
+text = "Salir"
+focus_neighbor_top = NodePath("../Options")
+focus_neighbor_bottom = NodePath("../Play")
+
+[node name="Logo" type="TextureRect" parent="Home/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+texture = ExtResource("logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LevelSelect" parent="." instance=ExtResource("levels")]
+visible = false
+layout_mode = 1
+
+[node name="Options" parent="." instance=ExtResource("options")]
+visible = false
+layout_mode = 1

@@ -10,9 +10,13 @@ config_version=5
 
 [application]
 
-config/name="Elizabeth — Prueba de personaje"
-run/main_scene="res://scenes/testing/elizabeth_preview.tscn"
+config/name="Cider of Malus and Mort"
+run/main_scene="res://scenes/ui/main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[autoload]
+
+GameSettings="*res://src/settings/game_settings.gd"
 
 [display]
 
@@ -21,6 +25,7 @@ window/size/viewport_height=720
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
 
 [input]
 

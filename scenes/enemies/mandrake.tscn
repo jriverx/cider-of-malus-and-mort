@@ -116,6 +116,7 @@ offset = Vector2(-256, -448)
 [node name="ScreamAudio" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("4_scream")
 volume_db = -12.0
+bus = &"Game"
 max_distance = 650.0
 metadata/source = "https://opengameart.org/content/high-pitch-scream-sounds2"
 metadata/author = "pauliuw"

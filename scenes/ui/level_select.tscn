@@ -1,0 +1,45 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/ui/menu_button.gd" id="button"]
+[ext_resource type="Script" path="res://src/ui/level_select.gd" id="script"]
+[ext_resource type="Theme" path="res://assets/ui/menu/menu_theme.tres" id="theme"]
+
+[node name="LevelSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Buttons" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Level" type="Button" parent="Center/Buttons"]
+script = ExtResource("button")
+custom_minimum_size = Vector2(600, 124)
+layout_mode = 2
+text = "La Madriguera Del Conejo"
+theme_override_font_sizes/font_size = 36
+focus_neighbor_top = NodePath("../Back")
+focus_neighbor_bottom = NodePath("../Back")
+
+
+[node name="Back" type="Button" parent="Center/Buttons"]
+script = ExtResource("button")
+custom_minimum_size = Vector2(336, 88)
+layout_mode = 2
+text = "Volver"
+size_flags_horizontal = 4
+focus_neighbor_top = NodePath("../Level")
+focus_neighbor_bottom = NodePath("../Level")

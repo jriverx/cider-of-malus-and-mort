@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://d2wqdjt3aui5j"]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pause"]
+
 [ext_resource type="PackedScene" path="res://scenes/characters/elizabeth.tscn" id="1_elizabeth"]
 [ext_resource type="PackedScene" path="res://scenes/ui/heart_hud.tscn" id="4_hearts"]
 [ext_resource type="Texture2D" path="res://assets/ui/hearts/heart_full.png" id="heal_heart"]
@@ -893,3 +895,5 @@ offset_top = 665.0
 theme_override_colors/font_color = Color(0.25, 0.28, 0.29, 1)
 theme_override_font_sizes/font_size = 17
 text = "Estado: idle"
+
+[node name="PauseMenu" parent="." instance=ExtResource("pause")]
