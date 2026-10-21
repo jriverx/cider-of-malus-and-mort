@@ -24,6 +24,11 @@ signal died
 @export var cleanup_y: float = 1800.0
 @export_enum("Izquierda:-1", "Derecha:1") var initial_direction: int = -1
 
+@export_group("Giros y aproximación")
+@export_range(1, 120, 1) var arrival_distance: float = 24.0
+@export_range(1, 240, 1) var turn_distance: float = 48.0
+@export_range(0.05, 1, 0.01) var turn_interval: float = 0.20
+
 @export_group("Ciclo")
 @export_range(0.05, 3, 0.01) var alert_time: float = 0.25
 @export_range(0.05, 3, 0.01) var curl_time: float = 0.30
@@ -70,6 +75,8 @@ var actual_motion: Vector2 = Vector2.ZERO
 var _closed: bool = false
 var _phase_left: float = 0.0
 var _walk_direction: int = -1
+var _steer_direction: int = -1
+var _turn_left: float = 0.0
 var _player: Elizabeth
 var _death_animation_finished: bool = false
 var arena_exiting: bool = false
@@ -130,6 +137,7 @@ func _physics_process(delta: float) -> void:
 		_step_defeat(delta)
 		return
 	_phase_left = maxf(0.0, _phase_left - delta)
+	_turn_left = maxf(0.0, _turn_left - delta)
 	if is_instance_valid(_player) and _player.dead:
 		_player = null
 		if _closed and state != &"uncurl":
@@ -174,14 +182,15 @@ func _physics_process(delta: float) -> void:
 				else:
 					_cancel_curl()
 		&"roll":
-			if _phase_left <= 0:
+			if _phase_left <= 0 or not _has_player():
 				_enter_phase(&"brake", brake_time)
 			else:
-				var direction: int = _toward_player()
-				if direction != 0 and not _can_step(direction, roll_speed, delta):
+				var desired_speed: float = _roll_target_speed()
+				var direction: int = int(signf(velocity.x)) if absf(velocity.x) > 1.0 else int(signf(desired_speed))
+				if direction != 0 and not _can_step(direction, maxf(absf(velocity.x), absf(desired_speed)), delta):
 					_enter_phase(&"brake", brake_time)
 				else:
-					target_speed = direction * roll_speed
+					target_speed = desired_speed
 		&"brake":
 			if _phase_left <= 0:
 				velocity.x = 0.0
@@ -192,17 +201,18 @@ func _physics_process(delta: float) -> void:
 				armored = false
 				_enter_flee()
 		&"flee":
-			if _phase_left <= 0:
+			if _phase_left <= 0 or not _has_player():
 				_enter_wander()
 			else:
-				var direction: int = -_toward_player()
-				if direction == 0:
-					direction = facing
+				var direction: int = _steering_direction(true)
 				_walk_direction = direction
 				if is_on_floor() and _can_step(direction, flee_speed, delta):
 					target_speed = direction * flee_speed
-	var response: float = braking if is_zero_approx(target_speed) or signf(target_speed) != signf(velocity.x) else acceleration
-	velocity.x = move_toward(velocity.x, target_speed, response * delta)
+	var slowing: bool = absf(target_speed) < absf(velocity.x) or signf(target_speed) != signf(velocity.x)
+	var response: float = braking if slowing else acceleration
+	# Reach zero before accelerating in the opposite direction.
+	var next_speed: float = 0.0 if velocity.x * target_speed < 0.0 else target_speed
+	velocity.x = move_toward(velocity.x, next_speed, response * delta)
 	if state in [&"alert", &"curl", &"uncurl"]:
 		velocity.x = 0.0
 	_move_with_gravity(delta)
@@ -229,10 +239,34 @@ func _target_in_range() -> Elizabeth:
 
 
 func _toward_player() -> int:
-	if not is_instance_valid(_player):
-		return facing
+	if not _has_player():
+		return 0
 	var distance: float = _player.global_position.x - global_position.x
 	return int(signf(distance)) if absf(distance) > 8.0 else 0
+
+
+func _has_player() -> bool:
+	return is_instance_valid(_player) and not _player.dead
+
+
+func _steering_direction(away: bool = false) -> int:
+	if not _has_player():
+		return 0
+	var distance: float = _player.global_position.x - global_position.x
+	var desired: int = int(signf(distance)) * (-1 if away else 1)
+	if desired != 0 and desired != _steer_direction and absf(distance) >= maxf(turn_distance, arrival_distance) and _turn_left <= 0.0:
+		_steer_direction = desired
+		_turn_left = turn_interval
+	return _steer_direction
+
+
+func _roll_target_speed() -> float:
+	var distance: float = _player.global_position.x - global_position.x
+	var direction: int = _steering_direction()
+	if absf(distance) <= arrival_distance or direction != int(signf(distance)):
+		return 0.0
+	var stopping_speed: float = sqrt(2.0 * braking * (absf(distance) - arrival_distance))
+	return direction * minf(roll_speed, stopping_speed)
 
 
 func _can_step(direction: int, speed: float, delta: float) -> bool:
@@ -265,14 +299,24 @@ func _move_with_gravity(delta: float) -> void:
 func _enter_wander() -> void:
 	state = &"wander"
 	_phase_left = 0.0
+	_player = null
 	_show_static(&"idle")
 
 
 func _enter_flee() -> void:
-	state = &"flee"
-	_phase_left = flee_time
 	dust.stop()
 	dust.hide()
+	if not _has_player():
+		_walk_direction = facing
+		_enter_wander()
+		return
+	state = &"flee"
+	_phase_left = flee_time
+	_steer_direction = -_toward_player()
+	if _steer_direction == 0:
+		_steer_direction = facing
+	_turn_left = turn_interval
+	_walk_direction = _steer_direction
 	_show_static(&"idle")
 
 
@@ -294,6 +338,11 @@ func _cancel_curl() -> void:
 func _enter_phase(next: StringName, duration: float) -> void:
 	state = next
 	_phase_left = duration
+	if next == &"roll":
+		_steer_direction = _toward_player()
+		if _steer_direction == 0:
+			_steer_direction = facing
+		_turn_left = turn_interval
 	_play_clip(next, duration)
 
 
@@ -361,6 +410,8 @@ func begin_ceiling_drop() -> void:
 	if dead or arena_exiting:
 		return
 	_ceiling_bounced = false
+	_player = null
+	_turn_left = 0.0
 	state = &"ceiling_drop"
 	velocity = Vector2.ZERO
 	floor_snap_length = 0.0
