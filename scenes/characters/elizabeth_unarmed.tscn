@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/characters/elizabeth.tscn" id="base"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/elizabeth/unarmed/elizabeth_frames.tres" id="unarmed"]
+[ext_resource type="Script" path="res://src/characters/elizabeth_foley.gd" id="foley"]
+[ext_resource type="AudioStream" path="res://assets/audio/forest/grass_01.ogg" id="step1"]
+[ext_resource type="AudioStream" path="res://assets/audio/forest/grass_02.ogg" id="step2"]
+[ext_resource type="AudioStream" path="res://assets/audio/forest/grass_03.ogg" id="step3"]
+[ext_resource type="AudioStream" path="res://assets/audio/forest/grass_04.ogg" id="step4"]
+[ext_resource type="AudioStream" path="res://assets/audio/forest/jump.wav" id="jump"]
+[ext_resource type="AudioStream" path="res://assets/audio/forest/land.wav" id="land"]
+[ext_resource type="AudioStream" path="res://assets/audio/forest/splash.wav" id="splash"]
+[ext_resource type="AudioStream" path="res://assets/audio/forest/stroke.wav" id="stroke"]
+
+[sub_resource type="RectangleShape2D" id="Swimming"]
+resource_local_to_scene = true
+size = Vector2(42, 48)
+
+[node name="Elizabeth" groups=["player"] instance=ExtResource("base")]
+animation_frames = ExtResource("unarmed")
+can_attack = false
+can_heal = false
+initial_direction = 1
+swimming_collision = SubResource("Swimming")
+
+[node name="Art" parent="Visual" index="0"]
+sprite_frames = ExtResource("unarmed")
+
+[node name="Foley" type="Node" parent="."]
+script = ExtResource("foley")
+grass_steps = Array[AudioStream]([ExtResource("step1"), ExtResource("step2"), ExtResource("step3"), ExtResource("step4")])
+jump_sound = ExtResource("jump")
+landing_sound = ExtResource("land")
+splash_sound = ExtResource("splash")
+stroke_sound = ExtResource("stroke")
+
+[node name="Steps" type="AudioStreamPlayer2D" parent="Foley"]
+bus = &"Game"
+max_distance = 2000.0
+
+[node name="Actions" type="AudioStreamPlayer2D" parent="Foley"]
+bus = &"Game"
+max_distance = 2000.0

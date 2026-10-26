@@ -3,6 +3,7 @@ class_name RabbitStatueEnemy
 extends CharacterBody2D
 
 signal died
+signal engaged
 
 @export_group("Golpes")
 @export_range(1, 1000, 1) var hits_to_defeat: int = 20:
@@ -92,6 +93,7 @@ signal died
 
 var remaining_hits: int = 20
 var dead: bool = false
+var _encounter_announced: bool = false
 var facing: int = -1
 var state: StringName = &"idle"
 var _rng := RandomNumberGenerator.new()
@@ -173,6 +175,7 @@ func _physics_process(delta: float) -> void:
 			var target: Elizabeth = _target_in_range()
 			if target != null and is_on_floor():
 				_player = target
+				_announce_encounter()
 				_enter_wait()
 		&"wait":
 			velocity.x = 0.0
@@ -220,7 +223,10 @@ func _physics_process(delta: float) -> void:
 
 func _target_in_range() -> Elizabeth:
 	for candidate: Node2D in detector.get_overlapping_bodies():
-		if candidate is Elizabeth and not candidate.dead: return candidate as Elizabeth
+		if candidate is Elizabeth and not candidate.dead:
+			var limit: EncounterLimit = get_node_or_null("EncounterLimit") as EncounterLimit
+			if limit != null and not limit.allows_target(candidate): continue
+			return candidate as Elizabeth
 	return null
 
 
@@ -370,13 +376,19 @@ func _cancel_waves() -> void:
 		wave.queue_free()
 
 
-func receive_hit(hit_origin: Vector2 = Vector2.INF) -> bool:
+func _announce_encounter() -> void:
+	if not _encounter_announced:
+		_encounter_announced = true
+		engaged.emit()
+
+func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 	if dead or remaining_hits <= 0: return false
 	if state in [&"charge", &"big_jump"]:
 		_place_impact(armor_spark, _spark_origin, hit_origin)
 		_play_effect(armor_spark, &"armor")
 		return false
-	remaining_hits -= 1
+	remaining_hits = maxi(0, remaining_hits - maxi(1, damage))
+	_announce_encounter()
 	_refresh_cracks()
 	hit_reaction.stop()
 	hit_reaction.play(&"hit")

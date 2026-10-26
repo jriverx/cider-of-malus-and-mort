@@ -1,10 +1,12 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/enemies/mandrake.gd" id="1_controller"]
 [ext_resource type="SpriteFrames" path="res://assets/enemies/mandrake/mandrake_frames.tres" id="2_frames"]
 [ext_resource type="SpriteFrames" path="res://assets/effects/mandrake/effects_frames.tres" id="3_effects"]
 [ext_resource type="AudioStream" path="res://assets/audio/enemies/mandrake_scream.wav" id="4_scream"]
 [ext_resource type="Script" path="res://src/enemies/enemy_contact.gd" id="6_contact"]
+
+[ext_resource type="Script" path="res://src/enemies/healing_drop.gd" id="heart_drop"]
 
 [sub_resource type="RectangleShape2D" id="ContactShape"]
 resource_local_to_scene = true
@@ -121,3 +123,6 @@ max_distance = 650.0
 metadata/source = "https://opengameart.org/content/high-pitch-scream-sounds2"
 metadata/author = "pauliuw"
 metadata/license = "CC0"
+
+[node name="HealingDrop" type="Node" parent="."]
+script = ExtResource("heart_drop")

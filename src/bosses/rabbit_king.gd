@@ -34,6 +34,8 @@ signal heavy_landing
 @export_range(1, 1500, 1) var wave_speed: float = 360.0
 @export_range(1, 3000, 1) var wave_distance: float = 1280.0
 @export var liberated_scene: PackedScene
+@export var external_npc_interaction: bool = false
+@export var staged_entry: bool = false
 @export_range(0.05, 5, 0.05) var defeat_time: float = 1.0
 @export_range(0.05, 5, 0.05) var soul_time: float = 1.0
 @export_group("Animaciones")
@@ -124,7 +126,7 @@ func _ready() -> void:
 	if player != null: player.died.connect(cancel_attacks)
 	for effect: AnimatedSprite2D in [$Impact, $LeftDust, $RightDust, $LeftCracks, $RightCracks]:
 		effect.animation_finished.connect(effect.hide)
-	_enter(&"idle", idle_time)
+	_enter(&"offscreen" if staged_entry else &"idle", idle_time)
 
 func _process(_delta: float) -> void:
 	if not Engine.is_editor_hint(): _poll_frames()
@@ -269,12 +271,38 @@ func _prefetch_visuals() -> void:
 	_trim_frames()
 
 func _physics_process(delta: float) -> void:
-	if Engine.is_editor_hint() or _cancelled: return
+	if Engine.is_editor_hint() or _cancelled or staged_entry: return
 	if not dead and (not is_instance_valid(player) or player.dead): return
 	_elapsed = minf(_duration, _elapsed + delta)
 	_render_pose()
 	if not dead: _attack_window()
 	if _elapsed >= _duration: _advance()
+
+func render_entry(clip: StringName, progress: float) -> bool:
+	if not staged_entry: return false
+	left_hand.vulnerable = false
+	right_hand.vulnerable = false
+	head.vulnerable = false
+	presentation.visible = clip != &"offscreen"
+	if not presentation.visible: return false
+	_activate_clip(clip)
+	var pose: Animation = poses.get_animation(clip)
+	if pose == null: return false
+	if poses.assigned_animation != clip:
+		poses.play(clip)
+		poses.pause()
+	_pose_time = clampf(progress, 0, 1) * (pose.length - 0.000001)
+	poses.seek(_pose_time, true)
+	return clip == &"double_slam" and pose.has_marker(&"impact") and _pose_time >= pose.get_marker_time(&"impact")
+
+func show_entry_impact() -> void:
+	_ground_effects($LeftImpact.global_position, false)
+	_ground_effects($RightImpact.global_position, true)
+
+func finish_entry() -> void:
+	staged_entry = false
+	vertical_fraction = 0
+	_enter(&"idle", idle_time)
 
 func _enter(next: StringName, duration: float) -> void:
 	state = next
@@ -455,9 +483,10 @@ func _ground_effects(origin: Vector2, right: bool) -> void:
 		effect.stop()
 		effect.play()
 
-func receive_hit(_hit_origin: Vector2 = Vector2.INF) -> bool:
-	if dead or _cancelled or not (left_hand.vulnerable or right_hand.vulnerable or head.vulnerable): return false
-	remaining_hits = maxi(0, remaining_hits - 1)
+func receive_hit(_hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
+	if dead or _cancelled or staged_entry or not (left_hand.vulnerable or right_hand.vulnerable or head.vulnerable): return false
+	var previous_hits: int = remaining_hits
+	remaining_hits = maxi(0, remaining_hits - maxi(1, damage))
 	hit_reaction.stop()
 	hit_reaction.play(&"hit")
 	hit_reaction.advance(0)
@@ -477,7 +506,8 @@ func receive_hit(_hit_origin: Vector2 = Vector2.INF) -> bool:
 		died.emit()
 	elif phase == 1 and remaining_hits <= int(hits_to_defeat * second_phase_fraction):
 		_phase_pending = true
-	if not dead and phase == 1 and (remaining_hits == ceili(hits_to_defeat * (second_phase_fraction + 0.15)) or _phase_pending):
+	var preload_threshold: int = ceili(hits_to_defeat * (second_phase_fraction + 0.15))
+	if not dead and phase == 1 and ((previous_hits > preload_threshold and remaining_hits <= preload_threshold) or _phase_pending):
 		_prefetch_visuals()
 	return true
 
@@ -505,6 +535,7 @@ func _release_king() -> void:
 	if liberated_scene == null or is_instance_valid(released_king): return
 	released_king = liberated_scene.instantiate() as Node2D
 	released_king.set("player", player)
+	released_king.set("external_interaction", external_npc_interaction)
 	var parent: Node = liberation_parent if is_instance_valid(liberation_parent) else get_parent()
 	parent.add_child(released_king)
 	released_king.global_position = global_position

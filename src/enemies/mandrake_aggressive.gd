@@ -187,6 +187,8 @@ func _physics_process(delta: float) -> void:
 func _target_in_range() -> Elizabeth:
 	for body: Node2D in detector.get_overlapping_bodies():
 		if body is Elizabeth and not body.dead:
+			var limit: EncounterLimit = get_node_or_null("EncounterLimit") as EncounterLimit
+			if limit != null and not limit.allows_target(body): continue
 			return body as Elizabeth
 	return null
 
@@ -282,10 +284,10 @@ func can_deal_contact_damage() -> bool:
 	return art.animation != &"bury" or art.frame < art.sprite_frames.get_frame_count(&"bury") - 1
 
 
-func receive_hit(hit_origin: Vector2 = Vector2.INF) -> bool:
+func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 	if dead or remaining_hits <= 0:
 		return false
-	remaining_hits -= 1
+	remaining_hits = maxi(0, remaining_hits - maxi(1, damage))
 	_stop_scream()
 	_hop_speed = 0.0
 	velocity = Vector2(0.0, maxf(0.0, velocity.y))

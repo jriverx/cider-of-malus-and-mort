@@ -1,6 +1,18 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://src/npcs/rabbit_king.gd" id="controller"]
 [ext_resource type="SpriteFrames" path="res://assets/npcs/rabbit_king/frames.tres" id="frames"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/button_normal.png" id="panel"]
+[sub_resource type="StyleBoxTexture" id="frame"]
+texture = ExtResource("panel")
+texture_margin_left = 100.0
+texture_margin_top = 16.0
+texture_margin_right = 100.0
+texture_margin_bottom = 16.0
+content_margin_left = 60.0
+content_margin_top = 22.0
+content_margin_right = 60.0
+content_margin_bottom = 22.0
+
 [node name="LiberatedRabbitKing" type="Node2D"]
 script = ExtResource("controller")
 [node name="Art" type="AnimatedSprite2D" parent="."]
@@ -10,18 +22,29 @@ sprite_frames = ExtResource("frames")
 animation = &"idle"
 centered = false
 offset = Vector2(-256, -448)
+[node name="HintAnchor" type="Marker2D" parent="."]
+position = Vector2(0, -176)
 [node name="Dialogue" type="CanvasLayer" parent="."]
-layer = 2
-[node name="Text" type="Label" parent="Dialogue"]
+layer = 18
+[node name="Panel" type="PanelContainer" parent="Dialogue"]
 visible = false
-offset_left = 230.0
-offset_top = 384.0
-offset_right = 1050.0
-offset_bottom = 464.0
-theme_override_colors/font_color = Color(0.26, 0.16, 0.26, 1)
-theme_override_colors/font_shadow_color = Color(0.94, 0.94, 0.925, 1)
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 1
-theme_override_font_sizes/font_size = 20
-horizontal_alignment = 1
-autowrap_mode = 2
+anchors_preset = 12
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -512.0
+offset_top = -172.0
+offset_right = 512.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("frame")
+[node name="Text" type="Label" parent="Dialogue/Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.82, 1)
+theme_override_font_sizes/font_size = 22
+autowrap_mode = 3
+vertical_alignment = 1

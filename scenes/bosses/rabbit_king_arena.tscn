@@ -2,6 +2,8 @@
 [ext_resource type="Script" path="res://src/bosses/rabbit_king_arena.gd" id="controller"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/rabbit_king.tscn" id="boss"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/pillbug.tscn" id="insect"]
+[ext_resource type="FontFile" path="res://assets/fonts/UnifrakturCook-Bold.ttf" id="gothic"]
+
 [node name="RabbitKingArena" type="Node2D"]
 script = ExtResource("controller")
 boss_scene = ExtResource("boss")
@@ -26,3 +28,40 @@ position = Vector2(256, -1256.0193)
 position = Vector2(768, -1256.0193)
 [node name="Insects" type="Node2D" parent="."]
 [node name="Released" type="Node2D" parent="."]
+
+[node name="Entry" type="CanvasLayer" parent="."]
+layer = 12
+[node name="Thought" type="PanelContainer" parent="Entry"]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -380.0
+offset_top = 96.0
+offset_right = 380.0
+offset_bottom = 164.0
+mouse_filter = 2
+[node name="Text" type="Label" parent="Entry/Thought"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.96,0.92,0.82,1)
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "No hay nadie… ¿Dónde estará el rey?"
+[node name="Title" type="Label" parent="Entry"]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -500.0
+offset_top = 360.0
+offset_right = 500.0
+offset_bottom = 450.0
+theme_override_fonts/font = ExtResource("gothic")
+theme_override_font_sizes/font_size = 58
+theme_override_colors/font_color = Color(0.96,0.89,0.75,1)
+theme_override_colors/font_shadow_color = Color(0.15,0.015,0.02,1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 4
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+text = "Rey Conejo Maldito"

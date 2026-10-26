@@ -3,22 +3,29 @@ class_name LiberatedRabbitKing
 extends Node2D
 
 signal appeared
+signal dialogue_finished
 
 @export_multiline var gratitude: String = "Gracias, Elizabeth. Has roto la corrupción que me aprisionaba.\nLa madriguera vuelve a tener esperanza."
 @export_range(1, 300, 1) var interaction_distance: float = 96.0
 @export_range(0.1, 20, 0.1) var dialogue_duration: float = 4.0
 @export_range(0.1, 5, 0.05) var appearance_duration: float = 1.0
 @export_range(0.1, 5, 0.05) var talk_duration: float = 1.2
+@export var external_interaction: bool = false
+@export var skip_appearance: bool = false
+@export_multiline var messages: Array[String] = []
 @export var artwork_scale: float = 0.45:
 	set(value):
 		artwork_scale = maxf(0.05, value)
 		if is_node_ready(): art.scale = Vector2.ONE * artwork_scale
 @onready var art: AnimatedSprite2D = $Art
-@onready var dialogue: Label = $Dialogue/Text
+@onready var dialogue: Label = $Dialogue/Panel/Text
+@onready var dialogue_panel: Control = $Dialogue/Panel
 
 var player: Elizabeth
 var ready_to_talk: bool = false
 var _remaining: float = 0.0
+var talking: bool = false
+var _message_index: int = -1
 
 func _ready() -> void:
 	art.scale = Vector2.ONE * artwork_scale
@@ -26,7 +33,11 @@ func _ready() -> void:
 	if player == null and get_tree().current_scene != null:
 		player = get_tree().current_scene.find_child("Elizabeth", true, false) as Elizabeth
 	art.animation_finished.connect(_on_animation_finished)
-	_play_timed(&"appear", appearance_duration)
+	if skip_appearance:
+		ready_to_talk = true
+		_resume_idle()
+	else:
+		_play_timed(&"appear", appearance_duration)
 
 func _process(delta: float) -> void:
 	if Engine.is_editor_hint(): return
@@ -36,21 +47,42 @@ func _process(delta: float) -> void:
 	if not nearby:
 		_close_dialogue()
 		return
-	if Input.is_action_just_pressed("interact"):
-		if _remaining > 0:
-			_close_dialogue()
-		else:
-			_remaining = dialogue_duration
-			dialogue.text = gratitude
-			dialogue.show()
-			_play_timed(&"talk", talk_duration)
+	if not external_interaction and Input.is_action_just_pressed("interact"):
+		interact(player)
+	if not messages.is_empty(): return
 	_remaining = maxf(0.0, _remaining - delta)
 	if _remaining <= 0: _close_dialogue()
 
+func interact(hero: Elizabeth) -> void:
+	if not ready_to_talk or hero.dead: return
+	player = hero
+	if messages.is_empty():
+		if _remaining > 0: _close_dialogue()
+		else:
+			_remaining = dialogue_duration
+			dialogue.text = gratitude
+			dialogue_panel.show()
+			_play_timed(&"talk", talk_duration)
+		return
+	if not talking:
+		talking = true
+		_message_index = 0
+		_play_timed(&"talk", talk_duration)
+	else:
+		_message_index += 1
+		if _message_index >= messages.size():
+			_close_dialogue()
+			dialogue_finished.emit()
+			return
+	dialogue.text = messages[_message_index]
+	dialogue_panel.show()
+
 func _close_dialogue() -> void:
-	var was_open: bool = _remaining > 0.0 or dialogue.visible
+	var was_open: bool = _remaining > 0.0 or dialogue_panel.visible
 	_remaining = 0.0
-	dialogue.hide()
+	talking = false
+	_message_index = -1
+	dialogue_panel.hide()
 	if was_open or art.animation != &"idle": _resume_idle()
 
 
@@ -75,7 +107,7 @@ func _on_animation_finished() -> void:
 		_resume_idle()
 		appeared.emit()
 	elif art.animation == &"talk":
-		if _remaining > 0.0 and dialogue.visible:
+		if (_remaining > 0.0 or talking) and dialogue_panel.visible:
 			art.stop()
 			art.animation = &"idle"
 			art.frame = 0

@@ -1,10 +1,13 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/enemies/mandrake_aggressive.gd" id="1_controller"]
 [ext_resource type="SpriteFrames" path="res://assets/enemies/mandrake_aggressive/mandrake_frames.tres" id="2_frames"]
 [ext_resource type="SpriteFrames" path="res://assets/effects/mandrake_aggressive/effects_frames.tres" id="3_effects"]
 [ext_resource type="AudioStream" path="res://assets/audio/enemies/mandrake_aggressive_scream.wav" id="4_scream"]
 [ext_resource type="Script" path="res://src/enemies/enemy_contact.gd" id="6_contact"]
+
+[ext_resource type="Script" path="res://src/enemies/healing_drop.gd" id="heart_drop"]
+[ext_resource type="Script" path="res://src/enemies/encounter_limit.gd" id="encounter_limit"]
 
 [sub_resource type="RectangleShape2D" id="ContactShape"]
 resource_local_to_scene = true
@@ -122,3 +125,11 @@ metadata/adaptation = "Grabacion descargada: extracto de 1,5 s con fundidos; ton
 position = Vector2(0, -1)
 target_position = Vector2(0, 1200)
 collision_mask = 1
+
+[node name="HealingDrop" type="Node" parent="."]
+script = ExtResource("heart_drop")
+
+[node name="EncounterLimit" type="Node" parent="."]
+script = ExtResource("encounter_limit")
+reset_method = &"_enter_buried"
+reset_arguments = [0.0]

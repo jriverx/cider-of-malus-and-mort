@@ -8,6 +8,19 @@ signal healing_charges_changed(current: int, maximum: int)
 signal attack_hit(target: Node)
 signal died
 signal state_changed(state: StringName)
+signal water_entered
+signal water_left
+
+@export_group("Capacidades")
+@export var can_attack: bool = true
+@export var can_heal: bool = true
+@export var controls_enabled: bool = true
+
+@export_group("Natación")
+@export_range(1, 600, 1) var swim_speed: float = 150.0
+@export_range(1, 3000, 1) var swim_acceleration: float = 800.0
+@export_range(0, 80, 1) var flotation_depth: float = 28.0
+@export var swimming_collision: Shape2D
 
 @export_group("Movimiento")
 @export_range(1, 1500, 1) var run_speed: float = 235.0
@@ -25,6 +38,7 @@ signal state_changed(state: StringName)
 @export_range(0, 0.5, 0.01) var coyote_time: float = 0.12
 @export_range(0, 0.5, 0.01) var jump_buffer_time: float = 0.12
 @export_range(0.1, 1, 0.01) var jump_release_multiplier: float = 0.5
+@export_range(0, 5, 1) var maximum_air_jumps: int = 0
 
 @export_group("Dash")
 @export_range(1, 2000, 1) var dash_speed: float = 650.0
@@ -41,6 +55,7 @@ signal state_changed(state: StringName)
 		if is_node_ready() and not Engine.is_editor_hint():
 			hearts_changed.emit(current_hearts, maximum_hearts)
 @export_range(0, 3, 0.01) var attack_cooldown: float = 0.38
+@export_range(1, 100, 1) var sword_damage: int = 1
 ## Índices desde cero: 2 y 3 son los fotogramas tercero y cuarto.
 @export_range(0, 63, 1) var first_damage_frame: int = 2
 @export_range(0, 63, 1) var last_damage_frame: int = 3
@@ -52,7 +67,7 @@ signal state_changed(state: StringName)
 @export_range(1, 10000, 1) var hurt_braking: float = 650.0
 
 @export_group("Curación")
-@export_range(0, 20, 1) var maximum_healing_charges: int = 2:
+@export_range(0, 20, 1) var maximum_healing_charges: int = 3:
 	set(value):
 		maximum_healing_charges = maxi(0, value)
 		current_healing_charges = mini(current_healing_charges, maximum_healing_charges)
@@ -121,6 +136,7 @@ var facing: int = -1
 var crouched: bool = false
 var dead: bool = false
 var air_dashes_used: int = 0
+var air_jumps_used: int = 0
 var active_ladder: Area2D
 var action: StringName = &""
 var actual_motion: Vector2 = Vector2.ZERO
@@ -139,6 +155,10 @@ var _dash_resume_y: float = 0.0
 var _damaged_targets: Dictionary = {}
 var _damage_window: bool = false
 var _last_pose: StringName = &""
+var water: Area2D
+var _water_lock: float = 0.0
+var _swim_transition: float = 0.0
+var _water_clock: float = 0.0
 
 
 func _ready() -> void:
@@ -175,7 +195,7 @@ func _refresh_geometry() -> void:
 	for shape: Shape2D in [standing_collision, crouching_collision]:
 		if not shape.changed.is_connected(_refresh_geometry):
 			shape.changed.connect(_refresh_geometry)
-	var selected: Shape2D = crouching_collision if crouched else standing_collision
+	var selected: Shape2D = swimming_collision if is_swimming() and swimming_collision != null else (crouching_collision if crouched else standing_collision)
 	body.shape = selected
 	body.position = collision_offset - Vector2(0, selected.get_rect().end.y)
 	standing_check.shape = standing_collision
@@ -184,6 +204,13 @@ func _refresh_geometry() -> void:
 
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint():
+		return
+	_water_lock = maxf(0.0, _water_lock - delta)
+	if not controls_enabled:
+		_jump_buffer = 0.0
+		velocity.x = 0.0
+		_apply_gravity(delta)
+		_move(delta)
 		return
 	_dash_wait = maxf(0, _dash_wait - delta)
 	_attack_wait = maxf(0, _attack_wait - delta)
@@ -199,6 +226,7 @@ func _physics_process(delta: float) -> void:
 	if was_grounded:
 		_coyote_left = coyote_time
 		air_dashes_used = 0
+		air_jumps_used = 0
 	else:
 		_coyote_left = maxf(0, _coyote_left - delta)
 	if Input.is_action_just_pressed(jump_action) and not is_stunned():
@@ -208,6 +236,9 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, braking * delta)
 		_apply_gravity(delta)
 		_move(delta)
+		return
+	if is_swimming() and not _is_hurt() and not is_stunned():
+		_move_in_water(horizontal, delta)
 		return
 	if is_stunned():
 		_jump_buffer = 0.0
@@ -237,7 +268,7 @@ func _physics_process(delta: float) -> void:
 				art.set_frame_and_progress(int(frame_position), fposmod(frame_position, 1.0))
 		return
 
-	if Input.is_action_just_pressed(healing_action):
+	if can_heal and Input.is_action_just_pressed(healing_action):
 		start_heal()
 	if action == &"heal":
 		var posture_change: bool = Input.is_action_pressed(down_action) != crouched and (not crouched or _can_stand())
@@ -278,8 +309,11 @@ func _physics_process(delta: float) -> void:
 		var nearby: Area2D = _available_ladder(vertical)
 		if nearby != null:
 			active_ladder = nearby
+			if nearby.has_method("begin_climb"):
+				nearby.call("begin_climb", self)
 			crouched = false
 			_refresh_geometry()
+			_set_facing(facing)
 			global_position.x = nearby.global_position.x
 			velocity = Vector2.ZERO
 			_move_on_ladder(vertical, delta)
@@ -290,11 +324,14 @@ func _physics_process(delta: float) -> void:
 	if _jump_buffer > 0 and (was_grounded or _coyote_left > 0) and not _is_attacking() and action != &"dash":
 		if not crouched or _can_stand():
 			_start_jump()
+	elif _jump_buffer > 0 and not was_grounded and air_jumps_used < maximum_air_jumps and not _is_attacking() and action != &"dash":
+		air_jumps_used += 1
+		_start_jump()
 	if Input.is_action_just_released(jump_action) and velocity.y < 0 and action != &"dash":
 		velocity.y *= jump_release_multiplier
 	if Input.is_action_just_pressed(dash_action) and _can_dash():
 		_start_dash(horizontal)
-	if Input.is_action_just_pressed(attack_action) and action != &"dash" and _attack_wait <= 0 and not _is_attacking():
+	if can_attack and Input.is_action_just_pressed(attack_action) and action != &"dash" and _attack_wait <= 0 and not _is_attacking():
 		_start_attack()
 
 	if action == &"dash":
@@ -326,6 +363,81 @@ func _physics_process(delta: float) -> void:
 	if _damage_window:
 		_apply_sword_damage()
 	_choose_locomotion()
+
+
+func is_swimming() -> bool:
+	return is_instance_valid(water) and not dead
+
+
+func enter_water(area: Area2D) -> bool:
+	if dead or not controls_enabled or _water_lock > 0.0 or is_swimming() or not art.sprite_frames.has_animation(&"swim"):
+		return false
+	_cancel_heal()
+	if action == &"dash":
+		_end_dash()
+	water = area
+	active_ladder = null
+	crouched = false
+	air_dashes_used = 0
+	_jump_buffer = 0.0
+	_coyote_left = 0.0
+	_damage_window = false
+	_water_clock = 0.0
+	_swim_transition = 0.25
+	velocity.y = minf(velocity.y * 0.3, 140.0)
+	_refresh_geometry()
+	_play_action(&"water_enter", 0.25)
+	water_entered.emit()
+	return true
+
+
+func leave_water(jumping: bool = false) -> void:
+	if water == null:
+		return
+	var previous: Area2D = water
+	water = null
+	_water_lock = 0.25
+	_swim_transition = 0.0
+	_refresh_geometry()
+	_finish_action()
+	if jumping:
+		velocity.y = -jump_speed
+		_jump_buffer = 0.0
+		_coyote_left = 0.0
+		_play_action(&"water_exit", 0.25)
+	if is_instance_valid(previous) and previous.has_method("splash"):
+		previous.call("splash", global_position.x)
+	water_left.emit()
+
+
+func _move_in_water(horizontal: float, delta: float) -> void:
+	if not is_instance_valid(water):
+		leave_water()
+		return
+	var bounds: Rect2 = water.call("water_bounds")
+	if global_position.x < bounds.position.x or global_position.x > bounds.end.x or global_position.y < bounds.position.y - 12:
+		leave_water()
+		return
+	if Input.is_action_just_pressed(jump_action):
+		leave_water(true)
+		_move(delta)
+		return
+	_water_clock += delta
+	_swim_transition = maxf(0.0, _swim_transition - delta)
+	var target_y: float = bounds.position.y + flotation_depth + sin(_water_clock * 3.5) * 1.5
+	var lift: float = (target_y - global_position.y) * 36.0 - velocity.y * 12.0
+	velocity.y = clampf(velocity.y + lift * delta, -180.0, 180.0)
+	velocity.x = move_toward(velocity.x, horizontal * swim_speed, swim_acceleration * delta)
+	if absf(horizontal) > 0.1:
+		_set_facing(1 if horizontal > 0 else -1)
+	_move(delta)
+	if _swim_transition <= 0.0:
+		if action == &"water_enter":
+			_finish_action()
+		if absf(actual_motion.x) > movement_threshold:
+			_show_cycle(&"swim", clampf(absf(actual_motion.x) / swim_speed, 0.5, 1.0))
+		else:
+			_show_cycle(&"float", 1.0)
 
 
 func _apply_gravity(delta: float) -> void:
@@ -364,7 +476,7 @@ func _start_jump() -> void:
 
 
 func _can_dash() -> bool:
-	if crouched or dead or is_stunned() or _is_hurt() or action == &"dash" or _is_attacking() or _dash_wait > 0:
+	if not controls_enabled or is_swimming() or crouched or dead or is_stunned() or _is_hurt() or action == &"dash" or _is_attacking() or _dash_wait > 0:
 		return false
 	var airborne: bool = not is_on_floor() or velocity.y < -0.1 or active_ladder != null
 	return not airborne or air_dashes_used < maximum_air_dashes
@@ -389,6 +501,8 @@ func _end_dash() -> void:
 
 
 func _start_attack() -> void:
+	if not can_attack or not controls_enabled or is_swimming():
+		return
 	_attack_wait = attack_cooldown
 	_damaged_targets.clear()
 	var clip: StringName = &"attack_crouch" if crouched else (&"attack_air" if not is_on_floor() or velocity.y < -0.1 else &"attack")
@@ -435,7 +549,7 @@ func _apply_sword_damage() -> void:
 		if _damaged_targets.has(identifier):
 			continue
 		_damaged_targets[identifier] = true
-		if target.call("receive_hit", global_position):
+		if target.call("receive_hit", global_position, sword_damage):
 			attack_hit.emit(receiver)
 
 
@@ -446,6 +560,8 @@ func _available_ladder(vertical: float) -> Area2D:
 		var limits: Vector2 = area.call("climbing_limits", standing_collision.get_rect().size.y)
 		if vertical > 0 and global_position.y >= limits.y - 2:
 			continue
+		if vertical < 0 and global_position.y <= limits.x + 2:
+			continue
 		return area
 	return null
 
@@ -455,7 +571,8 @@ func _move_on_ladder(vertical: float, delta: float) -> void:
 	var next_y: float = clampf(global_position.y + vertical * climb_speed * delta, limits.x, limits.y)
 	velocity = Vector2(0, (next_y - global_position.y) / delta)
 	_move(delta)
-	if global_position.y >= limits.y - 0.5 and vertical > 0:
+	var jump_exit: bool = active_ladder.get("requires_jump_exit") == true
+	if (global_position.y >= limits.y - 0.5 and vertical > 0) or (not jump_exit and global_position.y <= limits.x + 0.5 and vertical < 0):
 		_leave_ladder()
 		_show_static(&"idle")
 	elif absf(actual_motion.y) > movement_threshold:
@@ -465,7 +582,10 @@ func _move_on_ladder(vertical: float, delta: float) -> void:
 
 
 func _leave_ladder() -> void:
+	if is_instance_valid(active_ladder) and active_ladder.has_method("end_climb"):
+		active_ladder.call("end_climb", self)
 	active_ladder = null
+	_set_facing(facing)
 	_ladder_lock = 0.22
 	velocity = Vector2.ZERO
 
@@ -664,7 +784,7 @@ func restore_hearts(count: int = 1) -> void:
 
 
 func start_heal() -> bool:
-	if dead or is_stunned() or action != &"" or active_ladder != null or not is_on_floor():
+	if not can_heal or not controls_enabled or is_swimming() or dead or is_stunned() or action != &"" or active_ladder != null or not is_on_floor():
 		return false
 	if current_healing_charges <= 0 or current_hearts >= maximum_hearts or absf(velocity.x) > movement_threshold:
 		return false
@@ -706,12 +826,47 @@ func _update_healing_icon() -> void:
 	healing_icon.modulate.a = lerpf(0.35, 1.0, progress)
 
 
+## Switch only the presentation and capabilities: health, motion and the
+## character instance survive receiving (or restoring) the rabbit's sword.
+func equip_sword(frames: SpriteFrames) -> void:
+	if frames == null:
+		return
+	animation_frames = frames
+	can_attack = true
+	can_heal = true
+	_last_pose = &""
+	if action == &"":
+		_choose_locomotion()
+
+func grant_sword_upgrade() -> void:
+	sword_damage = maxi(sword_damage, 2)
+
+func grant_double_jump() -> void:
+	maximum_air_jumps = maxi(maximum_air_jumps, 1)
+
+func stop_for_presentation() -> void:
+	controls_enabled = false
+	_cancel_heal()
+	_jump_buffer = 0
+	_dash_left = 0
+	_damage_window = false
+	velocity.x = 0
+	art.self_modulate.a = _art_opacity
+	crouched = false
+	_refresh_geometry()
+	_finish_action()
+	_show_static(&"idle")
+
+
 func reset_to_spawn() -> void:
 	respawn_at(_spawn, maximum_hearts, mini(initial_healing_charges, maximum_healing_charges))
 
 
 func respawn_at(spawn_position: Vector2, hearts: int, healing_charges: int) -> void:
 	_cancel_heal()
+	water = null
+	_water_lock = 0.0
+	_swim_transition = 0.0
 	global_position = spawn_position
 	velocity = Vector2.ZERO
 	actual_motion = Vector2.ZERO
@@ -721,6 +876,7 @@ func respawn_at(spawn_position: Vector2, hearts: int, healing_charges: int) -> v
 	crouched = false
 	active_ladder = null
 	air_dashes_used = 0
+	air_jumps_used = 0
 	_coyote_left = 0
 	_jump_buffer = 0
 	_dash_left = 0

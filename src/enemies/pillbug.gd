@@ -39,7 +39,6 @@ signal died
 
 @export_group("Caída y recompensa")
 @export_range(1, 600, 1) var drop_bounce_speed: float = 180.0
-@export var healing_pickup_scene: PackedScene
 
 @export_group("Presentación")
 @export var animation_frames: SpriteFrames:
@@ -234,6 +233,8 @@ func _physics_process(delta: float) -> void:
 func _target_in_range() -> Elizabeth:
 	for player: Node2D in detector.get_overlapping_bodies():
 		if player is Elizabeth and not player.dead:
+			var limit: EncounterLimit = get_node_or_null("EncounterLimit") as EncounterLimit
+			if limit != null and not limit.allows_target(player): continue
 			return player as Elizabeth
 	return null
 
@@ -246,7 +247,8 @@ func _toward_player() -> int:
 
 
 func _has_player() -> bool:
-	return is_instance_valid(_player) and not _player.dead
+	var limit: EncounterLimit = get_node_or_null("EncounterLimit") as EncounterLimit
+	return is_instance_valid(_player) and not _player.dead and (limit == null or limit.allows_target(_player))
 
 
 func _steering_direction(away: bool = false) -> int:
@@ -272,6 +274,9 @@ func _roll_target_speed() -> float:
 func _can_step(direction: int, speed: float, delta: float) -> bool:
 	var bounds: Rect2 = (ball_body if _closed else body).shape.get_rect()
 	var reach: float = bounds.size.x * 0.5 + speed * delta + 3.0
+	var limit: EncounterLimit = get_node_or_null("EncounterLimit") as EncounterLimit
+	if limit != null and not limit.allows_point(global_position + Vector2(direction * reach, 0)):
+		return false
 	wall_probe.position.y = -bounds.size.y * 0.5
 	wall_probe.target_position = Vector2(direction * reach, 0.0)
 	wall_probe.force_raycast_update()
@@ -375,7 +380,7 @@ func _update_locomotion() -> void:
 				_play_effect(dust, &"dust")
 
 
-func receive_hit(hit_origin: Vector2 = Vector2.INF) -> bool:
+func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 	if dead or arena_exiting or is_queued_for_deletion() or remaining_hits <= 0:
 		return false
 	if armored:
@@ -384,7 +389,7 @@ func receive_hit(hit_origin: Vector2 = Vector2.INF) -> bool:
 			armor_spark.position.x += signf(hit_origin.x - global_position.x) * (ball_body.shape as CircleShape2D).radius * 0.8
 		_play_effect(armor_spark, &"armor")
 		return false
-	remaining_hits -= 1
+	remaining_hits = maxi(0, remaining_hits - maxi(1, damage))
 	var direction: float = signf(global_position.x - hit_origin.x) if hit_origin.is_finite() else -float(facing)
 	velocity.x = (direction if not is_zero_approx(direction) else -float(facing)) * hurt_push
 	_set_facing(-int(signf(velocity.x)))
@@ -397,7 +402,6 @@ func receive_hit(hit_origin: Vector2 = Vector2.INF) -> bool:
 		_death_animation_finished = false
 		_play_clip(&"defeat" if is_on_floor() else &"defeat_air")
 		state = art.animation
-		_drop_healing_pickup()
 		died.emit()
 	else:
 		state = &"hurt"
@@ -442,19 +446,6 @@ func begin_arena_fall() -> void:
 
 func can_deal_contact_damage() -> bool:
 	return not dead and not arena_exiting
-
-
-func _drop_healing_pickup() -> void:
-	if healing_pickup_scene == null:
-		return
-	var pickup: Node2D = healing_pickup_scene.instantiate() as Node2D
-	pickup.set("cleanup_y", cleanup_y)
-	var scene: Node = get_tree().current_scene
-	var container: Node = scene.get_node_or_null("Pickups") if scene != null else null
-	if container == null:
-		container = scene if scene != null and scene != self else get_parent()
-	container.add_child(pickup)
-	pickup.global_position = global_position
 
 
 func _step_hurt(delta: float) -> void:

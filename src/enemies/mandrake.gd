@@ -224,10 +224,10 @@ func can_deal_contact_damage() -> bool:
 	return art.animation != &"bury" or art.frame < art.sprite_frames.get_frame_count(&"bury") - 1
 
 
-func receive_hit(_hit_origin: Vector2 = Vector2.INF) -> bool:
+func receive_hit(_hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 	if dead or remaining_hits <= 0:
 		return false
-	remaining_hits -= 1
+	remaining_hits = maxi(0, remaining_hits - maxi(1, damage))
 	_stop_scream()
 	_play_effect(impact, &"impact")
 	if remaining_hits == 0:

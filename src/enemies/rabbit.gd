@@ -22,6 +22,19 @@ signal died
 @export_range(0.05, 2, 0.01) var landing_recovery: float = 0.20
 @export var cleanup_y: float = 1800.0
 
+@export_group("Encuentro")
+@export var encounter_id: StringName = &""
+## Bounds relative to the initial feet position; an empty rectangle disables
+## confinement for existing scenes. A fall never counts as a sword defeat.
+@export var encounter_bounds := Rect2()
+
+@export_group("Patrulla")
+@export var patrol_enabled: bool = true
+@export_range(16, 160, 1) var patrol_hop_distance: float = 80.0
+@export_range(0.1, 3, 0.05) var patrol_pause_min: float = 0.45
+@export_range(0.1, 3, 0.05) var patrol_pause_max: float = 0.90
+@export var patrol_seed: int = 0
+
 @export_group("Presentación")
 @export var animation_frames: SpriteFrames:
 	set(value):
@@ -51,15 +64,21 @@ var state: StringName = &"idle"
 var _phase_left: float = 0.0
 var _aim_x: float = 0.0
 var _hop_x: float = 0.0
+var _home: Vector2
+var _patrolling: bool = false
+var _random := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
 	_refresh_visual()
 	_set_facing(initial_direction)
+	if patrol_seed == 0: _random.randomize()
+	else: _random.seed = patrol_seed
 	_set_idle()
 	if Engine.is_editor_hint():
 		return
 	remaining_hits = hits_to_defeat
+	_home = global_position
 	art.animation_finished.connect(_on_animation_finished)
 
 
@@ -76,6 +95,10 @@ func _refresh_visual() -> void:
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
+	if not dead and encounter_bounds.has_area() and not _encounter_rect().has_point(global_position):
+		global_position = _home
+		velocity = Vector2.ZERO
+		_set_idle()
 	if global_position.y > cleanup_y:
 		queue_free()
 		return
@@ -98,10 +121,26 @@ func _physics_process(delta: float) -> void:
 				state = &"prepare"
 				_phase_left = preparation_time
 				_play_clip(&"prepare", preparation_time)
+			elif was_grounded and patrol_enabled:
+				_phase_left = maxf(0, _phase_left - delta)
+				if _phase_left <= 0:
+					if not _can_patrol(facing): _set_facing(-facing)
+					if _can_patrol(facing):
+						_patrolling = true
+						_aim_x = global_position.x + facing * patrol_hop_distance
+						state = &"prepare"
+						_phase_left = preparation_time
+						_play_clip(&"prepare", preparation_time)
+					else: _set_idle()
 		&"prepare":
 			velocity.x = 0
 			_phase_left = maxf(0, _phase_left - delta)
-			if _target_in_range() == null:
+			var target: Elizabeth = _target_in_range()
+			if _patrolling and target != null:
+				_patrolling = false
+				_aim_x = target.global_position.x
+				_set_facing(1 if _aim_x > global_position.x else -1)
+			if not _patrolling and target == null:
 				_set_idle()
 			elif _phase_left <= 0 and was_grounded:
 				_launch_hop()
@@ -129,16 +168,40 @@ func _physics_process(delta: float) -> void:
 func _target_in_range() -> Elizabeth:
 	for body: Node2D in detector.get_overlapping_bodies():
 		if body is Elizabeth and not body.dead:
+			if encounter_bounds.has_area() and not _encounter_rect().has_point(body.global_position):
+				continue
 			return body as Elizabeth
 	return null
 
 
 func _launch_hop() -> void:
 	var flight_time: float = 2.0 * jump_speed / gravity
+	if encounter_bounds.has_area():
+		var bounds: Rect2 = _encounter_rect()
+		_aim_x = clampf(_aim_x, bounds.position.x + 48.0, bounds.end.x - 48.0)
 	_hop_x = clampf((_aim_x - global_position.x) / flight_time, -hop_speed, hop_speed)
 	velocity = Vector2(_hop_x, -jump_speed)
 	state = &"air"
 	_play_clip(&"jump")
+
+
+func _encounter_rect() -> Rect2:
+	return Rect2(_home + encounter_bounds.position, encounter_bounds.size)
+
+func _can_patrol(direction: int) -> bool:
+	var destination := global_position + Vector2(direction * patrol_hop_distance, 0)
+	if encounter_bounds.has_area():
+		var bounds: Rect2 = _encounter_rect()
+		if destination.x < bounds.position.x + 48 or destination.x > bounds.end.x - 48: return false
+	var space: PhysicsDirectSpaceState2D = get_world_2d().direct_space_state
+	var wall := PhysicsRayQueryParameters2D.create(global_position + Vector2(0, -20), destination + Vector2(direction * 44, -20), 1)
+	if not space.intersect_ray(wall).is_empty(): return false
+	for fraction: float in [0.5, 1.0]:
+		var point: Vector2 = global_position.lerp(destination, fraction) + Vector2(direction * 44, 0)
+		var ground := PhysicsRayQueryParameters2D.create(point + Vector2(0, -24), point + Vector2(0, 48), 1)
+		var result: Dictionary = space.intersect_ray(ground)
+		if result.is_empty() or result.normal.y > -0.5: return false
+	return true
 
 
 func _move_with_gravity(delta: float) -> void:
@@ -171,14 +234,14 @@ func _step_hurt(delta: float) -> void:
 			_show_air_pose()
 
 
-func receive_hit(hit_origin: Vector2 = Vector2.INF) -> bool:
+func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 	if dead or remaining_hits <= 0:
 		return false
 	var push_direction: float = -float(facing)
 	if hit_origin.is_finite() and absf(global_position.x - hit_origin.x) > 0.1:
 		push_direction = signf(global_position.x - hit_origin.x)
 		_set_facing(-int(push_direction))
-	remaining_hits -= 1
+	remaining_hits = maxi(0, remaining_hits - maxi(1, damage))
 	velocity.x = push_direction * hurt_push
 	if remaining_hits == 0:
 		dead = true
@@ -218,6 +281,8 @@ func _set_facing(direction: int) -> void:
 
 func _set_idle() -> void:
 	state = &"idle"
+	_patrolling = false
+	_phase_left = _random.randf_range(patrol_pause_min, maxf(patrol_pause_min, patrol_pause_max))
 	if art.sprite_frames == null or not art.sprite_frames.has_animation(&"idle"):
 		return
 	art.stop()

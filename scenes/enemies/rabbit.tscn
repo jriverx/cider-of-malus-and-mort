@@ -1,8 +1,10 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/enemies/rabbit.gd" id="1_controller"]
 [ext_resource type="SpriteFrames" path="res://assets/enemies/rabbit/rabbit_frames.tres" id="2_frames"]
 [ext_resource type="Script" path="res://src/enemies/enemy_contact.gd" id="3_contact"]
+
+[ext_resource type="Script" path="res://src/enemies/healing_drop.gd" id="heart_drop"]
 
 [sub_resource type="RectangleShape2D" id="BodyShape"]
 resource_local_to_scene = true
@@ -56,3 +58,6 @@ script = ExtResource("3_contact")
 [node name="Collision" type="CollisionShape2D" parent="Contact"]
 position = Vector2(-4, -19)
 shape = SubResource("ContactShape")
+
+[node name="HealingDrop" type="Node" parent="."]
+script = ExtResource("heart_drop")
