@@ -93,6 +93,12 @@ focus_neighbor_top = NodePath("../Play")
 focus_neighbor_bottom = NodePath("../Quit")
 
 
+[node name="Extras" type="Button" parent="Home/Columns/Buttons"]
+script = ExtResource("button")
+custom_minimum_size = Vector2(336, 88)
+layout_mode = 2
+text = "Extras"
+
 [node name="Quit" type="Button" parent="Home/Columns/Buttons"]
 script = ExtResource("button")
 custom_minimum_size = Vector2(336, 88)

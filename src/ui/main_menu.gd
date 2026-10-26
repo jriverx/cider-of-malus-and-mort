@@ -1,15 +1,19 @@
 extends Control
 
+@export_file("*.tscn") var extras_scene_path: String = "res://scenes/ui/extras_menu.tscn"
+
 @onready var home: MarginContainer = $Home
 @onready var levels: Control = $LevelSelect
 @onready var options: Control = $Options
 @onready var play: Button = $Home/Columns/Buttons/Play
 @onready var settings: Button = $Home/Columns/Buttons/Options
+@onready var extras_button: Button = $Home/Columns/Buttons/Extras
 @onready var continue_button: Button = $Home/Columns/Buttons/Continue
 @onready var new_game_button: Button = $Home/Columns/Buttons/NewGame
 @onready var confirmation: Control = $NewGameConfirmation
 
 var _changing_scene: bool = false
+var _extras: Control
 
 
 func _ready() -> void:
@@ -20,6 +24,7 @@ func _ready() -> void:
 	$NewGameConfirmation/Center/Panel/List/Cancel.pressed.connect(_cancel_new_game)
 	$NewGameConfirmation/Center/Panel/List/Confirm.pressed.connect(_confirm_new_game)
 	settings.pressed.connect(_show_options)
+	extras_button.pressed.connect(_show_extras)
 	$Home/Columns/Buttons/Quit.pressed.connect(func() -> void: get_tree().quit())
 	levels.back_requested.connect(_back_from_levels)
 	levels.level_selected.connect(_start_level)
@@ -39,6 +44,29 @@ func _show_options() -> void:
 	$OptionsShade.show()
 	options.show()
 	options.focus_first()
+
+
+func _show_extras() -> void:
+	if _changing_scene or is_instance_valid(_extras):
+		return
+	var scene := load(extras_scene_path) as PackedScene
+	if scene == null:
+		push_error("No se pudo abrir Extras")
+		return
+	_extras = scene.instantiate() as Control
+	add_child(_extras)
+	_extras.connect("back_requested", _back_from_extras)
+	home.hide()
+
+
+func _back_from_extras() -> void:
+	if not is_instance_valid(_extras):
+		return
+	_extras.hide()
+	_extras.queue_free()
+	_extras = null
+	home.show()
+	extras_button.grab_focus()
 
 
 func _back_from_levels() -> void:
@@ -66,6 +94,7 @@ func _start_level(scene_path: String) -> void:
 		await get_tree().process_frame
 	await get_tree().process_frame
 	get_tree().paused = false
+	SaveManager.begin_level_visit()
 	var error: Error = get_tree().change_scene_to_file(scene_path)
 	if error != OK:
 		_changing_scene = false
@@ -81,12 +110,14 @@ func _refresh_save_buttons() -> void:
 	new_game_button.visible = exists
 	var buttons: Array[Button] = []
 	if exists:
-		buttons.assign([continue_button, new_game_button, settings, $Home/Columns/Buttons/Quit])
+		buttons.assign([continue_button, new_game_button, settings, extras_button, $Home/Columns/Buttons/Quit])
 	else:
-		buttons.assign([play, settings, $Home/Columns/Buttons/Quit])
+		buttons.assign([play, settings, extras_button, $Home/Columns/Buttons/Quit])
 	for i: int in buttons.size():
 		buttons[i].focus_neighbor_top = buttons[i].get_path_to(buttons[(i - 1 + buttons.size()) % buttons.size()])
 		buttons[i].focus_neighbor_bottom = buttons[i].get_path_to(buttons[(i + 1) % buttons.size()])
+		buttons[i].focus_previous = buttons[i].focus_neighbor_top
+		buttons[i].focus_next = buttons[i].focus_neighbor_bottom
 
 func _show_new_game_confirmation() -> void:
 	home.hide()

@@ -1,0 +1,271 @@
+[gd_resource type="Resource" script_class="ExtrasCatalog" format=3]
+
+[ext_resource type="Script" path="res://src/ui/extras_catalog.gd" id="catalog"]
+
+[ext_resource type="Script" path="res://src/ui/extra_document.gd" id="document"]
+
+[ext_resource type="Script" path="res://src/ui/extra_page.gd" id="page"]
+
+[ext_resource type="Texture2D" path="res://assets/extras/thumbnails/historia.png" id="thumb_historia"]
+
+[ext_resource type="Texture2D" path="res://assets/extras/thumbnails/personajes.png" id="thumb_personajes"]
+
+[ext_resource type="Texture2D" path="res://assets/extras/thumbnails/madriguera.png" id="thumb_madriguera"]
+
+[ext_resource type="Texture2D" path="res://assets/extras/thumbnails/blemios.png" id="thumb_blemios"]
+
+[ext_resource type="Texture2D" path="res://assets/extras/thumbnails/ratas.png" id="thumb_ratas"]
+
+[ext_resource type="Texture2D" path="res://assets/extras/thumbnails/dragones.png" id="thumb_dragones"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/menu/logo.jpeg" id="thumb_logo"]
+
+[sub_resource type="Resource" id="historia_0"]
+
+script = ExtResource("page")
+
+pixel_size = Vector2i(3072,4346)
+
+tiles = Array[String](["res://assets/extras/pages/historia/01_00.png", "res://assets/extras/pages/historia/01_01.png", "res://assets/extras/pages/historia/01_02.png"])
+
+tile_heights = Array[int]([2048, 2048, 250])
+
+[sub_resource type="Resource" id="historia_1"]
+
+script = ExtResource("page")
+
+pixel_size = Vector2i(3072,4346)
+
+tiles = Array[String](["res://assets/extras/pages/historia/02_00.png", "res://assets/extras/pages/historia/02_01.png", "res://assets/extras/pages/historia/02_02.png"])
+
+tile_heights = Array[int]([2048, 2048, 250])
+
+[sub_resource type="Resource" id="historia_2"]
+
+script = ExtResource("page")
+
+pixel_size = Vector2i(3072,4346)
+
+tiles = Array[String](["res://assets/extras/pages/historia/03_00.png", "res://assets/extras/pages/historia/03_01.png", "res://assets/extras/pages/historia/03_02.png"])
+
+tile_heights = Array[int]([2048, 2048, 250])
+
+[sub_resource type="Resource" id="historia"]
+
+script = ExtResource("document")
+
+document_id = &"historia"
+
+title = "Historia original"
+
+thumbnail = ExtResource("thumb_historia")
+
+pages = Array[ExtResource("page")]([SubResource("historia_0"), SubResource("historia_1"), SubResource("historia_2")])
+
+[sub_resource type="Resource" id="personajes_0"]
+
+script = ExtResource("page")
+
+pixel_size = Vector2i(3072,4345)
+
+tiles = Array[String](["res://assets/extras/pages/personajes/01_00.png", "res://assets/extras/pages/personajes/01_01.png", "res://assets/extras/pages/personajes/01_02.png"])
+
+tile_heights = Array[int]([2048, 2048, 249])
+
+[sub_resource type="Resource" id="personajes_1"]
+
+script = ExtResource("page")
+
+pixel_size = Vector2i(3072,4345)
+
+tiles = Array[String](["res://assets/extras/pages/personajes/02_00.png", "res://assets/extras/pages/personajes/02_01.png", "res://assets/extras/pages/personajes/02_02.png"])
+
+tile_heights = Array[int]([2048, 2048, 249])
+
+[sub_resource type="Resource" id="personajes_2"]
+
+script = ExtResource("page")
+
+pixel_size = Vector2i(3072,4345)
+
+tiles = Array[String](["res://assets/extras/pages/personajes/03_00.png", "res://assets/extras/pages/personajes/03_01.png", "res://assets/extras/pages/personajes/03_02.png"])
+
+tile_heights = Array[int]([2048, 2048, 249])
+
+[sub_resource type="Resource" id="personajes_3"]
+
+script = ExtResource("page")
+
+pixel_size = Vector2i(3072,4345)
+
+tiles = Array[String](["res://assets/extras/pages/personajes/04_00.png", "res://assets/extras/pages/personajes/04_01.png", "res://assets/extras/pages/personajes/04_02.png"])
+
+tile_heights = Array[int]([2048, 2048, 249])
+
+[sub_resource type="Resource" id="personajes_4"]
+
+script = ExtResource("page")
+
+pixel_size = Vector2i(3072,4345)
+
+tiles = Array[String](["res://assets/extras/pages/personajes/05_00.png", "res://assets/extras/pages/personajes/05_01.png", "res://assets/extras/pages/personajes/05_02.png"])
+
+tile_heights = Array[int]([2048, 2048, 249])
+
+[sub_resource type="Resource" id="personajes_5"]
+
+script = ExtResource("page")
+
+pixel_size = Vector2i(3072,4345)
+
+tiles = Array[String](["res://assets/extras/pages/personajes/06_00.png", "res://assets/extras/pages/personajes/06_01.png", "res://assets/extras/pages/personajes/06_02.png"])
+
+tile_heights = Array[int]([2048, 2048, 249])
+
+[sub_resource type="Resource" id="personajes"]
+
+script = ExtResource("document")
+
+document_id = &"personajes"
+
+title = "Diseño de personajes"
+
+thumbnail = ExtResource("thumb_personajes")
+
+pages = Array[ExtResource("page")]([SubResource("personajes_0"), SubResource("personajes_1"), SubResource("personajes_2"), SubResource("personajes_3"), SubResource("personajes_4"), SubResource("personajes_5")])
+
+[sub_resource type="Resource" id="madriguera_0"]
+
+script = ExtResource("page")
+
+pixel_size = Vector2i(3072,14161)
+
+tiles = Array[String](["res://assets/extras/pages/madriguera/01_00.png", "res://assets/extras/pages/madriguera/01_01.png", "res://assets/extras/pages/madriguera/01_02.png", "res://assets/extras/pages/madriguera/01_03.png", "res://assets/extras/pages/madriguera/01_04.png", "res://assets/extras/pages/madriguera/01_05.png", "res://assets/extras/pages/madriguera/01_06.png"])
+
+tile_heights = Array[int]([2048, 2048, 2048, 2048, 2048, 2048, 1873])
+
+[sub_resource type="Resource" id="madriguera_1"]
+
+script = ExtResource("page")
+
+pixel_size = Vector2i(3072,18713)
+
+tiles = Array[String](["res://assets/extras/pages/madriguera/02_00.png", "res://assets/extras/pages/madriguera/02_01.png", "res://assets/extras/pages/madriguera/02_02.png", "res://assets/extras/pages/madriguera/02_03.png", "res://assets/extras/pages/madriguera/02_04.png", "res://assets/extras/pages/madriguera/02_05.png", "res://assets/extras/pages/madriguera/02_06.png", "res://assets/extras/pages/madriguera/02_07.png", "res://assets/extras/pages/madriguera/02_08.png", "res://assets/extras/pages/madriguera/02_09.png"])
+
+tile_heights = Array[int]([2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 281])
+
+[sub_resource type="Resource" id="madriguera_2"]
+
+script = ExtResource("page")
+
+pixel_size = Vector2i(3072,5347)
+
+tiles = Array[String](["res://assets/extras/pages/madriguera/03_00.png", "res://assets/extras/pages/madriguera/03_01.png", "res://assets/extras/pages/madriguera/03_02.png"])
+
+tile_heights = Array[int]([2048, 2048, 1251])
+
+[sub_resource type="Resource" id="madriguera"]
+
+script = ExtResource("document")
+
+document_id = &"madriguera"
+
+title = "Storyboard de La Madriguera del Conejo"
+
+thumbnail = ExtResource("thumb_madriguera")
+
+pages = Array[ExtResource("page")]([SubResource("madriguera_0"), SubResource("madriguera_1"), SubResource("madriguera_2")])
+
+[sub_resource type="Resource" id="blemios_0"]
+
+script = ExtResource("page")
+
+pixel_size = Vector2i(3072,3976)
+
+tiles = Array[String](["res://assets/extras/pages/blemios/01_00.png", "res://assets/extras/pages/blemios/01_01.png"])
+
+tile_heights = Array[int]([2048, 1928])
+
+[sub_resource type="Resource" id="blemios"]
+
+script = ExtResource("document")
+
+document_id = &"blemios"
+
+title = "Storyboard de Blemios"
+
+thumbnail = ExtResource("thumb_blemios")
+
+pages = Array[ExtResource("page")]([SubResource("blemios_0")])
+
+[sub_resource type="Resource" id="ratas_0"]
+
+script = ExtResource("page")
+
+pixel_size = Vector2i(3072,4348)
+
+tiles = Array[String](["res://assets/extras/pages/ratas/01_00.png", "res://assets/extras/pages/ratas/01_01.png", "res://assets/extras/pages/ratas/01_02.png"])
+
+tile_heights = Array[int]([2048, 2048, 252])
+
+[sub_resource type="Resource" id="ratas"]
+
+script = ExtResource("document")
+
+document_id = &"ratas"
+
+title = "Storyboard del Rey de las Ratas"
+
+thumbnail = ExtResource("thumb_ratas")
+
+pages = Array[ExtResource("page")]([SubResource("ratas_0")])
+
+[sub_resource type="Resource" id="dragones_0"]
+
+script = ExtResource("page")
+
+pixel_size = Vector2i(3072,5255)
+
+tiles = Array[String](["res://assets/extras/pages/dragones/01_00.png", "res://assets/extras/pages/dragones/01_01.png", "res://assets/extras/pages/dragones/01_02.png"])
+
+tile_heights = Array[int]([2048, 2048, 1159])
+
+[sub_resource type="Resource" id="dragones"]
+
+script = ExtResource("document")
+
+document_id = &"dragones"
+
+title = "Storyboard de Dragones"
+
+thumbnail = ExtResource("thumb_dragones")
+
+pages = Array[ExtResource("page")]([SubResource("dragones_0")])
+
+[sub_resource type="Resource" id="logo_0"]
+
+script = ExtResource("page")
+
+pixel_size = Vector2i(1600,900)
+
+tiles = Array[String](["res://assets/ui/menu/logo.jpeg"])
+
+tile_heights = Array[int]([900])
+
+[sub_resource type="Resource" id="logo"]
+
+script = ExtResource("document")
+
+document_id = &"logo"
+
+title = "Logo original"
+
+thumbnail = ExtResource("thumb_logo")
+
+pages = Array[ExtResource("page")]([SubResource("logo_0")])
+
+[resource]
+
+script = ExtResource("catalog")
+
+documents = Array[ExtResource("document")]([SubResource("historia"), SubResource("personajes"), SubResource("madriguera"), SubResource("blemios"), SubResource("ratas"), SubResource("dragones"), SubResource("logo")])

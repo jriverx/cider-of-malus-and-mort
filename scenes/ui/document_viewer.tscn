@@ -1,0 +1,204 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/ui/menu/menu_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://src/ui/document_viewer.gd" id="script"]
+[ext_resource type="Script" path="res://src/ui/menu_button.gd" id="button"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/button_normal.png" id="normal"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/button_highlight.png" id="hover"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/button_pressed.png" id="pressed"]
+
+[sub_resource type="SystemFont" id="symbols"]
+font_names = PackedStringArray("Noto Sans", "DejaVu Sans", "Arial")
+
+[sub_resource type="StyleBoxTexture" id="zoom_normal"]
+texture = ExtResource("normal")
+texture_margin_left = 40.0
+texture_margin_right = 40.0
+texture_margin_top = 16.0
+texture_margin_bottom = 16.0
+content_margin_left = 12.0
+content_margin_right = 12.0
+content_margin_top = 12.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="zoom_hover"]
+texture = ExtResource("hover")
+texture_margin_left = 40.0
+texture_margin_right = 40.0
+texture_margin_top = 16.0
+texture_margin_bottom = 16.0
+content_margin_left = 12.0
+content_margin_right = 12.0
+content_margin_top = 12.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="zoom_pressed"]
+texture = ExtResource("pressed")
+texture_margin_left = 40.0
+texture_margin_right = 40.0
+texture_margin_top = 16.0
+texture_margin_bottom = 16.0
+content_margin_left = 12.0
+content_margin_right = 12.0
+content_margin_top = 12.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="board"]
+bg_color = Color(0.02,0.018,0.018,1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.36,0.33,0.3,1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="Theme" id="zoom_theme"]
+Button/styles/normal = SubResource("zoom_normal")
+Button/styles/hover = SubResource("zoom_hover")
+Button/styles/pressed = SubResource("zoom_pressed")
+Button/styles/hover_pressed = SubResource("zoom_pressed")
+
+[node name="DocumentViewer" type="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.013,0.01,0.012,0.98)
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="List" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="Margin/List"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Margin/List/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 28
+
+[node name="Back" type="Button" parent="Margin/List/Header"]
+script = ExtResource("button")
+layout_mode = 2
+custom_minimum_size = Vector2(190,60)
+text = "Volver"
+theme_override_font_sizes/font_size = 26
+
+[node name="Tools" type="HBoxContainer" parent="Margin/List"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Previous" type="Button" parent="Margin/List/Tools"]
+script = ExtResource("button")
+layout_mode = 2
+custom_minimum_size = Vector2(166,56)
+text = "Anterior"
+theme_override_font_sizes/font_size = 26
+
+[node name="Next" type="Button" parent="Margin/List/Tools"]
+script = ExtResource("button")
+layout_mode = 2
+custom_minimum_size = Vector2(166,56)
+text = "Siguiente"
+theme_override_font_sizes/font_size = 26
+
+[node name="Page" type="Label" parent="Margin/List/Tools"]
+layout_mode = 2
+custom_minimum_size = Vector2(80,0)
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 20
+
+[node name="Space" type="Control" parent="Margin/List/Tools"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Minus" type="Button" parent="Margin/List/Tools"]
+script = ExtResource("button")
+layout_mode = 2
+custom_minimum_size = Vector2(106,56)
+text = "−"
+tooltip_text = "Reducir zoom"
+theme_override_fonts/font = SubResource("symbols")
+theme = SubResource("zoom_theme")
+theme_override_font_sizes/font_size = 26
+
+[node name="Plus" type="Button" parent="Margin/List/Tools"]
+script = ExtResource("button")
+layout_mode = 2
+custom_minimum_size = Vector2(106,56)
+text = "+"
+tooltip_text = "Ampliar zoom"
+theme_override_fonts/font = SubResource("symbols")
+theme = SubResource("zoom_theme")
+theme_override_font_sizes/font_size = 26
+
+[node name="Zoom" type="Label" parent="Margin/List/Tools"]
+layout_mode = 2
+custom_minimum_size = Vector2(80,0)
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 20
+
+[node name="Fit" type="Button" parent="Margin/List/Tools"]
+script = ExtResource("button")
+layout_mode = 2
+custom_minimum_size = Vector2(240,56)
+text = "Ajustar ancho"
+theme_override_font_sizes/font_size = 26
+
+[node name="Board" type="PanelContainer" parent="Margin/List"]
+layout_mode = 2
+size_flags_vertical = 3
+clip_contents = true
+theme_override_styles/panel = SubResource("board")
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/List/Board"]
+layout_mode = 2
+horizontal_scroll_mode = 1
+vertical_scroll_mode = 2
+follow_focus = false
+
+[node name="Surface" type="Control" parent="Margin/List/Board/Scroll"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Paper" type="ColorRect" parent="Margin/List/Board/Scroll/Surface"]
+layout_mode = 0
+mouse_filter = 2
+color = Color(1,1,1,1)
+
+[node name="Status" type="Label" parent="Margin/List"]
+layout_mode = 2
+custom_minimum_size = Vector2(0,24)
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 17
