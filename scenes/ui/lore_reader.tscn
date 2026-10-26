@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/lore_reader.gd" id="script"]
+
+[sub_resource type="StyleBoxFlat" id="Panel"]
+bg_color = Color(0.075,0.065,0.045,0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6,0.53,0.36,1)
+content_margin_left = 42.0
+content_margin_right = 42.0
+content_margin_top = 32.0
+content_margin_bottom = 32.0
+
+[node name="LoreReader" type="CanvasLayer"]
+process_mode = 3
+layer = 19
+script = ExtResource("script")
+
+[node name="Overlay" type="Control" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Dim" type="ColorRect" parent="Overlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0,0,0,0.72)
+
+[node name="Center" type="CenterContainer" parent="Overlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Overlay/Center"]
+layout_mode = 2
+custom_minimum_size = Vector2(900, 420)
+theme_override_styles/panel = SubResource("Panel")
+
+[node name="List" type="VBoxContainer" parent="Overlay/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="Overlay/Center/Panel/List"]
+layout_mode = 2
+text = ""
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.96,0.92,0.8,1)
+autowrap_mode = 3
+custom_minimum_size = Vector2(800, 48)
+
+[node name="Text" type="Label" parent="Overlay/Center/Panel/List"]
+layout_mode = 2
+text = ""
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.96,0.92,0.8,1)
+autowrap_mode = 3
+custom_minimum_size = Vector2(800, 240)
+size_flags_vertical = 3
+
+[node name="Close" type="Label" parent="Overlay/Center/Panel/List"]
+layout_mode = 2
+text = "E / Esc · Cerrar"
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.96,0.92,0.8,1)
+autowrap_mode = 3
+custom_minimum_size = Vector2(800, 48)

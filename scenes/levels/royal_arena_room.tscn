@@ -1,0 +1,195 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/terrain/fill.png" id="fill"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/terrain/edge.png" id="edge"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/background.png" id="background"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/rabbit_king_arena.tscn" id="arena"]
+[ext_resource type="PackedScene" path="res://scenes/world/royal_door.tscn" id="gate"]
+[ext_resource type="PackedScene" path="res://scenes/world/level_exit.tscn" id="exit"]
+
+[sub_resource type="RectangleShape2D" id="FloorShape"]
+resource_local_to_scene = true
+size = Vector2(3072, 96)
+[sub_resource type="RectangleShape2D" id="CeilingShape"]
+resource_local_to_scene = true
+size = Vector2(3072, 24)
+[sub_resource type="RectangleShape2D" id="LeftFrameShape"]
+resource_local_to_scene = true
+size = Vector2(32, 964)
+[sub_resource type="RectangleShape2D" id="ExitFrameShape"]
+resource_local_to_scene = true
+size = Vector2(32, 964)
+[sub_resource type="RectangleShape2D" id="RightWallShape"]
+resource_local_to_scene = true
+size = Vector2(32, 1224)
+
+[node name="RoyalArenaRoom" type="Node2D"]
+metadata/room_size = Vector2(3072, 1344)
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("background")
+centered = false
+z_index = -15
+texture_repeat = 3
+region_enabled = true
+region_rect = Rect2(0, 0, 6144, 2688)
+scale = Vector2(0.5, 0.5)
+
+[node name="Terrain" type="Node2D" parent="."]
+
+
+[node name="Floor" type="StaticBody2D" parent="Terrain"]
+position = Vector2(0, 1248)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Floor"]
+position = Vector2(1536, 48)
+shape = SubResource("FloorShape")
+
+[node name="Fill" type="Polygon2D" parent="Terrain/Floor"]
+polygon = PackedVector2Array(0, 0, 3072, 0, 3072, 96, 0, 96)
+texture = ExtResource("fill")
+texture_repeat = 3
+uv = PackedVector2Array(0, 0, 6144, 0, 6144, 192, 0, 192)
+z_index = -1
+
+[node name="Edge" type="Polygon2D" parent="Terrain/Floor"]
+polygon = PackedVector2Array(0, 0, 3072, 0, 3072, 20, 0, 20)
+texture = ExtResource("edge")
+texture_repeat = 3
+uv = PackedVector2Array(0, 0, 6144, 0, 6144, 40, 0, 40)
+z_index = 1
+
+[node name="Ceiling" type="StaticBody2D" parent="Terrain"]
+position = Vector2(0, 0)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Ceiling"]
+position = Vector2(1536, 12)
+shape = SubResource("CeilingShape")
+
+[node name="Fill" type="Polygon2D" parent="Terrain/Ceiling"]
+polygon = PackedVector2Array(0, 0, 3072, 0, 3072, 24, 0, 24)
+texture = ExtResource("fill")
+texture_repeat = 3
+uv = PackedVector2Array(0, 0, 6144, 0, 6144, 48, 0, 48)
+z_index = -1
+
+[node name="Edge" type="Polygon2D" parent="Terrain/Ceiling"]
+polygon = PackedVector2Array(0, 0, 3072, 0, 3072, 20, 0, 20)
+texture = ExtResource("edge")
+texture_repeat = 3
+uv = PackedVector2Array(0, 0, 6144, 0, 6144, 40, 0, 40)
+z_index = 1
+
+[node name="LeftFrame" type="StaticBody2D" parent="Terrain"]
+position = Vector2(0, 24)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/LeftFrame"]
+position = Vector2(16, 482)
+shape = SubResource("LeftFrameShape")
+
+[node name="Fill" type="Polygon2D" parent="Terrain/LeftFrame"]
+polygon = PackedVector2Array(0, 0, 32, 0, 32, 964, 0, 964)
+texture = ExtResource("fill")
+texture_repeat = 3
+uv = PackedVector2Array(0, 0, 64, 0, 64, 1928, 0, 1928)
+z_index = -1
+
+[node name="Edge" type="Polygon2D" parent="Terrain/LeftFrame"]
+polygon = PackedVector2Array(0, 0, 32, 0, 32, 20, 0, 20)
+texture = ExtResource("edge")
+texture_repeat = 3
+uv = PackedVector2Array(0, 0, 64, 0, 64, 40, 0, 40)
+z_index = 1
+
+[node name="ExitFrame" type="StaticBody2D" parent="Terrain"]
+position = Vector2(2544, 24)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/ExitFrame"]
+position = Vector2(16, 482)
+shape = SubResource("ExitFrameShape")
+
+[node name="Fill" type="Polygon2D" parent="Terrain/ExitFrame"]
+polygon = PackedVector2Array(0, 0, 32, 0, 32, 964, 0, 964)
+texture = ExtResource("fill")
+texture_repeat = 3
+uv = PackedVector2Array(0, 0, 64, 0, 64, 1928, 0, 1928)
+z_index = -1
+
+[node name="Edge" type="Polygon2D" parent="Terrain/ExitFrame"]
+polygon = PackedVector2Array(0, 0, 32, 0, 32, 20, 0, 20)
+texture = ExtResource("edge")
+texture_repeat = 3
+uv = PackedVector2Array(0, 0, 64, 0, 64, 40, 0, 40)
+z_index = 1
+
+[node name="RightWall" type="StaticBody2D" parent="Terrain"]
+position = Vector2(3040, 24)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/RightWall"]
+position = Vector2(16, 612)
+shape = SubResource("RightWallShape")
+
+[node name="Fill" type="Polygon2D" parent="Terrain/RightWall"]
+polygon = PackedVector2Array(0, 0, 32, 0, 32, 1224, 0, 1224)
+texture = ExtResource("fill")
+texture_repeat = 3
+uv = PackedVector2Array(0, 0, 64, 0, 64, 2448, 0, 2448)
+z_index = -1
+
+[node name="Edge" type="Polygon2D" parent="Terrain/RightWall"]
+polygon = PackedVector2Array(0, 0, 32, 0, 32, 20, 0, 20)
+texture = ExtResource("edge")
+texture_repeat = 3
+uv = PackedVector2Array(0, 0, 64, 0, 64, 40, 0, 40)
+z_index = 1
+
+[node name="Arena" parent="." instance=ExtResource("arena")]
+position = Vector2(1280, 1248)
+enemy_cleanup_y = 5120.0
+
+[node name="Camera2D" parent="Arena" index="1"]
+limit_left = 7168
+limit_top = 2768
+limit_right = 9728
+limit_bottom = 4112
+
+[node name="Point1" parent="Arena/CeilingPoints" index="0"]
+position = Vector2(-768, -1160)
+
+[node name="Point2" parent="Arena/CeilingPoints" index="1"]
+position = Vector2(-256, -1160)
+
+[node name="Point3" parent="Arena/CeilingPoints" index="2"]
+position = Vector2(256, -1160)
+
+[node name="Point4" parent="Arena/CeilingPoints" index="3"]
+position = Vector2(768, -1160)
+
+[node name="Pickups" type="Node2D" parent="Arena"]
+
+
+[node name="ExitGate" parent="." instance=ExtResource("gate")]
+position = Vector2(2560, 1248)
+
+[node name="Arrival" type="Marker2D" parent="."]
+position = Vector2(672, 1248)
+
+[node name="VictoryRespawn" type="Marker2D" parent="."]
+position = Vector2(1120, 1248)
+
+[node name="LevelExit" parent="." instance=ExtResource("exit")]
+position = Vector2(2992, 1248)
+
+[node name="KingPosition" type="Marker2D" parent="."]
+position = Vector2(1280, 1248)
+
+[editable path="Arena"]
+
+[node name="EntryTrigger" type="Marker2D" parent="."]
+position = Vector2(640,1248)

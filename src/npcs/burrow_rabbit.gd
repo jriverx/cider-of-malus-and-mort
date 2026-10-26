@@ -2,12 +2,13 @@ class_name BurrowRabbit
 extends Node2D
 
 signal conversation_completed
+signal message_shown(index: int)
 
 @export_range(1, 300, 1) var interaction_distance: float = 96.0
 @export_range(0.1, 5, 0.05) var greeting_duration: float = 1.2
+@export var repeatable_conversations: bool = false
 @export_multiline var messages: Array[String] = [
-	"Bienvenida, Elizabeth. Puedo abrirte el paso a la madriguera.",
-	"Busca la llave en el refugio de la galería izquierda. La necesitarás para llegar a los aposentos del rey."
+	"¿Buscas a alguien? No solemos recibir visitas por aquí."
 ]
 
 @onready var art: AnimatedSprite2D = $Visual/Art
@@ -38,12 +39,13 @@ func interact(player: Elizabeth) -> void:
 		_message_index += 1
 		if _message_index >= messages.size():
 			cancel_dialogue()
-			if not completed:
+			if not completed or repeatable_conversations:
 				completed = true
 				conversation_completed.emit()
 			return
 	text.text = messages[_message_index]
 	dialogue.show()
+	message_shown.emit(_message_index)
 
 func _physics_process(_delta: float) -> void:
 	if talking and (not is_visible_in_tree() or not is_instance_valid(_player) or _player.dead or _player.global_position.distance_to(global_position) > interaction_distance):

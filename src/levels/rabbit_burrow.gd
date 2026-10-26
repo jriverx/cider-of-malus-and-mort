@@ -1,275 +1,224 @@
 extends Node2D
 
-@export var recovery_bounds: Rect2 = Rect2(900, 0, 8900, 5000)
-@export_range(1, 300, 1) var door_interaction_distance: float = 96.0
-
-@onready var elizabeth: Elizabeth = $Start/Elizabeth
-@onready var camera: Camera2D = $Start/Elizabeth/Camera2D
-@onready var hearts: HeartHUD = $Interface/HUD/HeartHUD
-@onready var healing_count: Label = $Interface/HUD/HealingStatus/Count
-@onready var key_icon: TextureRect = $Interface/HUD/KeyIcon
-@onready var house: Node2D = $Rooms/Room02
-@onready var outside_door: Node2D = $Rooms/Room01/HouseDoor
-@onready var inside_door: Node2D = $Rooms/Room02/ExitDoor
-@onready var outside_arrival: Marker2D = $Rooms/Room01/HouseArrival
-@onready var inside_arrival: Marker2D = $Rooms/Room02/Arrival
-@onready var house_view: Marker2D = $Rooms/Room02/ViewCenter
-@onready var entrance: BurrowEntrance = $Entry/TreeEntrance
-@onready var rabbit: BurrowRabbit = $Rooms/Room02/Rabbit
-@onready var first_hatch: BurrowGate = $Connections/Drop01To03/Hatch
-@onready var royal_hatch: BurrowGate = $Connections/Drop07To09/Hatch
-@onready var royal_door: BurrowGate = $Connections/RoyalDoor
-@onready var royal_key: RoyalKey = $Rooms/Room08/RoyalKey
-@onready var hint: Node2D = $InteractionHint
-@onready var arena: RabbitKingArena = $Rooms/Room10/RabbitKingArena
-@onready var guardians: Node2D = $Rooms/Room09/Enemies
-@onready var notice: PanelContainer = $Interface/Notice
-
-var inside_house: bool = false
-var spoken_to_rabbit: bool = false
-var has_royal_key: bool = false
-var guardians_cleared: bool = false
-var _remaining_guardians: int = 3
+@export var recovery_bounds := Rect2(-256, -800, 32512, 2200)
+@export_range(1, 300, 1) var tree_interaction_distance: float = 96.0
+@export_group("Instrucciones del bosque")
+@export_range(1.0, 5.0, 0.1) var minimum_dash_hint_time: float = 2.0
+@export var tutorial_hints: Dictionary[StringName, String] = {
+	&"walk": "Presiona D para caminar · A para regresar",
+	&"crouch": "Mantén S para agacharte y usa A/D para avanzar",
+	&"jump": "Presiona Espacio para saltar",
+	&"swim": "Usa A/D para nadar y Espacio para salir del agua",
+	&"dash": "Presiona Shift para hacer un dash"
+}
+@onready var elizabeth: Elizabeth = $Elizabeth
+@onready var camera: Camera2D = $Elizabeth/Camera2D
+@onready var hud: ForestHUD = $Interface
+@onready var hearts: HeartHUD = $Interface/HeartHUD
+@onready var tree: Marker2D = $Ending/Interaction
+@onready var hint: Node2D = $Ending/InteractionHint
+@onready var quest: BurrowQuest = $Quest
+@onready var royal: RoyalBurrow = $Royal
+var progress: Dictionary = {}
 var _restoring: bool = false
-var _notice_left: float = 0.0
-var _interaction_armed: bool = true
-var _outside_visibility: Dictionary = {}
-var _camera_follow_position: Vector2
-var _camera_smoothing: bool
+var _interaction_armed: bool = false
+var _walked: float = 0.0
+var _crawled: float = 0.0
+var _swam: bool = false
+var _jumped: bool = false
+var _jump_from_x: float = 0.0
+var _was_grounded: bool = false
+var _available_hints: Array[StringName] = [&"walk"]
+var _acorn_hint_tree: AcornEmitter
+var _shown_acorn_hints: Dictionary = {}
+var _acorn_hint_elapsed: float = 0.0
+var _acorn_dash_performed: bool = false
 
 func _ready() -> void:
-	_camera_follow_position = camera.position
-	_camera_smoothing = camera.position_smoothing_enabled
-	_interaction_armed = not Input.is_action_pressed("interact")
+	elizabeth.controls_enabled = false
 	elizabeth.hearts_changed.connect(hearts.set_hearts)
-	elizabeth.healing_charges_changed.connect(_update_healing_charges)
-	rabbit.conversation_completed.connect(_on_conversation_completed)
-	royal_key.collected.connect(_on_key_collected)
-	hearts.set_hearts(elizabeth.current_hearts, elizabeth.maximum_hearts)
-	_update_healing_charges(elizabeth.current_healing_charges, elizabeth.maximum_healing_charges)
-	key_icon.hide()
-	for checkpoint: LevelCheckpoint in get_tree().get_nodes_in_group("level_checkpoints"):
-		if is_ancestor_of(checkpoint):
-			checkpoint.reached.connect(_on_checkpoint_reached)
-	for guardian: Node in guardians.get_children():
-		guardian.died.connect(_on_guardian_died)
 	elizabeth.died.connect(_on_player_died)
-	arena.encounter_finished.connect(_on_encounter_finished)
+	elizabeth.water_entered.connect(_on_water_entered)
+	hud.continue_requested.connect(_on_notice_continue)
+	hud.thought_started.connect(_on_thought_started)
+	for trigger: ForestTrigger in $Messages.get_children():
+		trigger.activated.connect(_on_trigger)
+	for checkpoint: LevelCheckpoint in $Checkpoints.get_children():
+		checkpoint.reached.connect(_on_checkpoint_reached)
+	for emitter: AcornEmitter in $Hazards.get_children():
+		emitter.started_falling.connect(_on_acorns_started.bind(emitter))
+	quest.setup(self)
+	royal.setup(self)
 	_restore_save()
-
-func _physics_process(delta: float) -> void:
-	if _restoring:
-		return
-	_notice_left = maxf(0.0, _notice_left - delta)
-	notice.visible = _notice_left > 0.0
-	if not Input.is_action_pressed("interact"):
-		_interaction_armed = true
-	if not recovery_bounds.has_point(elizabeth.global_position):
-		_restoring = true
-		_freeze_enemies()
-		_reload_level.call_deferred()
-		return
-	if inside_house:
-		camera.global_position = house_view.global_position
-		camera.force_update_scroll()
-	var target: Node2D = _interaction_target() if _can_interact() else null
-	hint.visible = target != null
-	if target != null:
-		hint.global_position = target.get_node("HintAnchor").global_position
-
-func _can_interact() -> bool:
-	for action_name: StringName in [elizabeth.jump_action, elizabeth.attack_action, elizabeth.dash_action, elizabeth.healing_action]:
-		if Input.is_action_just_pressed(action_name):
-			return false
-	return not get_tree().paused and not elizabeth.dead and not elizabeth.is_stunned() and elizabeth.is_on_floor() and elizabeth.action == &"" and elizabeth.active_ladder == null
-
-func _interaction_target() -> Node2D:
-	var candidates: Array[Node2D] = []
-	if inside_house:
-		if rabbit.talking:
-			return rabbit if elizabeth.global_position.distance_to(rabbit.global_position) <= rabbit.interaction_distance else null
-		candidates.assign([inside_door, rabbit])
+	hearts.set_hearts(elizabeth.current_hearts, elizabeth.maximum_hearts)
+	if SaveManager.notice_shown:
+		hud.notice.hide()
+		_start_play.call_deferred()
 	else:
-		candidates.assign([entrance, outside_door])
-		if not royal_door.is_open and not royal_door.opening and not royal_door.locked:
-			candidates.append(royal_door)
-	var nearest: Node2D
-	var best_distance: float = INF
-	for item: Node2D in candidates:
-		var distance: float = elizabeth.global_position.distance_to(item.global_position)
-		var reach: float = door_interaction_distance
-		if item == entrance or item == rabbit or item == royal_door:
-			reach = item.interaction_distance
-		if distance <= reach and distance < best_distance:
-			best_distance = distance
-			nearest = item
-	return nearest
+		hud.show_notice()
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_released("interact"):
-		_interaction_armed = true
-		return
-	if not event.is_action_pressed("interact") or event.is_echo() or not _interaction_armed:
-		return
-	_interaction_armed = false
-	if not _can_interact():
-		return
-	var target: Node2D = _interaction_target()
-	if target == null:
-		return
-	get_viewport().set_input_as_handled()
-	if target == entrance:
-		entrance.enter(elizabeth)
-	elif target == rabbit:
-		rabbit.interact(elizabeth)
-	elif target == royal_door:
-		if has_royal_key and guardians_cleared:
-			royal_door.open()
-		else:
-			$Interface/Notice/Text.text = "Necesitas la llave real." if not has_royal_key else "Debes vencer a los tres guardianes."
-			_notice_left = 2.5
-			notice.show()
-	else:
-		_change_house()
+func _on_notice_continue() -> void:
+	hud.notice.hide()
+	SaveManager.notice_shown = true
+	while Input.is_action_pressed("ui_accept") or Input.is_action_pressed("jump") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		await get_tree().process_frame
+	await get_tree().process_frame
+	get_viewport().gui_release_focus()
+	_start_play()
 
-func _change_house() -> void:
-	rabbit.cancel_dialogue()
-	var entering: bool = not inside_house
-	elizabeth.global_position = inside_arrival.global_position if entering else outside_arrival.global_position
-	elizabeth.velocity = Vector2.ZERO
-	elizabeth.actual_motion = Vector2.ZERO
-	_set_house_presentation(entering)
-	camera.reset_smoothing()
-	camera.force_update_scroll()
-
-func _set_house_presentation(entering: bool) -> void:
-	inside_house = entering
-	house.visible = entering
-	if entering:
-		_outside_visibility.clear()
-		var outside: Array[Node] = [$Entry, $Connections, $TerrainBodies]
-		outside.append_array($Rooms.get_children())
-		for item: Node in outside:
-			if item is CanvasItem and item != house:
-				_outside_visibility[item] = item.visible
-				item.hide()
-		camera.position_smoothing_enabled = false
-		camera.global_position = house_view.global_position
-	else:
-		for item: CanvasItem in _outside_visibility:
-			if is_instance_valid(item):
-				item.visible = _outside_visibility[item]
-		_outside_visibility.clear()
-		camera.position = _camera_follow_position
-		camera.position_smoothing_enabled = _camera_smoothing
-
-func _on_conversation_completed() -> void:
-	spoken_to_rabbit = true
-	first_hatch.open()
-	SaveManager.update_progress(_progress())
-
-func _on_key_collected() -> void:
-	has_royal_key = true
-	key_icon.show()
-	royal_hatch.open()
-	_on_checkpoint_reached(&"key_refuge")
-
-func _update_healing_charges(current: int, _maximum: int) -> void:
-	healing_count.text = "× %d" % current
-
-func _progress() -> Dictionary:
-	return {&"spoken_to_rabbit": spoken_to_rabbit, &"has_royal_key": has_royal_key, &"guardians_cleared": guardians_cleared}
+func _start_play() -> void:
+	if _restoring: return
+	elizabeth.controls_enabled = true
+	if not SaveManager.has_save(): _on_checkpoint_reached(&"forest_start")
 
 func _checkpoint(id: StringName) -> LevelCheckpoint:
-	for item: LevelCheckpoint in get_tree().get_nodes_in_group("level_checkpoints"):
-		if is_ancestor_of(item) and item.checkpoint_id == id:
-			return item
+	for checkpoint: LevelCheckpoint in $Checkpoints.get_children():
+		if checkpoint.checkpoint_id == id: return checkpoint
 	return null
-
-func _on_checkpoint_reached(id: StringName) -> void:
-	if elizabeth.dead or _restoring:
-		return
-	if id == &"king_arena" and (not has_royal_key or not guardians_cleared):
-		_checkpoint(id).activated = false
-		return
-	SaveManager.reach_checkpoint(id, elizabeth, _progress())
-	if id == &"king_arena":
-		_start_encounter()
-
-func _on_guardian_died() -> void:
-	_remaining_guardians -= 1
-	if _remaining_guardians <= 0 and not guardians_cleared:
-		guardians_cleared = true
-		SaveManager.update_progress(_progress())
 
 func _restore_save() -> void:
 	var saved: Dictionary = SaveManager.snapshot()
-	if saved.is_empty() or saved.level != scene_file_path:
-		return
-	var progress: Dictionary = saved.progress
-	spoken_to_rabbit = progress.get(&"spoken_to_rabbit", false)
-	has_royal_key = progress.get(&"has_royal_key", false)
-	guardians_cleared = progress.get(&"guardians_cleared", false)
-	rabbit.completed = spoken_to_rabbit
-	first_hatch.set_open_state(spoken_to_rabbit)
-	royal_hatch.set_open_state(has_royal_key)
-	key_icon.visible = has_royal_key
-	if has_royal_key:
-		royal_key.taken = true
-		royal_key.hide()
-		royal_key.set_deferred("monitoring", false)
-	if guardians_cleared:
-		_remaining_guardians = 0
-		for guardian: Node in guardians.get_children():
-			guardian.process_mode = Node.PROCESS_MODE_DISABLED
-			guardian.queue_free()
-	var id := StringName(saved.checkpoint)
-	var point: LevelCheckpoint = _checkpoint(id)
-	if point == null:
-		return
-	var rank: int = SaveManager.CHECKPOINTS.find(id)
-	for earlier: StringName in SaveManager.CHECKPOINTS:
-		var marker: LevelCheckpoint = _checkpoint(earlier)
-		if marker != null and SaveManager.CHECKPOINTS.find(earlier) <= rank:
-			marker.activated = true
-	if id == &"house":
-		_set_house_presentation(true)
-	elizabeth.respawn_at(point.respawn.global_position, int(saved.hearts), int(saved.charges))
+	if saved.is_empty(): return
+	progress = saved.progress.duplicate(true)
+	quest.restore(saved)
+	royal.restore(saved)
+	var point: LevelCheckpoint = _checkpoint(StringName(saved.checkpoint))
+	if point == null: return
+	elizabeth.respawn_at(point.respawn.global_position, saved.hearts, saved.charges)
+	var rank: int = SaveManager.CHECKPOINTS.find(StringName(saved.checkpoint))
+	for checkpoint: LevelCheckpoint in $Checkpoints.get_children():
+		checkpoint.activated = SaveManager.CHECKPOINTS.find(checkpoint.checkpoint_id) <= rank
+	for trigger: ForestTrigger in $Messages.get_children():
+		if trigger.kind == 0:
+			trigger.consumed = progress.get("queued_" + str(trigger.message_id), false)
+			if trigger.consumed and not progress.get("seen_" + str(trigger.message_id), false):
+				hud.queue_thought(str(trigger.message_id), trigger.text)
+		else:
+			trigger.consumed = progress.get(trigger.message_id, false)
 	camera.reset_smoothing()
 	camera.force_update_scroll()
-	if id == &"king_arena":
-		_start_encounter.call_deferred()
 
-func _start_encounter() -> void:
-	if arena.started or _restoring:
+func _on_checkpoint_reached(id: StringName) -> void:
+	if _restoring or not elizabeth.controls_enabled: return
+	SaveManager.reach_checkpoint(id, elizabeth, progress)
+
+func _on_trigger(trigger: ForestTrigger) -> void:
+	if trigger.kind == 0:
+		var key: String = "queued_" + str(trigger.message_id)
+		if progress.get(key, false): return
+		progress[key] = true
+		hud.queue_thought(str(trigger.message_id), trigger.text)
+	else:
+		_request_hint(trigger.message_id)
+
+func _on_thought_started(id: String) -> void:
+	if id != "tree": progress["seen_" + id] = true
+
+func _request_hint(id: StringName) -> void:
+	if not progress.get(id, false) and not id in _available_hints: _available_hints.append(id)
+
+func _complete(id: StringName) -> void:
+	progress[id] = true
+	_available_hints.erase(id)
+
+func _on_water_entered() -> void:
+	_swam = false
+	_request_hint(&"swim")
+	# A swimming escape also teaches the same jump input.
+	_jump_from_x = elizabeth.global_position.x
+
+func _on_acorns_started(emitter: AcornEmitter) -> void:
+	if _shown_acorn_hints.has(emitter): return
+	_shown_acorn_hints[emitter] = true
+	_acorn_hint_tree = emitter
+	_acorn_hint_elapsed = 0.0
+	_acorn_dash_performed = false
+
+func _update_acorn_hint(delta: float, moving: float) -> bool:
+	if not is_instance_valid(_acorn_hint_tree): return false
+	if absf(elizabeth.global_position.x - _acorn_hint_tree.global_position.x) > _acorn_hint_tree.activation_distance:
+		_acorn_hint_tree = null
+		return false
+	_acorn_hint_elapsed += delta
+	if elizabeth.action == &"dash" and moving > 0.1: _acorn_dash_performed = true
+	if _acorn_dash_performed and _acorn_hint_elapsed >= minimum_dash_hint_time:
+		_complete(&"dash")
+		_acorn_hint_tree = null
+		return false
+	return true
+
+func _physics_process(delta: float) -> void:
+	if _restoring or not elizabeth.controls_enabled:
+		hint.hide()
 		return
-	royal_door.locked = true
-	royal_door.close()
-	arena.start(elizabeth)
+	if not recovery_bounds.has_point(elizabeth.global_position):
+		_restoring = true
+		_reload_level.call_deferred()
+		return
+	if not Input.is_action_pressed("interact"): _interaction_armed = true
+	if quest.sector != &"forest": return
+	var moving: float = absf(elizabeth.actual_motion.x) * delta
+	if elizabeth.is_on_floor():
+		_walked += moving
+		if _walked >= 70: _complete(&"walk")
+		if elizabeth.crouched:
+			_crawled += moving
+			if _crawled >= 70: _complete(&"crouch")
+		if not _was_grounded and _jumped:
+			if absf(elizabeth.global_position.x - _jump_from_x) >= 40: _complete(&"jump")
+			if _swam: _complete(&"swim")
+			_jumped = false
+	if Input.is_action_just_pressed("jump") and (elizabeth.is_on_floor() or elizabeth.is_swimming()):
+		_jumped = true
+		_jump_from_x = elizabeth.global_position.x
+	if elizabeth.action in [&"jump_start", &"water_exit"] and elizabeth.velocity.y < 0:
+		if not _jumped:
+			_jumped = true
+			_jump_from_x = elizabeth.global_position.x
+	if elizabeth.is_swimming() and moving > 0.1: _swam = true
+	if elizabeth.action == &"dash" and moving > 0.1: _complete(&"dash")
+	_was_grounded = elizabeth.is_on_floor()
+	var selected: StringName = &""
+	for id: StringName in [&"swim", &"crouch", &"jump", &"dash", &"walk"]:
+		if id in _available_hints and not progress.get(id, false):
+			if id == &"swim" and not elizabeth.is_swimming(): continue
+			selected = id
+			break
+	# Falling acorns must introduce Shift even if dash was tried earlier, or
+	# an optional earlier lesson is still pending. Require a dash in this zone.
+	if _update_acorn_hint(delta, moving): selected = &"dash"
+	hud.hint = tutorial_hints.get(selected, "")
+	hint.visible = _can_examine()
 
-func _on_encounter_finished() -> void:
-	royal_door.locked = false
-	royal_door.open()
+func _can_examine() -> bool:
+	return quest.sector == &"forest" and not _restoring and elizabeth.controls_enabled and not elizabeth.dead and not elizabeth.is_stunned() and elizabeth.is_on_floor() and elizabeth.action == &"" and not elizabeth.is_swimming() and elizabeth.global_position.distance_to(tree.global_position) <= tree_interaction_distance
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("interact") or event.is_echo() or not _interaction_armed: return
+	_interaction_armed = false
+	if _restoring or get_tree().paused: return
+	if quest.sector in [&"royal", &"mouse_house"]:
+		get_viewport().set_input_as_handled()
+		royal.interact()
+		return
+	if quest.sector != &"forest":
+		get_viewport().set_input_as_handled()
+		quest.interact()
+		return
+	if not _can_examine(): return
+	get_viewport().set_input_as_handled()
+	quest.enter_burrow()
 
 func _on_player_died() -> void:
-	if _restoring:
-		return
+	if _restoring: return
 	_restoring = true
+	hud.clear_messages()
 	hint.hide()
-	rabbit.cancel_dialogue()
-	_freeze_enemies()
+	$Hazards.process_mode = Node.PROCESS_MODE_DISABLED
+	quest.enemies.process_mode = Node.PROCESS_MODE_DISABLED
+	royal.stop_risks()
 	await elizabeth.art.animation_finished
 	_reload_level.call_deferred()
-
-func _freeze_enemies() -> void:
-	for enemy: Node in get_tree().get_nodes_in_group("enemies"):
-		if not is_ancestor_of(enemy):
-			continue
-		if enemy.has_method("_stop_scream"):
-			enemy.call("_stop_scream")
-		enemy.process_mode = Node.PROCESS_MODE_DISABLED
-	if is_instance_valid(arena.boss):
-		arena.boss.cancel_attacks()
 
 func _reload_level() -> void:
 	get_tree().reload_current_scene()

@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/royal_burrow.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/interaction_hint.tscn" id="hint"]
+
+
+
+[node name="Royal" type="Node2D"]
+script = ExtResource("script")
+
+[node name="InteractionHint" parent="." instance=ExtResource("hint")]

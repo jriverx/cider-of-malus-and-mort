@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/acorn_emitter.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/props/acorn_tree.png" id="art"]
+[ext_resource type="PackedScene" path="res://scenes/world/falling_acorn.tscn" id="acorn"]
+
+
+
+[node name="AcornTree" type="Node2D"]
+script = ExtResource("script")
+acorn_scene = ExtResource("acorn")
+
+[node name="Tree" type="Sprite2D" parent="."]
+texture = ExtResource("art")
+z_index = -2
+scale = Vector2(0.65, 0.65)
+centered = false
+offset = Vector2(-512, -896)
+
+[node name="DropPoints" type="Node2D" parent="."]
+
+
+[node name="Drop1" type="Marker2D" parent="DropPoints"]
+position = Vector2(-216, -420)
+
+[node name="Drop2" type="Marker2D" parent="DropPoints"]
+position = Vector2(-72, -420)
+
+[node name="Drop3" type="Marker2D" parent="DropPoints"]
+position = Vector2(72, -420)
+
+[node name="Drop4" type="Marker2D" parent="DropPoints"]
+position = Vector2(216, -420)
+
+[node name="Acorns" type="Node2D" parent="."]

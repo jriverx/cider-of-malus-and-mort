@@ -1,0 +1,149 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/house/interior.png" id="background"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/house/terrain/fill.png" id="fill"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/house/terrain/edge.png" id="edge"]
+[ext_resource type="PackedScene" path="res://scenes/world/burrow_door.tscn" id="door"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/burrow_mouse.tscn" id="rabbit"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/quest/lever_pulley.png" id="lever"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/lore_paper.tscn" id="note"]
+
+[sub_resource type="RectangleShape2D" id="FloorShape"]
+resource_local_to_scene = true
+size = Vector2(1280, 96)
+[sub_resource type="RectangleShape2D" id="CeilingShape"]
+resource_local_to_scene = true
+size = Vector2(1280, 24)
+[sub_resource type="RectangleShape2D" id="LeftWallShape"]
+resource_local_to_scene = true
+size = Vector2(24, 600)
+[sub_resource type="RectangleShape2D" id="RightWallShape"]
+resource_local_to_scene = true
+size = Vector2(24, 600)
+
+[node name="MouseHouse" type="Node2D"]
+metadata/room_size = Vector2(1280, 720)
+
+[node name="Background" type="TextureRect" parent="."]
+z_index = -15
+offset_right = 1280.0
+offset_bottom = 720.0
+texture = ExtResource("background")
+expand_mode = 1
+stretch_mode = 6
+mouse_filter = 2
+
+[node name="Terrain" type="Node2D" parent="."]
+
+
+[node name="Floor" type="StaticBody2D" parent="Terrain"]
+position = Vector2(0, 624)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Floor"]
+position = Vector2(640, 48)
+shape = SubResource("FloorShape")
+
+[node name="Fill" type="Polygon2D" parent="Terrain/Floor"]
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 96, 0, 96)
+texture = ExtResource("fill")
+texture_repeat = 3
+uv = PackedVector2Array(0, 0, 2560, 0, 2560, 192, 0, 192)
+z_index = -1
+
+[node name="Edge" type="Polygon2D" parent="Terrain/Floor"]
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 20, 0, 20)
+texture = ExtResource("edge")
+texture_repeat = 3
+uv = PackedVector2Array(0, 0, 2560, 0, 2560, 40, 0, 40)
+z_index = 1
+
+[node name="Ceiling" type="StaticBody2D" parent="Terrain"]
+position = Vector2(0, 0)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Ceiling"]
+position = Vector2(640, 12)
+shape = SubResource("CeilingShape")
+
+[node name="Fill" type="Polygon2D" parent="Terrain/Ceiling"]
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 24, 0, 24)
+texture = ExtResource("fill")
+texture_repeat = 3
+uv = PackedVector2Array(0, 0, 2560, 0, 2560, 48, 0, 48)
+z_index = -1
+
+[node name="Edge" type="Polygon2D" parent="Terrain/Ceiling"]
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 20, 0, 20)
+texture = ExtResource("edge")
+texture_repeat = 3
+uv = PackedVector2Array(0, 0, 2560, 0, 2560, 40, 0, 40)
+z_index = 1
+
+[node name="LeftWall" type="StaticBody2D" parent="Terrain"]
+position = Vector2(0, 24)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/LeftWall"]
+position = Vector2(12, 300)
+shape = SubResource("LeftWallShape")
+
+[node name="Fill" type="Polygon2D" parent="Terrain/LeftWall"]
+polygon = PackedVector2Array(0, 0, 24, 0, 24, 600, 0, 600)
+texture = ExtResource("fill")
+texture_repeat = 3
+uv = PackedVector2Array(0, 0, 48, 0, 48, 1200, 0, 1200)
+z_index = -1
+
+[node name="Edge" type="Polygon2D" parent="Terrain/LeftWall"]
+polygon = PackedVector2Array(0, 0, 24, 0, 24, 20, 0, 20)
+texture = ExtResource("edge")
+texture_repeat = 3
+uv = PackedVector2Array(0, 0, 48, 0, 48, 40, 0, 40)
+z_index = 1
+
+[node name="RightWall" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1256, 24)
+collision_mask = 10
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/RightWall"]
+position = Vector2(12, 300)
+shape = SubResource("RightWallShape")
+
+[node name="Fill" type="Polygon2D" parent="Terrain/RightWall"]
+polygon = PackedVector2Array(0, 0, 24, 0, 24, 600, 0, 600)
+texture = ExtResource("fill")
+texture_repeat = 3
+uv = PackedVector2Array(0, 0, 48, 0, 48, 1200, 0, 1200)
+z_index = -1
+
+[node name="Edge" type="Polygon2D" parent="Terrain/RightWall"]
+polygon = PackedVector2Array(0, 0, 24, 0, 24, 20, 0, 20)
+texture = ExtResource("edge")
+texture_repeat = 3
+uv = PackedVector2Array(0, 0, 48, 0, 48, 40, 0, 40)
+z_index = 1
+
+[node name="ExitDoor" parent="." instance=ExtResource("door")]
+position = Vector2(160, 624)
+
+[node name="Arrival" type="Marker2D" parent="."]
+position = Vector2(236, 624)
+
+[node name="Mouse" parent="." instance=ExtResource("rabbit")]
+position = Vector2(920, 624)
+repeatable_conversations = true
+
+[node name="Lever" type="Sprite2D" parent="."]
+position = Vector2(1100, 560)
+texture = ExtResource("lever")
+scale = Vector2(0.48, 0.48)
+centered = false
+offset = Vector2(-128, -504)
+
+[node name="Note" parent="." instance=ExtResource("note")]
+visible = false
+position = Vector2(920,624)
+reading_id = &"mouse_note"
+title = "Una nota sobre la mesa"

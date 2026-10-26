@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/quest_food.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/quest/healthy_carrots.png" id="art"]
+
+[sub_resource type="RectangleShape2D" id="Pickup"]
+resource_local_to_scene = true
+size = Vector2(100, 80)
+
+[node name="Carrots" type="Area2D"]
+script = ExtResource("script")
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Art" type="Sprite2D" parent="."]
+texture = ExtResource("art")
+scale = Vector2(0.38, 0.38)
+centered = false
+offset = Vector2(-128, -248)
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -40)
+shape = SubResource("Pickup")

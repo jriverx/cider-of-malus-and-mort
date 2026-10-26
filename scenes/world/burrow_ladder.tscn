@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/ladder_zone.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/props/ladder.png" id="wood"]
+
+[sub_resource type="RectangleShape2D" id="ClimbingArea"]
+resource_local_to_scene = true
+size = Vector2(96, 912)
+
+[node name="BurrowLadder" type="Area2D" groups=["ladders"]]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("script")
+requires_jump_exit = true
+top_platform_path = NodePath("")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, 312)
+shape = SubResource("ClimbingArea")
+
+[node name="Wood" type="Sprite2D" parent="."]
+position = Vector2(-36, -176)
+z_index = -2
+texture = ExtResource("wood")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 1678.2222)
+scale = Vector2(0.5625, 0.5625)

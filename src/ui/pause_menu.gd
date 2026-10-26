@@ -19,6 +19,7 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if get_tree().root.get_meta("lore_reader_open", false): return
 	if not event.is_action_pressed("ui_cancel") or event.is_echo():
 		return
 	get_viewport().set_input_as_handled()

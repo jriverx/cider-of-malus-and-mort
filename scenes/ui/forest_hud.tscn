@@ -1,0 +1,197 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/forest_hud.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/heart_hud.tscn" id="hearts"]
+[ext_resource type="Theme" path="res://assets/ui/menu/menu_theme.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/autosave.svg" id="icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/save_ring.svg" id="ring"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/hearts/heart_full.png" id="heart"]
+
+[sub_resource type="StyleBoxFlat" id="Panel"]
+bg_color = Color(0.055, 0.065, 0.055, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5, 0.46, 0.35, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+content_margin_left = 24.0
+content_margin_right = 24.0
+content_margin_top = 14.0
+content_margin_bottom = 14.0
+
+[node name="Interface" type="CanvasLayer" groups=["healing_feedback"]]
+layer = 5
+script = ExtResource("script")
+
+[node name="HeartHUD" parent="." instance=ExtResource("hearts")]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 132.0
+offset_bottom = 56.0
+
+[node name="Message" type="PanelContainer" parent="."]
+anchors_preset = 10
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -490.0
+offset_top = 84.0
+offset_right = 490.0
+offset_bottom = 164.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Panel")
+
+[node name="Text" type="Label" parent="Message"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.9, 0.8, 1)
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+text = "Presiona D para caminar · A para regresar"
+
+[node name="SaveIndicator" type="Control" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -76.0
+offset_top = 22.0
+offset_right = -20.0
+offset_bottom = 78.0
+mouse_filter = 2
+
+[node name="Icon" type="Sprite2D" parent="SaveIndicator"]
+position = Vector2(28, 28)
+texture = ExtResource("icon")
+scale = Vector2(0.6, 0.6)
+
+[node name="Ring" type="Sprite2D" parent="SaveIndicator"]
+position = Vector2(28, 28)
+texture = ExtResource("ring")
+scale = Vector2(0.64, 0.64)
+
+[node name="SaveError" type="Label" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -350.0
+offset_top = 30.0
+offset_right = -24.0
+offset_bottom = 64.0
+horizontal_alignment = 2
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.8, 0.65, 1)
+text = "No se pudo guardar la partida"
+
+[node name="AutosaveNotice" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 0
+
+[node name="Shade" type="ColorRect" parent="AutosaveNotice"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.025, 0.02, 0.95)
+mouse_filter = 2
+
+[node name="Center" type="CenterContainer" parent="AutosaveNotice"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="AutosaveNotice/Center"]
+layout_mode = 2
+custom_minimum_size = Vector2(700, 320)
+theme_override_styles/panel = SubResource("Panel")
+
+[node name="List" type="VBoxContainer" parent="AutosaveNotice/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Icon" type="TextureRect" parent="AutosaveNotice/Center/Panel/List"]
+layout_mode = 2
+custom_minimum_size = Vector2(64, 64)
+texture = ExtResource("icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="AutosaveNotice/Center/Panel/List"]
+layout_mode = 2
+custom_minimum_size = Vector2(650, 96)
+text = "Este juego guarda la partida automáticamente.\nCuando aparezca este símbolo, se está guardando tu progreso."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.94, 0.9, 0.8, 1)
+
+[node name="Continue" type="Button" parent="AutosaveNotice/Center/Panel/List"]
+layout_mode = 2
+custom_minimum_size = Vector2(336, 88)
+size_flags_horizontal = 4
+theme = ExtResource("theme")
+text = "Continuar"
+theme_override_font_sizes/font_size = 36
+
+[node name="Healing" type="HBoxContainer" parent="."]
+visible = false
+offset_left = 156.0
+offset_top = 24.0
+offset_right = 240.0
+offset_bottom = 56.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Healing"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+texture = ExtResource("heart")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Count" type="Label" parent="Healing"]
+layout_mode = 2
+text = "× 2"
+theme_override_colors/font_color = Color(0.96, 0.9, 0.78, 1)
+theme_override_colors/font_shadow_color = Color(0.1, 0.04, 0.02, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+
+[node name="HealingGain" type="Label" parent="."]
+visible = false
+offset_left = 248.0
+offset_top = 24.0
+offset_right = 296.0
+offset_bottom = 56.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.95, 0.88, 0.65, 1)
+theme_override_colors/font_shadow_color = Color(0.08, 0.03, 0.01, 1)
+theme_override_constants/shadow_offset_y = 2
+text = "+1"
+
+[node name="Quest" type="Label" parent="."]
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -480.0
+offset_top = 18.0
+offset_right = -96.0
+offset_bottom = 80.0
+horizontal_alignment = 2
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.98, 0.93, 0.8, 1)
+theme_override_colors/font_shadow_color = Color(0.08, 0.03, 0.01, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 18
+mouse_filter = 2
+text = "Conejos: 0/8 · Comida: pendiente"

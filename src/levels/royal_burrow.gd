@@ -1,0 +1,397 @@
+class_name RoyalBurrow
+extends Node2D
+
+@export var world_bounds := Rect2(0, 1600, 10240, 2560)
+@export_range(1, 300, 1) var interaction_distance: float = 96.0
+@export var released_king_scene: PackedScene = preload("res://scenes/npcs/rabbit_king.tscn")
+@export_group("Ratón: presentación")
+@export_multiline var introduction: Array[String] = [
+	"Ratón: No esperaba visitas. ¿Buscas algo?",
+	"Elizabeth: Un vecino de las primeras galerías me habló de un cerrajero del palacio. ¿Vive aquí?",
+	"Ratón: Lo tienes delante. Aunque hace tiempo que no trabajo allí. ¿Y tú quién eres?",
+	"Elizabeth: Me llamo Elizabeth. Necesito hablar con el rey. Busco la Manzana Sagrada",
+	"Ratón: Ojalá pueda ayudarte. Cider también llegó hasta aquí; muchos se encerraron y otros dejaron de reconocer a sus vecinos",
+	"Ratón: Desde el palacio no responden. Quiero creer que, si conseguimos llegar al rey, todavía habrá algo que hacer",
+	"Ratón: Pero hay cuatro guardianes ante la puerta real. Parecen estatuas de conejo. No te fíes de que estén quietos: tendrás que detener a los cuatro",
+	"Ratón: Me falta una manivela del taller izquierdo y una piedra de afilar que dejé en la galería de abajo",
+	"Ratón: Si me traes las dos, prepararé la cerradura y arreglaré el filo de tu espada. Así tendrás más posibilidades contra los guardianes",
+	"Elizabeth: Iré a buscarlas. Gracias por avisarme"
+]
+@export var guardian_explanation_index: int = 6
+@export var player_introduction_index: int = 3
+@export_multiline var delivery: Array[String] = [
+	"Elizabeth: Encontré las herramientas. Aquí están",
+	"Ratón: Gracias. A tu espada le vendrá bien un poco de trabajo antes de seguir",
+	"Ratón: Ya está. El filo aguantará mejor. También he preparado la cerradura: cuando caigan los cuatro guardianes, se abrirá el paso",
+	"Ratón: Ojalá encuentres al rey. Aún quiero creer que podemos salir de esta"
+]
+@export_multiline var missing_crank: String = "Ratón: Aún falta la manivela del taller izquierdo"
+@export_multiline var missing_stone: String = "Ratón: Falta la piedra de afilar. La dejé en el taller que hay debajo de mi casa"
+@export_multiline var missing_both: String = "Ratón: Necesito la manivela del taller izquierdo y la piedra de afilar del taller bajo mi casa"
+@export_multiline var helped_reminder: String = "Ratón: La cerradura está preparada. Quedan %d guardianes antes de que puedas pasar. Cuídate, Elizabeth"
+@export_multiline var passage_ready: String = "Ratón: El paso al palacio está abierto. Ojalá encuentres al rey, Elizabeth"
+@export_group("Nota del ratón")
+@export_multiline var farewell_known: String = "Elizabeth:\n\nOí abrirse la puerta del palacio. Esperaba tu regreso, pero ya no puedo seguir esperando aquí. Me llevo lo que queda y buscaré un lugar seguro.\n\nOjalá encuentres al rey."
+@export_multiline var farewell_unknown: String = "La puerta del palacio se ha abierto. Ya no confío en que este refugio siga a salvo. Me marcho con lo que puedo llevar.\n\nQuien encuentre esta nota: no coma la fruta manchada."
+@export_group("Rey liberado")
+@export_multiline var king_messages: Array[String] = [
+	"Rey: Cider también me alcanzó. No sé cuánto tiempo he tenido a los míos encerrados aquí",
+	"Elizabeth: Me llamo Elizabeth. Busco la Manzana Sagrada. La gente de fuera también está enfermando",
+	"Rey: Abriré el paso. Si encuentras esa manzana, aún puedes ayudarnos",
+	"Rey: Llévate este don. Podrás impulsarte una vez más cuando estés en el aire"
+]
+
+@onready var galleries: Node2D = $"../RoyalGallery"
+@onready var mouse_house: Node2D = $"../MouseHouse"
+@onready var room: Node2D = $"../RoyalArenaRoom"
+@onready var arena: RabbitKingArena = $"../RoyalArenaRoom/Arena"
+@onready var mouse: BurrowRabbit = $"../MouseHouse/Mouse"
+@onready var note: LorePaper = $"../MouseHouse/Note"
+@onready var door: BurrowGate = $"../RoyalGallery/RoyalDoor"
+@onready var exit_gate: BurrowGate = $"../RoyalArenaRoom/ExitGate"
+@onready var level_exit: LevelExit = $"../RoyalArenaRoom/LevelExit"
+@onready var reader: LoreReader = $"../LoreReader"
+@onready var hint: Node2D = $InteractionHint
+var king: LiberatedRabbitKing
+var busy: bool = false
+var _level: Node2D
+var _player: Elizabeth
+var _hud: ForestHUD
+var _quest: BurrowQuest
+var _dialogue_kind: StringName = &""
+var _king_reward_dialogue: bool = false
+var _guardian_checkpoint: bool = false
+
+func setup(level: Node2D) -> void:
+	_level = level
+	_player = level.elizabeth
+	_hud = level.hud
+	_quest = level.quest
+	mouse.conversation_completed.connect(_on_mouse_dialogue_completed)
+	mouse.message_shown.connect(_on_mouse_message)
+	for item: QuestTool in galleries.get_node("Tools").get_children(): item.collected.connect(_on_tool_collected)
+	for i: int in 4:
+		galleries.get_node("Guardians/Guardian%d" % (i+1)).connect("died", _on_guardian_defeated.bind(i+1))
+		galleries.get_node("Guardians/Guardian%d" % (i+1)).connect("engaged", _on_guardian_discovered)
+	arena.encounter_finished.connect(_on_liberation_finished)
+	arena.entry_finished.connect(_on_entry_finished)
+	exit_gate.locked = true
+	level_exit.departure_started.connect(func(): busy = true; _hud.suppressed = true)
+	level_exit.departure_failed.connect(func(): busy = false; _hud.suppressed = false)
+	note.hide()
+	reader.closed.connect(func(): _level._interaction_armed = false)
+
+func restore(saved: Dictionary) -> void:
+	for i: int in 4:
+		if _flag("guardian_%d" % (i+1)):
+			var guardian: Node = galleries.get_node("Guardians/Guardian%d" % (i+1))
+			galleries.get_node("Guardians").remove_child(guardian)
+			guardian.queue_free()
+	if _flag("sword_upgrade"): _player.grant_sword_upgrade()
+	if _flag("double_jump"): _player.grant_double_jump()
+	_refresh_tools_and_mouse()
+	door.set_open_state(guardians_defeated() == 4 and route() != "pending")
+	exit_gate.set_open_state(_flag("level_completed"))
+	exit_gate.locked = not _flag("level_completed")
+	level_exit.enabled = _flag("level_completed") and _flag("double_jump")
+	if _flag("king_defeated"):
+		arena.started = true
+		arena.completed = true
+		_spawn_restored_king()
+	var id: StringName = StringName(saved.get("checkpoint", ""))
+	var marker: Marker2D
+	match id:
+		&"royal_entry": marker = galleries.get_node("Arrival")
+		&"mouse_house", &"mouse_reward": marker = mouse_house.get_node("Arrival")
+		&"guardian_entry": marker = galleries.get_node("GuardianRespawn")
+		&"king_entry": marker = room.get_node("Arrival")
+		&"king_defeated", &"burrow_completed": marker = room.get_node("VictoryRespawn")
+	if marker != null:
+		_quest.set_sector(&"mouse_house" if id in [&"mouse_house", &"mouse_reward"] else &"royal")
+		_player.respawn_at(marker.global_position, saved.hearts, saved.charges)
+		_level.camera.reset_smoothing()
+		_level.camera.force_update_scroll()
+	var point_rank: int = SaveManager.CHECKPOINTS.find(id)
+	_guardian_checkpoint = point_rank >= SaveManager.CHECKPOINTS.find(&"guardian_entry")
+	if _quest.sector in [&"royal", &"mouse_house"]: update_hud()
+
+func _flag(key: String) -> bool:
+	return _level.progress.get(key, false) == true
+
+func route() -> String:
+	return str(_level.progress.get("mouse_route", "pending"))
+
+func guardians_defeated() -> int:
+	var count: int = 0
+	for i: int in 4:
+		if _flag("guardian_%d" % (i+1)): count += 1
+	return count
+
+func tools_collected() -> int:
+	return int(_flag("tool_crank")) + int(_flag("tool_stone"))
+
+func _save(point: StringName) -> void:
+	_quest._save(point)
+
+func _persist() -> void:
+	SaveManager.update_progress(_level.progress)
+
+func _refresh_tools_and_mouse() -> void:
+	for item: QuestTool in galleries.get_node("Tools").get_children():
+		item.set_taken(_flag(str(item.item_id)) or route() == "abandoned")
+	mouse.visible = route() != "abandoned"
+	note.visible = route() == "abandoned"
+	note.text = farewell_known if _flag("mouse_met") else farewell_unknown
+	if _flag("mouse_met") and not (_flag("mouse_introduced") or _flag("mouse_accepted")):
+		note.text = note.text.replace("Elizabeth:", "Para la visitante:")
+
+func _physics_process(_delta: float) -> void:
+	if _level == null: return
+	hint.hide()
+	if _quest.sector not in [&"galleries", &"royal", &"mouse_house"]: return
+	if _quest.sector in [&"galleries", &"royal"]:
+		var next_sector: StringName = &"royal" if _player.global_position.x >= galleries.global_position.x else &"galleries"
+		if _quest.sector != next_sector:
+			_quest.set_sector(next_sector)
+			if next_sector == &"royal": update_hud()
+			else: _quest.update_hud()
+		if next_sector == &"royal" and not _flag("royal_entered"):
+			_level.progress[&"royal_entered"] = true
+			_save(&"royal_entry")
+	if _quest.sector == &"galleries": return
+	_hud.suppressed = busy or mouse.talking or (is_instance_valid(king) and king.talking)
+	if busy or _player.dead or not _player.controls_enabled: return
+	if _quest.sector == &"royal":
+		var local: Vector2 = galleries.to_local(_player.global_position)
+		if not _guardian_checkpoint and local.y >= galleries.get_node("GuardianRespawn").position.y - 8 and local.x < galleries.get_node("GuardianRespawn").position.x + 100 and _player.is_on_floor():
+			_guardian_checkpoint = true
+			_save(&"guardian_entry")
+		if _player.global_position.x >= room.get_node("EntryTrigger").global_position.x and _player.is_on_floor() and not _flag("king_defeated") and not arena.started:
+			_start_encounter()
+	_hud.hint = _ladder_instruction()
+	var target: Node2D = _target()
+	if target != null:
+		hint.global_position = target.get_node("HintAnchor").global_position
+		hint.show()
+
+func _ladder_instruction() -> String:
+	if _quest.sector != &"royal": return ""
+	for ladder: LadderZone in galleries.get_node("Connections").get_children():
+		var limits: Vector2 = ladder.climbing_limits(_player.standing_collision.get_rect().size.y)
+		if absf(_player.global_position.x-ladder.global_position.x) <= 96 and _player.global_position.y >= limits.x-8 and _player.global_position.y <= limits.y+8:
+			return "W/S para trepar · Espacio + A/D para salir de la escalera"
+	return ""
+
+func _target() -> Node2D:
+	if busy or not _quest.can_interact() or _player.active_ladder != null: return null
+	var candidates: Array[Node2D] = []
+	if _quest.sector == &"mouse_house":
+		if mouse.talking: return mouse
+		candidates = [mouse if mouse.visible else note, mouse_house.get_node("ExitDoor")]
+	elif _quest.sector == &"royal":
+		if is_instance_valid(king) and king.talking: return king
+		candidates.append(galleries.get_node("HouseDoor"))
+		if not door.is_open and not door.opening and not arena.active: candidates.append(door)
+		for paper: Node2D in galleries.get_node("Papers").get_children(): candidates.append(paper)
+		if is_instance_valid(king) and king.ready_to_talk: candidates.append(king)
+	var nearest: Node2D
+	var distance: float = interaction_distance
+	for candidate: Node2D in candidates:
+		if not is_instance_valid(candidate) or not candidate.is_visible_in_tree(): continue
+		var current: float = candidate.global_position.distance_to(_player.global_position)
+		if current <= distance:
+			nearest = candidate
+			distance = current
+	return nearest
+
+func interact() -> void:
+	var target: Node2D = _target()
+	if target == null: return
+	if target is LorePaper:
+		var paper: LorePaper = target as LorePaper
+		_level.progress[paper.reading_id] = true
+		_persist()
+		_hud.hint = ""
+		reader.open(paper.title, paper.text)
+	elif target == mouse:
+		if not mouse.talking: _prepare_mouse_dialogue()
+		mouse.interact(_player)
+	elif target == king:
+		_king_reward_dialogue = not _flag("double_jump")
+		king.interact(_player)
+	elif target == door:
+		_open_directly()
+	else:
+		_change_house.call_deferred(_quest.sector != &"mouse_house")
+
+func _change_house(entering: bool) -> void:
+	if busy: return
+	busy = true
+	_player.controls_enabled = false
+	mouse.cancel_dialogue()
+	await _quest._fade_to(1.0)
+	_quest.set_sector(&"mouse_house" if entering else &"royal")
+	_quest._relocate(mouse_house.get_node("Arrival") if entering else galleries.get_node("HouseExit"))
+	if entering: _save(&"mouse_house")
+	await _quest._fade_to(0.0)
+	busy = false
+	_player.controls_enabled = true
+	update_hud()
+
+func _prepare_mouse_dialogue() -> void:
+	if not _flag("mouse_accepted"):
+		_dialogue_kind = &"introduction"
+		mouse.messages = introduction.duplicate()
+		_level.progress[&"mouse_met"] = true
+		_persist()
+	elif route() == "helped":
+		_dialogue_kind = &"reminder"
+		mouse.messages = [passage_ready if guardians_defeated() == 4 else helped_reminder % (4 - guardians_defeated())]
+	elif tools_collected() == 2:
+		_dialogue_kind = &"delivery"
+		mouse.messages = delivery.duplicate()
+	else:
+		_dialogue_kind = &"reminder"
+		mouse.messages = [missing_crank if _flag("tool_stone") else (missing_stone if _flag("tool_crank") else missing_both)]
+
+func _on_mouse_message(index: int) -> void:
+	if _dialogue_kind == &"introduction" and index == player_introduction_index:
+		_level.progress[&"mouse_introduced"] = true
+		_persist()
+	if _dialogue_kind == &"introduction" and index == guardian_explanation_index:
+		_on_guardian_discovered()
+
+func _on_guardian_discovered() -> void:
+	if _flag("guardians_known"): return
+	_level.progress[&"guardians_known"] = true
+	_persist()
+	update_hud()
+
+func _on_mouse_dialogue_completed() -> void:
+	if _dialogue_kind == &"introduction":
+		_level.progress[&"mouse_accepted"] = true
+		_persist()
+	elif _dialogue_kind == &"delivery" and route() == "pending":
+		_level.progress["mouse_route"] = "helped"
+		_level.progress[&"sword_upgrade"] = true
+		_player.grant_sword_upgrade()
+		_save(&"mouse_reward")
+		_hud.queue_thought("upgrade", "Espada mejorada · Cada espadazo causa un punto más de daño")
+		_try_helped_opening()
+	_dialogue_kind = &""
+	update_hud()
+
+func _on_tool_collected(id: StringName) -> void:
+	_level.progress[id] = true
+	_persist()
+	_hud.queue_thought(str(id), "Manivela encontrada" if id == &"tool_crank" else "Piedra de afilar encontrada")
+	update_hud()
+
+func _on_guardian_defeated(index: int) -> void:
+	_level.progress["guardian_%d" % index] = true
+	_level.progress[&"guardians_known"] = true
+	_persist()
+	_try_helped_opening()
+	update_hud()
+
+func _try_helped_opening() -> void:
+	if route() == "helped" and guardians_defeated() == 4 and not door.is_open:
+		door.locked = false
+		door.open()
+
+func _open_directly() -> void:
+	if guardians_defeated() != 4:
+		_hud.queue_thought("guardians_gate", "La puerta sigue bloqueada. Aún quedan guardianes en pie")
+		return
+	if route() == "pending":
+		_level.progress["mouse_route"] = "abandoned"
+		_persist()
+		_refresh_tools_and_mouse()
+	door.open()
+	update_hud()
+
+func _start_encounter() -> void:
+	busy = true
+	_player.stop_for_presentation()
+	_hud.clear_messages()
+	_hud.set_objective("")
+	_save(&"king_entry")
+	door.close()
+	door.locked = true
+	if arena.start(_player, true, not _flag("king_intro_seen")):
+		arena.boss.external_npc_interaction = true
+		arena.boss.died.connect(_on_king_defeated)
+	else:
+		busy = false
+		_player.controls_enabled = true
+
+func _on_entry_finished() -> void:
+	_level.progress[&"king_intro_seen"] = true
+	_persist()
+	_level._interaction_armed = false
+	await get_tree().process_frame
+	_player.controls_enabled = true
+	busy = false
+	arena.begin_combat()
+	update_hud()
+
+func _on_king_defeated() -> void:
+	_level.progress[&"king_defeated"] = true
+	_save(&"king_defeated")
+	door.locked = false
+	door.open()
+	update_hud()
+
+func _on_liberation_finished() -> void:
+	if arena.released.get_child_count() > 0:
+		_configure_king(arena.released.get_child(0) as LiberatedRabbitKing)
+	update_hud()
+
+func _spawn_restored_king() -> void:
+	if is_instance_valid(king): return
+	var npc := released_king_scene.instantiate() as LiberatedRabbitKing
+	npc.player = _player
+	npc.external_interaction = true
+	npc.skip_appearance = true
+	arena.released.add_child(npc)
+	npc.global_position = room.get_node("KingPosition").global_position
+	_configure_king(npc)
+
+func _configure_king(npc: LiberatedRabbitKing) -> void:
+	king = npc
+	king.external_interaction = true
+	king.messages.assign(king_messages if not _flag("double_jump") else ["Rey: El paso está abierto. Ojalá encuentres la Manzana Sagrada, Elizabeth"])
+	if not king.dialogue_finished.is_connected(_on_king_dialogue_completed): king.dialogue_finished.connect(_on_king_dialogue_completed)
+
+func _on_king_dialogue_completed() -> void:
+	if not _king_reward_dialogue or _flag("double_jump"): return
+	_level.progress[&"double_jump"] = true
+	_level.progress[&"level_completed"] = true
+	_player.grant_double_jump()
+	exit_gate.locked = false
+	exit_gate.open()
+	_save(&"burrow_completed")
+	level_exit.enabled = true
+	_hud.queue_thought("double_jump", "Doble salto desbloqueado · Pulsa Espacio otra vez en el aire")
+	_king_reward_dialogue = false
+	_configure_king(king)
+	update_hud()
+
+func stop_risks() -> void:
+	galleries.get_node("Enemies").process_mode = Node.PROCESS_MODE_DISABLED
+	galleries.get_node("Guardians").process_mode = Node.PROCESS_MODE_DISABLED
+	if arena.started: arena._on_player_defeated()
+
+func update_hud() -> void:
+	var objective: String = "Busca al Rey Conejo"
+	if _flag("level_completed"): objective = "La Madriguera Del Conejo\nCamino abierto"
+	elif _flag("king_defeated"): objective = "Habla con el Rey Conejo"
+	elif arena.active: objective = "Libera al Rey Conejo"
+	elif door.is_open or door.opening: objective = "Entra en los aposentos del rey"
+	elif route() == "helped": objective = "Detén a los guardianes\nGuardianes: %d/4" % guardians_defeated()
+	elif _flag("mouse_accepted"):
+		objective = "Vuelve con el ratón" if tools_collected() == 2 else "Recupera las herramientas"
+		objective += "\nHerramientas: %d/2" % tools_collected()
+		if _flag("guardians_known"): objective += " · Guardianes: %d/4" % guardians_defeated()
+	elif _flag("guardians_known"): objective += "\nGuardianes: %d/4" % guardians_defeated()
+	_hud.set_objective(objective)
