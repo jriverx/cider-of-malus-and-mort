@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/blemios_kingdom.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/characters/elizabeth.tscn" id="elizabeth"]
+[ext_resource type="PackedScene" path="res://scenes/ui/heart_hud.tscn" id="hearts"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pause"]
+[ext_resource type="Texture2D" path="res://assets/ui/hearts/heart_full.png" id="heart"]
+
+[sub_resource type="RectangleShape2D" id="floor"]
+size = Vector2(3840, 96)
+
+[sub_resource type="RectangleShape2D" id="wall"]
+size = Vector2(32, 960)
+
+[node name="BlemiosKingdom" type="Node2D"]
+script = ExtResource("script")
+
+[node name="Background" type="Polygon2D" parent="."]
+z_index = -10
+polygon = PackedVector2Array(0, -800, 3840, -800, 3840, 1400, 0, 1400)
+color = Color(1, 1, 1, 1)
+
+[node name="Terrain" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="Terrain"]
+position = Vector2(0, 624)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Floor"]
+position = Vector2(1920, 48)
+shape = SubResource("floor")
+
+[node name="Geometry" type="Polygon2D" parent="Terrain/Floor"]
+polygon = PackedVector2Array(0, 0, 3840, 0, 3840, 96, 0, 96)
+color = Color(0.79, 0.8, 0.79, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="Terrain"]
+position = Vector2(16, 144)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/LeftWall"]
+shape = SubResource("wall")
+
+[node name="Geometry" type="Polygon2D" parent="Terrain/LeftWall"]
+polygon = PackedVector2Array(-16, -480, 16, -480, 16, 480, -16, 480)
+color = Color(0.79, 0.8, 0.79, 1)
+
+[node name="RightWall" type="StaticBody2D" parent="Terrain"]
+position = Vector2(3824, 144)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/RightWall"]
+shape = SubResource("wall")
+
+[node name="Geometry" type="Polygon2D" parent="Terrain/RightWall"]
+polygon = PackedVector2Array(-16, -480, 16, -480, 16, 480, -16, 480)
+color = Color(0.79, 0.8, 0.79, 1)
+
+[node name="Spawn" type="Marker2D" parent="."]
+position = Vector2(160, 624)
+
+[node name="Elizabeth" parent="." groups=["player"] instance=ExtResource("elizabeth")]
+position = Vector2(160, 624)
+initial_direction = 1
+
+[node name="Camera2D" type="Camera2D" parent="Elizabeth"]
+position = Vector2(0, -264)
+limit_left = 0
+limit_top = 0
+limit_right = 3840
+limit_bottom = 720
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+
+[node name="Interface" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="Status" type="HBoxContainer" parent="Interface"]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 260.0
+offset_bottom = 56.0
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="HeartHUD" parent="Interface/Status" instance=ExtResource("hearts")]
+layout_mode = 2
+
+[node name="Healing" type="HBoxContainer" parent="Interface/Status"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="Interface/Status/Healing"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Count" type="Label" parent="Interface/Status/Healing"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.3, 0.22, 0.24, 1)
+theme_override_font_sizes/font_size = 24
+text = "× 2"
+
+[node name="PauseMenu" parent="." instance=ExtResource("pause")]

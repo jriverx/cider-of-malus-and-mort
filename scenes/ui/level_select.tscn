@@ -32,8 +32,20 @@ layout_mode = 2
 text = "La Madriguera Del Conejo"
 theme_override_font_sizes/font_size = 36
 focus_neighbor_top = NodePath("../Back")
-focus_neighbor_bottom = NodePath("../Back")
+focus_neighbor_bottom = NodePath("../Blemios")
+focus_previous = NodePath("../Back")
+focus_next = NodePath("../Blemios")
 
+[node name="Blemios" type="Button" parent="Center/Buttons"]
+script = ExtResource("button")
+custom_minimum_size = Vector2(600, 124)
+layout_mode = 2
+text = "El Reino de los Blemios"
+theme_override_font_sizes/font_size = 36
+focus_neighbor_top = NodePath("../Level")
+focus_neighbor_bottom = NodePath("../Back")
+focus_previous = NodePath("../Level")
+focus_next = NodePath("../Back")
 
 [node name="Back" type="Button" parent="Center/Buttons"]
 script = ExtResource("button")
@@ -41,5 +53,7 @@ custom_minimum_size = Vector2(336, 88)
 layout_mode = 2
 text = "Volver"
 size_flags_horizontal = 4
-focus_neighbor_top = NodePath("../Level")
+focus_neighbor_top = NodePath("../Blemios")
 focus_neighbor_bottom = NodePath("../Level")
+focus_previous = NodePath("../Blemios")
+focus_next = NodePath("../Level")

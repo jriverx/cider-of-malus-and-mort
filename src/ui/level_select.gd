@@ -4,10 +4,12 @@ signal level_selected(scene_path: String)
 signal back_requested
 
 @export_file("*.tscn") var level_scene_path: String = "res://scenes/levels/rabbit_burrow.tscn"
+@export_file("*.tscn") var blemios_scene_path: String = "res://scenes/levels/blemios_kingdom.tscn"
 
 
 func _ready() -> void:
 	$Center/Buttons/Level.pressed.connect(func() -> void: level_selected.emit(level_scene_path))
+	$Center/Buttons/Blemios.pressed.connect(func() -> void: level_selected.emit(blemios_scene_path))
 	$Center/Buttons/Back.pressed.connect(func() -> void: back_requested.emit())
 
 
