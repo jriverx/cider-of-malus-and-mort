@@ -32,7 +32,7 @@ extends Node2D
 @export_multiline var passage_ready: String = "Ratón: El paso al palacio está abierto. Ojalá encuentres al rey, Elizabeth"
 @export_group("Nota del ratón")
 @export_multiline var farewell_known: String = "Elizabeth:\n\nOí abrirse la puerta del palacio. Esperaba tu regreso, pero ya no puedo seguir esperando aquí. Me llevo lo que queda y buscaré un lugar seguro.\n\nOjalá encuentres al rey."
-@export_multiline var farewell_unknown: String = "La puerta del palacio se ha abierto. Ya no confío en que este refugio siga a salvo. Me marcho con lo que puedo llevar.\n\nQuien encuentre esta nota: no coma la fruta manchada."
+@export_multiline var farewell_unknown: String = "La puerta del palacio se ha abierto. Ya no confío en que este refugio siga a salvo. Me marcho con lo que puedo llevar.\n\nQuien encuentre esta nota: no coma la fruta afectada por la enfermedad."
 @export_group("Rey liberado")
 @export_multiline var king_messages: Array[String] = [
 	"Rey: Cider también me alcanzó. No sé cuánto tiempo he tenido a los míos encerrados aquí",

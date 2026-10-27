@@ -5,7 +5,7 @@ extends Node2D
 signal appeared
 signal dialogue_finished
 
-@export_multiline var gratitude: String = "Gracias, Elizabeth. Has roto la corrupción que me aprisionaba.\nLa madriguera vuelve a tener esperanza."
+@export_multiline var gratitude: String = "Gracias, Elizabeth. Me has liberado de la enfermedad.\nLa madriguera vuelve a tener esperanza."
 @export_range(1, 300, 1) var interaction_distance: float = 96.0
 @export_range(0.1, 20, 0.1) var dialogue_duration: float = 4.0
 @export_range(0.1, 5, 0.05) var appearance_duration: float = 1.0

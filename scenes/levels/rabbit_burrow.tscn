@@ -745,7 +745,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 message_id = &"5"
-text = "Todavía hay lugares que la mancha no ha alcanzado"
+text = "Todavía hay lugares que la enfermedad no ha alcanzado"
 
 [node name="Collision" type="CollisionShape2D" parent="Messages/Thought5"]
 shape = SubResource("ThoughtShape4")
