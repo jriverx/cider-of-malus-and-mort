@@ -12,12 +12,8 @@ size = Vector2(3840, 96)
 [sub_resource type="RectangleShape2D" id="wall"]
 size = Vector2(32, 960)
 
-[sub_resource type="RectangleShape2D" id="spawn_clearance"]
-size = Vector2(66, 172)
-
 [node name="BlemiosKingdom" type="Node2D"]
 script = ExtResource("script")
-spawn_clearance = SubResource("spawn_clearance")
 
 [node name="Background" type="Polygon2D" parent="."]
 z_index = -10
@@ -65,36 +61,6 @@ color = Color(0.79, 0.8, 0.79, 1)
 
 [node name="Spawn" type="Marker2D" parent="."]
 position = Vector2(160, 624)
-
-[node name="Enemies" type="Node2D" parent="."]
-
-[node name="Pickups" type="Node2D" parent="."]
-
-[node name="SpawnPoints" type="Node2D" parent="."]
-
-[node name="Point1" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(480, 624)
-
-[node name="Point2" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(896, 624)
-
-[node name="Point3" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(1312, 624)
-
-[node name="Point4" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(1728, 624)
-
-[node name="Point5" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(2144, 624)
-
-[node name="Point6" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(2560, 624)
-
-[node name="Point7" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(2976, 624)
-
-[node name="Point8" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(3392, 624)
 
 [node name="Elizabeth" parent="." groups=["player"] instance=ExtResource("elizabeth")]
 position = Vector2(160, 624)
