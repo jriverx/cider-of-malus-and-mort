@@ -1,0 +1,25 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[sub_resource type="Animation" id="windup"]
+resource_name = "windup"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Facing/Release:position")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.16666666666666666, 0.3333333333333333, 0.5, 0.6666666666666666, 0.8333333333333334), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1), "update": 1, "values": [Vector2(-5, -50), Vector2(-12, -58), Vector2(-10, -70), Vector2(-7, -95), Vector2(-4, -120), Vector2(-5, -140)]}
+
+[sub_resource type="Animation" id="throw"]
+resource_name = "throw"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Facing/Release:position")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.25, 0.5, 0.75), "transitions": PackedFloat32Array(1, 1, 1, 1), "update": 1, "values": [Vector2(-30, -143), Vector2(-56, -89), Vector2(-88, -86), Vector2(-88, -71)]}
+
+[sub_resource type="Animation" id="recover"]
+resource_name = "recover"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Facing/Release:position")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.25, 0.5, 0.75), "transitions": PackedFloat32Array(1, 1, 1, 1), "update": 1, "values": [Vector2(-56, -75), Vector2(-30, -65), Vector2(-12, -54), Vector2(-5, -50)]}
+
+[resource]
+_data = {&"windup": SubResource("windup"), &"throw": SubResource("throw"), &"recover": SubResource("recover")}

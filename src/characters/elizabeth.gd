@@ -684,7 +684,7 @@ func _on_animation_finished() -> void:
 		_finish_action()
 
 
-func receive_hit(hit_origin: Vector2 = Vector2.INF) -> bool:
+func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 	if dead or _immune_left > 0:
 		return false
 	_cancel_heal()
@@ -697,7 +697,7 @@ func receive_hit(hit_origin: Vector2 = Vector2.INF) -> bool:
 	if hit_origin.is_finite() and absf(global_position.x - hit_origin.x) > 0.1:
 		push_direction = signf(global_position.x - hit_origin.x)
 		_set_facing(-int(push_direction))
-	current_hearts = maxi(0, current_hearts - 1)
+	current_hearts = maxi(0, current_hearts - maxi(1, damage))
 	hearts_changed.emit(current_hearts, maximum_hearts)
 	_immune_left = damage_immunity
 	_blink_elapsed = 0.0

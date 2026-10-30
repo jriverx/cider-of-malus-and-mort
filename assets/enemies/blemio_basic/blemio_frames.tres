@@ -1,0 +1,114 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/idle/00.png" id="idle_0"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/idle/01.png" id="idle_1"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/idle/02.png" id="idle_2"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/idle/03.png" id="idle_3"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/walk/00.png" id="walk_0"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/walk/01.png" id="walk_1"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/walk/02.png" id="walk_2"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/walk/03.png" id="walk_3"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/walk/04.png" id="walk_4"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/walk/05.png" id="walk_5"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/walk/06.png" id="walk_6"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/walk/07.png" id="walk_7"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/windup/00.png" id="windup_0"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/windup/01.png" id="windup_1"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/windup/02.png" id="windup_2"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/windup/03.png" id="windup_3"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/windup/04.png" id="windup_4"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/windup/05.png" id="windup_5"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/punch/00.png" id="punch_0"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/punch/01.png" id="punch_1"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/punch/02.png" id="punch_2"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/punch/03.png" id="punch_3"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/recover/00.png" id="recover_0"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/recover/01.png" id="recover_1"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/recover/02.png" id="recover_2"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/recover/03.png" id="recover_3"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/recover/04.png" id="recover_4"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/recover/05.png" id="recover_5"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/fall/00.png" id="fall_0"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/fall/01.png" id="fall_1"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/fall/02.png" id="fall_2"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/fall/03.png" id="fall_3"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/hurt/00.png" id="hurt_0"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/hurt/01.png" id="hurt_1"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/hurt/02.png" id="hurt_2"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/hurt/03.png" id="hurt_3"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/hurt_air/00.png" id="hurt_air_0"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/hurt_air/01.png" id="hurt_air_1"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/hurt_air/02.png" id="hurt_air_2"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/hurt_air/03.png" id="hurt_air_3"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/defeat/00.png" id="defeat_0"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/defeat/01.png" id="defeat_1"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/defeat/02.png" id="defeat_2"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/defeat/03.png" id="defeat_3"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/defeat/04.png" id="defeat_4"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/defeat/05.png" id="defeat_5"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/defeat_air/00.png" id="defeat_air_0"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/defeat_air/01.png" id="defeat_air_1"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/defeat_air/02.png" id="defeat_air_2"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_basic/defeat_air/03.png" id="defeat_air_3"]
+
+[resource]
+
+animations = [{"name": &"idle", "loop": true, "speed": 16.0, "frames": [{"duration": 4.0, "texture": ExtResource("idle_0")}, {"duration": 4.0, "texture": ExtResource("idle_1")}, {"duration": 4.0, "texture": ExtResource("idle_2")}, {"duration": 4.0, "texture": ExtResource("idle_3")}]},
+{"name": &"walk", "loop": true, "speed": 16.0, "frames": [{"duration": 1.0, "texture": ExtResource("walk_0")}, {"duration": 1.0, "texture": ExtResource("walk_1")}, {"duration": 1.0, "texture": ExtResource("walk_2")}, {"duration": 1.0, "texture": ExtResource("walk_3")}, {"duration": 1.0, "texture": ExtResource("walk_4")}, {"duration": 1.0, "texture": ExtResource("walk_5")}, {"duration": 1.0, "texture": ExtResource("walk_6")}, {"duration": 1.0, "texture": ExtResource("walk_7")}]},
+{"name": &"windup", "loop": false, "speed": 16.0, "frames": [{"duration": 1.0, "texture": ExtResource("windup_0")}, {"duration": 1.0, "texture": ExtResource("windup_1")}, {"duration": 1.0, "texture": ExtResource("windup_2")}, {"duration": 1.0, "texture": ExtResource("windup_3")}, {"duration": 2.0, "texture": ExtResource("windup_4")}, {"duration": 2.0, "texture": ExtResource("windup_5")}]},
+{"name": &"punch", "loop": false, "speed": 16.0, "frames": [{"duration": 1.0, "texture": ExtResource("punch_0")}, {"duration": 1.0, "texture": ExtResource("punch_1")}, {"duration": 1.0, "texture": ExtResource("punch_2")}, {"duration": 1.0, "texture": ExtResource("punch_3")}]},
+{"name": &"recover", "loop": false, "speed": 16.0, "frames": [{"duration": 1.0, "texture": ExtResource("recover_0")}, {"duration": 1.0, "texture": ExtResource("recover_1")}, {"duration": 2.0, "texture": ExtResource("recover_2")}, {"duration": 2.0, "texture": ExtResource("recover_3")}, {"duration": 2.0, "texture": ExtResource("recover_4")}, {"duration": 2.0, "texture": ExtResource("recover_5")}]},
+{"name": &"fall", "loop": false, "speed": 16.0, "frames": [{"duration": 1.0, "texture": ExtResource("fall_0")}, {"duration": 1.0, "texture": ExtResource("fall_1")}, {"duration": 1.0, "texture": ExtResource("fall_2")}, {"duration": 1.0, "texture": ExtResource("fall_3")}]},
+{"name": &"hurt", "loop": false, "speed": 16.0, "frames": [{"duration": 1.0, "texture": ExtResource("hurt_0")}, {"duration": 1.0, "texture": ExtResource("hurt_1")}, {"duration": 1.0, "texture": ExtResource("hurt_2")}, {"duration": 1.0, "texture": ExtResource("hurt_3")}]},
+{"name": &"hurt_air", "loop": false, "speed": 16.0, "frames": [{"duration": 1.0, "texture": ExtResource("hurt_air_0")}, {"duration": 1.0, "texture": ExtResource("hurt_air_1")}, {"duration": 1.0, "texture": ExtResource("hurt_air_2")}, {"duration": 1.0, "texture": ExtResource("hurt_air_3")}]},
+{"name": &"defeat", "loop": false, "speed": 16.0, "frames": [{"duration": 2.0, "texture": ExtResource("defeat_0")}, {"duration": 2.0, "texture": ExtResource("defeat_1")}, {"duration": 2.0, "texture": ExtResource("defeat_2")}, {"duration": 2.0, "texture": ExtResource("defeat_3")}, {"duration": 2.0, "texture": ExtResource("defeat_4")}, {"duration": 2.0, "texture": ExtResource("defeat_5")}]},
+{"name": &"defeat_air", "loop": false, "speed": 16.0, "frames": [{"duration": 1.0, "texture": ExtResource("defeat_air_0")}, {"duration": 1.0, "texture": ExtResource("defeat_air_1")}, {"duration": 1.0, "texture": ExtResource("defeat_air_2")}, {"duration": 1.0, "texture": ExtResource("defeat_air_3")}]}]
