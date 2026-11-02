@@ -110,6 +110,10 @@ func _physics_process(delta: float) -> void:
 		velocity.x = 0
 		_move(delta)
 		return
+	if $PoisonStatus.is_paralyzed():
+		velocity.x = 0
+		_move(delta)
+		return
 	_player = _find_target()
 	if state == &"windup" and _player == null: _enter(&"idle")
 	if not is_on_floor() and state in [&"windup", &"punch", &"recover"]:
@@ -191,11 +195,12 @@ func _choose_movement(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, desired, (acceleration if desired != 0 else braking) * delta)
 
 func _find_target() -> Elizabeth:
+	if is_instance_valid(_player) and not _target_allowed(_player): _player = null
 	if is_instance_valid(_player) and not _player.dead and global_position.distance_to(_player.global_position) <= lose_distance and _can_see(_player): return _player
 	var nearest: Elizabeth
 	var distance: float = detection_distance
 	for candidate: Node2D in detector.get_overlapping_bodies():
-		if not candidate is Elizabeth or candidate.dead: continue
+		if not candidate is Elizabeth or candidate.dead or not _target_allowed(candidate): continue
 		var current: float = global_position.distance_to(candidate.global_position)
 		if current <= distance and _can_see(candidate):
 			nearest = candidate
@@ -207,6 +212,8 @@ func _can_see(candidate: Elizabeth) -> bool:
 	return get_world_2d().direct_space_state.intersect_ray(ray).is_empty()
 
 func _can_advance(direction: int) -> bool:
+	var limit := get_node_or_null("EncounterLimit") as EncounterLimit
+	if limit != null and not limit.allows_point(global_position+Vector2(direction*48,0)): return false
 	var ground: RayCast2D = left_floor if direction < 0 else right_floor
 	var wall: RayCast2D = left_wall if direction < 0 else right_wall
 	ground.force_raycast_update()
@@ -249,12 +256,13 @@ func _play(clip: StringName, duration: float = 0) -> void:
 		art.speed_scale = exposure / art.sprite_frames.get_animation_speed(clip) / duration
 	art.play(clip)
 
-func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
+func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1, with_reaction: bool = true) -> bool:
 	if dead or _suspended: return false
 	remaining_hits = maxi(0, remaining_hits - maxi(1, damage))
-	reaction.stop()
-	reaction.play(&"hit")
-	reaction.advance(0)
+	if with_reaction:
+		reaction.stop()
+		reaction.play(&"hit")
+		reaction.advance(0)
 	if remaining_hits == 0:
 		dead = true
 		poses.stop()
@@ -265,7 +273,7 @@ func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 		state = &"defeat" if is_on_floor() else &"defeat_air"
 		_play(state)
 		died.emit()
-	elif state != &"punch":
+	elif with_reaction and state != &"punch":
 		var direction: float = -float(facing)
 		if hit_origin.is_finite() and absf(global_position.x-hit_origin.x) > 0.1: direction = signf(global_position.x-hit_origin.x)
 		velocity.x = direction * hurt_push
@@ -291,3 +299,12 @@ func _step_defeat(delta: float) -> void:
 
 func _on_animation_finished() -> void:
 	if dead and state == &"defeat" and art.animation == &"defeat": queue_free()
+
+func _target_allowed(candidate: Elizabeth) -> bool:
+	if EncounterLimit.is_protected(candidate): return false
+	var limit := get_node_or_null("EncounterLimit") as EncounterLimit
+	return limit == null or limit.allows_target(candidate)
+
+func receive_poison(origin: Vector2) -> bool:
+	if dead or _suspended: return false
+	return $PoisonStatus.apply(origin)

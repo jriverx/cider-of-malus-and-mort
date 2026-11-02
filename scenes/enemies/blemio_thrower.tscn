@@ -6,6 +6,7 @@
 [ext_resource type="SpriteFrames" path="res://assets/enemies/blemio_thrower/thrower_frames.tres" id="frames"]
 [ext_resource type="AnimationLibrary" path="res://assets/enemies/blemio_thrower/attack_poses.tres" id="poses"]
 
+[ext_resource type="PackedScene" path="res://scenes/effects/enemy_poison_status.tscn" id="poison_status"]
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(74, 124)
 
@@ -88,3 +89,6 @@ libraries = {&"": SubResource("reaction")}
 
 [node name="HealingDrop" type="Node" parent="."]
 script = ExtResource("loot")
+
+[node name="PoisonStatus" parent="." instance=ExtResource("poison_status")]
+position = Vector2(0,16)

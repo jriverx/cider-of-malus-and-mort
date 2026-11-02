@@ -63,7 +63,7 @@ func _apply_hits() -> void:
 	query.collision_mask = collision_mask
 	for result: Dictionary in get_world_2d().direct_space_state.intersect_shape(query, 16):
 		var player: Node2D = result.collider
-		if player is Elizabeth and not _hit_players.has(player.get_instance_id()):
+		if player is Elizabeth and not EncounterLimit.is_protected(player) and not _hit_players.has(player.get_instance_id()):
 			if player.receive_hit(global_position): _hit_players[player.get_instance_id()] = true
 
 

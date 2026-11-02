@@ -5,7 +5,11 @@ signal save_started
 signal save_finished(success: bool)
 
 const DEFAULT_LEVEL: String = "res://scenes/levels/rabbit_burrow.tscn"
-const SAVE_VERSION: int = 5
+const SAVE_VERSION: int = 7
+const BLEMIOS_LEVEL: String = "res://scenes/levels/blemios_kingdom.tscn"
+const BLEMIOS_CHECKPOINTS: Array[StringName] = [&"quarry_start", &"mole_refuge", &"impact_learned", &"ascent_clear", &"great_blemio_entry", &"great_blemio_defeated", &"quarry_completed"]
+const BLEMIOS_ENEMY_IDS: Array[StringName] = [&"bridge_patrol", &"return_thrower", &"ascent_spitter", &"ridge_patrol", &"lower_patrol", &"ridge_warrior", &"approach_patrol", &"approach_spitter"]
+const BLEMIOS_PROGRESS_KEYS: Array[StringName] = [&"mole_met", &"quest_accepted", &"mechanism_left", &"mechanism_right", &"ground_pound", &"bridge_broken", &"cave_floor_broken", &"ladder_unlocked", &"ridge_floor_broken", &"paper_1", &"paper_2", &"paper_3", &"paper_4", &"thought_1", &"thought_2", &"thought_3", &"thought_4", &"thought_5", &"thought_6", &"boss_defeated", &"poison", &"heart_five", &"level_completed"]
 const CHECKPOINTS: Array[StringName] = [&"forest_start", &"roots_clear", &"lake_clear", &"canopy_clear", &"burrow_tree", &"burrow_arrival", &"rabbit_sword", &"carrots_found", &"rabbit_return", &"royal_entry", &"mouse_house", &"mouse_reward", &"guardian_entry", &"king_entry", &"king_defeated", &"burrow_completed"]
 const PROGRESS_KEYS: Array[StringName] = [&"walk", &"crouch", &"jump", &"swim", &"dash", &"completed", &"queued_1", &"queued_2", &"queued_3", &"queued_4", &"queued_5", &"queued_6", &"seen_1", &"seen_2", &"seen_3", &"seen_4", &"seen_5", &"seen_6", &"sword", &"quest_accepted", &"carrots", &"quest_completed", &"gate_open", &"rabbits_thought", &"attack_lesson", &"heal_lesson"]
 const RABBIT_IDS: Array[StringName] = [&"upper_1", &"upper_2", &"middle_1", &"middle_2", &"lower_1", &"lower_2", &"lower_3", &"lower_4"]
@@ -14,6 +18,7 @@ const ROYAL_PROGRESS_KEYS: Array[StringName] = [&"royal_entered", &"mouse_met", 
 var storage_path: String = "user://save_game.cfg"
 var _record: Dictionary = {}
 var notice_shown: bool = false
+var _pending_entry: Dictionary = {}
 
 func begin_level_visit() -> void:
 	notice_shown = false
@@ -36,15 +41,15 @@ func load_game() -> void:
 	if config.load(storage_path) != OK:
 		return
 	var data: Variant = config.get_value("game", "snapshot", {})
-	if not data is Dictionary or data.get("version") not in [2, 3, 4, SAVE_VERSION]:
+	if not data is Dictionary or data.get("version") not in [2, 3, 4, 5, 6, SAVE_VERSION]:
 		return
-	if data.get("level") != DEFAULT_LEVEL or not StringName(data.get("checkpoint", "")) in CHECKPOINTS:
+	if data.get("level") not in [DEFAULT_LEVEL, BLEMIOS_LEVEL] or not StringName(data.get("checkpoint", "")) in checkpoints_for(str(data.get("level"))):
 		return
 	if not data.get("hearts") is int or data.hearts < 1 or not data.get("charges") is int or data.charges < 0:
 		return
 	if not data.get("progress") is Dictionary:
 		return
-	for key: StringName in PROGRESS_KEYS + ROYAL_PROGRESS_KEYS:
+	for key: StringName in progress_keys_for(str(data.level)):
 		if not data.progress.get(key, false) is bool:
 			return
 	if data.progress.get("mouse_route", "pending") not in ["pending", "helped", "abandoned"]:
@@ -58,40 +63,60 @@ func load_game() -> void:
 		if not StringName(id) in RABBIT_IDS:
 			return
 	# Forest and rabbit-quest snapshots retain their exact resources and point.
-	if data.version < 5:
+	if data.version < 5 and data.level == DEFAULT_LEVEL:
 		data.progress[&"guardians_known"] = data.progress.get("mouse_accepted", false) or CHECKPOINTS.find(StringName(data.checkpoint)) >= CHECKPOINTS.find(&"guardian_entry")
 		for index: int in 4:
 			if data.progress.get("guardian_%d" % (index + 1), false): data.progress[&"guardians_known"] = true
 		data.progress[&"king_intro_seen"] = CHECKPOINTS.find(StringName(data.checkpoint)) >= CHECKPOINTS.find(&"king_entry")
+	if data.version < 6:
+		data.abilities = _legacy_abilities(data)
+	elif not _valid_abilities(data.get("abilities",null)):
+		return
+	var defeated_enemies: Variant = data.get("defeated_enemies", [])
+	if not defeated_enemies is Array: return
+	for id: Variant in defeated_enemies:
+		if not id is String and not id is StringName: return
+		if data.level != BLEMIOS_LEVEL or not StringName(id) in BLEMIOS_ENEMY_IDS: return
 	data.version = SAVE_VERSION
 	data.defeated_rabbits = defeated.duplicate()
+	data.defeated_enemies = defeated_enemies.duplicate()
 	_record = data.duplicate(true)
 
-func reach_checkpoint(checkpoint: StringName, player: Elizabeth, progress: Dictionary, defeated_rabbits: Array[StringName] = []) -> bool:
-	if player.dead or not checkpoint in CHECKPOINTS:
-		return false
-	if has_save() and CHECKPOINTS.find(checkpoint) <= CHECKPOINTS.find(StringName(_record.checkpoint)):
-		return false
-	return _write({"version": SAVE_VERSION, "level": DEFAULT_LEVEL, "checkpoint": str(checkpoint),
+func reach_checkpoint(checkpoint: StringName, player: Elizabeth, progress: Dictionary, defeated_rabbits: Array[StringName] = [], level: String = DEFAULT_LEVEL, defeated_enemies: Array[StringName] = []) -> bool:
+	var points: Array[StringName] = checkpoints_for(level)
+	if player.dead or not checkpoint in points: return false
+	if has_save() and _record.level == level and points.find(checkpoint) <= points.find(StringName(_record.checkpoint)): return false
+	return _write({"version": SAVE_VERSION, "level": level, "checkpoint": str(checkpoint),
 		"hearts": player.current_hearts, "charges": player.current_healing_charges,
-		"progress": _merge_progress(progress), "defeated_rabbits": defeated_rabbits.duplicate()})
+		"progress": _merge_progress(progress,level), "defeated_rabbits": defeated_rabbits.duplicate(),
+		"defeated_enemies": _merge_enemy_defeats(defeated_enemies,level),
+		"abilities": capture_abilities(player)})
 
-func update_progress(progress: Dictionary) -> void:
-	if not has_save():
-		return
+func update_progress(progress: Dictionary, level: String = "", defeated_enemies: Array[StringName] = []) -> void:
+	if not has_save(): return
+	if not level.is_empty() and _record.level != level: return
 	var next: Dictionary = snapshot()
-	next.progress = _merge_progress(progress)
-	if next != _record:
-		_write(next)
+	next.progress = _merge_progress(progress,str(next.level))
+	next.defeated_enemies = _merge_enemy_defeats(defeated_enemies,str(next.level))
+	if next != _record: _write(next)
 
-func _merge_progress(progress: Dictionary) -> Dictionary:
+func _merge_enemy_defeats(ids: Array[StringName], level: String) -> Array[StringName]:
+	var result: Array[StringName] = []
+	if level != BLEMIOS_LEVEL: return result
+	var previous: Array = _record.get("defeated_enemies",[]) if _record.get("level","") == level else []
+	for id: StringName in BLEMIOS_ENEMY_IDS:
+		if previous.has(id) or ids.has(id): result.append(id)
+	return result
+
+func _merge_progress(progress: Dictionary, level: String = DEFAULT_LEVEL) -> Dictionary:
 	var result: Dictionary = {}
-	var previous: Dictionary = _record.get("progress", {})
-	for key: StringName in PROGRESS_KEYS + ROYAL_PROGRESS_KEYS:
-		result[key] = previous.get(key, false) == true or progress.get(key, false) == true
-	var route: String = str(previous.get("mouse_route", "pending"))
-	var requested: String = str(progress.get("mouse_route", "pending"))
-	result["mouse_route"] = route if route != "pending" else (requested if requested in ["helped", "abandoned"] else "pending")
+	var previous: Dictionary = _record.get("progress", {}) if _record.get("level",DEFAULT_LEVEL) == level else {}
+	for key: StringName in progress_keys_for(level):
+		result[key] = previous.get(key,false) == true or progress.get(key,false) == true
+	if level == DEFAULT_LEVEL:
+		var route: String = str(previous.get("mouse_route","pending"))
+		var requested: String = str(progress.get("mouse_route","pending"))
+		result["mouse_route"] = route if route != "pending" else (requested if requested in ["helped","abandoned"] else "pending")
 	return result
 
 func _write(data: Dictionary) -> bool:
@@ -119,5 +144,52 @@ func clear_game() -> bool:
 	if FileAccess.file_exists(storage_path + ".tmp"):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(storage_path + ".tmp"))
 	_record.clear()
+	_pending_entry.clear()
 	save_changed.emit()
 	return true
+func checkpoints_for(level: String) -> Array[StringName]:
+	return BLEMIOS_CHECKPOINTS if level == BLEMIOS_LEVEL else CHECKPOINTS
+
+func progress_keys_for(level: String) -> Array[StringName]:
+	return BLEMIOS_PROGRESS_KEYS if level == BLEMIOS_LEVEL else PROGRESS_KEYS+ROYAL_PROGRESS_KEYS
+
+func capture_abilities(player: Elizabeth) -> Dictionary:
+	return {"maximum_hearts":player.maximum_hearts,"sword_damage":player.sword_damage,
+		"double_jump":player.maximum_air_jumps > 0,"ground_pound":player.can_ground_pound,
+		"poison":player.can_poison}
+
+func restore_abilities(player: Elizabeth, data: Dictionary) -> void:
+	var abilities: Dictionary = data.get("abilities",_legacy_abilities(data))
+	player.maximum_hearts = int(abilities.get("maximum_hearts",4))
+	player.maximum_air_jumps = 1 if abilities.get("double_jump",true) else 0
+	player.sword_damage = int(abilities.get("sword_damage",1))
+	player.can_ground_pound = abilities.get("ground_pound",false)
+	player.can_poison = abilities.get("poison",false)
+
+func _legacy_abilities(data: Dictionary) -> Dictionary:
+	var flags: Dictionary = data.get("progress",{})
+	return {"maximum_hearts":maxi(int(data.get("hearts",3)),4 if flags.get("double_jump",false) else 3),
+		"sword_damage":2 if flags.get("sword_upgrade",false) else 1,"double_jump":flags.get("double_jump",false),
+		"ground_pound":false,"poison":false}
+
+func _valid_abilities(value: Variant) -> bool:
+	if not value is Dictionary: return false
+	if not value.get("maximum_hearts") is int or value.maximum_hearts < 1 or value.maximum_hearts > 5: return false
+	if not value.get("sword_damage") is int or value.sword_damage < 1: return false
+	for key: String in ["double_jump","ground_pound","poison"]:
+		if not value.get(key) is bool: return false
+	return true
+
+func prepare_level_transfer(level: String, player: Elizabeth) -> bool:
+	if level != BLEMIOS_LEVEL or player.dead: return false
+	_pending_entry = {"version":SAVE_VERSION,"level":level,"checkpoint":"quarry_start",
+		"hearts":player.current_hearts,"charges":player.current_healing_charges,
+		"progress":{},"defeated_rabbits":[],"defeated_enemies":[],"abilities":capture_abilities(player)}
+	notice_shown = true
+	return _write(_pending_entry)
+
+func take_pending_entry(level: String) -> Dictionary:
+	if _pending_entry.get("level","") != level: return {}
+	var result: Dictionary = _pending_entry.duplicate(true)
+	_pending_entry.clear()
+	return result

@@ -1,0 +1,8 @@
+[gd_resource type="SpriteFrames" format=3]
+[ext_resource type="Texture2D" path="res://assets/effects/ground_pound/impact/00.png" id="frame_0"]
+[ext_resource type="Texture2D" path="res://assets/effects/ground_pound/impact/01.png" id="frame_1"]
+[ext_resource type="Texture2D" path="res://assets/effects/ground_pound/impact/02.png" id="frame_2"]
+[ext_resource type="Texture2D" path="res://assets/effects/ground_pound/impact/03.png" id="frame_3"]
+
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("frame_0")},{"duration": 1.0, "texture": ExtResource("frame_1")},{"duration": 1.0, "texture": ExtResource("frame_2")},{"duration": 1.0, "texture": ExtResource("frame_3")}], "loop": false, "name": &"impact", "speed": 16.0}]

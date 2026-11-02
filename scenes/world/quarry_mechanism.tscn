@@ -1,0 +1,56 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/world/quarry_mechanism.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/environments/blemios_kingdom/props/mechanism.png" id="base"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/props/royal_crank.png" id="crank"]
+[sub_resource type="Animation" id="a0"]
+resource_name = &"activate"
+length = 0.8
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/path = NodePath("Spindle:rotation")
+tracks/0/interp = 1
+tracks/0/enabled = true
+tracks/0/keys = {"times":PackedFloat32Array(0,0.8),"transitions":PackedFloat32Array(1,1),"update":0,"values":[0,3.14159]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Frame/Weight:position")
+tracks/1/interp = 1
+tracks/1/enabled = true
+tracks/1/keys = {"times":PackedFloat32Array(0,0.8),"transitions":PackedFloat32Array(1,1),"update":0,"values":[Vector2(0,208),Vector2(0,176)]}
+[sub_resource type="AnimationLibrary" id="lib1"]
+_data = {&"activate":SubResource("a0")}
+[node name="QuarryMechanism" type="Node2D"]
+script = ExtResource("script")
+[node name="Frame" type="Node2D" parent="."]
+position = Vector2(-144,-300)
+z_index = -2
+scale = Vector2(0.6,0.6)
+[node name="Rig" type="Sprite2D" parent="Frame"]
+position = Vector2(184,0)
+texture = ExtResource("base")
+centered = false
+region_enabled = true
+region_rect = Rect2(184,0,328,512)
+[node name="Pulley" type="Sprite2D" parent="Frame"]
+texture = ExtResource("base")
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,184,208)
+[node name="Foundation" type="Sprite2D" parent="Frame"]
+position = Vector2(0,410)
+texture = ExtResource("base")
+centered = false
+region_enabled = true
+region_rect = Rect2(0,410,184,102)
+[node name="Weight" type="Sprite2D" parent="Frame"]
+position = Vector2(0,208)
+texture = ExtResource("base")
+centered = false
+region_enabled = true
+region_rect = Rect2(0,208,184,202)
+[node name="Spindle" type="Node2D" parent="."]
+position = Vector2(78,-129)
+[node name="Handle" type="Sprite2D" parent="Spindle"]
+texture = ExtResource("crank")
+scale = Vector2(0.1,0.1)
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {"":SubResource("lib1")}

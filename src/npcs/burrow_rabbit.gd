@@ -27,6 +27,7 @@ func interact(player: Elizabeth) -> void:
 	if messages.is_empty():
 		return
 	if not talking:
+		if not player.begin_dialogue(self): return
 		_player = player
 		talking = true
 		_message_index = 0
@@ -48,15 +49,19 @@ func interact(player: Elizabeth) -> void:
 	message_shown.emit(_message_index)
 
 func _physics_process(_delta: float) -> void:
-	if talking and (not is_visible_in_tree() or not is_instance_valid(_player) or _player.dead or _player.global_position.distance_to(global_position) > interaction_distance):
+	if talking and (not is_visible_in_tree() or not is_instance_valid(_player) or _player.dead or _player.is_stunned() or _player._is_hurt() or not _player.controls_enabled or not _player.is_in_dialogue() or _player.global_position.distance_to(global_position) > interaction_distance):
 		cancel_dialogue()
 
 func cancel_dialogue() -> void:
+	if is_instance_valid(_player): _player.end_dialogue(self)
 	talking = false
 	_message_index = -1
 	_player = null
 	dialogue.hide()
 	_show_idle()
+
+func _exit_tree() -> void:
+	if is_instance_valid(_player): _player.end_dialogue(self)
 
 func _on_animation_finished() -> void:
 	if art.animation == &"greet":

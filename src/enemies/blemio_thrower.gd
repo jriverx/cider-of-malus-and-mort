@@ -88,6 +88,7 @@ func _physics_process(delta: float) -> void:
 	velocity.y += gravity * delta
 	move_and_slide()
 	if dead or _suspended: return
+	if $PoisonStatus.is_paralyzed(): return
 	if is_instance_valid(_player) and _player.dead:
 		suspend_attacks()
 		return
@@ -120,11 +121,12 @@ func _physics_process(delta: float) -> void:
 				_enter(&"windup", preparation_time)
 
 func _find_target() -> Elizabeth:
+	if is_instance_valid(_player) and not _target_allowed(_player): _player = null
 	if is_instance_valid(_player) and not _player.dead and global_position.distance_to(_player.global_position) <= lose_distance and _can_see(_player): return _player
 	var nearest: Elizabeth
 	var distance: float = detection_distance
 	for candidate: Node2D in detector.get_overlapping_bodies():
-		if not candidate is Elizabeth or candidate.dead: continue
+		if not candidate is Elizabeth or candidate.dead or not _target_allowed(candidate): continue
 		var current: float = global_position.distance_to(candidate.global_position)
 		if current <= distance and _can_see(candidate):
 			nearest = candidate
@@ -213,12 +215,13 @@ func _set_facing(direction: int) -> void:
 	$Facing.scale.x = -float(facing)
 	$Presentation/Facing.scale.x = -float(facing)
 
-func receive_hit(_hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
+func receive_hit(_hit_origin: Vector2 = Vector2.INF, damage: int = 1, with_reaction: bool = true) -> bool:
 	if dead or _suspended: return false
 	remaining_hits = maxi(0, remaining_hits - maxi(1, damage))
-	reaction.stop()
-	reaction.play(&"hit")
-	reaction.advance(0)
+	if with_reaction:
+		reaction.stop()
+		reaction.play(&"hit")
+		reaction.advance(0)
 	if remaining_hits == 0:
 		dead = true
 		contact.active = false
@@ -226,7 +229,7 @@ func receive_hit(_hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 		cancel_projectiles()
 		_enter(&"defeat")
 		died.emit()
-	elif state != &"throw":
+	elif with_reaction and state != &"throw":
 		_cooldown = attack_pause
 		_enter(&"hurt", hurt_recovery)
 	return true
@@ -255,3 +258,12 @@ func _exit_tree() -> void:
 
 func _on_animation_finished() -> void:
 	if dead and art.animation == &"defeat": queue_free()
+
+func _target_allowed(candidate: Elizabeth) -> bool:
+	if EncounterLimit.is_protected(candidate): return false
+	var limit := get_node_or_null("EncounterLimit") as EncounterLimit
+	return limit == null or limit.allows_target(candidate)
+
+func receive_poison(origin: Vector2) -> bool:
+	if dead or _suspended: return false
+	return $PoisonStatus.apply(origin)

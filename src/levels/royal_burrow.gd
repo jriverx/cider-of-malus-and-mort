@@ -76,7 +76,8 @@ func setup(level: Node2D) -> void:
 	arena.encounter_finished.connect(_on_liberation_finished)
 	arena.entry_finished.connect(_on_entry_finished)
 	exit_gate.locked = true
-	level_exit.departure_started.connect(func(): busy = true; _hud.suppressed = true)
+	level_exit.destination_scene_path = SaveManager.BLEMIOS_LEVEL
+	level_exit.departure_started.connect(_on_departure_started)
 	level_exit.departure_failed.connect(func(): busy = false; _hud.suppressed = false)
 	note.hide()
 	reader.closed.connect(func(): _level._interaction_armed = false)
@@ -368,6 +369,7 @@ func _on_king_dialogue_completed() -> void:
 	_level.progress[&"double_jump"] = true
 	_level.progress[&"level_completed"] = true
 	_player.grant_double_jump()
+	_player.grant_heart_upgrade()
 	exit_gate.locked = false
 	exit_gate.open()
 	_save(&"burrow_completed")
@@ -376,6 +378,11 @@ func _on_king_dialogue_completed() -> void:
 	_king_reward_dialogue = false
 	_configure_king(king)
 	update_hud()
+
+func _on_departure_started() -> void:
+	busy = true
+	_hud.suppressed = true
+	SaveManager.prepare_level_transfer(SaveManager.BLEMIOS_LEVEL,_player)
 
 func stop_risks() -> void:
 	galleries.get_node("Enemies").process_mode = Node.PROCESS_MODE_DISABLED

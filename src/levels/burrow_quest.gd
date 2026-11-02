@@ -167,6 +167,7 @@ func can_interact() -> bool:
 
 func _target() -> Node2D:
 	if not can_interact(): return null
+	if sector == &"house" and npc.talking: return npc
 	var candidates: Array[Node2D] = []
 	if sector == &"galleries": candidates = [$"../Galleries/HouseDoor"]
 	elif sector == &"house": candidates = [npc, $"../QuestHouse/ExitDoor"]

@@ -1,0 +1,22 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/world/breakable_ground.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/cave/terrain/fill.png" id="stone"]
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(96,24)
+[node name="BreakableGround" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 2
+script = ExtResource("script")
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0,12)
+shape = SubResource("body")
+[node name="Art" type="Node2D" parent="."]
+[node name="Stone" type="Polygon2D" parent="Art"]
+texture = ExtResource("stone")
+texture_repeat = 2
+polygon = PackedVector2Array(-48,0,48,0,48,24,-48,24)
+uv = PackedVector2Array(0,0,192,0,192,48,0,48)
+[node name="Crack" type="Line2D" parent="Art"]
+points = PackedVector2Array(-35,0,-20,10,-5,4,8,17,30,24)
+width = 2.0
+default_color = Color(0.1,0.085,0.06,1)

@@ -6,6 +6,7 @@
 [ext_resource type="AnimationLibrary" path="res://assets/enemies/blemio_warrior/attack_poses.tres" id="poses"]
 [ext_resource type="SpriteFrames" path="res://assets/effects/pillbug/effects_frames.tres" id="dust"]
 [ext_resource type="SpriteFrames" path="res://assets/effects/rabbit_statue/effects_frames.tres" id="ground"]
+[ext_resource type="PackedScene" path="res://scenes/effects/enemy_poison_status.tscn" id="poison_status"]
 [sub_resource type="RectangleShape2D" id="body"]
 resource_local_to_scene = true
 size = Vector2(72,188)
@@ -114,3 +115,6 @@ offset = Vector2(-256,-448)
 libraries = {&"": SubResource("reaction")}
 [node name="HealingDrop" type="Node" parent="."]
 script = ExtResource("loot")
+
+[node name="PoisonStatus" parent="." instance=ExtResource("poison_status")]
+position = Vector2(0,-20)

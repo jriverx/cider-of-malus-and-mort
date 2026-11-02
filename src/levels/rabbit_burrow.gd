@@ -69,7 +69,7 @@ func _on_notice_continue() -> void:
 func _start_play() -> void:
 	if _restoring: return
 	elizabeth.controls_enabled = true
-	if not SaveManager.has_save(): _on_checkpoint_reached(&"forest_start")
+	if not SaveManager.has_save() or SaveManager.level_path() != SaveManager.DEFAULT_LEVEL: _on_checkpoint_reached(&"forest_start")
 
 func _checkpoint(id: StringName) -> LevelCheckpoint:
 	for checkpoint: LevelCheckpoint in $Checkpoints.get_children():
@@ -78,8 +78,10 @@ func _checkpoint(id: StringName) -> LevelCheckpoint:
 
 func _restore_save() -> void:
 	var saved: Dictionary = SaveManager.snapshot()
-	if saved.is_empty(): return
+	if saved.is_empty() or saved.get("level") != SaveManager.DEFAULT_LEVEL: return
 	progress = saved.progress.duplicate(true)
+	# Restore capacity before any sector clamps the saved current health.
+	if progress.get("double_jump", false): elizabeth.maximum_hearts = 4
 	quest.restore(saved)
 	royal.restore(saved)
 	var point: LevelCheckpoint = _checkpoint(StringName(saved.checkpoint))

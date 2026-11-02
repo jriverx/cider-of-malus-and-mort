@@ -1,0 +1,214 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[sub_resource type="Animation" id="idle"]
+resource_name = "idle"
+length = 1.0
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/path = NodePath("Presentation/Visual/Facing/Art:frame")
+tracks/0/keys = {"times": PackedFloat32Array(0,0.25,0.5,0.75), "transitions": PackedFloat32Array(1,1,1,1), "update": 1, "values": [0,1,2,3]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Presentation/Visual/Facing/ImpactPoint:position")
+tracks/1/keys = {"times": PackedFloat32Array(0,0.25,0.5,0.75), "transitions": PackedFloat32Array(1,1,1,1), "update": 1, "values": [Vector2(-335,-40),Vector2(-335,-40),Vector2(-335,-40),Vector2(-335,-40)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:pose_amount")
+tracks/2/keys = {"times": PackedFloat32Array(0,0.15000000000000002,0.6000000000000001,0.75,1), "transitions": PackedFloat32Array(1,1,1,1,1), "update": 0, "values": [0,0.05,0.95,1,1]}
+
+[sub_resource type="Animation" id="slam_prepare"]
+resource_name = "slam_prepare"
+length = 1.0
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/path = NodePath("Presentation/Visual/Facing/Art:frame")
+tracks/0/keys = {"times": PackedFloat32Array(0,0.2777778,0.3472222,0.4166667,0.4861111,0.5555556), "transitions": PackedFloat32Array(1,1,1,1,1,1), "update": 1, "values": [0,1,2,3,4,5]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Presentation/Visual/Facing/ImpactPoint:position")
+tracks/1/keys = {"times": PackedFloat32Array(0,0.2777778,0.3472222,0.4166667,0.4861111,0.5555556), "transitions": PackedFloat32Array(1,1,1,1,1,1), "update": 1, "values": [Vector2(-335,-40),Vector2(-300,-115),Vector2(-310,-260),Vector2(-240,-340),Vector2(-205,-460),Vector2(-200,-475)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:pose_amount")
+tracks/2/keys = {"times": PackedFloat32Array(0,0.11111112000000001,0.44444448000000003,0.5555556,1), "transitions": PackedFloat32Array(1,1,1,1,1), "update": 0, "values": [0,0.05,0.95,1,1]}
+
+[sub_resource type="Animation" id="slam"]
+resource_name = "slam"
+length = 1.0
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/path = NodePath("Presentation/Visual/Facing/Art:frame")
+tracks/0/keys = {"times": PackedFloat32Array(0,0.25,0.5,0.75), "transitions": PackedFloat32Array(1,1,1,1), "update": 1, "values": [0,1,2,3]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Presentation/Visual/Facing/ImpactPoint:position")
+tracks/1/keys = {"times": PackedFloat32Array(0,0.25,0.5,0.75), "transitions": PackedFloat32Array(1,1,1,1), "update": 1, "values": [Vector2(-200,-475),Vector2(-280,-215),Vector2(-310,-38),Vector2(-345,-38)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:pose_amount")
+tracks/2/keys = {"times": PackedFloat32Array(0,0.15000000000000002,0.6000000000000001,0.75,1), "transitions": PackedFloat32Array(1,1,1,1,1), "update": 0, "values": [0,0.05,0.95,1,1]}
+
+[sub_resource type="Animation" id="slam_recover"]
+resource_name = "slam_recover"
+length = 1.0
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/path = NodePath("Presentation/Visual/Facing/Art:frame")
+tracks/0/keys = {"times": PackedFloat32Array(0,0.0416667,0.0833333,0.125,0.1666667,0.2083333), "transitions": PackedFloat32Array(1,1,1,1,1,1), "update": 1, "values": [0,1,2,3,4,5]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Presentation/Visual/Facing/ImpactPoint:position")
+tracks/1/keys = {"times": PackedFloat32Array(0,0.0416667,0.0833333,0.125,0.1666667,0.2083333), "transitions": PackedFloat32Array(1,1,1,1,1,1), "update": 1, "values": [Vector2(-345,-38),Vector2(-335,-38),Vector2(-330,-40),Vector2(-335,-40),Vector2(-335,-40),Vector2(-335,-40)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:pose_amount")
+tracks/2/keys = {"times": PackedFloat32Array(0,0.04166666,0.16666664,0.2083333,1), "transitions": PackedFloat32Array(1,1,1,1,1), "update": 0, "values": [0,0.05,0.95,1,1]}
+
+[sub_resource type="Animation" id="throw_prepare"]
+resource_name = "throw_prepare"
+length = 1.0
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/path = NodePath("Presentation/Visual/Facing/Art:frame")
+tracks/0/keys = {"times": PackedFloat32Array(0,0.1785714,0.2678571,0.3571429,0.4464286,0.5357143), "transitions": PackedFloat32Array(1,1,1,1,1,1), "update": 1, "values": [0,1,2,3,4,5]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Presentation/Visual/Facing/ThrowPoint:position")
+tracks/1/keys = {"times": PackedFloat32Array(0,0.1785714,0.2678571,0.3571429,0.4464286,0.5357143), "transitions": PackedFloat32Array(1,1,1,1,1,1), "update": 1, "values": [Vector2(-335,-40),Vector2(-320,-55),Vector2(-230,-250),Vector2(-190,-360),Vector2(-150,-475),Vector2(-145,-500)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:pose_amount")
+tracks/2/keys = {"times": PackedFloat32Array(0,0.10714286,0.42857144,0.5357143,1), "transitions": PackedFloat32Array(1,1,1,1,1), "update": 0, "values": [0,0.05,0.95,1,1]}
+
+[sub_resource type="Animation" id="throw"]
+resource_name = "throw"
+length = 1.0
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/path = NodePath("Presentation/Visual/Facing/Art:frame")
+tracks/0/keys = {"times": PackedFloat32Array(0,0.25,0.5,0.75), "transitions": PackedFloat32Array(1,1,1,1), "update": 1, "values": [0,1,2,3]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Presentation/Visual/Facing/ThrowPoint:position")
+tracks/1/keys = {"times": PackedFloat32Array(0,0.25,0.5,0.75), "transitions": PackedFloat32Array(1,1,1,1), "update": 1, "values": [Vector2(-145,-500),Vector2(-480,-335),Vector2(-355,-315),Vector2(-350,-295)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:pose_amount")
+tracks/2/keys = {"times": PackedFloat32Array(0,0.15000000000000002,0.6000000000000001,0.75,1), "transitions": PackedFloat32Array(1,1,1,1,1), "update": 0, "values": [0,0.05,0.95,1,1]}
+
+[sub_resource type="Animation" id="throw_recover"]
+resource_name = "throw_recover"
+length = 1.0
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/path = NodePath("Presentation/Visual/Facing/Art:frame")
+tracks/0/keys = {"times": PackedFloat32Array(0,0.0446429,0.0892857,0.1339286,0.1785714,0.2232143), "transitions": PackedFloat32Array(1,1,1,1,1,1), "update": 1, "values": [0,1,2,3,4,5]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Presentation/Visual/Facing/ThrowPoint:position")
+tracks/1/keys = {"times": PackedFloat32Array(0,0.0446429,0.0892857,0.1339286,0.1785714,0.2232143), "transitions": PackedFloat32Array(1,1,1,1,1,1), "update": 1, "values": [Vector2(-350,-295),Vector2(-315,-260),Vector2(-270,-190),Vector2(-300,-60),Vector2(-330,-40),Vector2(-335,-40)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:pose_amount")
+tracks/2/keys = {"times": PackedFloat32Array(0,0.044642860000000006,0.17857144000000003,0.2232143,1), "transitions": PackedFloat32Array(1,1,1,1,1), "update": 0, "values": [0,0.05,0.95,1,1]}
+
+[sub_resource type="Animation" id="sweep_prepare"]
+resource_name = "sweep_prepare"
+length = 1.0
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/path = NodePath("Presentation/Visual/Facing/Art:frame")
+tracks/0/keys = {"times": PackedFloat32Array(0,0.2205882,0.2941176,0.3676471,0.4411765,0.5147059), "transitions": PackedFloat32Array(1,1,1,1,1,1), "update": 1, "values": [0,1,2,3,4,5]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Presentation/Visual/Facing/SweepPoint:position")
+tracks/1/keys = {"times": PackedFloat32Array(0,0.2205882,0.2941176,0.3676471,0.4411765,0.5147059), "transitions": PackedFloat32Array(1,1,1,1,1,1), "update": 1, "values": [Vector2(-335,-124),Vector2(-300,-124),Vector2(-170,-124),Vector2(-160,-124),Vector2(-210,-124),Vector2(-350,-124)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:pose_amount")
+tracks/2/keys = {"times": PackedFloat32Array(0,0.10294118000000002,0.4117647200000001,0.5147059,1), "transitions": PackedFloat32Array(1,1,1,1,1), "update": 0, "values": [0,0.05,0.95,1,1]}
+
+[sub_resource type="Animation" id="sweep"]
+resource_name = "sweep"
+length = 1.0
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/path = NodePath("Presentation/Visual/Facing/Art:frame")
+tracks/0/keys = {"times": PackedFloat32Array(0,0.1041667,0.2083333,0.3125,0.4166667,0.5208333,0.625,0.7291667), "transitions": PackedFloat32Array(1,1,1,1,1,1,1,1), "update": 1, "values": [0,1,2,3,4,5,6,7]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Presentation/Visual/Facing/SweepPoint:position")
+tracks/1/keys = {"times": PackedFloat32Array(0,0.1041667,0.2083333,0.3125,0.4166667,0.5208333,0.625,0.7291667), "transitions": PackedFloat32Array(1,1,1,1,1,1,1,1), "update": 1, "values": [Vector2(-350,-124),Vector2(-100,-124),Vector2(-15,-124),Vector2(5,-124),Vector2(5,-124),Vector2(20,-124),Vector2(100,-124),Vector2(80,-124)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:pose_amount")
+tracks/2/keys = {"times": PackedFloat32Array(0,0.14583334,0.58333336,0.7291667,1), "transitions": PackedFloat32Array(1,1,1,1,1), "update": 0, "values": [0,0.05,0.95,1,1]}
+
+[sub_resource type="Animation" id="sweep_recover"]
+resource_name = "sweep_recover"
+length = 1.0
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/path = NodePath("Presentation/Visual/Facing/Art:frame")
+tracks/0/keys = {"times": PackedFloat32Array(0,0.0390625,0.078125,0.1171875,0.15625,0.1953125), "transitions": PackedFloat32Array(1,1,1,1,1,1), "update": 1, "values": [0,1,2,3,4,5]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Presentation/Visual/Facing/SweepPoint:position")
+tracks/1/keys = {"times": PackedFloat32Array(0,0.0390625,0.078125,0.1171875,0.15625,0.1953125), "transitions": PackedFloat32Array(1,1,1,1,1,1), "update": 1, "values": [Vector2(80,-124),Vector2(0,-124),Vector2(-250,-124),Vector2(-300,-124),Vector2(-330,-124),Vector2(-335,-124)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:pose_amount")
+tracks/2/keys = {"times": PackedFloat32Array(0,0.0390625,0.15625,0.1953125,1), "transitions": PackedFloat32Array(1,1,1,1,1), "update": 0, "values": [0,0.05,0.95,1,1]}
+
+[sub_resource type="Animation" id="roar_prepare"]
+resource_name = "roar_prepare"
+length = 1.0
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/path = NodePath("Presentation/Visual/Facing/Art:frame")
+tracks/0/keys = {"times": PackedFloat32Array(0,0.2205882,0.2941176,0.3676471,0.4411765,0.5147059), "transitions": PackedFloat32Array(1,1,1,1,1,1), "update": 1, "values": [0,1,2,3,4,5]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Presentation/Visual/Facing/ImpactPoint:position")
+tracks/1/keys = {"times": PackedFloat32Array(0,0.2205882,0.2941176,0.3676471,0.4411765,0.5147059), "transitions": PackedFloat32Array(1,1,1,1,1,1), "update": 1, "values": [Vector2(-335,-40),Vector2(-290,-110),Vector2(-180,-210),Vector2(-70,-220),Vector2(0,-210),Vector2(0,-210)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:pose_amount")
+tracks/2/keys = {"times": PackedFloat32Array(0,0.10294118000000002,0.4117647200000001,0.5147059,1), "transitions": PackedFloat32Array(1,1,1,1,1), "update": 0, "values": [0,0.05,0.95,1,1]}
+
+[sub_resource type="Animation" id="roar"]
+resource_name = "roar"
+length = 1.0
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/path = NodePath("Presentation/Visual/Facing/Art:frame")
+tracks/0/keys = {"times": PackedFloat32Array(0,0.0961538,0.1923077,0.2884615,0.8076923,0.9038462), "transitions": PackedFloat32Array(1,1,1,1,1,1), "update": 1, "values": [0,1,2,3,4,5]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Presentation/Visual/Facing/ImpactPoint:position")
+tracks/1/keys = {"times": PackedFloat32Array(0,0.0961538,0.1923077,0.2884615,0.8076923,0.9038462), "transitions": PackedFloat32Array(1,1,1,1,1,1), "update": 1, "values": [Vector2(0,-210),Vector2(0,-210),Vector2(0,-210),Vector2(0,-210),Vector2(0,-210),Vector2(0,-210)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:pose_amount")
+tracks/2/keys = {"times": PackedFloat32Array(0,0.18076924000000003,0.7230769600000001,0.9038462,1), "transitions": PackedFloat32Array(1,1,1,1,1), "update": 0, "values": [0,0.05,0.95,1,1]}
+
+[sub_resource type="Animation" id="cover"]
+resource_name = "cover"
+length = 1.0
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/path = NodePath("Presentation/Visual/Facing/Art:frame")
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Presentation/Visual/Facing/ImpactPoint:position")
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(0,-210)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:pose_amount")
+tracks/2/keys = {"times": PackedFloat32Array(0,0.2,0.8,1), "transitions": PackedFloat32Array(1,1,1,1), "update": 0, "values": [0,0.05,0.95,1]}
+
+[sub_resource type="Animation" id="roar_recover"]
+resource_name = "roar_recover"
+length = 1.0
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/path = NodePath("Presentation/Visual/Facing/Art:frame")
+tracks/0/keys = {"times": PackedFloat32Array(0,0.0416667,0.0833333,0.125,0.1666667,0.2083333), "transitions": PackedFloat32Array(1,1,1,1,1,1), "update": 1, "values": [0,1,2,3,4,5]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Presentation/Visual/Facing/ImpactPoint:position")
+tracks/1/keys = {"times": PackedFloat32Array(0,0.0416667,0.0833333,0.125,0.1666667,0.2083333), "transitions": PackedFloat32Array(1,1,1,1,1,1), "update": 1, "values": [Vector2(0,-210),Vector2(0,-210),Vector2(-70,-220),Vector2(-180,-210),Vector2(-290,-110),Vector2(-335,-40)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:pose_amount")
+tracks/2/keys = {"times": PackedFloat32Array(0,0.04166666,0.16666664,0.2083333,1), "transitions": PackedFloat32Array(1,1,1,1,1), "update": 0, "values": [0,0.05,0.95,1,1]}
+
+[sub_resource type="Animation" id="defeat"]
+resource_name = "defeat"
+length = 1.0
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/path = NodePath("Presentation/Visual/Facing/Art:frame")
+tracks/0/keys = {"times": PackedFloat32Array(0,0.0625,0.125,0.1875,0.25,0.3125,0.375,0.4375), "transitions": PackedFloat32Array(1,1,1,1,1,1,1,1), "update": 1, "values": [0,1,2,3,4,5,6,7]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Presentation/Visual/Facing/ImpactPoint:position")
+tracks/1/keys = {"times": PackedFloat32Array(0,0.0625,0.125,0.1875,0.25,0.3125,0.375,0.4375), "transitions": PackedFloat32Array(1,1,1,1,1,1,1,1), "update": 1, "values": [Vector2(-335,-40),Vector2(-335,-40),Vector2(-335,-40),Vector2(-335,-40),Vector2(-335,-40),Vector2(-335,-40),Vector2(-335,-40),Vector2(-335,-40)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:pose_amount")
+tracks/2/keys = {"times": PackedFloat32Array(0,0.08750000000000001,0.35000000000000003,0.4375,1), "transitions": PackedFloat32Array(1,1,1,1,1), "update": 0, "values": [0,0.05,0.95,1,1]}
+
+[resource]
+_data = {&"idle": SubResource("idle"), &"slam_prepare": SubResource("slam_prepare"), &"slam": SubResource("slam"), &"slam_recover": SubResource("slam_recover"), &"throw_prepare": SubResource("throw_prepare"), &"throw": SubResource("throw"), &"throw_recover": SubResource("throw_recover"), &"sweep_prepare": SubResource("sweep_prepare"), &"sweep": SubResource("sweep"), &"sweep_recover": SubResource("sweep_recover"), &"roar_prepare": SubResource("roar_prepare"), &"roar": SubResource("roar"), &"cover": SubResource("cover"), &"roar_recover": SubResource("roar_recover"), &"defeat": SubResource("defeat")}

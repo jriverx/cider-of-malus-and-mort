@@ -1,0 +1,77 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/bosses/great_blemio.gd" id="boss"]
+[ext_resource type="Script" path="res://src/bosses/great_blemio_core.gd" id="core"]
+[ext_resource type="SpriteFrames" path="res://assets/bosses/great_blemio/great_blemio_frames.tres" id="frames"]
+[ext_resource type="AnimationLibrary" path="res://assets/bosses/great_blemio/great_blemio_animations.tres" id="timeline"]
+[ext_resource type="SpriteFrames" path="res://assets/effects/pillbug/effects_frames.tres" id="dust"]
+[ext_resource type="SpriteFrames" path="res://assets/effects/rabbit_statue/effects_frames.tres" id="fragments"]
+[ext_resource type="AudioStream" path="res://assets/audio/enemies/mandrake_aggressive_scream.wav" id="roar"]
+
+[sub_resource type="RectangleShape2D" id="wound"]
+size = Vector2(208,144)
+[sub_resource type="Animation" id="hit"]
+resource_name = "hit"
+length = 0.12
+tracks/0/type = "value"
+tracks/0/path = NodePath("Presentation/Visual:position")
+tracks/0/keys = {"times": PackedFloat32Array(0,0.03,0.06,0.09,0.12), "transitions": PackedFloat32Array(1,1,1,1,1), "update": 0, "values": [Vector2(-2,0),Vector2(2,0),Vector2(-2,0),Vector2(1,0),Vector2(0,0)]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Presentation/Visual:modulate")
+tracks/1/keys = {"times": PackedFloat32Array(0,0.08), "transitions": PackedFloat32Array(1,1), "update": 1, "values": [Color(1.7,1.7,1.7,1),Color(1,1,1,1)]}
+[sub_resource type="AnimationLibrary" id="reaction"]
+_data = {&"hit": SubResource("hit")}
+
+[node name="GreatBlemio" type="Node2D" groups=["bosses"]]
+z_index = -4
+script = ExtResource("boss")
+[node name="Presentation" type="Node2D" parent="."]
+[node name="Visual" type="Node2D" parent="Presentation"]
+[node name="Facing" type="Node2D" parent="Presentation/Visual"]
+[node name="Art" type="AnimatedSprite2D" parent="Presentation/Visual/Facing"]
+texture_filter = 2
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+scale = Vector2(0.65,0.65)
+centered = false
+offset = Vector2(-1024,-960)
+[node name="ImpactPoint" type="Marker2D" parent="Presentation/Visual/Facing"]
+position = Vector2(-320,-40)
+[node name="ThrowPoint" type="Marker2D" parent="Presentation/Visual/Facing"]
+position = Vector2(-350,-350)
+[node name="SweepPoint" type="Marker2D" parent="Presentation/Visual/Facing"]
+position = Vector2(-300,-124)
+[node name="Core" type="Area2D" parent="Presentation/Visual"]
+position = Vector2(0,-88)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+script = ExtResource("core")
+receiver_path = NodePath("../../..")
+[node name="Collision" type="CollisionShape2D" parent="Presentation/Visual/Core"]
+shape = SubResource("wound")
+
+[node name="Timeline" type="AnimationPlayer" parent="."]
+libraries = {&"": ExtResource("timeline")}
+[node name="HitReaction" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("reaction")}
+[node name="Dust" type="AnimatedSprite2D" parent="."]
+visible = false
+sprite_frames = ExtResource("dust")
+animation = &"dust"
+scale = Vector2(0.35,0.35)
+centered = false
+offset = Vector2(-256,-448)
+[node name="Fragments" type="AnimatedSprite2D" parent="."]
+visible = false
+sprite_frames = ExtResource("fragments")
+animation = &"impact"
+scale = Vector2(0.2,0.2)
+centered = false
+offset = Vector2(-256,-448)
+[node name="Roar" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("roar")
+bus = &"Game"
+pitch_scale = 0.65
+volume_db = -10.0
+[connection signal="animation_finished" from="Dust" to="Dust" method="hide"]
+[connection signal="animation_finished" from="Fragments" to="Fragments" method="hide"]

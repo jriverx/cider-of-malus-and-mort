@@ -1,0 +1,22 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/ground_pound/prepare/00.png" id="prepare_0"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/ground_pound/prepare/01.png" id="prepare_1"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/ground_pound/prepare/02.png" id="prepare_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/ground_pound/prepare/03.png" id="prepare_3"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/ground_pound/fall/00.png" id="fall_0"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/ground_pound/fall/01.png" id="fall_1"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/ground_pound/impact/01.png" id="impact_1"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/ground_pound/impact/02.png" id="impact_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/ground_pound/impact/03.png" id="impact_3"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/ground_pound/recover/01.png" id="recover_1"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/ground_pound/recover/02.png" id="recover_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/idle/00.png" id="recover_3"]
+
+[resource]
+animations = [
+{"frames": [{"duration": 1.0, "texture": ExtResource("prepare_0")},{"duration": 1.0, "texture": ExtResource("prepare_1")},{"duration": 1.0, "texture": ExtResource("prepare_2")},{"duration": 1.0, "texture": ExtResource("prepare_3")}], "loop": false, "name": &"pound_prepare", "speed": 16.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("fall_0")},{"duration": 1.0, "texture": ExtResource("fall_1")}], "loop": true, "name": &"pound_fall", "speed": 16.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("fall_1")},{"duration": 1.0, "texture": ExtResource("impact_1")},{"duration": 1.0, "texture": ExtResource("impact_2")},{"duration": 1.0, "texture": ExtResource("impact_3")}], "loop": false, "name": &"pound_impact", "speed": 16.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("impact_3")},{"duration": 1.0, "texture": ExtResource("recover_1")},{"duration": 1.0, "texture": ExtResource("recover_2")},{"duration": 1.0, "texture": ExtResource("recover_3")}], "loop": false, "name": &"pound_recover", "speed": 16.0}
+]

@@ -42,11 +42,11 @@ func _ready() -> void:
 func _owners_alive() -> bool:
 	var source: Node2D = _source.get_ref() if _source != null else null
 	var target: Elizabeth = _target.get_ref() if _target != null else null
-	return is_instance_valid(source) and not source.get("dead") and is_instance_valid(target) and not target.dead
+	return is_instance_valid(source) and not source.get("dead") and is_instance_valid(target) and not target.dead and not EncounterLimit.is_protected(target)
 
 func _physics_process(delta: float) -> void:
 	if dead: return
-	if not _owners_alive():
+	if not _owners_alive() or EncounterLimit.is_point_protected(self,global_position):
 		cancel()
 		return
 	_elapsed += delta
@@ -54,6 +54,9 @@ func _physics_process(delta: float) -> void:
 		cancel()
 		return
 	var distance: float = minf(velocity.length() * delta, maxf(0, maximum_distance - _travelled))
+	if EncounterLimit.is_path_protected(self,global_position,global_position+velocity.normalized()*distance):
+		cancel()
+		return
 	var before: Vector2 = global_position
 	var collision: KinematicCollision2D = move_and_collide(velocity.normalized() * distance)
 	_travelled += before.distance_to(global_position)

@@ -1,0 +1,12 @@
+[gd_resource type="SpriteFrames" format=3]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/venom/venom/00.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/venom/venom/01.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/venom/venom/02.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/venom/venom/03.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/venom/venom_air/00.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/venom/venom_air/01.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/venom/venom_air/02.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/venom/venom_air/03.png" id="t7"]
+[resource]
+animations = [{"frames":[{"duration":1.0,"texture":ExtResource("t0")},{"duration":1.0,"texture":ExtResource("t1")},{"duration":1.0,"texture":ExtResource("t2")},{"duration":1.0,"texture":ExtResource("t3")}],"loop":false,"name":&"venom","speed":16.0},
+{"frames":[{"duration":1.0,"texture":ExtResource("t4")},{"duration":1.0,"texture":ExtResource("t5")},{"duration":1.0,"texture":ExtResource("t6")},{"duration":1.0,"texture":ExtResource("t7")}],"loop":false,"name":&"venom_air","speed":16.0}]

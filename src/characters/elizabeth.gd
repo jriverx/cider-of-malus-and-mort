@@ -10,10 +10,14 @@ signal died
 signal state_changed(state: StringName)
 signal water_entered
 signal water_left
+signal ground_pound_unlocked
+signal poison_unlocked
 
 @export_group("Capacidades")
 @export var can_attack: bool = true
 @export var can_heal: bool = true
+@export var can_ground_pound: bool = false
+@export var can_poison: bool = false
 @export var controls_enabled: bool = true
 
 @export_group("Natación")
@@ -114,6 +118,7 @@ signal water_left
 @export var attack_action: StringName = &"attack"
 @export var dash_action: StringName = &"dash"
 @export var healing_action: StringName = &"heal"
+@export var poison_action: StringName = &"poison"
 
 @onready var art: AnimatedSprite2D = $Visual/Art
 @onready var body: CollisionShape2D = $Body
@@ -128,6 +133,8 @@ signal water_left
 @onready var _art_opacity: float = art.self_modulate.a
 @onready var healing_icon: Sprite2D = $StunAnchor/HealingIcon
 @onready var _healing_icon_position: Vector2 = healing_icon.position
+@onready var ground_pound: ElizabethGroundPound = $GroundPound
+@onready var venom: ElizabethVenom = $Venom
 
 var current_hearts: int = 3
 var current_healing_charges: int = 2
@@ -159,6 +166,8 @@ var water: Area2D
 var _water_lock: float = 0.0
 var _swim_transition: float = 0.0
 var _water_clock: float = 0.0
+var _dialogue_partner: Node
+var _dialogue_release_frames: int = 0
 
 
 func _ready() -> void:
@@ -186,7 +195,8 @@ func _refresh_visual() -> void:
 	art.centered = false
 	art.offset = -frame_origin
 	if animation_frames != null:
-		art.sprite_frames = animation_frames
+		var combined: SpriteFrames = ground_pound.with_animations(animation_frames) if ground_pound != null else animation_frames
+		art.sprite_frames = venom.with_animations(combined) if venom != null else combined
 
 
 func _refresh_geometry() -> void:
@@ -207,6 +217,8 @@ func _physics_process(delta: float) -> void:
 		return
 	_water_lock = maxf(0.0, _water_lock - delta)
 	if not controls_enabled:
+		ground_pound.cancel()
+		venom.cancel()
 		_jump_buffer = 0.0
 		velocity.x = 0.0
 		_apply_gravity(delta)
@@ -266,6 +278,28 @@ func _physics_process(delta: float) -> void:
 				_play_action(hurt_clip, hurt_recovery)
 				var frame_position: float = progress * art.sprite_frames.get_frame_count(hurt_clip)
 				art.set_frame_and_progress(int(frame_position), fposmod(frame_position, 1.0))
+		return
+
+	if is_in_dialogue() or _dialogue_release_frames > 0:
+		_dialogue_release_frames = maxi(0, _dialogue_release_frames - 1)
+		_jump_buffer = 0.0
+		velocity.x = 0.0
+		_apply_gravity(delta)
+		_move(delta)
+		_show_static(&"crouch_idle" if crouched else &"idle")
+		return
+
+	if venom.active:
+		venom.step(delta)
+		return
+	if ground_pound.is_active():
+		ground_pound.step(delta)
+		return
+	var pound_requested: bool = can_ground_pound and not was_grounded and Input.is_action_pressed(down_action) and Input.is_action_just_pressed(attack_action)
+	if pound_requested and ground_pound.start():
+		ground_pound.step(0.0)
+		return
+	if Input.is_action_just_pressed(poison_action) and venom.start():
 		return
 
 	if can_heal and Input.is_action_just_pressed(healing_action):
@@ -331,7 +365,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y *= jump_release_multiplier
 	if Input.is_action_just_pressed(dash_action) and _can_dash():
 		_start_dash(horizontal)
-	if can_attack and Input.is_action_just_pressed(attack_action) and action != &"dash" and _attack_wait <= 0 and not _is_attacking():
+	if can_attack and not pound_requested and Input.is_action_just_pressed(attack_action) and action != &"dash" and _attack_wait <= 0 and not _is_attacking():
 		_start_attack()
 
 	if action == &"dash":
@@ -373,6 +407,8 @@ func enter_water(area: Area2D) -> bool:
 	if dead or not controls_enabled or _water_lock > 0.0 or is_swimming() or not art.sprite_frames.has_animation(&"swim"):
 		return false
 	_cancel_heal()
+	ground_pound.cancel()
+	venom.cancel()
 	if action == &"dash":
 		_end_dash()
 	water = area
@@ -476,7 +512,7 @@ func _start_jump() -> void:
 
 
 func _can_dash() -> bool:
-	if not controls_enabled or is_swimming() or crouched or dead or is_stunned() or _is_hurt() or action == &"dash" or _is_attacking() or _dash_wait > 0:
+	if not controls_enabled or is_in_dialogue() or is_swimming() or crouched or dead or is_stunned() or _is_hurt() or action == &"dash" or _is_attacking() or _dash_wait > 0:
 		return false
 	var airborne: bool = not is_on_floor() or velocity.y < -0.1 or active_ladder != null
 	return not airborne or air_dashes_used < maximum_air_dashes
@@ -501,7 +537,7 @@ func _end_dash() -> void:
 
 
 func _start_attack() -> void:
-	if not can_attack or not controls_enabled or is_swimming():
+	if not can_attack or not controls_enabled or is_in_dialogue() or is_swimming():
 		return
 	_attack_wait = attack_cooldown
 	_damaged_targets.clear()
@@ -676,6 +712,8 @@ func _finish_action() -> void:
 func _on_animation_finished() -> void:
 	if art.animation != action or dead:
 		return
+	if ground_pound.is_active() or venom.active:
+		return
 	if _is_hurt():
 		return
 	if action == &"dash":
@@ -687,6 +725,8 @@ func _on_animation_finished() -> void:
 func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 	if dead or _immune_left > 0:
 		return false
+	ground_pound.cancel()
+	venom.cancel()
 	_cancel_heal()
 	if action == &"dash":
 		_end_dash()
@@ -732,6 +772,8 @@ func _update_damage_blink(delta: float = 0.0) -> void:
 func apply_stun(duration: float, effect_frames: SpriteFrames = null) -> void:
 	if dead or duration <= 0 or not is_finite(duration):
 		return
+	ground_pound.cancel()
+	venom.cancel()
 	_cancel_heal()
 	var selected_frames: SpriteFrames = effect_frames if effect_frames != null else _default_stun_frames
 	if stun_effect.sprite_frames != selected_frames:
@@ -784,7 +826,7 @@ func restore_hearts(count: int = 1) -> void:
 
 
 func start_heal() -> bool:
-	if not can_heal or not controls_enabled or is_swimming() or dead or is_stunned() or action != &"" or active_ladder != null or not is_on_floor():
+	if not can_heal or not controls_enabled or is_in_dialogue() or is_swimming() or dead or is_stunned() or action != &"" or active_ladder != null or not is_on_floor():
 		return false
 	if current_healing_charges <= 0 or current_hearts >= maximum_hearts or absf(velocity.x) > movement_threshold:
 		return false
@@ -844,7 +886,51 @@ func grant_sword_upgrade() -> void:
 func grant_double_jump() -> void:
 	maximum_air_jumps = maxi(maximum_air_jumps, 1)
 
+func grant_heart_upgrade(capacity: int = 4) -> void:
+	if maximum_hearts >= capacity: return
+	var added: int = capacity-maximum_hearts
+	maximum_hearts = capacity
+	restore_hearts(added)
+
+func grant_poison() -> void:
+	if can_poison: return
+	can_poison = true
+	poison_unlocked.emit()
+
+func grant_ground_pound() -> void:
+	if can_ground_pound: return
+	can_ground_pound = true
+	ground_pound_unlocked.emit()
+
+## Dialogue owns locomotion without changing presentation/transition locks.
+## E remains available to the level's central interaction controller.
+func begin_dialogue(partner: Node) -> bool:
+	if not is_instance_valid(partner) or dead or not controls_enabled or is_stunned() or _is_hurt(): return false
+	if is_in_dialogue() and _dialogue_partner != partner: return false
+	_dialogue_partner = partner
+	_dialogue_release_frames = 0
+	ground_pound.cancel()
+	venom.cancel()
+	_cancel_heal()
+	_jump_buffer = 0.0
+	_dash_left = 0.0
+	velocity.x = 0.0
+	_finish_action()
+	_show_static(&"crouch_idle" if crouched else &"idle")
+	return true
+
+func end_dialogue(partner: Node) -> void:
+	if _dialogue_partner != partner: return
+	_dialogue_partner = null
+	_dialogue_release_frames = 1
+	_jump_buffer = 0.0
+
+func is_in_dialogue() -> bool:
+	return is_instance_valid(_dialogue_partner) and not _dialogue_partner.is_queued_for_deletion() and _dialogue_partner.is_inside_tree()
+
 func stop_for_presentation() -> void:
+	ground_pound.cancel()
+	venom.cancel()
 	controls_enabled = false
 	_cancel_heal()
 	_jump_buffer = 0
@@ -863,6 +949,10 @@ func reset_to_spawn() -> void:
 
 
 func respawn_at(spawn_position: Vector2, hearts: int, healing_charges: int) -> void:
+	_dialogue_partner = null
+	_dialogue_release_frames = 0
+	ground_pound.cancel(true)
+	venom.cancel(true)
 	_cancel_heal()
 	water = null
 	_water_lock = 0.0

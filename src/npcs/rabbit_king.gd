@@ -43,7 +43,7 @@ func _process(delta: float) -> void:
 	if Engine.is_editor_hint(): return
 	if not ready_to_talk:
 		return
-	var nearby: bool = is_instance_valid(player) and not player.dead and global_position.distance_to(player.global_position) <= interaction_distance
+	var nearby: bool = is_instance_valid(player) and not player.dead and not player.is_stunned() and not player._is_hurt() and player.controls_enabled and global_position.distance_to(player.global_position) <= interaction_distance
 	if not nearby:
 		_close_dialogue()
 		return
@@ -59,12 +59,14 @@ func interact(hero: Elizabeth) -> void:
 	if messages.is_empty():
 		if _remaining > 0: _close_dialogue()
 		else:
+			if not hero.begin_dialogue(self): return
 			_remaining = dialogue_duration
 			dialogue.text = gratitude
 			dialogue_panel.show()
 			_play_timed(&"talk", talk_duration)
 		return
 	if not talking:
+		if not hero.begin_dialogue(self): return
 		talking = true
 		_message_index = 0
 		_play_timed(&"talk", talk_duration)
@@ -78,12 +80,16 @@ func interact(hero: Elizabeth) -> void:
 	dialogue_panel.show()
 
 func _close_dialogue() -> void:
+	if is_instance_valid(player): player.end_dialogue(self)
 	var was_open: bool = _remaining > 0.0 or dialogue_panel.visible
 	_remaining = 0.0
 	talking = false
 	_message_index = -1
 	dialogue_panel.hide()
 	if was_open or art.animation != &"idle": _resume_idle()
+
+func _exit_tree() -> void:
+	if not Engine.is_editor_hint() and is_instance_valid(player): player.end_dialogue(self)
 
 
 func _play_timed(clip: StringName, duration: float) -> void:

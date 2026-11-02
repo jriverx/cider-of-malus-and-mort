@@ -4,6 +4,7 @@ extends CharacterBody2D
 @export_range(1, 3000, 1) var gravity: float = 1000.0
 @export_range(0.1, 3, 0.05) var flight_time: float = 0.85
 @export_range(0.1, 10, 0.1) var lifetime: float = 3.0
+@export_range(1, 4, 1) var hit_damage: int = 1
 @export var level_bounds := Rect2(-4096, -4096, 32768, 32768)
 
 @onready var art: Sprite2D = $Art
@@ -37,11 +38,11 @@ func _ready() -> void:
 func _owners_alive() -> bool:
 	var owner_node: Node2D = _source.get_ref() if _source != null else null
 	var target: Elizabeth = _target.get_ref() if _target != null else null
-	return is_instance_valid(owner_node) and not owner_node.get("dead") and is_instance_valid(target) and not target.dead
+	return is_instance_valid(owner_node) and not owner_node.get("dead") and is_instance_valid(target) and not target.dead and not EncounterLimit.is_protected(target)
 
 func _physics_process(delta: float) -> void:
 	if dead: return
-	if not _owners_alive():
+	if not _owners_alive() or EncounterLimit.is_point_protected(self,global_position):
 		cancel()
 		return
 	_elapsed += delta
@@ -49,13 +50,16 @@ func _physics_process(delta: float) -> void:
 		cancel()
 		return
 	var movement: Vector2 = velocity * delta + Vector2(0, gravity * delta * delta * 0.5)
+	if EncounterLimit.is_path_protected(self,global_position,global_position+movement):
+		cancel()
+		return
 	velocity.y += gravity * delta
 	rotation = velocity.angle()
 	# A swept body movement also catches thin walls at low physics rates.
 	var collision: KinematicCollision2D = move_and_collide(movement)
 	if collision != null:
 		var other: Object = collision.get_collider()
-		if other is Elizabeth: other.receive_hit(global_position)
+		if other is Elizabeth: other.receive_hit(global_position, hit_damage)
 		_finish(true)
 
 func receive_hit(_hit_origin: Vector2 = Vector2.INF, _damage: int = 1) -> bool:

@@ -20,6 +20,9 @@ func spawn_in(container: Node2D) -> void:
 
 func _physics_process(delta: float) -> void:
 	if not active: return
+	if EncounterLimit.is_path_protected(self,global_position,global_position+Vector2(direction*speed*delta,0)):
+		cancel()
+		return
 	if not is_instance_valid(_source) or not _source.can_deal_contact_damage():
 		cancel()
 		return
