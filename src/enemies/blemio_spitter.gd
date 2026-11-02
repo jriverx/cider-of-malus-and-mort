@@ -80,6 +80,7 @@ var _random := RandomNumberGenerator.new()
 var _suspended: bool = false
 var _cooldown: float = 0.0
 var _shots_emitted: int = 0
+var _committed_aim := Vector2.ZERO
 var _burst_direction := Vector2.ZERO
 var _burst_target: WeakRef
 var _hit_players: Dictionary = {}
@@ -204,8 +205,8 @@ func _choose_movement(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, desired, (acceleration if desired != 0 else braking) * delta)
 
 func _find_target() -> Elizabeth:
-	if is_instance_valid(_player) and not _target_allowed(_player): _player = null
-	if is_instance_valid(_player) and not _player.dead and global_position.distance_to(_player.global_position) <= lose_distance and _can_see(_player): return _player
+	if is_instance_valid(_player) and not _target_allowed(_player, true): _player = null
+	if is_instance_valid(_player) and not _player.dead and global_position.distance_to(_player.global_position) <= lose_distance: return _player
 	var nearest: Elizabeth
 	var distance: float = detection_distance
 	for candidate: Node2D in detector.get_overlapping_bodies():
@@ -234,6 +235,7 @@ func _enter(next: StringName, duration: float = 0) -> void:
 	state = next
 	_phase_elapsed = 0
 	_phase_duration = duration
+	if next == &"windup" and is_instance_valid(_player): _committed_aim = _player.body.global_position
 	if next == &"spit":
 		_shots_emitted = 0
 		_burst_direction = Vector2.ZERO
@@ -285,7 +287,7 @@ func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1, with_reacti
 		state = &"defeat" if is_on_floor() else &"defeat_air"
 		_play(state)
 		died.emit()
-	elif with_reaction and state != &"spit":
+	elif with_reaction and state != &"spit" and $HitResponse.try_stagger():
 		_cooldown = attack_pause
 		var direction: float = -float(facing)
 		if hit_origin.is_finite() and absf(global_position.x-hit_origin.x) > 0.1: direction = signf(global_position.x-hit_origin.x)
@@ -337,7 +339,7 @@ func _show_phase() -> void:
 
 func _can_release() -> bool:
 	if _player == null or _player.dead or not is_on_floor(): return false
-	return (_player.global_position.x - global_position.x) * facing > 0 and global_position.distance_to(_player.global_position) <= attack_distance and _can_see(_player)
+	return global_position.distance_to(_player.global_position) <= lose_distance and _target_allowed(_player, true)
 
 func _release_time() -> float:
 	var before: float = 0
@@ -354,7 +356,8 @@ func _step_burst() -> void:
 		if _shots_emitted == 0:
 			if not _can_release(): return
 			_burst_target = weakref(_player)
-			_burst_direction = (_player.body.global_position - mouth.global_position).normalized()
+			var aim: Vector2 = _player.body.global_position if (_player.body.global_position.x-mouth.global_position.x)*facing > 0 else _committed_aim
+			_burst_direction = (aim - mouth.global_position).normalized()
 		_emit_drop(_shots_emitted)
 		_shots_emitted += 1
 
@@ -395,10 +398,10 @@ func suspend_attacks() -> void:
 func _exit_tree() -> void:
 	if not Engine.is_editor_hint(): cancel_projectiles()
 
-func _target_allowed(candidate: Elizabeth) -> bool:
+func _target_allowed(candidate: Elizabeth, tracking: bool = false) -> bool:
 	if EncounterLimit.is_protected(candidate): return false
 	var limit := get_node_or_null("EncounterLimit") as EncounterLimit
-	return limit == null or limit.allows_target(candidate)
+	return limit == null or (limit.allows_tracking(candidate) if tracking else limit.allows_target(candidate))
 
 func receive_poison(origin: Vector2) -> bool:
 	if dead or _suspended: return false

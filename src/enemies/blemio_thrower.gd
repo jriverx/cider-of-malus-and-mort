@@ -59,6 +59,7 @@ var _cooldown: float = 0.0
 var _released: bool = false
 var _suspended: bool = false
 var _arms: Array[WeakRef] = []
+var _committed_aim := Vector2.ZERO
 
 func _ready() -> void:
 	_refresh_visual()
@@ -121,8 +122,8 @@ func _physics_process(delta: float) -> void:
 				_enter(&"windup", preparation_time)
 
 func _find_target() -> Elizabeth:
-	if is_instance_valid(_player) and not _target_allowed(_player): _player = null
-	if is_instance_valid(_player) and not _player.dead and global_position.distance_to(_player.global_position) <= lose_distance and _can_see(_player): return _player
+	if is_instance_valid(_player) and not _target_allowed(_player, true): _player = null
+	if is_instance_valid(_player) and not _player.dead and global_position.distance_to(_player.global_position) <= lose_distance: return _player
 	var nearest: Elizabeth
 	var distance: float = detection_distance
 	for candidate: Node2D in detector.get_overlapping_bodies():
@@ -139,14 +140,14 @@ func _can_see(candidate: Elizabeth) -> bool:
 
 func _can_release() -> bool:
 	if _player == null or _player.dead or not is_on_floor(): return false
-	var difference: float = _player.global_position.x - global_position.x
-	return difference * facing > 0 and global_position.distance_to(_player.global_position) <= attack_distance and _can_see(_player)
+	return global_position.distance_to(_player.global_position) <= lose_distance and _target_allowed(_player, true)
 
 func _enter(next: StringName, duration: float = 0) -> void:
 	poses.stop()
 	state = next
 	_elapsed = 0
 	_duration = duration
+	if next == &"windup" and is_instance_valid(_player): _committed_aim = _player.body.global_position
 	if next == &"throw": _released = false
 	if next in [&"windup", &"throw", &"recover"]:
 		art.stop()
@@ -197,7 +198,8 @@ func _throw_arm() -> void:
 		return
 	var arm := created as BlemioArm
 	arm.level_bounds = projectile_bounds
-	arm.configure(self, _player, release.global_position, _player.body.global_position)
+	var aim: Vector2 = _player.body.global_position if (_player.body.global_position.x-release.global_position.x)*facing > 0 else _committed_aim
+	arm.configure(self, _player, release.global_position, aim)
 	_arms = _arms.filter(func(reference: WeakRef): return is_instance_valid(reference.get_ref()))
 	_arms.append(weakref(arm))
 	# Keep spawning outside the physics query flush, and preserve this aim snapshot.
@@ -229,7 +231,7 @@ func receive_hit(_hit_origin: Vector2 = Vector2.INF, damage: int = 1, with_react
 		cancel_projectiles()
 		_enter(&"defeat")
 		died.emit()
-	elif with_reaction and state != &"throw":
+	elif with_reaction and state != &"throw" and $HitResponse.try_stagger():
 		_cooldown = attack_pause
 		_enter(&"hurt", hurt_recovery)
 	return true
@@ -259,10 +261,10 @@ func _exit_tree() -> void:
 func _on_animation_finished() -> void:
 	if dead and art.animation == &"defeat": queue_free()
 
-func _target_allowed(candidate: Elizabeth) -> bool:
+func _target_allowed(candidate: Elizabeth, tracking: bool = false) -> bool:
 	if EncounterLimit.is_protected(candidate): return false
 	var limit := get_node_or_null("EncounterLimit") as EncounterLimit
-	return limit == null or limit.allows_target(candidate)
+	return limit == null or (limit.allows_tracking(candidate) if tracking else limit.allows_target(candidate))
 
 func receive_poison(origin: Vector2) -> bool:
 	if dead or _suspended: return false

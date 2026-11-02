@@ -10,6 +10,7 @@ signal died
 		hits_to_defeat = maxi(1, value)
 		remaining_hits = mini(remaining_hits, hits_to_defeat)
 @export_range(0.05, 2, 0.01) var hurt_recovery: float = 0.25
+@export_range(1, 1600, 1) var lose_distance: float = 640.0
 @export_range(0.05, 5, 0.01) var stun_duration: float = 2.0
 
 @export_group("Saltos")
@@ -185,8 +186,11 @@ func _physics_process(delta: float) -> void:
 
 
 func _target_in_range() -> Elizabeth:
+	var tracked_limit := get_node_or_null("EncounterLimit") as EncounterLimit
+	if is_instance_valid(_tracked_player) and not _tracked_player.dead and not EncounterLimit.is_protected(_tracked_player) and global_position.distance_to(_tracked_player.global_position) <= lose_distance:
+		if tracked_limit == null or tracked_limit.allows_tracking(_tracked_player): return _tracked_player
 	for body: Node2D in detector.get_overlapping_bodies():
-		if body is Elizabeth and not body.dead:
+		if body is Elizabeth and not body.dead and not EncounterLimit.is_protected(body):
 			var limit: EncounterLimit = get_node_or_null("EncounterLimit") as EncounterLimit
 			if limit != null and not limit.allows_target(body): continue
 			return body as Elizabeth
@@ -288,13 +292,12 @@ func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 	if dead or remaining_hits <= 0:
 		return false
 	remaining_hits = maxi(0, remaining_hits - maxi(1, damage))
-	_stop_scream()
-	_hop_speed = 0.0
-	velocity = Vector2(0.0, maxf(0.0, velocity.y))
-	if hit_origin.is_finite():
-		art.flip_h = hit_origin.x > global_position.x
+	$HitResponse.flash()
 	_play_effect(impact, &"impact")
 	if remaining_hits == 0:
+		_stop_scream()
+		_hop_speed = 0.0
+		velocity = Vector2(0.0, maxf(0.0, velocity.y))
 		dead = true
 		collision_layer = 0
 		_death_animation_finished = false
@@ -305,7 +308,11 @@ func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 		else:
 			_enter_phase(&"defeat_air", exposed_defeat_time * 0.5)
 		died.emit()
-	else:
+	elif $HitResponse.try_stagger():
+		_stop_scream()
+		_hop_speed = 0.0
+		velocity = Vector2(0.0, maxf(0.0, velocity.y))
+		if hit_origin.is_finite(): art.flip_h = hit_origin.x > global_position.x
 		_enter_phase(&"hurt_exposed" if _exposed else &"hurt_buried", hurt_recovery)
 	return true
 

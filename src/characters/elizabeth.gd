@@ -59,6 +59,7 @@ signal poison_unlocked
 		if is_node_ready() and not Engine.is_editor_hint():
 			hearts_changed.emit(current_hearts, maximum_hearts)
 @export_range(0, 3, 0.01) var attack_cooldown: float = 0.38
+@export_range(0, 1, 0.01) var sword_recovery: float = 0.18
 @export_range(1, 100, 1) var sword_damage: int = 1
 ## Índices desde cero: 2 y 3 son los fotogramas tercero y cuarto.
 @export_range(0, 63, 1) var first_damage_frame: int = 2
@@ -537,7 +538,7 @@ func _end_dash() -> void:
 
 
 func _start_attack() -> void:
-	if not can_attack or not controls_enabled or is_in_dialogue() or is_swimming():
+	if not can_attack or not controls_enabled or is_in_dialogue() or is_swimming() or _attack_wait > 0 or _is_attacking():
 		return
 	_attack_wait = attack_cooldown
 	_damaged_targets.clear()
@@ -704,6 +705,7 @@ func _play_action(clip: StringName, duration: float = 0.0) -> void:
 
 
 func _finish_action() -> void:
+	if _is_attacking(): _attack_wait = maxf(_attack_wait, sword_recovery)
 	action = &""
 	_damage_window = false
 	art.speed_scale = 1.0

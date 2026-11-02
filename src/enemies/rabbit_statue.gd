@@ -28,13 +28,15 @@ signal engaged
 
 @export_group("Decisiones")
 @export_range(0, 1, 0.01) var small_jump_probability: float = 0.60
+@export_range(1, 5, 1) var maximum_approach_hops: int = 2
+@export_range(1, 1600, 1) var lose_distance: float = 720.0
 @export_range(0.05, 3, 0.01) var minimum_decision_pause: float = 0.20
 @export_range(0.05, 3, 0.01) var maximum_decision_pause: float = 0.40
 
 @export_group("Saltos pequeños")
 @export_range(0.05, 3, 0.01) var small_preparation: float = 0.15
 @export_range(0, 600, 1) var maximum_small_advance: float = 65.0
-@export_range(0, 300, 1) var stop_short_distance: float = 76.0
+@export_range(0, 300, 1) var stop_short_distance: float = 48.0
 @export_range(1, 1500, 1) var small_jump_impulse: float = 285.0
 @export_range(1, 1000, 1) var small_horizontal_speed: float = 180.0
 @export_range(0.05, 3, 0.01) var small_landing_recovery: float = 0.15
@@ -107,6 +109,7 @@ var _flight_cancelled: bool = false
 var _death_waits_for_ground: bool = false
 var _death_finished: bool = false
 var _fading: bool = false
+var _approach_hops: int = 0
 
 
 func _ready() -> void:
@@ -222,8 +225,12 @@ func _physics_process(delta: float) -> void:
 
 
 func _target_in_range() -> Elizabeth:
+	var tracked_limit := get_node_or_null("EncounterLimit") as EncounterLimit
+	if is_instance_valid(_player) and not _player.dead and not EncounterLimit.is_protected(_player) and global_position.distance_to(_player.global_position) <= lose_distance:
+		if tracked_limit == null or tracked_limit.allows_tracking(_player): return _player
 	for candidate: Node2D in detector.get_overlapping_bodies():
 		if candidate is Elizabeth and not candidate.dead:
+			if EncounterLimit.is_protected(candidate): continue
 			var limit: EncounterLimit = get_node_or_null("EncounterLimit") as EncounterLimit
 			if limit != null and not limit.allows_target(candidate): continue
 			return candidate as Elizabeth
@@ -246,7 +253,8 @@ func _enter_wait() -> void:
 
 func _choose_action(target: Elizabeth) -> void:
 	_player = target
-	var choose_small: bool = _rng.randf() < small_jump_probability
+	var close: bool = absf(target.global_position.x-global_position.x) <= stop_short_distance+16.0
+	var choose_small: bool = not close and _approach_hops < maximum_approach_hops and _rng.randf() < small_jump_probability
 	var destination: Vector2 = _big_destination(target.global_position.x) if not choose_small else Vector2.INF
 	if not choose_small and destination.is_finite():
 		state = &"charge"
@@ -264,7 +272,8 @@ func _begin_small(target: Elizabeth) -> void:
 	_stop_motion()
 	_player = target
 	_small_aim_x = target.global_position.x
-	if not _small_destination(_small_aim_x).is_finite():
+	var destination: Vector2 = _small_destination(_small_aim_x)
+	if not destination.is_finite() or absf(destination.x-global_position.x) < 4.0:
 		_enter_wait()
 		return
 	state = &"small_prepare"
@@ -327,6 +336,7 @@ func _horizontal_clear(x: float) -> bool:
 
 
 func _launch_jump(big: bool, destination: Vector2) -> void:
+	_approach_hops = 0 if big else _approach_hops+1
 	_stop_motion()
 	_flight_cancelled = false
 	_flight_target = destination

@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_hit_response.tscn" id="hit_response"]
+
 [ext_resource type="Script" path="res://src/enemies/pillbug.gd" id="1_controller"]
 [ext_resource type="SpriteFrames" path="res://assets/enemies/pillbug/pillbug_frames.tres" id="2_frames"]
 [ext_resource type="SpriteFrames" path="res://assets/effects/pillbug/effects_frames.tres" id="3_effects"]
@@ -124,3 +126,5 @@ script = ExtResource("heart_drop")
 [node name="EncounterLimit" type="Node" parent="."]
 script = ExtResource("encounter_limit")
 reset_method = &"_enter_wander"
+
+[node name="HitResponse" parent="." instance=ExtResource("hit_response")]

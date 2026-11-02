@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_hit_response.tscn" id="hit_response"]
+
 [ext_resource type="Script" path="res://src/enemies/mandrake_aggressive.gd" id="1_controller"]
 [ext_resource type="SpriteFrames" path="res://assets/enemies/mandrake_aggressive/mandrake_frames.tres" id="2_frames"]
 [ext_resource type="SpriteFrames" path="res://assets/effects/mandrake_aggressive/effects_frames.tres" id="3_effects"]
@@ -133,3 +135,5 @@ script = ExtResource("heart_drop")
 script = ExtResource("encounter_limit")
 reset_method = &"_enter_buried"
 reset_arguments = [0.0]
+
+[node name="HitResponse" parent="." instance=ExtResource("hit_response")]

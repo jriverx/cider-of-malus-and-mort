@@ -25,6 +25,7 @@ signal died
 @export_enum("Izquierda:-1", "Derecha:1") var initial_direction: int = -1
 
 @export_group("Giros y aproximación")
+@export_range(1, 1600, 1) var lose_distance: float = 560.0
 @export_range(1, 120, 1) var arrival_distance: float = 24.0
 @export_range(1, 240, 1) var turn_distance: float = 48.0
 @export_range(0.05, 1, 0.01) var turn_interval: float = 0.20
@@ -231,6 +232,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _target_in_range() -> Elizabeth:
+	if _has_player() and global_position.distance_to(_player.global_position) <= lose_distance: return _player
 	for player: Node2D in detector.get_overlapping_bodies():
 		if player is Elizabeth and not player.dead:
 			var limit: EncounterLimit = get_node_or_null("EncounterLimit") as EncounterLimit
@@ -248,7 +250,7 @@ func _toward_player() -> int:
 
 func _has_player() -> bool:
 	var limit: EncounterLimit = get_node_or_null("EncounterLimit") as EncounterLimit
-	return is_instance_valid(_player) and not _player.dead and (limit == null or limit.allows_target(_player))
+	return is_instance_valid(_player) and not _player.dead and not EncounterLimit.is_protected(_player) and global_position.distance_to(_player.global_position) <= lose_distance and (limit == null or limit.allows_tracking(_player))
 
 
 func _steering_direction(away: bool = false) -> int:
@@ -263,12 +265,9 @@ func _steering_direction(away: bool = false) -> int:
 
 
 func _roll_target_speed() -> float:
-	var distance: float = _player.global_position.x - global_position.x
-	var direction: int = _steering_direction()
-	if absf(distance) <= arrival_distance or direction != int(signf(distance)):
-		return 0.0
-	var stopping_speed: float = sqrt(2.0 * braking * (absf(distance) - arrival_distance))
-	return direction * minf(roll_speed, stopping_speed)
+	# A committed roll passes the observed position instead of reversing
+	# underneath a player who jumps across it.
+	return _steer_direction * roll_speed
 
 
 func _can_step(direction: int, speed: float, delta: float) -> bool:
@@ -390,12 +389,7 @@ func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 		_play_effect(armor_spark, &"armor")
 		return false
 	remaining_hits = maxi(0, remaining_hits - maxi(1, damage))
-	var direction: float = signf(global_position.x - hit_origin.x) if hit_origin.is_finite() else -float(facing)
-	velocity.x = (direction if not is_zero_approx(direction) else -float(facing)) * hurt_push
-	_set_facing(-int(signf(velocity.x)))
-	dust.stop()
-	dust.hide()
-	_player = _target_in_range()
+	$HitResponse.flash()
 	if remaining_hits == 0:
 		dead = true
 		collision_layer = 0
@@ -403,7 +397,13 @@ func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 		_play_clip(&"defeat" if is_on_floor() else &"defeat_air")
 		state = art.animation
 		died.emit()
-	else:
+	elif $HitResponse.try_stagger():
+		var direction: float = signf(global_position.x - hit_origin.x) if hit_origin.is_finite() else -float(facing)
+		velocity.x = (direction if not is_zero_approx(direction) else -float(facing)) * hurt_push
+		_set_facing(-int(signf(velocity.x)))
+		dust.stop()
+		dust.hide()
+		_player = _target_in_range()
 		state = &"hurt"
 		_phase_left = hurt_recovery
 		_play_clip(&"hurt" if is_on_floor() else &"hurt_air", hurt_recovery)

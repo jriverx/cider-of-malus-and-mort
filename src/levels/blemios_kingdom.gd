@@ -3,6 +3,8 @@ extends Node2D
 @export var recovery_bounds := Rect2(-128,-896,12544,2944)
 @export_range(16,192,1) var interaction_distance: float = 96.0
 @export_multiline var poison_reward_thought: String = "He absorbido el veneno del guardián al vencerlo. Ahora puedo lanzarlo con Q."
+@export_multiline var double_jump_hint: String = "Pulsa Espacio y vuelve a pulsarlo en el aire para usar el doble salto del Rey Conejo."
+@export_multiline var impact_hint: String = "Las losas con grietas se rompen con S + J en el aire. El impacto también daña a los enemigos cercanos."
 @export_multiline var introduction: Array[String] = [
 	"Elizabeth: Me llamo Elizabeth. Vengo de la madriguera del Rey Conejo. Busco el camino hacia la Manzana Sagrada",
 	"Topo: Has cruzado sus puestos de vigilancia. Puedes bajar la espada: este refugio está aislado de sus patrullas",
@@ -39,6 +41,9 @@ var _dialogue_kind: StringName = &""
 var _last_safe: Marker2D
 var _arena_camera: bool = false
 var _shade: ColorRect
+var _movement_lesson: StringName = &""
+var _lesson_elapsed: float = 0.0
+var _lesson_performed: bool = false
 
 func _ready() -> void:
 	_shade = $Transition/Shade
@@ -58,6 +63,7 @@ func _ready() -> void:
 		var encounter := enemy.get_node_or_null("EncounterLimit") as EncounterLimit
 		if encounter != null and encounter.persistence_id != &"": enemy.connect("died",_on_enemy_defeated.bind(encounter.persistence_id))
 	arena.encounter_finished.connect(_on_boss_finished)
+	arena.combat_started.connect(_update_objective)
 	reader.closed.connect(func(): _interaction_armed = false; hud.suppressed = false)
 	level_exit.departure_started.connect(_on_departure)
 	level_exit.departure_failed.connect(func(): _busy = false; hud.suppressed = false)
@@ -157,7 +163,7 @@ func _on_enemy_defeated(id: StringName) -> void:
 func _persist() -> void:
 	SaveManager.update_progress(progress,SaveManager.BLEMIOS_LEVEL)
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not Input.is_action_pressed("interact"): _interaction_armed = true
 	if _dying or not _started: return
 	hud.suppressed = _busy or mole.talking or reader.opened or arena.active
@@ -165,6 +171,7 @@ func _physics_process(_delta: float) -> void:
 	if _busy:
 		hint.hide()
 		return
+	_update_contextual_hint(delta)
 	if not recovery_bounds.has_point(elizabeth.global_position):
 		_request_fall()
 		return
@@ -180,6 +187,31 @@ func _physics_process(_delta: float) -> void:
 
 func _can_interact() -> bool:
 	return not _busy and not _dying and elizabeth.controls_enabled and not elizabeth.dead and not elizabeth.is_stunned() and elizabeth.is_on_floor() and elizabeth.action == &"" and not elizabeth.is_swimming()
+
+func _update_contextual_hint(delta: float) -> void:
+	if mole.talking or reader.opened or arena.active:
+		hud.hint = ""
+		return
+	if _movement_lesson == &"":
+		if not _flag(&"double_jump_lesson") and elizabeth.position.x >= 520 and elizabeth.position.x < 1456:
+			_movement_lesson = &"double_jump_lesson"
+		elif _flag(&"ground_pound") and not _flag(&"impact_lesson") and elizabeth.position.x >= 4380 and elizabeth.position.x < 4720 and elizabeth.position.y >= 760:
+			_movement_lesson = &"impact_lesson"
+		_lesson_elapsed = 0.0
+		_lesson_performed = false
+	if _movement_lesson == &"":
+		hud.hint = ""
+		return
+	_lesson_elapsed += delta
+	var learned: bool = (elizabeth.air_jumps_used > 0 or elizabeth.position.x >= 1456) if _movement_lesson == &"double_jump_lesson" else _flag(&"cave_floor_broken")
+	_lesson_performed = _lesson_performed or learned
+	if (_lesson_elapsed >= 3.0 and _lesson_performed) or _lesson_elapsed >= 8.0:
+		progress[_movement_lesson] = true
+		_movement_lesson = &""
+		hud.hint = ""
+		_persist()
+	else:
+		hud.hint = double_jump_hint if _movement_lesson == &"double_jump_lesson" else impact_hint
 
 func _closest_interaction() -> Node2D:
 	if not _can_interact(): return null
@@ -230,7 +262,11 @@ func _talk() -> void:
 			var missing: Array[String] = []
 			if not _flag(&"mechanism_left"): missing.append("el de la galería izquierda")
 			if not _flag(&"mechanism_right"): missing.append("el de la galería derecha")
-			mole.messages.assign(["Topo: Falta " + " y ".join(missing) + ". La roca aguanta, pero no por mucho tiempo"] if not missing.is_empty() else ["Topo: Sigue el paso hacia las cornisas. No te quedes delante de los que llevan hacha"])
+			var reminder: String = "Topo: Sigue el paso hacia las cornisas. No te quedes delante de los que llevan hacha"
+			if not missing.is_empty(): reminder = "Topo: Falta " + " y ".join(missing) + ". La roca aguanta, pero no por mucho tiempo"
+			elif _flag(&"ground_pound") and not _flag(&"cave_floor_broken"): reminder = "Topo: Prueba el impacto en la losa agrietada de la derecha. Aquí puedes practicar sin acercarte a las patrullas"
+			elif not _flag(&"ladder_unlocked"): reminder = "Topo: La escalera de las cornisas está sujeta por otro bloque agrietado. Puedes partirlo de la misma forma"
+			mole.messages.assign([reminder])
 		progress[&"mole_met"] = true
 		_save(&"mole_refuge")
 	mole.interact(elizabeth)
@@ -268,6 +304,7 @@ func _on_thought_started(id: String) -> void:
 	if id.begins_with("thought_"):
 		progress[StringName(id)] = true
 		_persist()
+		_update_objective()
 
 func _on_trigger(trigger: QuarryTrigger, _player: Elizabeth) -> void:
 	if _busy or _dying: return
@@ -373,11 +410,11 @@ func _on_departure() -> void:
 func _update_objective() -> void:
 	var text: String = "Explora las canteras"
 	if _flag(&"boss_defeated"): text = "Sigue hacia el paso"
-	elif arena.active: text = "Vence al guardián de la cantera"
+	elif arena.active: text = "Vence al guardián de la cantera" if arena._intro_finished else ""
 	elif _flag(&"ground_pound"):
 		if not _flag(&"cave_floor_broken"): text = "Abre la losa agrietada del refugio"
 		elif not _flag(&"ladder_unlocked"): text = "Sigue el paso hacia las cornisas"
-		elif not _flag(&"ridge_floor_broken"): text = "Busca una bajada en la cornisa"
+		elif not _flag(&"ridge_floor_broken"): text = "Busca una bajada en la cornisa" if _flag(&"thought_5") else "Sigue el paso hacia las cornisas"
 		else: text = "Cruza la cantera hacia el paso"
 	elif _flag(&"quest_accepted"):
 		text = "Vuelve con el cantero" if mechanism_count() == 2 else "Asegura el refugio\nContrapesos: %d/2" % mechanism_count()

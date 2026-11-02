@@ -4,6 +4,8 @@ extends Node
 ## Relative to the initial feet position. Empty leaves library behavior intact.
 @export var bounds := Rect2()
 @export var target_margin := Vector2.ZERO
+@export_range(0, 1024, 16) var pursuit_margin: float = 256.0
+@export_range(0, 512, 16) var chase_extension: float = 192.0
 ## Stable identifier used by a level checkpoint, independent of the drawing.
 @export var persistence_id: StringName = &""
 @export var reset_method: StringName = &""
@@ -22,7 +24,22 @@ func allows_target(target: Node2D) -> bool:
 	return Rect2(home+bounds.position,bounds.size).grow_individual(target_margin.x,target_margin.y,target_margin.x,target_margin.y).has_point(target.global_position)
 
 func allows_point(point: Vector2) -> bool:
-	return not bounds.has_area() or Rect2(home + bounds.position, bounds.size).has_point(point)
+	if is_point_protected(self,point): return false
+	if not bounds.has_area(): return true
+	var movement: Rect2 = Rect2(home+bounds.position,bounds.size)
+	if is_instance_valid(_source):
+		var target: Node2D = _source.get("_player") as Node2D
+		if target == null: target = _source.get("_tracked_player") as Node2D
+		var distance: Variant = _source.get("lose_distance")
+		if is_instance_valid(target) and target.get("dead") != true and allows_tracking(target) and _source.global_position.distance_to(target.global_position) <= (float(distance) if distance != null else 640.0):
+			movement = movement.grow_individual(chase_extension,0,chase_extension,0)
+	return movement.has_point(point)
+
+func allows_tracking(target: Node2D) -> bool:
+	if is_protected(target): return false
+	if not bounds.has_area(): return true
+	var horizontal: float = maxf(target_margin.x, pursuit_margin)
+	return Rect2(home+bounds.position,bounds.size).grow_individual(horizontal,target_margin.y,horizontal,target_margin.y).has_point(target.global_position)
 
 func _physics_process(_delta: float) -> void:
 	if not bounds.has_area() or _source.get("dead") == true or _source.get("arena_exiting") == true: return

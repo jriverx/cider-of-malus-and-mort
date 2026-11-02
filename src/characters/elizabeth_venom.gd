@@ -7,7 +7,8 @@ signal released
 @export_range(32,600,1) var reach: float = 240.0
 @export_range(1,30,0.1) var cooldown: float = 10.0
 @export_range(0.1,1,0.01) var cast_duration: float = 0.25
-@export var mouth_offset := Vector2(8,-120)
+@export var hand_offset := Vector2(38,-106)
+@export var airborne_hand_offset := Vector2(54,-116)
 @onready var hero: Elizabeth = get_parent() as Elizabeth
 @onready var effect: AnimatedSprite2D = $Effect
 var active: bool = false
@@ -74,7 +75,8 @@ func step(delta: float) -> void:
 
 func _release() -> void:
 	if hero.dead or not hero.controls_enabled: return
-	var origin := hero.global_position+Vector2(mouth_offset.x*hero.facing,mouth_offset.y)
+	var hand: Vector2 = hand_offset if hero.is_on_floor() else airborne_hand_offset
+	var origin := hero.global_position+Vector2(hand.x*hero.facing,hand.y)
 	var world: PhysicsDirectSpaceState2D = hero.get_world_2d().direct_space_state
 	var ray := PhysicsRayQueryParameters2D.create(origin,origin+Vector2(hero.facing*reach,0),1,[hero.get_rid()])
 	var wall: Dictionary = world.intersect_ray(ray)

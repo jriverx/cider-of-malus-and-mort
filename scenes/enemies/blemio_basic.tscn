@@ -1,4 +1,6 @@
 [gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_hit_response.tscn" id="hit_response"]
 [ext_resource type="Script" path="res://src/enemies/blemio_basic.gd" id="script"]
 [ext_resource type="Script" path="res://src/enemies/enemy_contact.gd" id="contact"]
 [ext_resource type="Script" path="res://src/enemies/healing_drop.gd" id="loot"]
@@ -108,3 +110,6 @@ libraries = {&"": SubResource("reaction")}
 script = ExtResource("loot")
 
 [node name="PoisonStatus" parent="." instance=ExtResource("poison_status")]
+
+[node name="HitResponse" parent="." instance=ExtResource("hit_response")]
+flash_enabled = false

@@ -214,8 +214,8 @@ func _choose_movement(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, desired, (acceleration if desired != 0 else braking) * delta)
 
 func _find_target() -> Elizabeth:
-	if is_instance_valid(_player) and not _target_allowed(_player): _player = null
-	if is_instance_valid(_player) and not _player.dead and global_position.distance_to(_player.global_position) <= lose_distance and _can_see(_player): return _player
+	if is_instance_valid(_player) and not _target_allowed(_player, true): _player = null
+	if is_instance_valid(_player) and not _player.dead and global_position.distance_to(_player.global_position) <= lose_distance: return _player
 	var nearest: Elizabeth
 	var distance: float = detection_distance
 	for candidate: Node2D in detector.get_overlapping_bodies():
@@ -295,7 +295,7 @@ func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1, with_reacti
 		state = &"defeat" if is_on_floor() else &"defeat_air"
 		_play(state)
 		died.emit()
-	elif with_reaction and state != &"slam":
+	elif with_reaction and state != &"slam" and $HitResponse.try_stagger():
 		_cooldown = attack_pause
 		var direction: float = -float(facing)
 		if hit_origin.is_finite() and absf(global_position.x-hit_origin.x) > 0.1: direction = signf(global_position.x-hit_origin.x)
@@ -426,10 +426,10 @@ func suspend_attacks() -> void:
 func _exit_tree() -> void:
 	if not Engine.is_editor_hint(): _cancel_waves()
 
-func _target_allowed(candidate: Elizabeth) -> bool:
+func _target_allowed(candidate: Elizabeth, tracking: bool = false) -> bool:
 	if EncounterLimit.is_protected(candidate): return false
 	var limit := get_node_or_null("EncounterLimit") as EncounterLimit
-	return limit == null or limit.allows_target(candidate)
+	return limit == null or (limit.allows_tracking(candidate) if tracking else limit.allows_target(candidate))
 
 func receive_poison(origin: Vector2) -> bool:
 	if dead or _suspended: return false

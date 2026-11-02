@@ -3,6 +3,7 @@ extends Node2D
 
 signal return_requested
 signal encounter_finished
+signal combat_started
 @export var boss_scene: PackedScene
 @export var minion_scene: PackedScene
 @export var rock_scene: PackedScene
@@ -77,6 +78,7 @@ func _physics_process(delta: float) -> void:
 			_intro_finished = true
 			title.hide()
 			player.controls_enabled = true
+			combat_started.emit()
 		if boss.state == &"waiting":
 			for id: int in _records.keys():
 				var record: Dictionary = _records[id]

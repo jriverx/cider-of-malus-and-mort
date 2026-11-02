@@ -146,7 +146,7 @@ func _refresh_tools_and_mouse() -> void:
 	if _flag("mouse_met") and not (_flag("mouse_introduced") or _flag("mouse_accepted")):
 		note.text = note.text.replace("Elizabeth:", "Para la visitante:")
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if _level == null: return
 	hint.hide()
 	if _quest.sector not in [&"galleries", &"royal", &"mouse_house"]: return
@@ -169,19 +169,19 @@ func _physics_process(_delta: float) -> void:
 			_save(&"guardian_entry")
 		if _player.global_position.x >= room.get_node("EntryTrigger").global_position.x and _player.is_on_floor() and not _flag("king_defeated") and not arena.started:
 			_start_encounter()
-	_hud.hint = _ladder_instruction()
+	_hud.hint = _ladder_instruction(delta)
 	var target: Node2D = _target()
 	if target != null:
 		hint.global_position = target.get_node("HintAnchor").global_position
 		hint.show()
 
-func _ladder_instruction() -> String:
+func _ladder_instruction(delta: float) -> String:
 	if _quest.sector != &"royal": return ""
 	for ladder: LadderZone in galleries.get_node("Connections").get_children():
 		var limits: Vector2 = ladder.climbing_limits(_player.standing_collision.get_rect().size.y)
 		if absf(_player.global_position.x-ladder.global_position.x) <= 96 and _player.global_position.y >= limits.x-8 and _player.global_position.y <= limits.y+8:
-			return "W/S para trepar · Espacio + A/D para salir de la escalera"
-	return ""
+			return _quest.ladder_lesson(true,delta)
+	return _quest.ladder_lesson(false,delta)
 
 func _target() -> Node2D:
 	if busy or not _quest.can_interact() or _player.active_ladder != null: return null
@@ -360,6 +360,7 @@ func _spawn_restored_king() -> void:
 
 func _configure_king(npc: LiberatedRabbitKing) -> void:
 	king = npc
+	if not king.ready_to_talk and not king.appeared.is_connected(update_hud): king.appeared.connect(update_hud,CONNECT_ONE_SHOT)
 	king.external_interaction = true
 	king.messages.assign(king_messages if not _flag("double_jump") else ["Rey: El paso está abierto. Ojalá encuentres la Manzana Sagrada, Elizabeth"])
 	if not king.dialogue_finished.is_connected(_on_king_dialogue_completed): king.dialogue_finished.connect(_on_king_dialogue_completed)
@@ -391,14 +392,14 @@ func stop_risks() -> void:
 
 func update_hud() -> void:
 	var objective: String = "Busca al Rey Conejo"
-	if _flag("level_completed"): objective = "La Madriguera Del Conejo\nCamino abierto"
-	elif _flag("king_defeated"): objective = "Habla con el Rey Conejo"
-	elif arena.active: objective = "Libera al Rey Conejo"
+	if _flag("level_completed"): objective = "Sigue por la salida"
+	elif _flag("king_defeated"): objective = "Habla con el Rey Conejo" if is_instance_valid(king) and king.ready_to_talk else ""
+	elif arena.active: objective = "Defiéndete del Rey Conejo"
 	elif door.is_open or door.opening: objective = "Entra en los aposentos del rey"
 	elif route() == "helped": objective = "Detén a los guardianes\nGuardianes: %d/4" % guardians_defeated()
 	elif _flag("mouse_accepted"):
-		objective = "Vuelve con el ratón" if tools_collected() == 2 else "Recupera las herramientas"
-		objective += "\nHerramientas: %d/2" % tools_collected()
-		if _flag("guardians_known"): objective += " · Guardianes: %d/4" % guardians_defeated()
-	elif _flag("guardians_known"): objective += "\nGuardianes: %d/4" % guardians_defeated()
+		objective = "Vuelve con el ratón" if tools_collected() == 2 else "Recupera las herramientas\nHerramientas: %d/2" % tools_collected()
+		if _flag("guardians_known") and guardians_defeated() < 4: objective += "\nGuardianes: %d/4" % guardians_defeated()
+	elif _flag("guardians_known"):
+		objective = "Abre la puerta real" if guardians_defeated() == 4 else "Busca el acceso al rey\nGuardianes: %d/4" % guardians_defeated()
 	_hud.set_objective(objective)

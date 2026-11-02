@@ -37,12 +37,12 @@ shape = SubResource("s0")
 [node name="Art" type="Node2D" parent="."]
 
 [node name="Stone" type="Sprite2D" parent="Art"]
-position = Vector2(-48,-24)
+position = Vector2(-48,-6)
+scale = Vector2(0.1875,0.25)
 texture = ExtResource("cracked")
 centered = false
 z_index = 1
 texture_repeat = 3
-region_enabled = true
-region_rect = Rect2(0,0,96,64)
+region_enabled = false
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {"":SubResource("lib2")}

@@ -85,7 +85,7 @@ size = Vector2(208,160)
 [sub_resource type="RectangleShape2D" id="s22"]
 size = Vector2(32,480)
 [sub_resource type="RectangleShape2D" id="s23"]
-size = Vector2(1136,128)
+size = Vector2(704,128)
 [sub_resource type="RectangleShape2D" id="s24"]
 size = Vector2(176,864)
 [sub_resource type="RectangleShape2D" id="s25"]
@@ -166,6 +166,10 @@ size = Vector2(1360,160)
 size = Vector2(96,144)
 [sub_resource type="RectangleShape2D" id="refuge_foundation"]
 size = Vector2(1760,480)
+[sub_resource type="RectangleShape2D" id="ladder_safe"]
+size = Vector2(80,112)
+[sub_resource type="RectangleShape2D" id="ridge_gap"]
+size = Vector2(704,160)
 [node name="BlemiosKingdom" type="Node2D"]
 script = ExtResource("controller")
 [node name="Backgrounds" type="Node2D" parent="."]
@@ -722,11 +726,11 @@ texture_repeat = 3
 region_enabled = true
 region_rect = Rect2(0,0,32,480)
 [node name="UnderRidge" type="StaticBody2D" parent="Terrain/Ridge"]
-position = Vector2(7760,480)
+position = Vector2(8192,480)
 collision_layer = 1
 collision_mask = 0
 [node name="Collision" type="CollisionShape2D" parent="Terrain/Ridge/UnderRidge"]
-position = Vector2(568.0,64.0)
+position = Vector2(352.0,64.0)
 shape = SubResource("s23")
 [node name="Fill" type="Sprite2D" parent="Terrain/Ridge/UnderRidge"]
 position = Vector2(0,0)
@@ -735,7 +739,7 @@ centered = false
 z_index = 0
 texture_repeat = 3
 region_enabled = true
-region_rect = Rect2(0,0,1136,128)
+region_rect = Rect2(0,0,704,128)
 [node name="Edge" type="Sprite2D" parent="Terrain/Ridge/UnderRidge"]
 position = Vector2(0,-24)
 texture = ExtResource("edge")
@@ -743,7 +747,7 @@ centered = false
 z_index = 1
 texture_repeat = 3
 region_enabled = true
-region_rect = Rect2(0,0,1136,128)
+region_rect = Rect2(0,0,704,128)
 [node name="LastIsland0" type="StaticBody2D" parent="Terrain/Approach"]
 position = Vector2(9104,480)
 collision_layer = 1
@@ -938,7 +942,9 @@ break_mode = 1
 shape = SubResource("s31")
 [node name="Stone" parent="Structures/Bridge/Art"]
 position = Vector2(-256,0)
+scale = Vector2(1,1)
 texture = ExtResource("wood_edge")
+region_enabled = true
 region_rect = Rect2(0,0,512,32)
 modulate = Color(0.8,0.78,0.73,1)
 [node name="CaveFloor" parent="Structures" instance=ExtResource("structure")]
@@ -1027,7 +1033,7 @@ reset_arguments = [&"idle"]
 target_margin = Vector2(128,0)
 persistence_id = &"ridge_patrol"
 [node name="11_basic" parent="Enemies" instance=ExtResource("basic")]
-position = Vector2(8384,480)
+position = Vector2(8448,480)
 cleanup_y = 2304.0
 [node name="EncounterLimit" type="Node" parent="Enemies/11_basic"]
 script = ExtResource("limit")
@@ -1158,7 +1164,7 @@ texture = ExtResource("paper_art")
 position = Vector2(0,-128)
 scale = Vector2(0.38,0.38)
 [node name="Paper4" parent="Readings" instance=ExtResource("paper")]
-position = Vector2(8080,480)
+position = Vector2(8232,480)
 reading_id = &"paper_4"
 title = "Orden de cierre"
 text = "Por orden del guardián, nadie saldrá de la cantera con herramientas ni provisiones. Los mensajeros enviados al Reino de las Ratas no han vuelto. Quien cruce la cámara encontrará al responsable de mantener cerrado el paso."
@@ -1828,3 +1834,31 @@ z_index = -4
 texture_repeat = 2
 region_enabled = true
 region_rect = Rect2(0,0,52,8)
+
+[node name="LadderFoot" type="Marker2D" parent="SafePoints"]
+position = Vector2(7280,480)
+[node name="SafeLadderFoot" type="Area2D" parent="Triggers"]
+position = Vector2(7280,424)
+script = ExtResource("trigger")
+collision_layer = 0
+collision_mask = 2
+kind = 2
+once = false
+requires_ground = true
+marker_path = NodePath("../../SafePoints/LadderFoot")
+[node name="Collision" type="CollisionShape2D" parent="Triggers/SafeLadderFoot"]
+shape = SubResource("ladder_safe")
+[node name="RidgeGap" type="Area2D" parent="Triggers"]
+position = Vector2(7840,1168)
+script = ExtResource("trigger")
+collision_layer = 0
+collision_mask = 2
+kind = 3
+once = false
+requires_ground = false
+[node name="Collision" type="CollisionShape2D" parent="Triggers/RidgeGap"]
+shape = SubResource("ridge_gap")
+[node name="RidgeGapShade" type="Polygon2D" parent="."]
+z_index = -12
+polygon = PackedVector2Array(7488,480,8192,480,8192,1248,7488,1248)
+vertex_colors = PackedColorArray(0.02,0.03,0.05,0,0.02,0.03,0.05,0,0.02,0.03,0.05,0.85,0.02,0.03,0.05,0.85)

@@ -27,6 +27,7 @@ signal died
 ## Bounds relative to the initial feet position; an empty rectangle disables
 ## confinement for existing scenes. A fall never counts as a sword defeat.
 @export var encounter_bounds := Rect2()
+@export_range(1, 1600, 1) var lose_distance: float = 640.0
 
 @export_group("Patrulla")
 @export var patrol_enabled: bool = true
@@ -67,6 +68,7 @@ var _hop_x: float = 0.0
 var _home: Vector2
 var _patrolling: bool = false
 var _random := RandomNumberGenerator.new()
+var _player: Elizabeth
 
 
 func _ready() -> void:
@@ -95,7 +97,7 @@ func _refresh_visual() -> void:
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
-	if not dead and encounter_bounds.has_area() and not _encounter_rect().has_point(global_position):
+	if not dead and encounter_bounds.has_area() and not _movement_rect().has_point(global_position):
 		global_position = _home
 		velocity = Vector2.ZERO
 		_set_idle()
@@ -166,18 +168,23 @@ func _physics_process(delta: float) -> void:
 
 
 func _target_in_range() -> Elizabeth:
+	if is_instance_valid(_player) and not _player.dead and not EncounterLimit.is_protected(_player) and global_position.distance_to(_player.global_position) <= lose_distance:
+		if not encounter_bounds.has_area() or _encounter_rect().grow_individual(256,0,256,0).has_point(_player.global_position): return _player
 	for body: Node2D in detector.get_overlapping_bodies():
 		if body is Elizabeth and not body.dead:
+			if EncounterLimit.is_protected(body): continue
 			if encounter_bounds.has_area() and not _encounter_rect().has_point(body.global_position):
 				continue
-			return body as Elizabeth
+			_player = body as Elizabeth
+			return _player
+	_player = null
 	return null
 
 
 func _launch_hop() -> void:
 	var flight_time: float = 2.0 * jump_speed / gravity
 	if encounter_bounds.has_area():
-		var bounds: Rect2 = _encounter_rect()
+		var bounds: Rect2 = _movement_rect()
 		_aim_x = clampf(_aim_x, bounds.position.x + 48.0, bounds.end.x - 48.0)
 	_hop_x = clampf((_aim_x - global_position.x) / flight_time, -hop_speed, hop_speed)
 	velocity = Vector2(_hop_x, -jump_speed)
@@ -187,6 +194,12 @@ func _launch_hop() -> void:
 
 func _encounter_rect() -> Rect2:
 	return Rect2(_home + encounter_bounds.position, encounter_bounds.size)
+
+func _movement_rect() -> Rect2:
+	var rectangle: Rect2 = _encounter_rect()
+	if not _patrolling and is_instance_valid(_player) and not _player.dead and not EncounterLimit.is_protected(_player) and global_position.distance_to(_player.global_position) <= lose_distance:
+		return rectangle.grow_individual(192,0,192,0)
+	return rectangle
 
 func _can_patrol(direction: int) -> bool:
 	var destination := global_position + Vector2(direction * patrol_hop_distance, 0)
@@ -237,12 +250,8 @@ func _step_hurt(delta: float) -> void:
 func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 	if dead or remaining_hits <= 0:
 		return false
-	var push_direction: float = -float(facing)
-	if hit_origin.is_finite() and absf(global_position.x - hit_origin.x) > 0.1:
-		push_direction = signf(global_position.x - hit_origin.x)
-		_set_facing(-int(push_direction))
 	remaining_hits = maxi(0, remaining_hits - maxi(1, damage))
-	velocity.x = push_direction * hurt_push
+	$HitResponse.flash()
 	if remaining_hits == 0:
 		dead = true
 		collision_layer = 0
@@ -250,7 +259,12 @@ func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 		state = &"defeat" if is_on_floor() else &"defeat_air"
 		_play_clip(state)
 		died.emit()
-	else:
+	elif $HitResponse.try_stagger():
+		var push_direction: float = -float(facing)
+		if hit_origin.is_finite() and absf(global_position.x - hit_origin.x) > 0.1:
+			push_direction = signf(global_position.x - hit_origin.x)
+			_set_facing(-int(push_direction))
+		velocity.x = push_direction * hurt_push
 		state = &"hurt"
 		_phase_left = hurt_recovery
 		_play_clip(&"hurt" if is_on_floor() else &"hurt_air", hurt_recovery)

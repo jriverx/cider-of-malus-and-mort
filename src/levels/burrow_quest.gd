@@ -11,15 +11,15 @@ extends Node2D
 @export_group("Conversación inicial")
 @export_multiline var introduction: Array[String] = [
 	"Elizabeth: Disculpe. Los conejos del túnel han intentado atacarme",
-	"Conejo: ¿Te han seguido? Acércate y cierra la puerta",
-	"Elizabeth: No. Me llamo Elizabeth. Estoy buscando al rey",
+	"Conejo: Habla bajo. Aquí estás a salvo, pero ellos siguen ahí fuera",
+	"Elizabeth: Me llamo Elizabeth. Estoy buscando al rey",
 	"Conejo: Al rey… Hace semanas que no sabemos nada de él. Desde que llegó Cider, esto ya no es un lugar seguro",
 	"Elizabeth: En mi pueblo también están enfermando. Encontré su nombre en un registro antiguo: puede saber dónde está la Manzana Sagrada",
 	"Conejo: Yo cerré el portón cuando empezaron los ataques. No sabía qué otra cosa hacer",
 	"Conejo: Y un derrumbe me dejó la pierna así. Apenas puedo salir de esta casa",
 	"Elizabeth: Necesito seguir. ¿Hay algo que pueda hacer por usted?",
 	"Conejo: Usa mi espada para despejar las galerías. En el refugio de abajo queda una reserva de zanahorias que sigue sana. Tráemela",
-	"Conejo: Si vuelves con el camino despejado y la comida, te abriré el paso",
+	"Conejo: Ataca y apártate; otro golpe no siempre los detendrá. Si vuelves con el camino despejado y la comida, te abriré el paso",
 	"Elizabeth: De acuerdo. Volveré en cuanto pueda"
 ]
 @export var food_request_index: int = 8
@@ -62,6 +62,7 @@ var _attack_instruction: bool = false
 var _attack_left: float = 0.0
 var _heal_left: float = 0.0
 var _heal_completed: bool = false
+var _ladder_hint_left: float = 0.0
 
 func setup(level: Node2D) -> void:
 	_level = level
@@ -291,8 +292,9 @@ func _physics_process(delta: float) -> void:
 	if sector == &"galleries" and local.x > 1580 and local.y < 800 and not _level.progress.get("rabbits_thought", false):
 		_level.progress[&"rabbits_thought"] = true
 		_hud.queue_thought("rabbits", encounter_thought)
-	if sector == &"galleries" and _near_ladder():
-		_hud.hint = ladder_hint
+	var ladder_instruction: String = ladder_lesson(sector == &"galleries" and _near_ladder(),delta)
+	if not ladder_instruction.is_empty():
+		_hud.hint = ladder_instruction
 		return
 	var instruction: String = ""
 	if sector == &"galleries" and _attack_instruction:
@@ -315,6 +317,15 @@ func _near_ladder() -> bool:
 		if absf(_player.global_position.x - ladder.global_position.x) <= interaction_distance and _player.global_position.y >= limits.x - 8 and _player.global_position.y <= limits.y + 8:
 			return true
 	return false
+
+func ladder_lesson(near: bool, delta: float) -> String:
+	_ladder_hint_left = maxf(0.0,_ladder_hint_left-delta)
+	if not near: return ""
+	if not _level.progress.get("ladder_lesson",false):
+		_level.progress[&"ladder_lesson"] = true
+		_ladder_hint_left = 6.0
+		SaveManager.update_progress(_level.progress,SaveManager.DEFAULT_LEVEL)
+	return ladder_hint if _ladder_hint_left > 0.0 else ""
 
 func _open_gate_sequence() -> void:
 	if busy or gate.is_open: return

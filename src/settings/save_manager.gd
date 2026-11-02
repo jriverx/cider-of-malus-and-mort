@@ -5,13 +5,13 @@ signal save_started
 signal save_finished(success: bool)
 
 const DEFAULT_LEVEL: String = "res://scenes/levels/rabbit_burrow.tscn"
-const SAVE_VERSION: int = 7
+const SAVE_VERSION: int = 8
 const BLEMIOS_LEVEL: String = "res://scenes/levels/blemios_kingdom.tscn"
 const BLEMIOS_CHECKPOINTS: Array[StringName] = [&"quarry_start", &"mole_refuge", &"impact_learned", &"ascent_clear", &"great_blemio_entry", &"great_blemio_defeated", &"quarry_completed"]
 const BLEMIOS_ENEMY_IDS: Array[StringName] = [&"bridge_patrol", &"return_thrower", &"ascent_spitter", &"ridge_patrol", &"lower_patrol", &"ridge_warrior", &"approach_patrol", &"approach_spitter"]
-const BLEMIOS_PROGRESS_KEYS: Array[StringName] = [&"mole_met", &"quest_accepted", &"mechanism_left", &"mechanism_right", &"ground_pound", &"bridge_broken", &"cave_floor_broken", &"ladder_unlocked", &"ridge_floor_broken", &"paper_1", &"paper_2", &"paper_3", &"paper_4", &"thought_1", &"thought_2", &"thought_3", &"thought_4", &"thought_5", &"thought_6", &"boss_defeated", &"poison", &"heart_five", &"level_completed"]
+const BLEMIOS_PROGRESS_KEYS: Array[StringName] = [&"mole_met", &"quest_accepted", &"mechanism_left", &"mechanism_right", &"ground_pound", &"double_jump_lesson", &"impact_lesson", &"bridge_broken", &"cave_floor_broken", &"ladder_unlocked", &"ridge_floor_broken", &"paper_1", &"paper_2", &"paper_3", &"paper_4", &"thought_1", &"thought_2", &"thought_3", &"thought_4", &"thought_5", &"thought_6", &"boss_defeated", &"poison", &"heart_five", &"level_completed"]
 const CHECKPOINTS: Array[StringName] = [&"forest_start", &"roots_clear", &"lake_clear", &"canopy_clear", &"burrow_tree", &"burrow_arrival", &"rabbit_sword", &"carrots_found", &"rabbit_return", &"royal_entry", &"mouse_house", &"mouse_reward", &"guardian_entry", &"king_entry", &"king_defeated", &"burrow_completed"]
-const PROGRESS_KEYS: Array[StringName] = [&"walk", &"crouch", &"jump", &"swim", &"dash", &"completed", &"queued_1", &"queued_2", &"queued_3", &"queued_4", &"queued_5", &"queued_6", &"seen_1", &"seen_2", &"seen_3", &"seen_4", &"seen_5", &"seen_6", &"sword", &"quest_accepted", &"carrots", &"quest_completed", &"gate_open", &"rabbits_thought", &"attack_lesson", &"heal_lesson"]
+const PROGRESS_KEYS: Array[StringName] = [&"walk", &"crouch", &"jump", &"swim", &"dash", &"completed", &"queued_1", &"queued_2", &"queued_3", &"queued_4", &"queued_5", &"queued_6", &"seen_1", &"seen_2", &"seen_3", &"seen_4", &"seen_5", &"seen_6", &"sword", &"quest_accepted", &"carrots", &"quest_completed", &"gate_open", &"rabbits_thought", &"attack_lesson", &"heal_lesson", &"ladder_lesson"]
 const RABBIT_IDS: Array[StringName] = [&"upper_1", &"upper_2", &"middle_1", &"middle_2", &"lower_1", &"lower_2", &"lower_3", &"lower_4"]
 const ROYAL_PROGRESS_KEYS: Array[StringName] = [&"royal_entered", &"mouse_met", &"mouse_accepted", &"tool_crank", &"tool_stone", &"sword_upgrade", &"guardian_1", &"guardian_2", &"guardian_3", &"guardian_4", &"paper_1", &"paper_2", &"paper_3", &"paper_4", &"mouse_note", &"king_defeated", &"double_jump", &"level_completed", &"guardians_known", &"king_intro_seen", &"mouse_introduced"]
 
@@ -41,7 +41,7 @@ func load_game() -> void:
 	if config.load(storage_path) != OK:
 		return
 	var data: Variant = config.get_value("game", "snapshot", {})
-	if not data is Dictionary or data.get("version") not in [2, 3, 4, 5, 6, SAVE_VERSION]:
+	if not data is Dictionary or data.get("version") not in [2, 3, 4, 5, 6, 7, SAVE_VERSION]:
 		return
 	if data.get("level") not in [DEFAULT_LEVEL, BLEMIOS_LEVEL] or not StringName(data.get("checkpoint", "")) in checkpoints_for(str(data.get("level"))):
 		return
@@ -72,6 +72,11 @@ func load_game() -> void:
 		data.abilities = _legacy_abilities(data)
 	elif not _valid_abilities(data.get("abilities",null)):
 		return
+	if data.version < 8:
+		if data.level == DEFAULT_LEVEL:
+			data.progress[&"ladder_lesson"] = data.progress.get("sword",false) or CHECKPOINTS.find(StringName(data.checkpoint)) >= CHECKPOINTS.find(&"rabbit_sword")
+		elif BLEMIOS_CHECKPOINTS.find(StringName(data.checkpoint)) >= BLEMIOS_CHECKPOINTS.find(&"mole_refuge"):
+			data.progress[&"double_jump_lesson"] = true
 	var defeated_enemies: Variant = data.get("defeated_enemies", [])
 	if not defeated_enemies is Array: return
 	for id: Variant in defeated_enemies:

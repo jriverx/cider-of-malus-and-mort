@@ -92,7 +92,13 @@ func show_equipment(equipped: bool) -> void:
 
 func set_quest(accepted: bool, defeated: int, total: int, food: bool, completed: bool) -> void:
 	$Quest.visible = accepted
-	$Quest.text = "Portón abierto" if completed else "Conejos: %d/%d\nComida: %s" % [defeated, total, "conseguida" if food else "pendiente"]
+	if completed: $Quest.text = "Busca al cerrajero del palacio"
+	elif defeated >= total and food: $Quest.text = "Vuelve con el conejo"
+	else:
+		var tasks: Array[String] = []
+		if defeated < total: tasks.append("Despeja las galerías: %d/%d" % [defeated,total])
+		if not food: tasks.append("Busca las zanahorias sanas")
+		$Quest.text = "\n".join(tasks)
 
 func set_objective(text: String) -> void:
 	$Quest.visible = not text.is_empty()

@@ -10,6 +10,7 @@ signal died
 		hits_to_defeat = maxi(1, value)
 		remaining_hits = mini(remaining_hits, hits_to_defeat)
 @export_range(0.05, 2, 0.01) var hurt_recovery: float = 0.25
+@export_range(1, 1600, 1) var lose_distance: float = 640.0
 
 @export_group("Ciclo")
 @export_range(0.05, 3, 0.01) var warning_time: float = 0.25
@@ -151,8 +152,12 @@ func _physics_process(delta: float) -> void:
 
 
 func _target_in_range() -> Elizabeth:
+	var tracked_limit := get_node_or_null("EncounterLimit") as EncounterLimit
+	if is_instance_valid(_tracked_player) and not _tracked_player.dead and not EncounterLimit.is_protected(_tracked_player) and global_position.distance_to(_tracked_player.global_position) <= lose_distance:
+		if tracked_limit == null or tracked_limit.allows_tracking(_tracked_player): return _tracked_player
 	for body: Node2D in detector.get_overlapping_bodies():
-		if body is Elizabeth and not body.dead:
+		if body is Elizabeth and not body.dead and not EncounterLimit.is_protected(body):
+			if tracked_limit != null and not tracked_limit.allows_target(body): continue
 			return body as Elizabeth
 	return null
 
@@ -228,16 +233,18 @@ func receive_hit(_hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 	if dead or remaining_hits <= 0:
 		return false
 	remaining_hits = maxi(0, remaining_hits - maxi(1, damage))
-	_stop_scream()
+	$HitResponse.flash()
 	_play_effect(impact, &"impact")
 	if remaining_hits == 0:
+		_stop_scream()
 		dead = true
 		collision_layer = 0
 		_death_animation_finished = false
 		_death_speed = 0.0
 		_enter_phase(&"defeat_exposed" if _exposed else &"defeat_buried", exposed_defeat_time if _exposed else buried_defeat_time)
 		died.emit()
-	else:
+	elif $HitResponse.try_stagger():
+		_stop_scream()
 		_enter_phase(&"hurt_exposed" if _exposed else &"hurt_buried", hurt_recovery)
 	return true
 

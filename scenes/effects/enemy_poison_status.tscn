@@ -1,9 +1,14 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://src/effects/enemy_poison_status.gd" id="script"]
 [ext_resource type="SpriteFrames" path="res://assets/effects/player_poison/poison_frames.tres" id="frames"]
+[ext_resource type="Shader" path="res://assets/effects/player_poison/purple_poison.gdshader" id="purple_shader"]
+[sub_resource type="ShaderMaterial" id="purple_poison"]
+shader = ExtResource("purple_shader")
+
 [node name="PoisonStatus" type="Node2D"]
 script = ExtResource("script")
 [node name="Effect" type="AnimatedSprite2D" parent="."]
+material = SubResource("purple_poison")
 position = Vector2(0,-90)
 scale = Vector2(0.22,0.22)
 sprite_frames = ExtResource("frames")

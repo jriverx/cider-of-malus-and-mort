@@ -11,6 +11,10 @@
 [ext_resource type="Script" path="res://src/characters/elizabeth_venom.gd" id="venom_script"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/elizabeth/venom/venom_frames.tres" id="venom_frames"]
 [ext_resource type="SpriteFrames" path="res://assets/effects/player_poison/poison_frames.tres" id="venom_effect"]
+[ext_resource type="Shader" path="res://assets/effects/player_poison/purple_poison.gdshader" id="purple_shader"]
+[sub_resource type="ShaderMaterial" id="purple_poison"]
+shader = ExtResource("purple_shader")
+
 [sub_resource type="RectangleShape2D" id="PoundArea"]
 size = Vector2(288,112)
 
@@ -149,6 +153,7 @@ offset = Vector2(-256,-448)
 script = ExtResource("venom_script")
 animation_frames = ExtResource("venom_frames")
 [node name="Effect" type="AnimatedSprite2D" parent="Venom"]
+material = SubResource("purple_poison")
 top_level = true
 visible = false
 z_index = 3

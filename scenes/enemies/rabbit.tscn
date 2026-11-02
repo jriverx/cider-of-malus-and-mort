@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_hit_response.tscn" id="hit_response"]
+
 [ext_resource type="Script" path="res://src/enemies/rabbit.gd" id="1_controller"]
 [ext_resource type="SpriteFrames" path="res://assets/enemies/rabbit/rabbit_frames.tres" id="2_frames"]
 [ext_resource type="Script" path="res://src/enemies/enemy_contact.gd" id="3_contact"]
@@ -61,3 +63,5 @@ shape = SubResource("ContactShape")
 
 [node name="HealingDrop" type="Node" parent="."]
 script = ExtResource("heart_drop")
+
+[node name="HitResponse" parent="." instance=ExtResource("hit_response")]
