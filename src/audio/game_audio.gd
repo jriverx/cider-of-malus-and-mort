@@ -15,7 +15,7 @@ var _effects: Array[AudioStreamPlayer] = []
 const EFFECT_FILES: Dictionary = {
 	# Calibrated against rendered playback (including mono/stereo mixing).
 	# Foreground effects target -24 LUFS; footsteps target -35 in Foley.
-	&"wood_gate": ["res://assets/audio/world/wood_gate_open.wav", -3.5],
+	&"wood_gate": ["res://assets/audio/world/rabbit_gate_open.wav", 3.5],
 	&"royal_gate": ["res://assets/audio/world/royal_gate_open.wav", -4.0],
 	&"gate_close": ["res://assets/audio/world/gate_close.wav", -4.5],
 	&"door_open": ["res://assets/audio/world/door_open.wav", 4.5],

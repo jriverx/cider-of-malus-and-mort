@@ -13,7 +13,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/forest/land.wav" id="land"]
 [ext_resource type="AudioStream" path="res://assets/audio/forest/splash.wav" id="splash"]
 [ext_resource type="AudioStream" path="res://assets/audio/forest/stroke.wav" id="stroke"]
-[ext_resource type="AudioStream" path="res://assets/audio/characters/elizabeth/elizabeth_poison.wav" id="poison"]
+[ext_resource type="AudioStream" path="res://assets/audio/characters/elizabeth/witch_poison_cast.wav" id="poison"]
 
 [node name="Foley" type="Node"]
 script = ExtResource("script")
@@ -47,12 +47,9 @@ bus = &"Game"
 
 [node name="Poison" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("poison")
-volume_db = -7.0
+volume_db = -4.5
 bus = &"Game"
-metadata/license = "CC0"
-metadata/wet_source = "ErikH2000: https://freesound.org/people/ErikH2000/sounds/232211/"
-metadata/air_source = "artisticdude: https://opengameart.org/content/swishes-sound-pack"
-metadata/adaptation = "Short wet release with a softened air tail; emitted once with the venom burst."
+metadata/source = "User-provided Witch_Casting_Spell_-_Sound_Effect_HD_clip_0m01s-0m02s.wav"
 
 [node name="Damage" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("damage")

@@ -9,6 +9,8 @@
 
 [ext_resource type="Script" path="res://src/enemies/healing_drop.gd" id="heart_drop"]
 [ext_resource type="Script" path="res://src/enemies/encounter_limit.gd" id="encounter_limit"]
+[ext_resource type="Script" path="res://src/audio/pillbug_roll_audio.gd" id="roll_audio"]
+[ext_resource type="AudioStream" path="res://assets/audio/enemies/pillbug_roll.wav" id="roll_sound"]
 
 [sub_resource type="RectangleShape2D" id="OpenShape"]
 resource_local_to_scene = true
@@ -128,3 +130,14 @@ script = ExtResource("encounter_limit")
 reset_method = &"_enter_wander"
 
 [node name="HitResponse" parent="." instance=ExtResource("hit_response")]
+
+[node name="RollAudio" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(0, -28)
+stream = ExtResource("roll_sound")
+script = ExtResource("roll_audio")
+bus = &"Game"
+volume_db = 10.0
+max_distance = 1400.0
+attenuation = 0.15
+panning_strength = 0.3
+metadata/source = "User-provided Golf_Ball_Roll_Sound_Effect_clip_0m00s-0m03s.wav"

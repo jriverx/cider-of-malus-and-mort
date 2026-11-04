@@ -151,8 +151,6 @@ size = Vector2(128,128)
 size = Vector2(128,128)
 [sub_resource type="RectangleShape2D" id="s54"]
 size = Vector2(150,160)
-[sub_resource type="RectangleShape2D" id="s55"]
-size = Vector2(150,160)
 [sub_resource type="RectangleShape2D" id="s56"]
 size = Vector2(150,160)
 [sub_resource type="RectangleShape2D" id="s57"]
@@ -1506,18 +1504,6 @@ requires_ground = true
 text = "Este paso está destrozado. Tendré que cruzar por las rocas."
 [node name="Collision" type="CollisionShape2D" parent="Triggers/Thought1"]
 shape = SubResource("s54")
-[node name="Thought2" type="Area2D" parent="Triggers"]
-position = Vector2(2730,424)
-script = ExtResource("trigger")
-collision_layer = 0
-collision_mask = 2
-kind = 1
-trigger_id = &"thought_2"
-once = true
-requires_ground = true
-text = "Las cuerdas cuelgan sueltas. Ese puente no soportará mi peso mucho tiempo."
-[node name="Collision" type="CollisionShape2D" parent="Triggers/Thought2"]
-shape = SubResource("s55")
 [node name="Thought3" type="Area2D" parent="Triggers"]
 position = Vector2(3610,808)
 script = ExtResource("trigger")

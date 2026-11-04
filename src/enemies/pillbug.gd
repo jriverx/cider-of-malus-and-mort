@@ -344,7 +344,6 @@ func _enter_phase(next: StringName, duration: float) -> void:
 	state = next
 	_phase_left = duration
 	if next == &"roll":
-		GameAudio.play_effect(&"swing", self)
 		_steer_direction = _toward_player()
 		if _steer_direction == 0:
 			_steer_direction = facing
