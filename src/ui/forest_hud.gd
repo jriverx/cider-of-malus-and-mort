@@ -19,12 +19,41 @@ var _save_left: float = 0.0
 var _error_left: float = 0.0
 var _pickup_left: float = 0.0
 
+func show_lesson(id: StringName) -> void:
+	PlayerGuide.request_lesson(id, self)
+
+func _lesson_for_hint(text: String) -> StringName:
+	if text.is_empty(): return &""
+	var lower: String = text.to_lower()
+	if "doble salto" in lower: return &"double_jump_practice"
+	if "losas" in lower: return &"breakable"
+	if "escalera" in lower or "trepar" in lower: return &"ladder"
+	if "nadar" in lower: return &"swim"
+	if "agacharte" in lower or "gatear" in lower: return &"crouch"
+	if "dash" in lower: return &"dash"
+	if "atacar" in lower: return &"attack"
+	if "corazón" in lower or "curar" in lower: return &"heal"
+	if "saltar" in lower: return &"jump"
+	if "caminar" in lower: return &"walk"
+	return &""
+
 func _ready() -> void:
 	message_panel.modulate.a = 0.0
 	save_icon.hide()
 	save_error.hide()
 	$AutosaveNotice/Center/Panel/List/Continue.pressed.connect(func(): continue_requested.emit())
 	SaveManager.save_finished.connect(_on_save_finished)
+	$HeartHUD.minimum_size_changed.connect(_layout_vitals.call_deferred)
+	$HeartHUD.resized.connect(_layout_vitals.call_deferred)
+	$Healing.resized.connect(_layout_vitals.call_deferred)
+	_layout_vitals.call_deferred()
+
+func _layout_vitals() -> void:
+	# New heart rewards grow the life row; healing and its +1 follow its edge.
+	$HeartHUD.size.x = $HeartHUD.get_combined_minimum_size().x
+	$Healing.position.x = $HeartHUD.position.x + $HeartHUD.size.x + 24.0
+	$HealingGain.position.x = $Healing.position.x + $Healing.size.x + 8.0
+	$PoisonReadiness.position = Vector2($HeartHUD.position.x, $HeartHUD.position.y + $HeartHUD.size.y + 12.0)
 
 func show_notice() -> void:
 	notice.show()
@@ -53,9 +82,13 @@ func _process(delta: float) -> void:
 	save_error.visible = _error_left > 0.0
 	if save_icon.visible: $SaveIndicator/Ring.rotation += delta * 2.5
 	if notice.visible: return
+	var lesson: StringName = _lesson_for_hint(hint)
+	if lesson != &"" and not suppressed: show_lesson(lesson)
 	if suppressed:
 		message_panel.modulate.a = move_toward(message_panel.modulate.a, 0.0, delta * 8.0)
 		return
+	# Control lessons have their own paused card, never cover story text twice.
+	if lesson != &"": hint = ""
 	if hint.is_empty():
 		if _remaining <= 0.0 and not _queue.is_empty():
 			var item: Dictionary = _queue.pop_front()
@@ -69,7 +102,7 @@ func _process(delta: float) -> void:
 			_thought = ""
 			_thought_id = ""
 	var text: String = hint if not hint.is_empty() else _thought
-	if not text.is_empty(): message_label.text = text
+	if not text.is_empty(): message_label.text = ControlScheme.format_text(text)
 	message_panel.modulate.a = move_toward(message_panel.modulate.a, 0.0 if text.is_empty() else 1.0, delta * 4.0)
 
 func _on_save_finished(success: bool) -> void:
@@ -86,6 +119,7 @@ func set_healing(current: int, _maximum: int) -> void:
 func show_healing_pickup(count: int) -> void:
 	$HealingGain.text = "+%d" % count
 	_pickup_left = 1.0
+	show_lesson(&"healing_pickup")
 
 func show_equipment(equipped: bool) -> void:
 	$Healing.visible = equipped

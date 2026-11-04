@@ -45,6 +45,11 @@ signal defeat_finished
 @export var sweep_size := Vector2(88, 40)
 @export var impact_size := Vector2(110, 90)
 @export var horizontal_limits := Vector2(-512, 512)
+@export_group("Audio")
+@export var preparation_sound: AudioStream
+@export var movement_sound: AudioStream
+@export_range(-40, 12, 0.5) var preparation_gain_db: float = 2.5
+@export_range(-40, 12, 0.5) var movement_gain_db: float = -1.5
 
 @onready var presentation: Node2D = $Presentation
 @onready var visual: Node2D = $Presentation/Visual
@@ -59,6 +64,8 @@ signal defeat_finished
 @onready var dust: AnimatedSprite2D = $Dust
 @onready var fragments: AnimatedSprite2D = $Fragments
 @onready var roar_audio: AudioStreamPlayer = $Roar
+@onready var attack_audio: AudioStreamPlayer2D = $AttackAudio
+@onready var impact_audio: AudioStreamPlayer2D = $ImpactAudio
 
 var player: Elizabeth
 var remaining_hits: int = 90
@@ -140,8 +147,12 @@ func _physics_process(delta: float) -> void:
 			_impact()
 	elif state == &"throw" and not _event_issued and _elapsed >= _duration * _frame_start(&"throw", throw_release_frame):
 		_event_issued = true
+		_play_attack_sound(movement_sound, maxf(0.05, _duration - _elapsed))
 		rock_requested.emit(throw_point.global_position, player.body.global_position)
 	elif state == &"sweep":
+		if not _event_issued and _elapsed >= _duration * _frame_start(&"sweep", sweep_first_active_frame):
+			_event_issued = true
+			_play_attack_sound(movement_sound, maxf(0.05, _duration - _elapsed))
 		_attack_damage(previous, old_center, sweep_size, sweep_damage, _frame_start(&"sweep", sweep_first_active_frame), _frame_start(&"sweep", sweep_last_active_frame+1))
 	if dead or _cancelled: return
 	if _elapsed >= _duration: _next_state()
@@ -195,8 +206,18 @@ func _enter(next: StringName, duration: float) -> void:
 	if next in [&"slam",&"sweep"]: _hit_players = {}
 	_seek()
 	_apply_pose()
+	if next in [&"slam_prepare", &"throw_prepare", &"sweep_prepare"]:
+		_play_attack_sound(preparation_sound, _duration)
+	elif next == &"slam": _play_attack_sound(movement_sound, _duration)
 	if next == &"roar": roar_audio.play()
 	core.collision_layer = 8 if vulnerable() else 0
+
+func _play_attack_sound(stream: AudioStream, duration: float) -> void:
+	if stream == null: return
+	attack_audio.stream = stream
+	attack_audio.volume_db = preparation_gain_db if stream == preparation_sound else movement_gain_db
+	attack_audio.pitch_scale = stream.get_length() / maxf(0.05, duration)
+	attack_audio.play()
 
 func _apply_pose() -> void:
 	var amount: float = clampf(pose_amount, 0, 1)
@@ -281,6 +302,7 @@ func _impact() -> void:
 	dust.global_position = ground.position
 	dust.show()
 	dust.play(&"dust")
+	impact_audio.play()
 	ground_impact.emit(ground.position)
 
 func _attack_damage(previous: float, old_center: Vector2, size: Vector2, damage: int, start: float, end: float) -> void:
@@ -308,6 +330,7 @@ func _attack_damage(previous: float, old_center: Vector2, size: Vector2, damage:
 func receive_hit(_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 	if not vulnerable(): return false
 	remaining_hits = maxi(0, remaining_hits-maxi(1,damage))
+	GameAudio.enemy_damaged()
 	reaction.stop()
 	reaction.play(&"hit")
 	reaction.advance(0)
@@ -319,6 +342,8 @@ func receive_hit(_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 		active = false
 		core.collision_layer = 0
 		roar_audio.stop()
+		attack_audio.stop()
+		impact_audio.stop()
 		_enter(&"defeat", defeat_duration)
 		died.emit()
 	return true
@@ -328,5 +353,7 @@ func cancel_attacks() -> void:
 	active = false
 	core.collision_layer = 0
 	roar_audio.stop()
+	attack_audio.stop()
+	impact_audio.stop()
 	timeline.pause()
 	cancel_projectiles_requested.emit()

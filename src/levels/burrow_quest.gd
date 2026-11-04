@@ -13,8 +13,8 @@ extends Node2D
 	"Elizabeth: Disculpe. Los conejos del túnel han intentado atacarme",
 	"Conejo: Habla bajo. Aquí estás a salvo, pero ellos siguen ahí fuera",
 	"Elizabeth: Me llamo Elizabeth. Estoy buscando al rey",
-	"Conejo: Al rey… Hace semanas que no sabemos nada de él. Desde que llegó Cider, esto ya no es un lugar seguro",
-	"Elizabeth: En mi pueblo también están enfermando. Encontré su nombre en un registro antiguo: puede saber dónde está la Manzana Sagrada",
+	"Conejo: Al rey… Hace semanas que no sabemos nada de él. Desde que llegó la Oscuridad, esto ya no es un lugar seguro",
+	"Elizabeth: En mi pueblo también están perdiendo el control. Un registro antiguo menciona al rey: puede saber dónde está la Manzana Sagrada",
 	"Conejo: Yo cerré el portón cuando empezaron los ataques. No sabía qué otra cosa hacer",
 	"Conejo: Y un derrumbe me dejó la pierna así. Apenas puedo salir de esta casa",
 	"Elizabeth: Necesito seguir. ¿Hay algo que pueda hacer por usted?",
@@ -28,7 +28,7 @@ extends Node2D
 	"Elizabeth: Ya he despejado las galerías. Aquí tienes las zanahorias",
 	"Conejo: Gracias. Con esto podré aguantar unos días",
 	"Conejo: Más allá vive un antiguo cerrajero del palacio. Tiene una casa entre las galerías. Quizá sepa cómo llegar hasta el rey",
-	"Conejo: Ten cuidado. Si Cider ha llegado aquí, puede que él también esté enfermo"
+	"Conejo: Ten cuidado. Si la Oscuridad ha llegado hasta aquí, puede que también lo haya alcanzado"
 ]
 @export_group("Pensamientos e instrucciones")
 @export_multiline var encounter_thought: String = "¿Por qué me atacan? Algo no va bien aquí"
@@ -36,7 +36,7 @@ extends Node2D
 @export_multiline var heal_hint: String = "Presiona F para recuperar un corazón · Quédate quieta durante 1,25 segundos"
 @export_multiline var ladder_hint: String = "W/S para trepar · Espacio + A/D para salir de la escalera"
 @export_multiline var missing_food: String = "Conejo: Aún necesitamos las zanahorias sanas del refugio inferior"
-@export_multiline var missing_rabbits: String = "Conejo: Todavía quedan %d conejos enfermos en las galerías"
+@export_multiline var missing_rabbits: String = "Conejo: Todavía quedan %d conejos dominados por la Oscuridad en las galerías"
 @export_multiline var missing_both: String = "Conejo: Quedan %d conejos en las galerías y falta la comida del refugio inferior"
 @export_multiline var food_already_found: String = "Conejo: Esas zanahorias que traes… Son las del refugio. Guárdalas. Llévate mi espada y despeja también las galerías; entonces podré abrirte el paso"
 
@@ -105,6 +105,7 @@ func restore(saved: Dictionary) -> void:
 
 func set_sector(value: StringName) -> void:
 	sector = value
+	_player.get_node("Foley").surface_material = "grass" if value == &"forest" else ("wood" if value in [&"house", &"mouse_house"] else "stone")
 	for path: NodePath in forest_nodes:
 		var node: CanvasItem = _level.get_node(path)
 		node.visible = value == &"forest"
@@ -194,6 +195,7 @@ func interact() -> void:
 
 func _change_house(entering: bool) -> void:
 	if busy: return
+	GameAudio.play_effect(&"door_open" if entering else &"door_close")
 	busy = true
 	_player.controls_enabled = false
 	npc.cancel_dialogue()

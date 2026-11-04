@@ -9,6 +9,7 @@ var music_volume: float = 1.0
 var game_volume: float = 1.0
 var fullscreen: bool = false
 var resolution_index: int = 0
+var controller_style: int = 0
 
 
 func _ready() -> void:
@@ -21,6 +22,7 @@ func _ready() -> void:
 		var saved_index: Variant = config.get_value("video", "resolution", 0)
 		if saved_index is int:
 			resolution_index = clampi(saved_index, 0, WINDOW_SIZES.size() - 1)
+		controller_style = clampi(int(config.get_value("controls", "icons", 0)), 0, 3)
 	_apply_audio()
 	_apply_video()
 
@@ -34,6 +36,10 @@ func set_music_volume(value: float) -> void:
 func set_game_volume(value: float) -> void:
 	game_volume = clampf(value, 0.0, 1.0)
 	_apply_audio()
+	_save()
+
+func set_controller_style(value: int) -> void:
+	controller_style = clampi(value, 0, 3)
 	_save()
 
 
@@ -84,6 +90,7 @@ func _save() -> void:
 	config.set_value("audio", "game", game_volume)
 	config.set_value("video", "fullscreen", fullscreen)
 	config.set_value("video", "resolution", resolution_index)
+	config.set_value("controls", "icons", controller_style)
 	var error: Error = config.save(SETTINGS_PATH)
 	if error != OK:
 		push_warning("No se pudieron guardar las opciones: %s" % error_string(error))

@@ -158,6 +158,7 @@ func _refresh_cracks() -> void:
 
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint(): return
+	if $EncounterLimit.step_recovery(delta): return
 	if global_position.y > cleanup_y:
 		_cancel_waves()
 		queue_free()
@@ -287,6 +288,7 @@ func _small_destination(target_x: float) -> Vector2:
 	var desired: float = signf(difference) * maxf(0.0, absf(difference) - stop_short_distance)
 	var maximum: float = minf(maximum_small_advance, small_horizontal_speed * 2.0 * small_jump_impulse / gravity)
 	var x: float = global_position.x + clampf(desired, -maximum, maximum)
+	x = $EncounterLimit.clamp_destination_x(x, body.shape.get_rect().size.x * 0.5 + 3.0)
 	if not _horizontal_clear(x): return Vector2.INF
 	var ground: Vector2 = _ground_at(x)
 	if not ground.is_finite() or global_position.y - ground.y > small_jump_impulse * small_jump_impulse / (2.0 * gravity) - 2.0:
@@ -303,6 +305,7 @@ func _big_destination(target_x: float) -> Vector2:
 	if up_clearance.is_colliding(): return Vector2.INF
 	var maximum: float = minf(maximum_big_advance, big_horizontal_speed * 2.0 * big_jump_impulse / gravity)
 	var x: float = global_position.x + clampf(target_x - global_position.x, -maximum, maximum)
+	x = $EncounterLimit.clamp_destination_x(x, body.shape.get_rect().size.x * 0.5 + 3.0)
 	var ground: Vector2 = _ground_at(x)
 	if not ground.is_finite() or not _landing_fits(ground): return Vector2.INF
 	return ground
@@ -364,6 +367,7 @@ func _finish_jump() -> void:
 	_show_pose(state)
 	_play_effect(dust, &"dust")
 	if big and not _flight_cancelled and is_instance_valid(_player) and not _player.dead:
+		GameAudio.play_effect(&"ground_wave", self)
 		_play_effect(ground_cracks, &"ground")
 		_spawn_waves()
 
@@ -392,12 +396,14 @@ func _announce_encounter() -> void:
 		engaged.emit()
 
 func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
-	if dead or remaining_hits <= 0: return false
+	if dead or remaining_hits <= 0 or EncounterLimit.is_recovering_host(self): return false
 	if state in [&"charge", &"big_jump"]:
+		GameAudio.play_effect(&"armor", self)
 		_place_impact(armor_spark, _spark_origin, hit_origin)
 		_play_effect(armor_spark, &"armor")
 		return false
 	remaining_hits = maxi(0, remaining_hits - maxi(1, damage))
+	GameAudio.enemy_damaged()
 	_announce_encounter()
 	_refresh_cracks()
 	hit_reaction.stop()
@@ -407,6 +413,7 @@ func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 	_play_effect(impact, &"impact")
 	if remaining_hits == 0:
 		dead = true
+		GameAudio.play_effect(&"stone_break", self)
 		_refresh_cracks()
 		collision_layer = 0
 		_cancel_waves()
@@ -425,6 +432,14 @@ func _place_impact(effect: AnimatedSprite2D, origin: Vector2, hit_origin: Vector
 	if hit_origin.is_finite():
 		effect.position.x = signf(hit_origin.x - global_position.x) * body.shape.get_rect().size.x * 0.4
 		effect.position.y = clampf(hit_origin.y - global_position.y - 54.0, -body.shape.get_rect().size.y + 15.0, -15.0)
+
+func _begin_encounter_recovery() -> void:
+	_cancel_waves()
+	_flight_cancelled = true
+	_flight_speed = 0.0
+	_enter_idle()
+	state = &"fall"
+	_show_pose(&"fall")
 
 
 func _step_defeat(delta: float) -> void:

@@ -19,22 +19,26 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if SceneFlow.blocks_pause(): return
+	if get_tree().root.get_meta("player_guide_open", false): return
 	if get_tree().root.get_meta("lore_reader_open", false): return
 	if not event.is_action_pressed("ui_cancel") or event.is_echo():
 		return
+	# B is dash in gameplay and Back in a menu; only Start opens pad pause.
+	if not overlay.visible and event is InputEventJoypadButton and event.button_index != JOY_BUTTON_START: return
 	get_viewport().set_input_as_handled()
 	if _resuming:
 		return
 	if not overlay.visible:
 		pause_game()
 	elif options.visible:
-		_back_from_options()
+		options.navigate_back()
 	else:
 		resume_game()
 
 
 func pause_game() -> void:
-	if overlay.visible:
+	if overlay.visible or SceneFlow.blocks_pause():
 		return
 	get_tree().paused = true
 	options.hide()
@@ -48,7 +52,7 @@ func resume_game() -> void:
 		return
 	_resuming = true
 	# Keep the tree paused until navigation keys can no longer trigger an action.
-	while Input.is_action_pressed("ui_accept") or Input.is_action_pressed("ui_cancel") or Input.is_action_pressed("attack") or Input.is_action_pressed("jump") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+	while ControlScheme.held_navigation():
 		await get_tree().process_frame
 	await get_tree().process_frame
 	get_viewport().gui_release_focus()
@@ -76,4 +80,4 @@ func _leave_to_menu() -> void:
 		return
 	_resuming = true
 	get_tree().paused = false
-	get_tree().change_scene_to_file(main_menu_path)
+	await SceneFlow.change_scene(main_menu_path)

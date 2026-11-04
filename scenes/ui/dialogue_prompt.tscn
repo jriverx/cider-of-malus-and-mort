@@ -1,0 +1,29 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/ui/dialogue_prompt.gd" id="script"]
+[ext_resource type="Script" path="res://src/ui/input_glyph.gd" id="glyph"]
+[node name="Advance" type="HBoxContainer"]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_right = 160.0
+offset_top = -43.0
+offset_bottom = -1.0
+alignment = 1
+theme_override_constants/separation = 10
+mouse_filter = 2
+script = ExtResource("script")
+[node name="Key" type="Control" parent="."]
+layout_mode = 2
+script = ExtResource("glyph")
+input_action = &"dialogue_advance"
+glyph_height = 36.0
+[node name="Label" type="Label" parent="."]
+layout_mode = 2
+text = "Continuar"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 4

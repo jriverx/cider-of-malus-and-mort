@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/scene_flow.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/loading_screen.tscn" id="loading"]
+[ext_resource type="PackedScene" path="res://scenes/ui/defeat_menu.tscn" id="defeat"]
+
+[node name="SceneFlow" type="Node"]
+process_mode = 3
+script = ExtResource("script")
+
+[node name="LoadingScreen" parent="." instance=ExtResource("loading")]
+
+[node name="DefeatMenu" parent="." instance=ExtResource("defeat")]

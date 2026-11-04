@@ -1,4 +1,9 @@
 [gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/audio/level_soundscape.tscn" id="soundscape"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/quarry_loop.ogg" id="quarry_loop"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/boss_loop.ogg" id="boss_loop"]
+
+[ext_resource type="Script" path="res://src/ui/interaction_markers.gd" id="interaction_markers"]
 [ext_resource type="Script" path="res://src/levels/blemios_kingdom.gd" id="controller"]
 [ext_resource type="PackedScene" path="res://scenes/characters/elizabeth.tscn" id="hero"]
 [ext_resource type="PackedScene" path="res://scenes/ui/forest_hud.tscn" id="hud"]
@@ -995,6 +1000,7 @@ position = Vector2(2688,480)
 cleanup_y = 2304.0
 [node name="EncounterLimit" type="Node" parent="Enemies/02_basic"]
 script = ExtResource("limit")
+recover_offscreen = true
 bounds = Rect2(-64,-400,156,464)
 reset_method = &"_enter"
 reset_arguments = [&"idle"]
@@ -1006,27 +1012,30 @@ cleanup_y = 2304.0
 projectile_bounds = Rect2(0,-896,12288,2944)
 [node name="EncounterLimit" type="Node" parent="Enemies/08_thrower"]
 script = ExtResource("limit")
+recover_offscreen = true
 bounds = Rect2(-68,-400,176,464)
 reset_method = &"_enter"
 reset_arguments = [&"idle"]
 target_margin = Vector2(192,0)
 persistence_id = &"return_thrower"
 [node name="09_spitter" parent="Enemies" instance=ExtResource("spitter")]
-position = Vector2(6552,480)
+position = Vector2(4936,480)
 cleanup_y = 2304.0
 projectile_bounds = Rect2(0,-896,12288,2944)
 [node name="EncounterLimit" type="Node" parent="Enemies/09_spitter"]
 script = ExtResource("limit")
-bounds = Rect2(-72,-400,176,464)
+recover_offscreen = true
+bounds = Rect2(-160,-400,320,464)
 reset_method = &"_enter"
 reset_arguments = [&"idle"]
-target_margin = Vector2(256,0)
+target_margin = Vector2(64,0)
 persistence_id = &"ascent_spitter"
 [node name="10_basic" parent="Enemies" instance=ExtResource("basic")]
 position = Vector2(7664,0)
 cleanup_y = 2304.0
 [node name="EncounterLimit" type="Node" parent="Enemies/10_basic"]
 script = ExtResource("limit")
+recover_offscreen = true
 bounds = Rect2(-80,-400,176,464)
 reset_method = &"_enter"
 reset_arguments = [&"idle"]
@@ -1037,6 +1046,7 @@ position = Vector2(8448,480)
 cleanup_y = 2304.0
 [node name="EncounterLimit" type="Node" parent="Enemies/11_basic"]
 script = ExtResource("limit")
+recover_offscreen = true
 bounds = Rect2(-128,-400,224,464)
 reset_method = &"_enter"
 reset_arguments = [&"idle"]
@@ -1047,6 +1057,7 @@ position = Vector2(8260,0)
 cleanup_y = 2304.0
 [node name="EncounterLimit" type="Node" parent="Enemies/12_warrior"]
 script = ExtResource("limit")
+recover_offscreen = true
 bounds = Rect2(-236,-400,664,464)
 reset_method = &"_enter"
 reset_arguments = [&"idle"]
@@ -1057,21 +1068,23 @@ position = Vector2(10144,480)
 cleanup_y = 2304.0
 [node name="EncounterLimit" type="Node" parent="Enemies/13_basic"]
 script = ExtResource("limit")
+recover_offscreen = true
 bounds = Rect2(-96,-400,192,464)
 reset_method = &"_enter"
 reset_arguments = [&"idle"]
 target_margin = Vector2(160,0)
 persistence_id = &"approach_patrol"
 [node name="14_spitter" parent="Enemies" instance=ExtResource("spitter")]
-position = Vector2(9184,480)
+position = Vector2(10336,480)
 cleanup_y = 2304.0
 projectile_bounds = Rect2(0,-896,12288,2944)
 [node name="EncounterLimit" type="Node" parent="Enemies/14_spitter"]
 script = ExtResource("limit")
-bounds = Rect2(-32,-400,80,464)
+recover_offscreen = true
+bounds = Rect2(-64,-400,128,464)
 reset_method = &"_enter"
 reset_arguments = [&"idle"]
-target_margin = Vector2(256,0)
+target_margin = Vector2(64,0)
 persistence_id = &"approach_spitter"
 [node name="Pickups" type="Node2D" parent="."]
 
@@ -1862,3 +1875,14 @@ shape = SubResource("ridge_gap")
 z_index = -12
 polygon = PackedVector2Array(7488,480,8192,480,8192,1248,7488,1248)
 vertex_colors = PackedColorArray(0.02,0.03,0.05,0,0.02,0.03,0.05,0,0.02,0.03,0.05,0.85,0.02,0.03,0.05,0.85)
+
+[node name="InteractionMarkers" type="Node2D" parent="."]
+script = ExtResource("interaction_markers")
+
+[node name="Soundscape" parent="." instance=ExtResource("soundscape")]
+exploration_music = ExtResource("quarry_loop")
+underground_music = ExtResource("quarry_loop")
+battle_music = ExtResource("boss_loop")
+exploration_trim_db = 2.7
+underground_trim_db = 2.7
+battle_trim_db = -1.1

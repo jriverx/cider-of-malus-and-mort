@@ -23,6 +23,7 @@ _data = {&"RESET": SubResource("RESET"), &"open": SubResource("open")}
 
 [node name="WoodenGate" type="StaticBody2D"]
 script = ExtResource("script")
+sound_profile = "wood"
 collision_mask = 2
 opening_duration = 0.8
 

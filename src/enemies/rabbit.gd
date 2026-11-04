@@ -81,6 +81,7 @@ func _ready() -> void:
 		return
 	remaining_hits = hits_to_defeat
 	_home = global_position
+	if encounter_bounds.has_area(): $EncounterLimit.bounds = encounter_bounds
 	art.animation_finished.connect(_on_animation_finished)
 
 
@@ -97,10 +98,7 @@ func _refresh_visual() -> void:
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
-	if not dead and encounter_bounds.has_area() and not _movement_rect().has_point(global_position):
-		global_position = _home
-		velocity = Vector2.ZERO
-		_set_idle()
+	if $EncounterLimit.step_recovery(delta): return
 	if global_position.y > cleanup_y:
 		queue_free()
 		return
@@ -126,6 +124,8 @@ func _physics_process(delta: float) -> void:
 			elif was_grounded and patrol_enabled:
 				_phase_left = maxf(0, _phase_left - delta)
 				if _phase_left <= 0:
+					var return_direction: int = $EncounterLimit.return_direction(48.0)
+					if return_direction != 0: _set_facing(return_direction)
 					if not _can_patrol(facing): _set_facing(-facing)
 					if _can_patrol(facing):
 						_patrolling = true
@@ -182,6 +182,7 @@ func _target_in_range() -> Elizabeth:
 
 
 func _launch_hop() -> void:
+	GameAudio.play_effect(&"rabbit_jump", self)
 	var flight_time: float = 2.0 * jump_speed / gravity
 	if encounter_bounds.has_area():
 		var bounds: Rect2 = _movement_rect()
@@ -205,7 +206,8 @@ func _can_patrol(direction: int) -> bool:
 	var destination := global_position + Vector2(direction * patrol_hop_distance, 0)
 	if encounter_bounds.has_area():
 		var bounds: Rect2 = _encounter_rect()
-		if destination.x < bounds.position.x + 48 or destination.x > bounds.end.x - 48: return false
+		if destination.x < bounds.position.x + 48 or destination.x > bounds.end.x - 48:
+			if $EncounterLimit.return_direction(48.0) != direction: return false
 	var space: PhysicsDirectSpaceState2D = get_world_2d().direct_space_state
 	var wall := PhysicsRayQueryParameters2D.create(global_position + Vector2(0, -20), destination + Vector2(direction * 44, -20), 1)
 	if not space.intersect_ray(wall).is_empty(): return false
@@ -248,9 +250,10 @@ func _step_hurt(delta: float) -> void:
 
 
 func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
-	if dead or remaining_hits <= 0:
+	if dead or remaining_hits <= 0 or EncounterLimit.is_recovering_host(self):
 		return false
 	remaining_hits = maxi(0, remaining_hits - maxi(1, damage))
+	GameAudio.enemy_damaged()
 	$HitResponse.flash()
 	if remaining_hits == 0:
 		dead = true
@@ -277,6 +280,12 @@ func _step_defeat(delta: float) -> void:
 	if is_on_floor() and state == &"defeat_air":
 		state = &"defeat"
 		_play_clip(&"defeat")
+
+func _begin_encounter_recovery() -> void:
+	_set_idle()
+	_hop_x = 0.0
+	state = &"air"
+	_play_clip(&"fall")
 
 
 func _on_animation_finished() -> void:

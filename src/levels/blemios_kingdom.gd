@@ -45,9 +45,19 @@ var _movement_lesson: StringName = &""
 var _lesson_elapsed: float = 0.0
 var _lesson_performed: bool = false
 
+func interaction_context() -> Dictionary:
+	if _busy or _dying or not _started or reader.opened or arena.active: return {}
+	if mole.talking: return {"hero": elizabeth, "candidates": [mole], "target": _closest_interaction()}
+	var candidates: Array = [mole]
+	for mechanism: QuarryMechanism in $Mechanisms.get_children():
+		if mechanism.interaction_enabled and not mechanism.active: candidates.append(mechanism)
+	candidates.append_array($Readings.get_children())
+	return {"hero": elizabeth, "candidates": candidates, "target": _closest_interaction()}
+
 func _ready() -> void:
 	_shade = $Transition/Shade
 	elizabeth.controls_enabled = false
+	elizabeth.get_node("Foley").surface_material = "stone"
 	$Enemies.process_mode = Node.PROCESS_MODE_DISABLED
 	_connect_hearts()
 	elizabeth.healing_charges_changed.connect(hud.set_healing)
@@ -68,8 +78,6 @@ func _ready() -> void:
 	level_exit.departure_started.connect(_on_departure)
 	level_exit.departure_failed.connect(func(): _busy = false; hud.suppressed = false)
 	hud.show_equipment(true)
-	hud.get_node("Healing").position.x = 240
-	hud.get_node("HeartHUD").offset_right = 224
 	hud.get_node("Quest").offset_left = -430
 	hud.get_node("Quest").offset_right = -92
 	_last_safe = $SafePoints/Start
@@ -124,6 +132,8 @@ func _restore() -> void:
 		elizabeth.respawn_at($Checkpoints/quarry_start.global_position,4,2)
 	elizabeth.can_ground_pound = _flag(&"ground_pound")
 	elizabeth.can_poison = _flag(&"poison")
+	if _flag(&"ground_pound"): hud.show_lesson(&"ground_pound")
+	if _flag(&"poison"): hud.show_lesson(&"poison")
 	if _flag(&"heart_five"): elizabeth.maximum_hearts = 5
 	for structure: QuarryStructure in $Structures.get_children(): structure.set_destroyed(_flag(structure.progress_key))
 	for mechanism: QuarryMechanism in $Mechanisms.get_children():
@@ -164,7 +174,7 @@ func _persist() -> void:
 	SaveManager.update_progress(progress,SaveManager.BLEMIOS_LEVEL)
 
 func _physics_process(delta: float) -> void:
-	if not Input.is_action_pressed("interact"): _interaction_armed = true
+	if ControlScheme.interaction_released(): _interaction_armed = true
 	if _dying or not _started: return
 	hud.suppressed = _busy or mole.talking or reader.opened or arena.active
 	if _dialogue_kind != &"" and not mole.talking: _dialogue_kind = &""
@@ -231,7 +241,7 @@ func _closest_interaction() -> Node2D:
 	return closest
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("interact") or event.is_echo() or not _interaction_armed or get_tree().paused or reader.opened: return
+	if not event.is_action_pressed(ControlScheme.interaction_action(elizabeth)) or event.is_echo() or not _interaction_armed or get_tree().paused or reader.opened: return
 	if not _can_interact(): return
 	_target = _closest_interaction()
 	if _target == null: return
@@ -285,6 +295,7 @@ func _on_conversation_completed() -> void:
 	elif _dialogue_kind == &"reward" and not _flag(&"ground_pound"):
 		progress[&"ground_pound"] = true
 		elizabeth.grant_ground_pound()
+		hud.show_lesson(&"ground_pound")
 		_save(&"impact_learned")
 	_dialogue_kind = &""
 	_update_objective()
@@ -342,6 +353,7 @@ func _on_boss_finished() -> void:
 	level_exit.enabled = true
 	hud.clear_messages()
 	hud.queue_thought("quarry_poison_reward",poison_reward_thought)
+	hud.show_lesson(&"poison")
 	_save(&"great_blemio_defeated")
 	_update_objective()
 
@@ -398,8 +410,7 @@ func _on_player_died() -> void:
 	for container: Node in [$Enemies,$Projectiles,$Pickups,$Structures,$Ambient]:
 		container.process_mode = Node.PROCESS_MODE_DISABLED
 	await elizabeth.art.animation_finished
-	await _fade(1)
-	get_tree().reload_current_scene()
+	SceneFlow.show_defeat(scene_file_path)
 
 func _on_departure() -> void:
 	progress[&"level_completed"] = true

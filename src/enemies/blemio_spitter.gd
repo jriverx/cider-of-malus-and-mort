@@ -109,6 +109,8 @@ func _refresh_visual() -> void:
 
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint(): return
+	var encounter := get_node_or_null("EncounterLimit") as EncounterLimit
+	if encounter != null and encounter.step_recovery(delta): return
 	if global_position.y > cleanup_y:
 		cancel_projectiles()
 		queue_free()
@@ -271,8 +273,9 @@ func _play(clip: StringName, duration: float = 0) -> void:
 	art.play(clip)
 
 func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1, with_reaction: bool = true) -> bool:
-	if dead or _suspended: return false
+	if dead or _suspended or _is_recovering(): return false
 	remaining_hits = maxi(0, remaining_hits - maxi(1, damage))
+	GameAudio.enemy_damaged()
 	if with_reaction:
 		reaction.stop()
 		reaction.play(&"hit")
@@ -296,7 +299,7 @@ func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1, with_reacti
 	return true
 
 func can_deal_contact_damage() -> bool:
-	return not dead and not _suspended and (not is_instance_valid(_player) or not _player.dead)
+	return not dead and not _suspended and not _is_recovering() and (not is_instance_valid(_player) or not _player.dead)
 
 func occupied_rect() -> Rect2:
 	var rectangle := Rect2(-33, -172, 66, 172)
@@ -404,5 +407,9 @@ func _target_allowed(candidate: Elizabeth, tracking: bool = false) -> bool:
 	return limit == null or (limit.allows_tracking(candidate) if tracking else limit.allows_target(candidate))
 
 func receive_poison(origin: Vector2) -> bool:
-	if dead or _suspended: return false
+	if dead or _suspended or _is_recovering(): return false
 	return $PoisonStatus.apply(origin)
+
+func _is_recovering() -> bool:
+	var encounter := get_node_or_null("EncounterLimit") as EncounterLimit
+	return encounter != null and encounter.recovering

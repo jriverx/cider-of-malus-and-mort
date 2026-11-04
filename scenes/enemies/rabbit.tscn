@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://src/enemies/enemy_contact.gd" id="3_contact"]
 
 [ext_resource type="Script" path="res://src/enemies/healing_drop.gd" id="heart_drop"]
+[ext_resource type="Script" path="res://src/enemies/encounter_limit.gd" id="encounter_limit"]
 
 [sub_resource type="RectangleShape2D" id="BodyShape"]
 resource_local_to_scene = true
@@ -65,3 +66,7 @@ shape = SubResource("ContactShape")
 script = ExtResource("heart_drop")
 
 [node name="HitResponse" parent="." instance=ExtResource("hit_response")]
+
+[node name="EncounterLimit" type="Node" parent="."]
+script = ExtResource("encounter_limit")
+reset_method = &"_set_idle"

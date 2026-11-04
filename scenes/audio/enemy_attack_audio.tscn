@@ -1,0 +1,33 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/audio/enemy_attack_audio.gd" id="script"]
+[ext_resource type="AudioStream" path="res://assets/audio/enemies/blemios/windup.wav" id="windup"]
+[ext_resource type="AudioStream" path="res://assets/audio/enemies/blemios/punch.wav" id="punch"]
+[ext_resource type="AudioStream" path="res://assets/audio/world/stone_shockwave.wav" id="impact"]
+[node name="AttackAudio" type="Node2D"]
+position = Vector2(0, -84)
+script = ExtResource("script")
+metadata/license = "CC0"
+metadata/windup_source = "Ogrebane: https://opengameart.org/content/monster-sound-effects-pack"
+metadata/punch_source = "qubodup: https://opengameart.org/content/37-hitspunches"
+metadata/impact_source = "mieki256: https://opengameart.org/content/earthquake-and-open-sesame"
+[node name="Windup" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("windup")
+bus = &"Game"
+volume_db = 2.5
+max_distance = 1400.0
+attenuation = 0.15
+panning_strength = 0.3
+[node name="Action" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("punch")
+bus = &"Game"
+volume_db = 0.5
+max_distance = 1400.0
+attenuation = 0.15
+panning_strength = 0.3
+[node name="Impact" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("impact")
+bus = &"Game"
+volume_db = 0.5
+max_distance = 1400.0
+attenuation = 0.15
+panning_strength = 0.3

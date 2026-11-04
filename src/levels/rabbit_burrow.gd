@@ -34,6 +34,31 @@ var _shown_acorn_hints: Dictionary = {}
 var _acorn_hint_elapsed: float = 0.0
 var _acorn_dash_performed: bool = false
 
+func interaction_context() -> Dictionary:
+	if _restoring or not elizabeth.controls_enabled or hud.notice.visible: return {}
+	if quest.sector == &"forest":
+		return {"hero": elizabeth, "candidates": [tree], "target": tree if _can_examine() else null}
+	if quest.busy or royal.busy or royal.reader.opened: return {}
+	var candidates: Array = []
+	var target: Node2D
+	match quest.sector:
+		&"galleries":
+			candidates = [$Galleries/HouseDoor]
+			target = quest._target()
+		&"house":
+			candidates = [quest.npc, $QuestHouse/ExitDoor]
+			target = quest._target()
+		&"mouse_house":
+			candidates = [royal.mouse if royal.mouse.visible else royal.note, $MouseHouse/ExitDoor]
+			target = royal._target()
+		&"royal":
+			candidates = [$RoyalGallery/HouseDoor]
+			if not royal.door.is_open and not royal.door.opening and not royal.arena.active: candidates.append(royal.door)
+			candidates.append_array($RoyalGallery/Papers.get_children())
+			if is_instance_valid(royal.king) and royal.king.ready_to_talk: candidates.append(royal.king)
+			target = royal._target()
+	return {"hero": elizabeth, "candidates": candidates, "target": target}
+
 func _ready() -> void:
 	elizabeth.controls_enabled = false
 	elizabeth.hearts_changed.connect(hearts.set_hearts)
@@ -157,7 +182,7 @@ func _physics_process(delta: float) -> void:
 		_restoring = true
 		_reload_level.call_deferred()
 		return
-	if not Input.is_action_pressed("interact"): _interaction_armed = true
+	if ControlScheme.interaction_released(): _interaction_armed = true
 	if quest.sector != &"forest": return
 	var moving: float = absf(elizabeth.actual_motion.x) * delta
 	if elizabeth.is_on_floor():
@@ -191,12 +216,13 @@ func _physics_process(delta: float) -> void:
 	if _update_acorn_hint(delta, moving): selected = &"dash"
 	hud.hint = tutorial_hints.get(selected, "")
 	hint.visible = _can_examine()
+	if hint.visible: hud.show_lesson(&"interact")
 
 func _can_examine() -> bool:
 	return quest.sector == &"forest" and not _restoring and elizabeth.controls_enabled and not elizabeth.dead and not elizabeth.is_stunned() and elizabeth.is_on_floor() and elizabeth.action == &"" and not elizabeth.is_swimming() and elizabeth.global_position.distance_to(tree.global_position) <= tree_interaction_distance
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("interact") or event.is_echo() or not _interaction_armed: return
+	if not event.is_action_pressed(ControlScheme.interaction_action(elizabeth)) or event.is_echo() or not _interaction_armed: return
 	_interaction_armed = false
 	if _restoring or get_tree().paused: return
 	if quest.sector in [&"royal", &"mouse_house"]:
@@ -220,7 +246,7 @@ func _on_player_died() -> void:
 	quest.enemies.process_mode = Node.PROCESS_MODE_DISABLED
 	royal.stop_risks()
 	await elizabeth.art.animation_finished
-	_reload_level.call_deferred()
+	SceneFlow.show_defeat(scene_file_path)
 
 func _reload_level() -> void:
-	get_tree().reload_current_scene()
+	await SceneFlow.change_scene(scene_file_path)

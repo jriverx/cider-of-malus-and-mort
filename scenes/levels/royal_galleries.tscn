@@ -1428,19 +1428,19 @@ position = Vector2(1792, 1648)
 position = Vector2(2832, 624)
 reading_id = &"paper_1"
 title = "Despensa"
-text = "No mezclen la fruta afectada por la enfermedad con las reservas. Se han perdido tres cosechas. El reparto volverá a reducirse hasta que llegue una remesa sana."
+text = "No mezclen la fruta tocada por la Oscuridad con las reservas. Se han perdido tres cosechas. El reparto volverá a reducirse hasta que llegue una remesa sana."
 
 [node name="Paper2" parent="Papers" instance=ExtResource("paper")]
 position = Vector2(384, 1008)
 reading_id = &"paper_2"
 title = "Enfermería"
-text = "Las fiebres no ceden. Algunos enfermos han empezado a atacar a sus vecinos. Hemos separado a las familias por seguridad. Ya no quedan habitaciones libres."
+text = "Quienes han caído bajo la Oscuridad ya no reconocen a sus vecinos. Algunos han empezado a atacarlos. Hemos separado a las familias por seguridad. Ya no quedan habitaciones libres."
 
 [node name="Paper3" parent="Papers" instance=ExtResource("paper")]
 position = Vector2(2688, 1008)
 reading_id = &"paper_3"
 title = "Galerías cerradas"
-text = "Los derrumbes han cortado la galería de suministros. Las puertas seguirán cerradas para contener la enfermedad. Hay familias al otro lado. No sabemos cuánto alimento les queda."
+text = "Los derrumbes han cortado la galería de suministros. Las puertas seguirán cerradas para contener la Oscuridad. Hay familias al otro lado. No sabemos cuánto alimento les queda."
 
 [node name="Paper4" parent="Papers" instance=ExtResource("paper")]
 position = Vector2(1024, 1648)

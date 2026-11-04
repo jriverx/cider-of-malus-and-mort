@@ -1,4 +1,7 @@
 [gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/audio/enemy_attack_audio.tscn" id="attack_audio"]
+[ext_resource type="AudioStream" path="res://assets/audio/enemies/blemios/throw.wav" id="attack_sound"]
+
 
 [ext_resource type="PackedScene" path="res://scenes/enemies/enemy_hit_response.tscn" id="hit_response"]
 
@@ -97,3 +100,11 @@ position = Vector2(0,16)
 
 [node name="HitResponse" parent="." instance=ExtResource("hit_response")]
 flash_enabled = false
+
+[node name="AttackAudio" parent="." instance=ExtResource("attack_audio")]
+action_state = &"throw"
+duration_property = &"throw_time"
+release_signal = &"arm_thrown"
+action_stream = ExtResource("attack_sound")
+action_gain_db = -2.0
+metadata/action_source = "artisticdude: https://opengameart.org/content/swishes-sound-pack"

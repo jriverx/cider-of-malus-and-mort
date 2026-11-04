@@ -1,4 +1,7 @@
 [gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/audio/enemy_attack_audio.tscn" id="attack_audio"]
+[ext_resource type="AudioStream" path="res://assets/audio/enemies/blemios/spit.wav" id="attack_sound"]
+
 
 [ext_resource type="PackedScene" path="res://scenes/enemies/enemy_hit_response.tscn" id="hit_response"]
 [ext_resource type="Script" path="res://src/enemies/blemio_spitter.gd" id="script"]
@@ -92,3 +95,11 @@ script = ExtResource("loot")
 
 [node name="HitResponse" parent="." instance=ExtResource("hit_response")]
 flash_enabled = false
+
+[node name="AttackAudio" parent="." instance=ExtResource("attack_audio")]
+action_state = &"spit"
+duration_property = &"spit_time"
+release_signal = &"drop_emitted"
+action_stream = ExtResource("attack_sound")
+action_gain_db = -2.5
+metadata/action_source = "ErikH2000: https://freesound.org/people/ErikH2000/sounds/232211/"

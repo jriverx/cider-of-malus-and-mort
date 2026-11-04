@@ -1,0 +1,102 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/ui/player_guide.gd" id="script"]
+[ext_resource type="Script" path="res://src/ui/menu_button.gd" id="button"]
+[ext_resource type="FontFile" path="res://assets/fonts/UnifrakturCook-Bold.ttf" id="font"]
+[ext_resource type="Theme" path="res://assets/ui/menu/menu_theme.tres" id="theme"]
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.035, 0.045, 0.043, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.64, 0.65, 0.57, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_color = Color(0, 0, 0, 0.7)
+shadow_size = 22
+
+[node name="PlayerGuide" type="CanvasLayer"]
+process_mode = 3
+layer = 50
+script = ExtResource("script")
+
+[node name="Overlay" type="Control" parent="."]
+theme = ExtResource("theme")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+visible = false
+
+[node name="Shade" type="ColorRect" parent="Overlay"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.015, 0.02, 0.018, 0.64)
+
+[node name="Center" type="CenterContainer" parent="Overlay"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Overlay/Center"]
+custom_minimum_size = Vector2(800, 0)
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Margin" type="MarginContainer" parent="Overlay/Center/Panel"]
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="List" type="VBoxContainer" parent="Overlay/Center/Panel/Margin"]
+theme_override_constants/separation = 18
+
+[node name="Eyebrow" type="Label" parent="Overlay/Center/Panel/Margin/List"]
+text = "DIARIO DE ELIZABETH"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.68, 0.66, 0.54, 1)
+
+[node name="Title" type="Label" parent="Overlay/Center/Panel/Margin/List"]
+text = "Caminar"
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(0.94, 0.92, 0.83, 1)
+
+[node name="Line" type="ColorRect" parent="Overlay/Center/Panel/Margin/List"]
+custom_minimum_size = Vector2(0, 2)
+color = Color(0.40, 0.10, 0.10, 1)
+
+[node name="Content" type="HBoxContainer" parent="Overlay/Center/Panel/Margin/List"]
+theme_override_constants/separation = 28
+
+[node name="Illustration" type="PanelContainer" parent="Overlay/Center/Panel/Margin/List/Content"]
+custom_minimum_size = Vector2(224, 224)
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Art" type="TextureRect" parent="Overlay/Center/Panel/Margin/List/Content/Illustration"]
+custom_minimum_size = Vector2(224, 224)
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Body" type="Label" parent="Overlay/Center/Panel/Margin/List/Content"]
+custom_minimum_size = Vector2(460, 224)
+size_flags_horizontal = 3
+text = ""
+autowrap_mode = 3
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.88, 0.88, 0.82, 1)
+
+[node name="Keys" type="HBoxContainer" parent="Overlay/Center/Panel/Margin/List"]
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="Continue" type="Button" parent="Overlay/Center/Panel/Margin/List"]
+script = ExtResource("button")
+custom_minimum_size = Vector2(380, 64)
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 26
+text = "Continuar"

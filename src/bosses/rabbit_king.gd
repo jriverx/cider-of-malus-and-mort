@@ -38,6 +38,7 @@ signal heavy_landing
 @export var staged_entry: bool = false
 @export_range(0.05, 5, 0.05) var defeat_time: float = 1.0
 @export_range(0.05, 5, 0.05) var soul_time: float = 1.0
+@export_range(0.1, 5, 0.05) var liberation_appearance_time: float = 1.0
 @export_group("Animaciones")
 @export var animation_clips: Array[RabbitKingClip] = []
 @export_range(2, 8, 1) var cached_clip_limit: int = 5
@@ -73,6 +74,7 @@ signal heavy_landing
 @onready var impact: AnimatedSprite2D = $Impact
 @onready var soul: AnimatedSprite2D = $Soul
 @onready var waves: Node2D = $Waves
+@onready var liberation_audio: AudioStreamPlayer = $LiberationAudio
 
 var player: Elizabeth
 var liberation_parent: Node
@@ -306,6 +308,7 @@ func finish_entry() -> void:
 
 func _enter(next: StringName, duration: float) -> void:
 	state = next
+	if next == &"fall": GameAudio.play_effect(&"king_fall", self)
 	_elapsed = 0.0
 	_duration = maxf(0.001, duration)
 	_impacted = false
@@ -428,11 +431,16 @@ func _attack_window() -> void:
 	var contact_end: float = pose.get_marker_time(&"contact_end")
 	var active: bool = _pose_time >= contact_start and _pose_time < contact_end
 	if state == &"bite":
-		if active: _strike_area(mouth)
+		if active:
+			if not _impacted:
+				_impacted = true
+				GameAudio.play_effect(&"king_bite", self)
+			_strike_area(mouth)
 		return
 	if pose.has_marker(&"impact") and _pose_time >= pose.get_marker_time(&"impact") and not _impacted:
 		_impacted = true
 		ground_impact.emit()
+		GameAudio.play_effect(&"king_landing" if state == &"double_slam" else &"ground_wave", self)
 		if state == &"slam":
 			var hand: RabbitKingPart = left_hand if _attack_side < 0 else right_hand
 			var origin: Vector2 = Vector2(hand.global_position.x, global_position.y)
@@ -487,6 +495,7 @@ func receive_hit(_hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 	if dead or _cancelled or staged_entry or not (left_hand.vulnerable or right_hand.vulnerable or head.vulnerable): return false
 	var previous_hits: int = remaining_hits
 	remaining_hits = maxi(0, remaining_hits - maxi(1, damage))
+	GameAudio.enemy_damaged()
 	hit_reaction.stop()
 	hit_reaction.play(&"hit")
 	hit_reaction.advance(0)
@@ -502,6 +511,9 @@ func receive_hit(_hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 		_defeat_texture = art.sprite_frames.get_frame_texture(art.animation, art.frame)
 		dead = true
 		_stop_risks()
+		if liberation_audio.stream != null:
+			liberation_audio.pitch_scale = liberation_audio.stream.get_length() / (defeat_time + soul_time + liberation_appearance_time)
+			liberation_audio.play()
 		_enter(&"defeat", defeat_time)
 		died.emit()
 	elif phase == 1 and remaining_hits <= int(hits_to_defeat * second_phase_fraction):
@@ -536,6 +548,7 @@ func _release_king() -> void:
 	released_king = liberated_scene.instantiate() as Node2D
 	released_king.set("player", player)
 	released_king.set("external_interaction", external_npc_interaction)
+	released_king.set("appearance_duration", liberation_appearance_time)
 	var parent: Node = liberation_parent if is_instance_valid(liberation_parent) else get_parent()
 	parent.add_child(released_king)
 	released_king.global_position = global_position

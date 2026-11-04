@@ -12,6 +12,15 @@ signal water_entered
 signal water_left
 signal ground_pound_unlocked
 signal poison_unlocked
+signal jumped
+signal dashed
+signal sword_swung
+signal damage_received(damage: int)
+signal healing_started
+signal healing_finished(completed: bool)
+signal healing_charge_received(count: int)
+signal heart_capacity_increased(count: int)
+signal respawned
 
 @export_group("Capacidades")
 @export var can_attack: bool = true
@@ -148,6 +157,7 @@ var air_jumps_used: int = 0
 var active_ladder: Area2D
 var action: StringName = &""
 var actual_motion: Vector2 = Vector2.ZERO
+var _presentation_walk_speed: float = 0.0
 var stun_remaining: float = 0.0
 var _spawn: Vector2
 var _coyote_left: float = 0.0
@@ -221,9 +231,12 @@ func _physics_process(delta: float) -> void:
 		ground_pound.cancel()
 		venom.cancel()
 		_jump_buffer = 0.0
-		velocity.x = 0.0
+		velocity.x = _presentation_walk_speed if not dead else 0.0
 		_apply_gravity(delta)
 		_move(delta)
+		if absf(_presentation_walk_speed) > movement_threshold and not dead:
+			_set_facing(1 if _presentation_walk_speed > 0 else -1)
+			_choose_locomotion()
 		return
 	_dash_wait = maxf(0, _dash_wait - delta)
 	_attack_wait = maxf(0, _attack_wait - delta)
@@ -282,7 +295,9 @@ func _physics_process(delta: float) -> void:
 		return
 
 	if is_in_dialogue() or _dialogue_release_frames > 0:
-		_dialogue_release_frames = maxi(0, _dialogue_release_frames - 1)
+		# Confirm is also Jump on a pad. Keep the closing input out of gameplay
+		# until released, then discard one final physics tick/buffer.
+		if not ControlScheme.held_navigation(): _dialogue_release_frames = maxi(0, _dialogue_release_frames - 1)
 		_jump_buffer = 0.0
 		velocity.x = 0.0
 		_apply_gravity(delta)
@@ -318,11 +333,13 @@ func _physics_process(delta: float) -> void:
 			else:
 				healing_remaining = maxf(0.0, healing_remaining - delta)
 				if healing_remaining <= 0.0:
+					var completed: bool = false
 					if current_healing_charges > 0 and current_hearts < maximum_hearts:
 						current_healing_charges -= 1
 						restore_hearts(1)
 						healing_charges_changed.emit(current_healing_charges, maximum_healing_charges)
-					_cancel_heal()
+						completed = true
+					_cancel_heal(completed)
 				else:
 					_show_static(&"crouch_idle" if crouched else &"idle")
 				_update_healing_icon()
@@ -442,6 +459,7 @@ func leave_water(jumping: bool = false) -> void:
 		_jump_buffer = 0.0
 		_coyote_left = 0.0
 		_play_action(&"water_exit", 0.25)
+		jumped.emit()
 	if is_instance_valid(previous) and previous.has_method("splash"):
 		previous.call("splash", global_position.x)
 	water_left.emit()
@@ -510,6 +528,7 @@ func _start_jump() -> void:
 	_jump_buffer = 0
 	_coyote_left = 0
 	_play_action(&"jump_start")
+	jumped.emit()
 
 
 func _can_dash() -> bool:
@@ -528,6 +547,7 @@ func _start_dash(horizontal: float) -> void:
 	_dash_left = dash_duration
 	_dash_wait = dash_cooldown
 	_play_action(&"dash", dash_duration)
+	dashed.emit()
 
 
 func _end_dash() -> void:
@@ -544,6 +564,7 @@ func _start_attack() -> void:
 	_damaged_targets.clear()
 	var clip: StringName = &"attack_crouch" if crouched else (&"attack_air" if not is_on_floor() or velocity.y < -0.1 else &"attack")
 	_play_action(clip)
+	sword_swung.emit()
 
 
 func _is_attacking() -> bool:
@@ -758,6 +779,7 @@ func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 		velocity.x = push_direction * hurt_push
 		_play_action(_hurt_animation(), hurt_recovery)
 	_update_damage_blink()
+	damage_received.emit(maxi(1, damage))
 	return true
 
 
@@ -842,23 +864,27 @@ func start_heal() -> bool:
 	_jump_buffer = 0.0
 	_show_static(&"crouch_idle" if crouched else &"idle")
 	_update_healing_icon()
+	healing_started.emit()
 	return true
 
 
 func restore_healing_charges(count: int = 1) -> bool:
 	if dead or count <= 0 or current_healing_charges >= maximum_healing_charges:
 		return false
+	var before: int = current_healing_charges
 	current_healing_charges = mini(maximum_healing_charges, current_healing_charges + count)
 	healing_charges_changed.emit(current_healing_charges, maximum_healing_charges)
+	healing_charge_received.emit(current_healing_charges - before)
 	return true
 
 
-func _cancel_heal() -> void:
+func _cancel_heal(completed: bool = false) -> void:
 	if action != &"heal":
 		return
 	_finish_action()
 	healing_remaining = 0.0
 	_update_healing_icon()
+	healing_finished.emit(completed)
 
 
 func _update_healing_icon() -> void:
@@ -893,6 +919,7 @@ func grant_heart_upgrade(capacity: int = 4) -> void:
 	var added: int = capacity-maximum_hearts
 	maximum_hearts = capacity
 	restore_hearts(added)
+	heart_capacity_increased.emit(added)
 
 func grant_poison() -> void:
 	if can_poison: return
@@ -931,6 +958,7 @@ func is_in_dialogue() -> bool:
 	return is_instance_valid(_dialogue_partner) and not _dialogue_partner.is_queued_for_deletion() and _dialogue_partner.is_inside_tree()
 
 func stop_for_presentation() -> void:
+	_presentation_walk_speed = 0.0
 	ground_pound.cancel()
 	venom.cancel()
 	controls_enabled = false
@@ -945,12 +973,19 @@ func stop_for_presentation() -> void:
 	_finish_action()
 	_show_static(&"idle")
 
+func set_presentation_walk(speed: float) -> void:
+	_presentation_walk_speed = speed if not controls_enabled and not dead else 0.0
+	if is_zero_approx(_presentation_walk_speed):
+		velocity.x = 0.0
+		if not controls_enabled and not dead: _show_static(&"idle")
+
 
 func reset_to_spawn() -> void:
 	respawn_at(_spawn, maximum_hearts, mini(initial_healing_charges, maximum_healing_charges))
 
 
 func respawn_at(spawn_position: Vector2, hearts: int, healing_charges: int) -> void:
+	_presentation_walk_speed = 0.0
 	_dialogue_partner = null
 	_dialogue_release_frames = 0
 	ground_pound.cancel(true)
@@ -987,3 +1022,4 @@ func respawn_at(spawn_position: Vector2, hearts: int, healing_charges: int) -> v
 	_show_static(&"idle")
 	hearts_changed.emit(current_hearts, maximum_hearts)
 	healing_charges_changed.emit(current_healing_charges, maximum_healing_charges)
+	respawned.emit()

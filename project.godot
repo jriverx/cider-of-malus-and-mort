@@ -18,6 +18,10 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 
 GameSettings="*res://src/settings/game_settings.gd"
 SaveManager="*res://src/settings/save_manager.gd"
+SceneFlow="*res://scenes/ui/scene_flow.tscn"
+GameAudio="*res://src/audio/game_audio.gd"
+ControlScheme="*res://src/ui/control_scheme.gd"
+PlayerGuide="*res://scenes/ui/player_guide.tscn"
 
 [display]
 

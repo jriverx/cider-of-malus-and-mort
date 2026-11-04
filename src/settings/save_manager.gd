@@ -19,6 +19,16 @@ var storage_path: String = "user://save_game.cfg"
 var _record: Dictionary = {}
 var notice_shown: bool = false
 var _pending_entry: Dictionary = {}
+var _tutorials_seen: Array[StringName] = []
+
+func tutorial_seen(id: StringName) -> bool:
+	return id in _tutorials_seen
+
+func mark_tutorial_seen(id: StringName) -> void:
+	if id in _tutorials_seen: return
+	_tutorials_seen.append(id)
+	# UI learning does not move the checkpoint or replace its saved resources.
+	if has_save(): _write(snapshot())
 
 func begin_level_visit() -> void:
 	notice_shown = false
@@ -37,6 +47,7 @@ func level_path() -> String:
 
 func load_game() -> void:
 	_record.clear()
+	_tutorials_seen.clear()
 	var config := ConfigFile.new()
 	if config.load(storage_path) != OK:
 		return
@@ -83,8 +94,16 @@ func load_game() -> void:
 		if not id is String and not id is StringName: return
 		if data.level != BLEMIOS_LEVEL or not StringName(id) in BLEMIOS_ENEMY_IDS: return
 	data.version = SAVE_VERSION
+	# The mouse's delivery is mandatory now. Keep old files readable, but an
+	# abandoned optional route no longer hides the resident or the tools.
+	if data.level == DEFAULT_LEVEL:
+		data.progress["mouse_route"] = "helped" if data.progress.get("sword_upgrade", false) else "pending"
 	data.defeated_rabbits = defeated.duplicate()
 	data.defeated_enemies = defeated_enemies.duplicate()
+	var seen: Variant = data.get("tutorials_seen", [])
+	if seen is Array:
+		for id: Variant in seen:
+			if id is String or id is StringName: _tutorials_seen.append(StringName(id))
 	_record = data.duplicate(true)
 
 func reach_checkpoint(checkpoint: StringName, player: Elizabeth, progress: Dictionary, defeated_rabbits: Array[StringName] = [], level: String = DEFAULT_LEVEL, defeated_enemies: Array[StringName] = []) -> bool:
@@ -119,12 +138,11 @@ func _merge_progress(progress: Dictionary, level: String = DEFAULT_LEVEL) -> Dic
 	for key: StringName in progress_keys_for(level):
 		result[key] = previous.get(key,false) == true or progress.get(key,false) == true
 	if level == DEFAULT_LEVEL:
-		var route: String = str(previous.get("mouse_route","pending"))
-		var requested: String = str(progress.get("mouse_route","pending"))
-		result["mouse_route"] = route if route != "pending" else (requested if requested in ["helped","abandoned"] else "pending")
+		result["mouse_route"] = "helped" if result.get("sword_upgrade", false) else "pending"
 	return result
 
 func _write(data: Dictionary) -> bool:
+	data["tutorials_seen"] = _tutorials_seen.duplicate()
 	save_started.emit()
 	var config := ConfigFile.new()
 	config.set_value("game", "snapshot", data)
@@ -150,6 +168,7 @@ func clear_game() -> bool:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(storage_path + ".tmp"))
 	_record.clear()
 	_pending_entry.clear()
+	_tutorials_seen.clear()
 	save_changed.emit()
 	return true
 func checkpoints_for(level: String) -> Array[StringName]:

@@ -1,4 +1,6 @@
 [gd_scene format=3]
+
+[ext_resource type="AudioStream" path="res://assets/audio/menu/menu_music.ogg" id="music"]
 [ext_resource type="Script" path="res://src/ui/menu_button.gd" id="button"]
 [ext_resource type="Script" path="res://src/ui/main_menu.gd" id="script"]
 [ext_resource type="Theme" path="res://assets/ui/menu/menu_theme.tres" id="theme"]
@@ -167,3 +169,9 @@ layout_mode = 2
 text = "Empezar de nuevo"
 focus_neighbor_top = NodePath("../Cancel")
 focus_neighbor_bottom = NodePath("../Cancel")
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("music")
+volume_db = -7.5
+autoplay = true
+bus = &"Music"

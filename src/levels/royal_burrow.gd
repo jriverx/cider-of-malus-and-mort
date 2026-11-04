@@ -10,12 +10,13 @@ extends Node2D
 	"Elizabeth: Un vecino de las primeras galerías me habló de un cerrajero del palacio. ¿Vive aquí?",
 	"Ratón: Lo tienes delante. Aunque hace tiempo que no trabajo allí. ¿Y tú quién eres?",
 	"Elizabeth: Me llamo Elizabeth. Necesito hablar con el rey. Busco la Manzana Sagrada",
-	"Ratón: Ojalá pueda ayudarte. Cider también llegó hasta aquí; muchos se encerraron y otros dejaron de reconocer a sus vecinos",
+	"Ratón: Ojalá pueda ayudarte. La Oscuridad también llegó hasta aquí; muchos se encerraron y otros dejaron de reconocer a sus vecinos",
 	"Ratón: Desde el palacio no responden. Quiero creer que, si conseguimos llegar al rey, todavía habrá algo que hacer",
 	"Ratón: Pero hay cuatro guardianes ante la puerta real. Parecen estatuas de conejo. No te fíes de que estén quietos: tendrás que detener a los cuatro",
 	"Ratón: Me falta una manivela del taller izquierdo y una piedra de afilar que dejé en la galería de abajo",
-	"Ratón: Si me traes las dos, prepararé la cerradura y arreglaré el filo de tu espada. Así tendrás más posibilidades contra los guardianes",
-	"Elizabeth: Iré a buscarlas. Gracias por avisarme"
+	"Ratón: Tráeme las dos. Prepararé la cerradura y reforzaré el filo de tu espada. Lo necesitarás contra los guardianes",
+	"Ratón: Después tendrás que vencer a los cuatro. Mientras sigan en pie, no podremos abrir el paso",
+	"Elizabeth: Buscaré las herramientas. Volveré en cuanto las tenga"
 ]
 @export var guardian_explanation_index: int = 6
 @export var player_introduction_index: int = 3
@@ -25,18 +26,15 @@ extends Node2D
 	"Ratón: Ya está. El filo aguantará mejor. También he preparado la cerradura: cuando caigan los cuatro guardianes, se abrirá el paso",
 	"Ratón: Ojalá encuentres al rey. Aún quiero creer que podemos salir de esta"
 ]
-@export_multiline var missing_crank: String = "Ratón: Aún falta la manivela del taller izquierdo"
-@export_multiline var missing_stone: String = "Ratón: Falta la piedra de afilar. La dejé en el taller que hay debajo de mi casa"
-@export_multiline var missing_both: String = "Ratón: Necesito la manivela del taller izquierdo y la piedra de afilar del taller bajo mi casa"
+@export_multiline var missing_crank: String = "Ratón: Ya tienes la piedra. Falta la manivela del taller izquierdo; con las dos podré preparar el paso y mejorar tu espada"
+@export_multiline var missing_stone: String = "Ratón: Traes la manivela. Aún necesito la piedra de afilar del taller bajo mi casa para terminar el trabajo"
+@export_multiline var missing_both: String = "Ratón: Busca la manivela en el taller izquierdo y la piedra de afilar debajo de mi casa. Tráeme las dos antes de enfrentarte a los guardianes"
 @export_multiline var helped_reminder: String = "Ratón: La cerradura está preparada. Quedan %d guardianes antes de que puedas pasar. Cuídate, Elizabeth"
 @export_multiline var passage_ready: String = "Ratón: El paso al palacio está abierto. Ojalá encuentres al rey, Elizabeth"
-@export_group("Nota del ratón")
-@export_multiline var farewell_known: String = "Elizabeth:\n\nOí abrirse la puerta del palacio. Esperaba tu regreso, pero ya no puedo seguir esperando aquí. Me llevo lo que queda y buscaré un lugar seguro.\n\nOjalá encuentres al rey."
-@export_multiline var farewell_unknown: String = "La puerta del palacio se ha abierto. Ya no confío en que este refugio siga a salvo. Me marcho con lo que puedo llevar.\n\nQuien encuentre esta nota: no coma la fruta afectada por la enfermedad."
 @export_group("Rey liberado")
 @export_multiline var king_messages: Array[String] = [
-	"Rey: Cider también me alcanzó. No sé cuánto tiempo he tenido a los míos encerrados aquí",
-	"Elizabeth: Me llamo Elizabeth. Busco la Manzana Sagrada. La gente de fuera también está enfermando",
+	"Rey: La Oscuridad también me alcanzó. No sé cuánto tiempo he tenido a los míos encerrados aquí",
+	"Elizabeth: Me llamo Elizabeth. Busco la Manzana Sagrada. La Oscuridad se está extendiendo por todo el reino",
 	"Rey: Abriré el paso. Si encuentras esa manzana, aún puedes ayudarnos",
 	"Rey: Llévate este don. Podrás impulsarte una vez más cuando estés en el aire"
 ]
@@ -89,9 +87,11 @@ func restore(saved: Dictionary) -> void:
 			galleries.get_node("Guardians").remove_child(guardian)
 			guardian.queue_free()
 	if _flag("sword_upgrade"): _player.grant_sword_upgrade()
-	if _flag("double_jump"): _player.grant_double_jump()
+	if _flag("double_jump"):
+		_player.grant_double_jump()
+		_hud.show_lesson(&"double_jump")
 	_refresh_tools_and_mouse()
-	door.set_open_state(guardians_defeated() == 4 and route() != "pending")
+	door.set_open_state((guardians_defeated() == 4 and route() == "helped") or _flag("king_defeated"))
 	exit_gate.set_open_state(_flag("level_completed"))
 	exit_gate.locked = not _flag("level_completed")
 	level_exit.enabled = _flag("level_completed") and _flag("double_jump")
@@ -108,6 +108,9 @@ func restore(saved: Dictionary) -> void:
 		&"king_entry": marker = room.get_node("Arrival")
 		&"king_defeated", &"burrow_completed": marker = room.get_node("VictoryRespawn")
 	if marker != null:
+		# An older optional-route save may be inside the arena without having
+		# helped the mouse. Return it to the safe side of the locked door.
+		if id == &"king_entry" and route() != "helped": marker = galleries.get_node("GuardianRespawn")
 		_quest.set_sector(&"mouse_house" if id in [&"mouse_house", &"mouse_reward"] else &"royal")
 		_player.respawn_at(marker.global_position, saved.hearts, saved.charges)
 		_level.camera.reset_smoothing()
@@ -120,7 +123,7 @@ func _flag(key: String) -> bool:
 	return _level.progress.get(key, false) == true
 
 func route() -> String:
-	return str(_level.progress.get("mouse_route", "pending"))
+	return "helped" if _flag("sword_upgrade") else "pending"
 
 func guardians_defeated() -> int:
 	var count: int = 0
@@ -139,12 +142,9 @@ func _persist() -> void:
 
 func _refresh_tools_and_mouse() -> void:
 	for item: QuestTool in galleries.get_node("Tools").get_children():
-		item.set_taken(_flag(str(item.item_id)) or route() == "abandoned")
-	mouse.visible = route() != "abandoned"
-	note.visible = route() == "abandoned"
-	note.text = farewell_known if _flag("mouse_met") else farewell_unknown
-	if _flag("mouse_met") and not (_flag("mouse_introduced") or _flag("mouse_accepted")):
-		note.text = note.text.replace("Elizabeth:", "Para la visitante:")
+		item.set_taken(_flag(str(item.item_id)))
+	mouse.show()
+	note.hide()
 
 func _physics_process(delta: float) -> void:
 	if _level == null: return
@@ -221,12 +221,13 @@ func interact() -> void:
 		_king_reward_dialogue = not _flag("double_jump")
 		king.interact(_player)
 	elif target == door:
-		_open_directly()
+		_check_royal_door()
 	else:
 		_change_house.call_deferred(_quest.sector != &"mouse_house")
 
 func _change_house(entering: bool) -> void:
 	if busy: return
+	GameAudio.play_effect(&"door_open" if entering else &"door_close")
 	busy = true
 	_player.controls_enabled = false
 	mouse.cancel_dialogue()
@@ -277,7 +278,10 @@ func _on_mouse_dialogue_completed() -> void:
 		_level.progress[&"sword_upgrade"] = true
 		_player.grant_sword_upgrade()
 		_save(&"mouse_reward")
-		_hud.queue_thought("upgrade", "Espada mejorada · Cada espadazo causa un punto más de daño")
+		# A later checkpoint must still retain the delivery, without replacing
+		# that checkpoint's recorded hearts or healing charges.
+		_persist()
+		_hud.show_lesson(&"sword_upgrade")
 		_try_helped_opening()
 	_dialogue_kind = &""
 	update_hud()
@@ -300,14 +304,16 @@ func _try_helped_opening() -> void:
 		door.locked = false
 		door.open()
 
-func _open_directly() -> void:
+func _check_royal_door() -> void:
+	if route() != "helped":
+		var thought: String = "La cerradura no cede. Necesito encontrar al cerrajero del palacio"
+		if _flag("mouse_accepted"):
+			thought = "Tengo las herramientas. Debo llevárselas al ratón" if tools_collected() == 2 else "El ratón necesita la manivela y la piedra para preparar el paso"
+		_hud.queue_thought("mouse_gate", thought)
+		return
 	if guardians_defeated() != 4:
 		_hud.queue_thought("guardians_gate", "La puerta sigue bloqueada. Aún quedan guardianes en pie")
 		return
-	if route() == "pending":
-		_level.progress["mouse_route"] = "abandoned"
-		_persist()
-		_refresh_tools_and_mouse()
 	door.open()
 	update_hud()
 
@@ -319,7 +325,7 @@ func _start_encounter() -> void:
 	_save(&"king_entry")
 	door.close()
 	door.locked = true
-	if arena.start(_player, true, not _flag("king_intro_seen")):
+	if arena.start(_player, true, not _flag("king_intro_seen"), door):
 		arena.boss.external_npc_interaction = true
 		arena.boss.died.connect(_on_king_defeated)
 	else:
@@ -375,7 +381,7 @@ func _on_king_dialogue_completed() -> void:
 	exit_gate.open()
 	_save(&"burrow_completed")
 	level_exit.enabled = true
-	_hud.queue_thought("double_jump", "Doble salto desbloqueado · Pulsa Espacio otra vez en el aire")
+	_hud.show_lesson(&"double_jump")
 	_king_reward_dialogue = false
 	_configure_king(king)
 	update_hud()
@@ -396,10 +402,15 @@ func update_hud() -> void:
 	elif _flag("king_defeated"): objective = "Habla con el Rey Conejo" if is_instance_valid(king) and king.ready_to_talk else ""
 	elif arena.active: objective = "Defiéndete del Rey Conejo"
 	elif door.is_open or door.opening: objective = "Entra en los aposentos del rey"
-	elif route() == "helped": objective = "Detén a los guardianes\nGuardianes: %d/4" % guardians_defeated()
+	elif route() == "helped": objective = "Vence a las estatuas de conejo\nGuardianes: %d/4" % guardians_defeated()
 	elif _flag("mouse_accepted"):
-		objective = "Vuelve con el ratón" if tools_collected() == 2 else "Recupera las herramientas\nHerramientas: %d/2" % tools_collected()
-		if _flag("guardians_known") and guardians_defeated() < 4: objective += "\nGuardianes: %d/4" % guardians_defeated()
+		if tools_collected() == 2:
+			objective = "Entrega las herramientas al ratón"
+		else:
+			var tasks: Array[String] = []
+			if not _flag("tool_crank"): tasks.append("Busca la manivela en el taller izquierdo")
+			if not _flag("tool_stone"): tasks.append("Busca la piedra de afilar bajo la casa")
+			objective = "\n".join(tasks)
 	elif _flag("guardians_known"):
-		objective = "Abre la puerta real" if guardians_defeated() == 4 else "Busca el acceso al rey\nGuardianes: %d/4" % guardians_defeated()
+		objective = "Habla con el cerrajero del palacio"
 	_hud.set_objective(objective)

@@ -15,6 +15,9 @@ extends Control
 var _changing_scene: bool = false
 var _extras: Control
 
+func _exit_tree() -> void:
+	$MenuMusic.stop()
+
 
 func _ready() -> void:
 	get_tree().paused = false
@@ -95,7 +98,7 @@ func _start_level(scene_path: String) -> void:
 	await get_tree().process_frame
 	get_tree().paused = false
 	SaveManager.begin_level_visit()
-	var error: Error = get_tree().change_scene_to_file(scene_path)
+	var error: Error = await SceneFlow.change_scene(scene_path)
 	if error != OK:
 		_changing_scene = false
 		push_error("No se pudo abrir el nivel: %s" % error_string(error))

@@ -5,7 +5,7 @@ extends Node2D
 signal released
 @export var animation_frames: SpriteFrames
 @export_range(32,600,1) var reach: float = 240.0
-@export_range(1,30,0.1) var cooldown: float = 10.0
+@export_range(1,30,0.1) var cooldown: float = 6.0
 @export_range(0.1,1,0.01) var cast_duration: float = 0.25
 @export var hand_offset := Vector2(38,-106)
 @export var airborne_hand_offset := Vector2(54,-116)

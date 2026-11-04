@@ -113,6 +113,7 @@ func _refresh_visual() -> void:
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
+	if $EncounterLimit.step_recovery(delta): return
 	if global_position.y > cleanup_y:
 		queue_free()
 		return
@@ -343,6 +344,7 @@ func _enter_phase(next: StringName, duration: float) -> void:
 	state = next
 	_phase_left = duration
 	if next == &"roll":
+		GameAudio.play_effect(&"swing", self)
 		_steer_direction = _toward_player()
 		if _steer_direction == 0:
 			_steer_direction = facing
@@ -380,15 +382,17 @@ func _update_locomotion() -> void:
 
 
 func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
-	if dead or arena_exiting or is_queued_for_deletion() or remaining_hits <= 0:
+	if dead or arena_exiting or is_queued_for_deletion() or remaining_hits <= 0 or EncounterLimit.is_recovering_host(self):
 		return false
 	if armored:
+		GameAudio.play_effect(&"armor", self)
 		armor_spark.position = _spark_origin
 		if hit_origin.is_finite():
 			armor_spark.position.x += signf(hit_origin.x - global_position.x) * (ball_body.shape as CircleShape2D).radius * 0.8
 		_play_effect(armor_spark, &"armor")
 		return false
 	remaining_hits = maxi(0, remaining_hits - maxi(1, damage))
+	GameAudio.enemy_damaged()
 	$HitResponse.flash()
 	if remaining_hits == 0:
 		dead = true
@@ -445,7 +449,13 @@ func begin_arena_fall() -> void:
 
 
 func can_deal_contact_damage() -> bool:
-	return not dead and not arena_exiting
+	return not dead and not arena_exiting and not EncounterLimit.is_recovering_host(self)
+
+func _begin_encounter_recovery() -> void:
+	_set_closed(false)
+	armored = false
+	_enter_wander()
+	_play_clip(&"fall")
 
 
 func _step_hurt(delta: float) -> void:

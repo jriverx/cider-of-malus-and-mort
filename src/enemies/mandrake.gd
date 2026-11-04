@@ -130,7 +130,7 @@ func _physics_process(delta: float) -> void:
 				_enter_phase(&"scream", scream_time)
 				_hit_players.clear()
 				_play_effect(waves, &"waves")
-				scream_audio.play()
+				_play_scream_audio()
 		&"scream":
 			if _phase_left <= 0:
 				_enter_tired()
@@ -150,6 +150,12 @@ func _physics_process(delta: float) -> void:
 			if _phase_left <= 0:
 				_enter_tired()
 
+
+func _play_scream_audio() -> void:
+	if scream_audio.stream == null: return
+	# Use the same duration as the damaging state, including Inspector edits.
+	scream_audio.pitch_scale = scream_audio.stream.get_length() / maxf(0.05, scream_time)
+	scream_audio.play()
 
 func _target_in_range() -> Elizabeth:
 	var tracked_limit := get_node_or_null("EncounterLimit") as EncounterLimit
@@ -171,7 +177,7 @@ func _enter_phase(next: StringName, duration: float) -> void:
 	_phase_left = duration
 	_phase_duration = duration
 	_start_lift = _lift
-	_play_clip(next, 0.0 if next in [&"hover", &"scream", &"tired"] else duration)
+	_play_clip(next, 0.0 if next in [&"hover", &"tired"] else duration)
 
 
 func _enter_buried(wait: float) -> void:
@@ -233,6 +239,7 @@ func receive_hit(_hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 	if dead or remaining_hits <= 0:
 		return false
 	remaining_hits = maxi(0, remaining_hits - maxi(1, damage))
+	GameAudio.enemy_damaged()
 	$HitResponse.flash()
 	_play_effect(impact, &"impact")
 	if remaining_hits == 0:

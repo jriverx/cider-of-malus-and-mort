@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/ui/menu/menu_theme.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/burrow_background.png" id="background"]
+
+[sub_resource type="StyleBoxFlat" id="track"]
+bg_color = Color(0.18, 0.17, 0.18, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+corner_radius_bottom_right = 3
+
+[sub_resource type="StyleBoxFlat" id="fill"]
+bg_color = Color(0.55, 0.1, 0.13, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+corner_radius_bottom_right = 3
+
+[node name="LoadingScreen" type="CanvasLayer"]
+layer = 100
+
+[node name="Overlay" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+
+[node name="Background" type="TextureRect" parent="Overlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("background")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="Overlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.012, 0.009, 0.014, 0.84)
+
+[node name="Center" type="CenterContainer" parent="Overlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="List" type="VBoxContainer" parent="Overlay/Center"]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="Text" type="Label" parent="Overlay/Center/List"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+text = "Cargando…"
+horizontal_alignment = 1
+
+[node name="Progress" type="ProgressBar" parent="Overlay/Center/List"]
+custom_minimum_size = Vector2(320, 6)
+layout_mode = 2
+theme_override_styles/background = SubResource("track")
+theme_override_styles/fill = SubResource("fill")
+show_percentage = false

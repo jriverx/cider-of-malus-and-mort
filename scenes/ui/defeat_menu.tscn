@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/ui/menu/menu_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://src/ui/menu_button.gd" id="button"]
+
+[node name="DefeatMenu" type="CanvasLayer"]
+layer = 90
+
+[node name="Overlay" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+
+[node name="Dim" type="ColorRect" parent="Overlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.006, 0.012, 0.88)
+
+[node name="Center" type="CenterContainer" parent="Overlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="List" type="VBoxContainer" parent="Overlay/Center"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Overlay/Center/List"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.75, 0.7, 1)
+theme_override_font_sizes/font_size = 60
+text = "Has perdido"
+horizontal_alignment = 1
+
+[node name="Space" type="Control" parent="Overlay/Center/List"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+
+[node name="Retry" type="Button" parent="Overlay/Center/List"]
+custom_minimum_size = Vector2(640, 88)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Volver al último punto de control"
+focus_neighbor_top = NodePath("../Quit")
+focus_neighbor_bottom = NodePath("../MainMenu")
+focus_next = NodePath("../MainMenu")
+focus_previous = NodePath("../Quit")
+script = ExtResource("button")
+
+[node name="MainMenu" type="Button" parent="Overlay/Center/List"]
+custom_minimum_size = Vector2(640, 88)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Salir al menú"
+focus_neighbor_top = NodePath("../Retry")
+focus_neighbor_bottom = NodePath("../Quit")
+focus_next = NodePath("../Quit")
+focus_previous = NodePath("../Retry")
+script = ExtResource("button")
+
+[node name="Quit" type="Button" parent="Overlay/Center/List"]
+custom_minimum_size = Vector2(640, 88)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Salir del juego"
+focus_neighbor_top = NodePath("../MainMenu")
+focus_neighbor_bottom = NodePath("../Retry")
+focus_next = NodePath("../Retry")
+focus_previous = NodePath("../MainMenu")
+script = ExtResource("button")

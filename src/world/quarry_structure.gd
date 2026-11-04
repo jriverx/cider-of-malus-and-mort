@@ -35,6 +35,7 @@ func receive_ground_pound(_origin: Vector2, _damage: int = 2) -> bool:
 
 func fracture() -> void:
 	if destroyed: return
+	GameAudio.play_effect(&"stone_break", self)
 	destroyed = true
 	collision.set_deferred("disabled",true)
 	timeline.play(&"break")

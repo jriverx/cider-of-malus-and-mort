@@ -1,4 +1,10 @@
 [gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/audio/level_soundscape.tscn" id="soundscape"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/burrow_loop.ogg" id="burrow_loop"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/boss_loop.ogg" id="boss_loop"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/forest_loop.ogg" id="forest_loop"]
+
+[ext_resource type="Script" path="res://src/ui/interaction_markers.gd" id="interaction_markers"]
 
 [ext_resource type="Script" path="res://src/levels/rabbit_burrow.gd" id="level"]
 [ext_resource type="PackedScene" path="res://scenes/characters/elizabeth_unarmed.tscn" id="hero"]
@@ -164,7 +170,7 @@ scale = Vector2(0.8, 0.8)
 [node name="Terrain" type="Node2D" parent="."]
 
 
-[node name="Ground1" type="StaticBody2D" parent="Terrain"]
+[node name="Ground1" type="StaticBody2D" parent="Terrain" groups=["grass_ground"]]
 position = Vector2(5800, 636)
 collision_mask = 2
 
@@ -188,7 +194,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 29000, 1200)
 scale = Vector2(0.4, 0.4)
 
-[node name="Ground2" type="StaticBody2D" parent="Terrain"]
+[node name="Ground2" type="StaticBody2D" parent="Terrain" groups=["grass_ground"]]
 position = Vector2(13628, 636)
 collision_mask = 2
 
@@ -212,7 +218,7 @@ region_enabled = true
 region_rect = Rect2(31640, 0, 4860, 1200)
 scale = Vector2(0.4, 0.4)
 
-[node name="Ground3" type="StaticBody2D" parent="Terrain"]
+[node name="Ground3" type="StaticBody2D" parent="Terrain" groups=["grass_ground"]]
 position = Vector2(21598, 636)
 collision_mask = 2
 
@@ -236,7 +242,7 @@ region_enabled = true
 region_rect = Rect2(39740, 0, 28510, 1200)
 scale = Vector2(0.4, 0.4)
 
-[node name="Ground4" type="StaticBody2D" parent="Terrain"]
+[node name="Ground4" type="StaticBody2D" parent="Terrain" groups=["grass_ground"]]
 position = Vector2(30178, 636)
 collision_mask = 2
 
@@ -656,6 +662,9 @@ scale = Vector2(0.6, 0.6)
 [node name="Interaction" type="Marker2D" parent="Ending"]
 position = Vector2(31300, 624)
 
+[node name="HintAnchor" type="Marker2D" parent="Ending/Interaction"]
+position = Vector2(0, -104)
+
 [node name="InteractionHint" parent="Ending" instance=ExtResource("hint")]
 position = Vector2(31300, 430)
 
@@ -697,7 +706,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 message_id = &"1"
-text = "Cada día hay más enfermos. Y cada vez cuesta más encontrar fruta sana"
+text = "Cada día la Oscuridad llega a otra casa. Y cada vez cuesta más encontrar fruta sana"
 
 [node name="Collision" type="CollisionShape2D" parent="Messages/Thought1"]
 shape = SubResource("ThoughtShape0")
@@ -721,7 +730,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 message_id = &"3"
-text = "Los libros hablan de una manzana capaz de curar esta enfermedad"
+text = "Los libros hablan de una manzana capaz de detener la Oscuridad"
 
 [node name="Collision" type="CollisionShape2D" parent="Messages/Thought3"]
 shape = SubResource("ThoughtShape2")
@@ -745,7 +754,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 message_id = &"5"
-text = "Todavía hay lugares que la enfermedad no ha alcanzado"
+text = "Todavía hay lugares que la Oscuridad no ha alcanzado"
 
 [node name="Collision" type="CollisionShape2D" parent="Messages/Thought5"]
 shape = SubResource("ThoughtShape4")
@@ -895,3 +904,14 @@ scale = Vector2(0.5,0.5)
 [editable path="QuestHouse"]
 
 [editable path="MouseHouse"]
+
+[node name="InteractionMarkers" type="Node2D" parent="."]
+script = ExtResource("interaction_markers")
+
+[node name="Soundscape" parent="." instance=ExtResource("soundscape")]
+exploration_music = ExtResource("forest_loop")
+underground_music = ExtResource("burrow_loop")
+battle_music = ExtResource("boss_loop")
+exploration_trim_db = 0.7
+underground_trim_db = 0.3
+battle_trim_db = -1.1

@@ -32,7 +32,7 @@ func _depart(player: Elizabeth) -> void:
 	if get_tree().paused:
 		await _wait_for_resume()
 	get_tree().paused = false
-	var error: Error = get_tree().change_scene_to_file(destination_scene_path)
+	var error: Error = await SceneFlow.change_scene(destination_scene_path)
 	if error != OK:
 		push_error("No se pudo abrir la salida: %s" % error_string(error))
 		var recovery := create_tween()

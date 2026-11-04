@@ -101,6 +101,7 @@ func _refresh_visual() -> void:
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
+	if $EncounterLimit.step_recovery(delta): return
 	if global_position.y > cleanup_y:
 		queue_free()
 		return
@@ -140,7 +141,7 @@ func _physics_process(delta: float) -> void:
 				_enter_phase(&"scream", scream_time)
 				_hit_players.clear()
 				_play_effect(waves, &"waves")
-				scream_audio.play()
+				_play_scream_audio()
 		&"scream":
 			if _phase_left <= 0:
 				_stop_scream()
@@ -185,6 +186,11 @@ func _physics_process(delta: float) -> void:
 		_enter_land()
 
 
+func _play_scream_audio() -> void:
+	if scream_audio.stream == null: return
+	scream_audio.pitch_scale = scream_audio.stream.get_length() / maxf(0.05, scream_time)
+	scream_audio.play()
+
 func _target_in_range() -> Elizabeth:
 	var tracked_limit := get_node_or_null("EncounterLimit") as EncounterLimit
 	if is_instance_valid(_tracked_player) and not _tracked_player.dead and not EncounterLimit.is_protected(_tracked_player) and global_position.distance_to(_tracked_player.global_position) <= lose_distance:
@@ -201,6 +207,7 @@ func _launch_hop() -> void:
 	var separation: float = _aim_x - global_position.x
 	var distance: float = minf(maximum_hop_distance, maxf(0.0, absf(separation) - desired_player_distance))
 	_hop_target_x = global_position.x + signf(separation) * distance
+	_hop_target_x = $EncounterLimit.clamp_destination_x(_hop_target_x, exposed_body.shape.get_rect().size.x * 0.5 + 3.0)
 	var ascent_time: float = jump_speed / gravity
 	_hop_speed = clampf((_hop_target_x - global_position.x) / ascent_time, -maximum_horizontal_speed, maximum_horizontal_speed)
 	velocity = Vector2(_hop_speed, -jump_speed)
@@ -228,6 +235,9 @@ func _enter_fall() -> void:
 	_hop_speed = 0.0
 	velocity = Vector2(0.0, maxf(0.0, velocity.y))
 	_enter_phase(&"fall", 0.0)
+
+func _begin_encounter_recovery() -> void:
+	_enter_fall()
 
 
 func _enter_land() -> void:
@@ -265,7 +275,7 @@ func _enter_buried(wait: float) -> void:
 func _enter_phase(next: StringName, duration: float) -> void:
 	state = next
 	_phase_left = duration
-	_play_clip(next, 0.0 if next in [&"hover", &"scream", &"tired"] else duration)
+	_play_clip(next, 0.0 if next in [&"hover", &"tired"] else duration)
 
 
 func _set_exposed(value: bool) -> void:
@@ -281,7 +291,7 @@ func _stop_scream() -> void:
 
 
 func can_deal_contact_damage() -> bool:
-	if dead or not _exposed:
+	if dead or not _exposed or EncounterLimit.is_recovering_host(self):
 		return false
 	if art.animation == &"emerge" and art.frame == 0:
 		return false
@@ -289,9 +299,10 @@ func can_deal_contact_damage() -> bool:
 
 
 func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
-	if dead or remaining_hits <= 0:
+	if dead or remaining_hits <= 0 or EncounterLimit.is_recovering_host(self):
 		return false
 	remaining_hits = maxi(0, remaining_hits - maxi(1, damage))
+	GameAudio.enemy_damaged()
 	$HitResponse.flash()
 	_play_effect(impact, &"impact")
 	if remaining_hits == 0:

@@ -6,6 +6,9 @@
 [ext_resource type="SpriteFrames" path="res://assets/effects/pillbug/effects_frames.tres" id="dust"]
 [ext_resource type="SpriteFrames" path="res://assets/effects/rabbit_statue/effects_frames.tres" id="fragments"]
 [ext_resource type="AudioStream" path="res://assets/audio/enemies/mandrake_aggressive_scream.wav" id="roar"]
+[ext_resource type="AudioStream" path="res://assets/audio/enemies/blemios/windup.wav" id="windup_sound"]
+[ext_resource type="AudioStream" path="res://assets/audio/enemies/blemios/axe.wav" id="movement_sound"]
+[ext_resource type="AudioStream" path="res://assets/audio/world/king_landing.wav" id="impact_sound"]
 
 [sub_resource type="RectangleShape2D" id="wound"]
 size = Vector2(208,144)
@@ -24,6 +27,8 @@ _data = {&"hit": SubResource("hit")}
 [node name="GreatBlemio" type="Node2D" groups=["bosses"]]
 z_index = -4
 script = ExtResource("boss")
+preparation_sound = ExtResource("windup_sound")
+movement_sound = ExtResource("movement_sound")
 [node name="Presentation" type="Node2D" parent="."]
 [node name="Visual" type="Node2D" parent="Presentation"]
 [node name="Facing" type="Node2D" parent="Presentation/Visual"]
@@ -72,6 +77,20 @@ offset = Vector2(-256,-448)
 stream = ExtResource("roar")
 bus = &"Game"
 pitch_scale = 0.65
-volume_db = -10.0
+volume_db = -9.0
+[node name="AttackAudio" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(0,-180)
+bus = &"Game"
+volume_db = 2.5
+max_distance = 1400.0
+attenuation = 0.15
+panning_strength = 0.3
+[node name="ImpactAudio" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("impact_sound")
+bus = &"Game"
+volume_db = -4.0
+max_distance = 1400.0
+attenuation = 0.15
+panning_strength = 0.3
 [connection signal="animation_finished" from="Dust" to="Dust" method="hide"]
 [connection signal="animation_finished" from="Fragments" to="Fragments" method="hide"]

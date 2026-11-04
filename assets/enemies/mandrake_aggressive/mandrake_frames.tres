@@ -175,7 +175,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("scream_05")
 }],
-"loop": true,
+"loop": false,
 "name": &"scream",
 "speed": 12.0
 },

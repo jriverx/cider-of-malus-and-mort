@@ -1,0 +1,8 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/audio/level_soundscape.gd" id="script"]
+[node name="Soundscape" type="Node"]
+script = ExtResource("script")
+[node name="A" type="AudioStreamPlayer" parent="."]
+bus = &"Music"
+[node name="B" type="AudioStreamPlayer" parent="."]
+bus = &"Music"

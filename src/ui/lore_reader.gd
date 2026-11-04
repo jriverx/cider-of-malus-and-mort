@@ -2,11 +2,19 @@ class_name LoreReader
 extends CanvasLayer
 
 signal closed
+signal reading_opened
 @onready var panel: Control = $Overlay
 var opened: bool = false
 var _armed: bool = false
 var _closing: bool = false
 var _was_paused: bool = false
+
+func _ready() -> void:
+	ControlScheme.device_changed.connect(_refresh_close)
+	_refresh_close()
+
+func _refresh_close() -> void:
+	$Overlay/Center/Panel/List/Close.text = "%s / %s · Cerrar" % [ControlScheme.glyph(&"interact"), ControlScheme.glyph(&"ui_back")]
 
 func open(title: String, body: String) -> void:
 	if opened: return
@@ -17,6 +25,8 @@ func open(title: String, body: String) -> void:
 	$Overlay/Center/Panel/List/Text.text = body
 	panel.show()
 	get_tree().root.set_meta("lore_reader_open", true)
+	# Music opts out before the world's pause notification arrives.
+	reading_opened.emit()
 	get_tree().paused = true
 
 func _process(_delta: float) -> void:

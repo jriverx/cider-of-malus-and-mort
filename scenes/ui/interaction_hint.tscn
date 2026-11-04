@@ -1,16 +1,3 @@
 [gd_scene format=3]
-[ext_resource type="Theme" path="res://assets/ui/menu/menu_theme.tres" id="theme"]
 [node name="InteractionHint" type="Node2D"]
-z_index = 30
 visible = false
-scale = Vector2(0.4, 0.4)
-[node name="E" type="Button" parent="."]
-offset_left = -120.0
-offset_top = -44.0
-offset_right = 120.0
-offset_bottom = 44.0
-mouse_filter = 2
-focus_mode = 0
-theme = ExtResource("theme")
-theme_override_font_sizes/font_size = 48
-text = "E"

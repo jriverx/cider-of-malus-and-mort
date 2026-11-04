@@ -22,6 +22,10 @@ var _player: Elizabeth
 
 func _ready() -> void:
 	art.animation_finished.connect(_on_animation_finished)
+	ControlScheme.device_changed.connect(_refresh_text)
+
+func _refresh_text() -> void:
+	if talking and _message_index >= 0 and _message_index < messages.size(): text.text = ControlScheme.format_text(messages[_message_index])
 
 func interact(player: Elizabeth) -> void:
 	if messages.is_empty():
@@ -44,7 +48,7 @@ func interact(player: Elizabeth) -> void:
 				completed = true
 				conversation_completed.emit()
 			return
-	text.text = messages[_message_index]
+	_refresh_text()
 	dialogue.show()
 	message_shown.emit(_message_index)
 

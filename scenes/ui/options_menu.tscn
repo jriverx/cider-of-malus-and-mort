@@ -1,10 +1,11 @@
 [gd_scene format=3]
-[ext_resource type="Script" path="res://src/ui/menu_button.gd" id="button"]
 [ext_resource type="Script" path="res://src/ui/options_menu.gd" id="script"]
-[ext_resource type="Theme" path="res://assets/ui/menu/menu_theme.tres" id="theme"]
+[ext_resource type="Theme" path="res://assets/ui/menu/settings_theme.tres" id="theme"]
+[ext_resource type="FontFile" path="res://assets/fonts/UnifrakturCook-Bold.ttf" id="title"]
+[ext_resource type="PackedScene" path="res://scenes/ui/controls_reference.tscn" id="reference"]
 
 [node name="Options" type="Control"]
-layout_mode = 3
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -13,84 +14,204 @@ grow_vertical = 2
 theme = ExtResource("theme")
 script = ExtResource("script")
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Panel" type="PanelContainer" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -568.0
+offset_top = -332.0
+offset_right = 568.0
+offset_bottom = 332.0
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="List" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/List"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/List/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Opciones"
+theme_override_fonts/font = ExtResource("title")
+theme_override_font_sizes/font_size = 36
+
+[node name="Device" type="Label" parent="Panel/Margin/List/Header"]
+layout_mode = 2
+text = "Teclado · PC"
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="Panel/Margin/List"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 2)
+color = Color(0.4, 0.08, 0.09, 1)
+mouse_filter = 2
+
+[node name="Body" type="HBoxContainer" parent="Panel/Margin/List"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 26
+
+[node name="Nav" type="VBoxContainer" parent="Panel/Margin/List/Body"]
+layout_mode = 2
+custom_minimum_size = Vector2(204, 0)
+theme_override_constants/separation = 10
+
+[node name="Audio" type="Button" parent="Panel/Margin/List/Body/Nav"]
+layout_mode = 2
+custom_minimum_size = Vector2(204, 48)
+text = "Sonido"
+alignment = 0
+
+[node name="Video" type="Button" parent="Panel/Margin/List/Body/Nav"]
+layout_mode = 2
+custom_minimum_size = Vector2(204, 48)
+text = "Pantalla"
+alignment = 0
+
+[node name="Controls" type="Button" parent="Panel/Margin/List/Body/Nav"]
+layout_mode = 2
+custom_minimum_size = Vector2(204, 48)
+text = "Controles"
+alignment = 0
+
+[node name="Tutorials" type="Button" parent="Panel/Margin/List/Body/Nav"]
+layout_mode = 2
+custom_minimum_size = Vector2(204, 48)
+text = "Tutoriales"
+alignment = 0
+
+[node name="Spacer" type="Control" parent="Panel/Margin/List/Body/Nav"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Back" type="Button" parent="Panel/Margin/List/Body/Nav"]
+layout_mode = 2
+custom_minimum_size = Vector2(204, 48)
+text = "Volver"
+alignment = 0
+
+[node name="Pages" type="Control" parent="Panel/Margin/List/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(800, 490)
+
+[node name="Audio" type="VBoxContainer" parent="Panel/Margin/List/Body/Pages"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="Settings" type="VBoxContainer" parent="Center"]
-custom_minimum_size = Vector2(680, 0)
-layout_mode = 2
-theme_override_constants/separation = 28
-
-[node name="Music" type="HBoxContainer" parent="Center/Settings"]
-layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="Label" type="Label" parent="Center/Settings/Music"]
-custom_minimum_size = Vector2(230, 48)
+[node name="Title" type="Label" parent="Panel/Margin/List/Body/Pages/Audio"]
 layout_mode = 2
+text = "Sonido"
+theme_override_font_sizes/font_size = 26
+
+[node name="Description" type="Label" parent="Panel/Margin/List/Body/Pages/Audio"]
+layout_mode = 2
+text = "Ajusta la música y los sonidos de la aventura por separado."
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+
+[node name="Music" type="HBoxContainer" parent="Panel/Margin/List/Body/Pages/Audio"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Panel/Margin/List/Body/Pages/Audio/Music"]
+layout_mode = 2
+custom_minimum_size = Vector2(190, 52)
 text = "Música"
 
-[node name="Slider" type="HSlider" parent="Center/Settings/Music"]
-custom_minimum_size = Vector2(260, 48)
+[node name="Slider" type="HSlider" parent="Panel/Margin/List/Body/Pages/Audio/Music"]
 layout_mode = 2
+custom_minimum_size = Vector2(300, 52)
 size_flags_horizontal = 3
 focus_mode = 2
 step = 1.0
 value = 100.0
 
-[node name="Value" type="Label" parent="Center/Settings/Music"]
-custom_minimum_size = Vector2(80, 48)
+[node name="Value" type="Label" parent="Panel/Margin/List/Body/Pages/Audio/Music"]
 layout_mode = 2
+custom_minimum_size = Vector2(74, 52)
 text = "100 %"
 horizontal_alignment = 2
 
-[node name="Game" type="HBoxContainer" parent="Center/Settings"]
+[node name="Game" type="HBoxContainer" parent="Panel/Margin/List/Body/Pages/Audio"]
 layout_mode = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 20
 
-[node name="Label" type="Label" parent="Center/Settings/Game"]
-custom_minimum_size = Vector2(230, 48)
+[node name="Label" type="Label" parent="Panel/Margin/List/Body/Pages/Audio/Game"]
 layout_mode = 2
-text = "Sonidos del juego"
+custom_minimum_size = Vector2(190, 52)
+text = "Efectos del juego"
 
-[node name="Slider" type="HSlider" parent="Center/Settings/Game"]
-custom_minimum_size = Vector2(260, 48)
+[node name="Slider" type="HSlider" parent="Panel/Margin/List/Body/Pages/Audio/Game"]
 layout_mode = 2
+custom_minimum_size = Vector2(300, 52)
 size_flags_horizontal = 3
 focus_mode = 2
 step = 1.0
 value = 100.0
 
-[node name="Value" type="Label" parent="Center/Settings/Game"]
-custom_minimum_size = Vector2(80, 48)
+[node name="Value" type="Label" parent="Panel/Margin/List/Body/Pages/Audio/Game"]
 layout_mode = 2
+custom_minimum_size = Vector2(74, 52)
 text = "100 %"
 horizontal_alignment = 2
 
-[node name="Video" type="VBoxContainer" parent="Center/Settings"]
+[node name="Note" type="Label" parent="Panel/Margin/List/Body/Pages/Audio"]
 layout_mode = 2
+text = "Los efectos incluyen pasos, combate, ambiente e interacciones."
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="Video" type="VBoxContainer" parent="Panel/Margin/List/Body/Pages"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
 theme_override_constants/separation = 24
 
-[node name="Mode" type="HBoxContainer" parent="Center/Settings/Video"]
-layout_mode = 2
-theme_override_constants/separation = 24
-
-[node name="Label" type="Label" parent="Center/Settings/Video/Mode"]
-custom_minimum_size = Vector2(270, 64)
+[node name="Title" type="Label" parent="Panel/Margin/List/Body/Pages/Video"]
 layout_mode = 2
 text = "Pantalla"
+theme_override_font_sizes/font_size = 26
 
-[node name="Choice" type="OptionButton" parent="Center/Settings/Video/Mode"]
-script = ExtResource("button")
-custom_minimum_size = Vector2(386, 64)
+[node name="Description" type="Label" parent="Panel/Margin/List/Body/Pages/Video"]
 layout_mode = 2
+text = "Los cambios se aplican y se guardan al seleccionarlos."
+theme_override_font_sizes/font_size = 17
+
+[node name="Mode" type="HBoxContainer" parent="Panel/Margin/List/Body/Pages/Video"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Label" type="Label" parent="Panel/Margin/List/Body/Pages/Video/Mode"]
+layout_mode = 2
+custom_minimum_size = Vector2(240, 52)
+text = "Modo de pantalla"
+
+[node name="Choice" type="OptionButton" parent="Panel/Margin/List/Body/Pages/Video/Mode"]
+layout_mode = 2
+custom_minimum_size = Vector2(300, 52)
 size_flags_horizontal = 3
-alignment = 1
 item_count = 2
 selected = 0
 popup/item_0/text = "Ventana"
@@ -98,21 +219,19 @@ popup/item_0/id = 0
 popup/item_1/text = "Pantalla completa"
 popup/item_1/id = 1
 
-[node name="Resolution" type="HBoxContainer" parent="Center/Settings/Video"]
+[node name="Resolution" type="HBoxContainer" parent="Panel/Margin/List/Body/Pages/Video"]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="Label" type="Label" parent="Center/Settings/Video/Resolution"]
-custom_minimum_size = Vector2(270, 64)
+[node name="Label" type="Label" parent="Panel/Margin/List/Body/Pages/Video/Resolution"]
 layout_mode = 2
+custom_minimum_size = Vector2(240, 52)
 text = "Resolución de ventana"
 
-[node name="Choice" type="OptionButton" parent="Center/Settings/Video/Resolution"]
-script = ExtResource("button")
-custom_minimum_size = Vector2(386, 64)
+[node name="Choice" type="OptionButton" parent="Panel/Margin/List/Body/Pages/Video/Resolution"]
 layout_mode = 2
+custom_minimum_size = Vector2(300, 52)
 size_flags_horizontal = 3
-alignment = 1
 item_count = 3
 selected = 0
 popup/item_0/text = "1280 × 720"
@@ -122,9 +241,17 @@ popup/item_1/id = 1
 popup/item_2/text = "1920 × 1080"
 popup/item_2/id = 2
 
-[node name="Back" type="Button" parent="Center/Settings"]
-script = ExtResource("button")
-custom_minimum_size = Vector2(336, 88)
+[node name="Note" type="Label" parent="Panel/Margin/List/Body/Pages/Video"]
 layout_mode = 2
-text = "Volver"
-size_flags_horizontal = 4
+text = "En pantalla completa se utiliza la resolución del monitor.\nLa resolución elegida se conserva al volver a ventana."
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 16
+
+[node name="Reference" parent="Panel/Margin/List/Body/Pages" instance=ExtResource("reference")]
+visible = false
+layout_mode = 1
+
+[node name="Footer" type="Label" parent="Panel/Margin/List"]
+layout_mode = 2
+text = "Los ajustes se guardan automáticamente."
+theme_override_font_sizes/font_size = 15

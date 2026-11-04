@@ -1,6 +1,7 @@
 [gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://src/characters/elizabeth.gd" id="1_controller"]
+[ext_resource type="PackedScene" path="res://scenes/characters/elizabeth_audio.tscn" id="foley"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/elizabeth/elizabeth_frames.tres" id="2_frames"]
 [ext_resource type="PackedScene" path="res://scenes/effects/stun.tscn" id="3_stun"]
 [ext_resource type="Texture2D" path="res://assets/ui/hearts/heart_full.png" id="heal_icon"]
@@ -50,6 +51,8 @@ script = ExtResource("1_controller")
 animation_frames = ExtResource("2_frames")
 standing_collision = SubResource("Standing")
 crouching_collision = SubResource("Crouching")
+
+[node name="Foley" parent="." instance=ExtResource("foley")]
 
 [node name="Visual" type="Node2D" parent="."]
 scale = Vector2(0.45, 0.45)

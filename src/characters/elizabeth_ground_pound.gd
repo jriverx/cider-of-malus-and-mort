@@ -7,7 +7,7 @@ signal cooldown_changed(remaining: float, duration: float)
 
 @export var animation_frames: SpriteFrames
 @export_range(1, 20, 1) var damage: int = 2
-@export_range(0.5, 30, 0.1) var cooldown: float = 5.0
+@export_range(0, 30, 0.1) var cooldown: float = 0.0
 @export_range(0.05, 1, 0.01) var preparation_duration: float = 0.25
 @export_range(200, 2400, 10) var descent_speed: float = 1100.0
 @export_range(0.05, 1, 0.01) var impact_duration: float = 0.25

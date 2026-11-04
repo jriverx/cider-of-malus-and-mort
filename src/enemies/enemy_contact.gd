@@ -18,7 +18,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func apply_hits() -> void:
-	if not active or not is_instance_valid(source) or source.get("dead") == true:
+	if not active or not is_instance_valid(source) or source.get("dead") == true or EncounterLimit.is_recovering_host(source):
 		return
 	if source.has_method("can_deal_contact_damage") and not source.call("can_deal_contact_damage"):
 		return

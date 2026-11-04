@@ -1,0 +1,10 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/ui/poison_readiness.gd" id="script"]
+[node name="PoisonReadiness" type="Control"]
+visible = false
+offset_left = 24.0
+offset_top = 68.0
+offset_right = 56.0
+offset_bottom = 100.0
+mouse_filter = 2
+script = ExtResource("script")

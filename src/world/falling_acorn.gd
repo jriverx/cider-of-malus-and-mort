@@ -22,6 +22,9 @@ func _physics_process(delta: float) -> void:
 func _impact(body: Node2D) -> void:
 	if _spent: return
 	_spent = true
-	if body is Elizabeth: body.receive_hit(global_position)
+	if body is Elizabeth:
+		body.receive_hit(global_position)
+	elif body.is_in_group(&"grass_ground"):
+		GameAudio.play_effect(&"acorn_impact", self)
 	hide()
 	queue_free()

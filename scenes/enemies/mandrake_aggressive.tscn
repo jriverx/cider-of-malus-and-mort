@@ -5,7 +5,7 @@
 [ext_resource type="Script" path="res://src/enemies/mandrake_aggressive.gd" id="1_controller"]
 [ext_resource type="SpriteFrames" path="res://assets/enemies/mandrake_aggressive/mandrake_frames.tres" id="2_frames"]
 [ext_resource type="SpriteFrames" path="res://assets/effects/mandrake_aggressive/effects_frames.tres" id="3_effects"]
-[ext_resource type="AudioStream" path="res://assets/audio/enemies/mandrake_aggressive_scream.wav" id="4_scream"]
+[ext_resource type="AudioStream" path="res://assets/audio/enemies/mandrake_aggressive_call.wav" id="4_scream"]
 [ext_resource type="Script" path="res://src/enemies/enemy_contact.gd" id="6_contact"]
 
 [ext_resource type="Script" path="res://src/enemies/healing_drop.gd" id="heart_drop"]
@@ -116,13 +116,15 @@ offset = Vector2(-256, -448)
 
 [node name="ScreamAudio" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("4_scream")
-volume_db = -16.0
+volume_db = 2.0
 bus = &"Game"
 max_distance = 650.0
-metadata/source = "https://opengameart.org/content/cc0-deep-monster-roar"
-metadata/author = "trazzz123"
+attenuation = 0.15
+panning_strength = 0.3
+metadata/source = "https://opengameart.org/content/monster-sound-effects-pack"
+metadata/author = "Ogrebane"
 metadata/license = "CC0"
-metadata/adaptation = "Grabacion descargada: extracto de 1,5 s con fundidos; tono original."
+metadata/adaptation = "Restored Monster 6 voice in its lower register (0.84 pitch); fitted to 1.5 seconds with soft edges and normalized gain. Playback follows the scream animation duration."
 [node name="GroundProbe" type="RayCast2D" parent="."]
 position = Vector2(0, -1)
 target_position = Vector2(0, 1200)

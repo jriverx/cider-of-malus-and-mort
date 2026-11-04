@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/characters/elizabeth_foley.gd" id="script"]
+[ext_resource type="AudioStream" path="res://assets/audio/characters/elizabeth/elizabeth_ladder.wav" id="ladder"]
+[ext_resource type="AudioStream" path="res://assets/audio/characters/elizabeth/elizabeth_jump_sound.mp3" id="jump"]
+[ext_resource type="AudioStream" path="res://assets/audio/characters/elizabeth/elizabeth_dash.wav" id="dash"]
+[ext_resource type="AudioStream" path="res://assets/audio/characters/elizabeth/elizabeth_attack.mp3" id="attack"]
+[ext_resource type="AudioStream" path="res://assets/audio/characters/elizabeth/elizabeth_vertical_attack.wav" id="vertical"]
+[ext_resource type="AudioStream" path="res://assets/audio/characters/elizabeth/elizabeth_damage.mp3" id="damage"]
+[ext_resource type="AudioStream" path="res://assets/audio/characters/elizabeth/elizabeth_healing.wav" id="healing"]
+[ext_resource type="AudioStream" path="res://assets/audio/characters/elizabeth/elizabeth_plus_one_heart.wav" id="heart"]
+[ext_resource type="AudioStream" path="res://assets/audio/characters/elizabeth/elizabeth_death2.mp3" id="death2"]
+[ext_resource type="AudioStream" path="res://assets/audio/forest/land.wav" id="land"]
+[ext_resource type="AudioStream" path="res://assets/audio/forest/splash.wav" id="splash"]
+[ext_resource type="AudioStream" path="res://assets/audio/forest/stroke.wav" id="stroke"]
+[ext_resource type="AudioStream" path="res://assets/audio/characters/elizabeth/elizabeth_poison.wav" id="poison"]
+
+[node name="Foley" type="Node"]
+script = ExtResource("script")
+death_sounds = Array[AudioStream]([ExtResource("death2")])
+death_gain_db = PackedFloat32Array(-8.0)
+
+[node name="Steps" type="AudioStreamPlayer" parent="."]
+bus = &"Game"
+max_polyphony = 2
+
+[node name="Jump" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("jump")
+volume_db = 0.0
+max_polyphony = 2
+bus = &"Game"
+
+[node name="Sword" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("attack")
+volume_db = -12.0
+bus = &"Game"
+
+[node name="Dash" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("dash")
+volume_db = -4.5
+bus = &"Game"
+
+[node name="VerticalAttack" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("vertical")
+volume_db = -4.5
+bus = &"Game"
+
+[node name="Poison" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("poison")
+volume_db = -7.0
+bus = &"Game"
+metadata/license = "CC0"
+metadata/wet_source = "ErikH2000: https://freesound.org/people/ErikH2000/sounds/232211/"
+metadata/air_source = "artisticdude: https://opengameart.org/content/swishes-sound-pack"
+metadata/adaptation = "Short wet release with a softened air tail; emitted once with the venom burst."
+
+[node name="Damage" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("damage")
+volume_db = -5.5
+bus = &"Game"
+
+[node name="Healing" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("healing")
+volume_db = 1.0
+bus = &"Game"
+
+[node name="Heart" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("heart")
+volume_db = -10.5
+bus = &"Game"
+
+[node name="Death" type="AudioStreamPlayer" parent="."]
+bus = &"Game"
+
+[node name="Ladder" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("ladder")
+volume_db = -3.5
+bus = &"Game"
+
+[node name="Landing" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("land")
+volume_db = -4.0
+bus = &"Game"
+
+[node name="Splash" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("splash")
+volume_db = -5.0
+bus = &"Game"
+
+[node name="Strokes" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("stroke")
+volume_db = -4.5
+bus = &"Game"

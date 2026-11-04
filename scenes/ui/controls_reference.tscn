@@ -1,0 +1,168 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/ui/controls_reference.gd" id="script"]
+[ext_resource type="Theme" path="res://assets/ui/menu/settings_theme.tres" id="theme"]
+
+[node name="ControlsReference" type="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="List" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="Heading" type="HBoxContainer" parent="List"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="List/Heading"]
+layout_mode = 2
+text = "Controles"
+theme_override_font_sizes/font_size = 26
+size_flags_horizontal = 3
+
+[node name="Device" type="Label" parent="List/Heading"]
+layout_mode = 2
+text = "Teclado · PC"
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="List"]
+layout_mode = 2
+text = ""
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="Controls" type="ScrollContainer" parent="List"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+focus_mode = 2
+follow_focus = true
+
+[node name="Rows" type="VBoxContainer" parent="List/Controls"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Tutorials" type="HBoxContainer" parent="List"]
+layout_mode = 2
+size_flags_vertical = 3
+visible = false
+theme_override_constants/separation = 18
+
+[node name="Scroll" type="ScrollContainer" parent="List/Tutorials"]
+layout_mode = 2
+custom_minimum_size = Vector2(236, 0)
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="Choices" type="VBoxContainer" parent="List/Tutorials/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 7
+
+[node name="DetailScroll" type="ScrollContainer" parent="List/Tutorials"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_scroll_mode = 0
+focus_mode = 2
+
+[node name="Detail" type="VBoxContainer" parent="List/Tutorials/DetailScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="List/Tutorials/DetailScroll/Detail"]
+layout_mode = 2
+text = ""
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 22
+custom_minimum_size = Vector2(420, 0)
+
+[node name="Art" type="TextureRect" parent="List/Tutorials/DetailScroll/Detail"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 164)
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Keys" type="HBoxContainer" parent="List/Tutorials/DetailScroll/Detail"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Text" type="Label" parent="List/Tutorials/DetailScroll/Detail"]
+layout_mode = 2
+custom_minimum_size = Vector2(420, 0)
+text = ""
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 18
+
+[node name="Availability" type="Label" parent="List/Tutorials/DetailScroll/Detail"]
+layout_mode = 2
+text = ""
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.76, 0.65, 0.54, 1)
+
+[node name="Devices" type="HBoxContainer" parent="List"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PreviewLabel" type="Label" parent="List/Devices"]
+layout_mode = 2
+text = "Ver botones"
+theme_override_font_sizes/font_size = 15
+
+[node name="Preview" type="OptionButton" parent="List/Devices"]
+layout_mode = 2
+custom_minimum_size = Vector2(180, 40)
+theme_override_font_sizes/font_size = 16
+item_count = 5
+selected = 0
+popup/item_0/text = "Dispositivo actual"
+popup/item_0/id = 0
+popup/item_1/text = "Teclado · PC"
+popup/item_1/id = 1
+popup/item_2/text = "Xbox"
+popup/item_2/id = 2
+popup/item_3/text = "PlayStation"
+popup/item_3/id = 3
+popup/item_4/text = "Nintendo Switch"
+popup/item_4/id = 4
+
+[node name="Spacer" type="Control" parent="List/Devices"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="FamilyLabel" type="Label" parent="List/Devices"]
+layout_mode = 2
+text = "Tipo de mando"
+theme_override_font_sizes/font_size = 15
+
+[node name="Family" type="OptionButton" parent="List/Devices"]
+layout_mode = 2
+custom_minimum_size = Vector2(180, 40)
+theme_override_font_sizes/font_size = 16
+tooltip_text = "Elige un tipo si un adaptador oculta el modelo del mando. Las acciones mantienen su posición."
+item_count = 4
+selected = 0
+popup/item_0/text = "Automático"
+popup/item_0/id = 0
+popup/item_1/text = "Xbox"
+popup/item_1/id = 1
+popup/item_2/text = "PlayStation"
+popup/item_2/id = 2
+popup/item_3/text = "Nintendo Switch"
+popup/item_3/id = 3
