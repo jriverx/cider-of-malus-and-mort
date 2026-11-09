@@ -30,7 +30,7 @@
 [ext_resource type="Texture2D" path="res://assets/enemies/blemio_thrower/defeat/05.png" id="frame27"]
 
 [resource]
-animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("frame0")}, {"duration": 1.0, "texture": ExtResource("frame1")}, {"duration": 1.0, "texture": ExtResource("frame2")}, {"duration": 1.0, "texture": ExtResource("frame3")}], "loop": true, "name": &"idle", "speed": 16.0},
+animations = [{"frames": [{"duration": 22.0, "texture": ExtResource("frame0")}, {"duration": 22.0, "texture": ExtResource("frame1")}, {"duration": 1.0, "texture": ExtResource("frame2")}, {"duration": 11.0, "texture": ExtResource("frame3")}], "loop": true, "name": &"idle", "speed": 16.0},
 {"frames": [{"duration": 1.0, "texture": ExtResource("frame4")}, {"duration": 1.0, "texture": ExtResource("frame5")}, {"duration": 1.0, "texture": ExtResource("frame6")}, {"duration": 1.0, "texture": ExtResource("frame7")}, {"duration": 1.0, "texture": ExtResource("frame8")}, {"duration": 1.0, "texture": ExtResource("frame9")}], "loop": false, "name": &"windup", "speed": 16.0},
 {"frames": [{"duration": 1.0, "texture": ExtResource("frame10")}, {"duration": 1.0, "texture": ExtResource("frame11")}, {"duration": 1.0, "texture": ExtResource("frame12")}, {"duration": 1.0, "texture": ExtResource("frame13")}], "loop": false, "name": &"throw", "speed": 16.0},
 {"frames": [{"duration": 1.0, "texture": ExtResource("frame14")}, {"duration": 1.0, "texture": ExtResource("frame15")}, {"duration": 1.0, "texture": ExtResource("frame16")}, {"duration": 1.0, "texture": ExtResource("frame17")}], "loop": false, "name": &"recover", "speed": 16.0},

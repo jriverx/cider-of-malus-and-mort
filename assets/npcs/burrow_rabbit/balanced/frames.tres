@@ -1,0 +1,8 @@
+[gd_resource type="SpriteFrames" format=3]
+[ext_resource type="Texture2D" path="res://assets/npcs/burrow_rabbit/balanced/idle.png" id="idle"]
+[ext_resource type="Texture2D" path="res://assets/npcs/burrow_rabbit/balanced/greet/01.png" id="g0"]
+[ext_resource type="Texture2D" path="res://assets/npcs/burrow_rabbit/balanced/greet/02.png" id="g1"]
+[ext_resource type="Texture2D" path="res://assets/npcs/burrow_rabbit/balanced/greet/03.png" id="g2"]
+[ext_resource type="Texture2D" path="res://assets/npcs/burrow_rabbit/balanced/greet/04.png" id="g3"]
+[resource]
+animations = [{"name": &"idle", "loop": false, "speed": 1.0, "frames": [{"duration": 1.0, "texture": ExtResource("idle")}]}, {"name": &"greet", "loop": false, "speed": 3.3333333, "frames": [{"duration": 1.0, "texture": ExtResource("g0")}, {"duration": 1.0, "texture": ExtResource("g1")}, {"duration": 1.0, "texture": ExtResource("g2")}, {"duration": 1.0, "texture": ExtResource("g3")}]}]

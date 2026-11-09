@@ -1,0 +1,72 @@
+[gd_resource type="SpriteFrames" format=3]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/idle/00.png" id="idle0"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/idle/01.png" id="idle1"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/idle/02.png" id="idle2"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/idle/03.png" id="idle3"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/leg_prepare/00.png" id="leg_prepare0"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/leg_prepare/01.png" id="leg_prepare1"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/leg_prepare/02.png" id="leg_prepare2"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/leg_prepare/03.png" id="leg_prepare3"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/leg_strike/00.png" id="leg_strike0"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/leg_strike/01.png" id="leg_strike1"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/leg_strike/02.png" id="leg_strike2"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/leg_strike/03.png" id="leg_strike3"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/recover/00.png" id="recover0"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/recover/01.png" id="recover1"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/recover/02.png" id="recover2"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/recover/03.png" id="recover3"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/jump_prepare/00.png" id="jump_prepare0"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/jump_prepare/01.png" id="jump_prepare1"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/jump_prepare/02.png" id="jump_prepare2"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/jump_prepare/03.png" id="jump_prepare3"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/jump/00.png" id="jump0"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/jump/01.png" id="jump1"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/jump/02.png" id="jump2"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/jump/03.png" id="jump3"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/fall/00.png" id="fall0"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/fall/01.png" id="fall1"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/fall/02.png" id="fall2"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/fall/03.png" id="fall3"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/land/00.png" id="land0"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/land/01.png" id="land1"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/land/02.png" id="land2"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/land/03.png" id="land3"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/web_prepare/00.png" id="web_prepare0"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/web_prepare/01.png" id="web_prepare1"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/web_prepare/02.png" id="web_prepare2"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/web_prepare/03.png" id="web_prepare3"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/web/00.png" id="web0"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/web/01.png" id="web1"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/web/02.png" id="web2"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/web/03.png" id="web3"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/summon/00.png" id="summon0"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/summon/01.png" id="summon1"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/summon/02.png" id="summon2"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/summon/03.png" id="summon3"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/defeat/00.png" id="defeat0"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/defeat/01.png" id="defeat1"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/defeat/02.png" id="defeat2"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/defeat/03.png" id="defeat3"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/transform/00.png" id="transform0"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/transform/01.png" id="transform1"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/transform/02.png" id="transform2"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/transform/03.png" id="transform3"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/fall/00.png" id="defeat_air0"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/fall/01.png" id="defeat_air1"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/fall/02.png" id="defeat_air2"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/animations/fall/03.png" id="defeat_air3"]
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("idle0")}, {"duration": 1.0, "texture": ExtResource("idle1")}, {"duration": 1.0, "texture": ExtResource("idle2")}, {"duration": 1.0, "texture": ExtResource("idle3")}], "loop": true, "name": &"idle", "speed": 6.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("leg_prepare0")}, {"duration": 1.0, "texture": ExtResource("leg_prepare1")}, {"duration": 1.0, "texture": ExtResource("leg_prepare2")}, {"duration": 1.0, "texture": ExtResource("leg_prepare3")}], "loop": false, "name": &"leg_prepare", "speed": 16.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("leg_strike0")}, {"duration": 1.0, "texture": ExtResource("leg_strike1")}, {"duration": 1.0, "texture": ExtResource("leg_strike2")}, {"duration": 1.0, "texture": ExtResource("leg_strike3")}], "loop": false, "name": &"leg_strike", "speed": 16.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("recover0")}, {"duration": 1.0, "texture": ExtResource("recover1")}, {"duration": 1.0, "texture": ExtResource("recover2")}, {"duration": 1.0, "texture": ExtResource("recover3")}], "loop": false, "name": &"recover", "speed": 16.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("jump_prepare0")}, {"duration": 1.0, "texture": ExtResource("jump_prepare1")}, {"duration": 1.0, "texture": ExtResource("jump_prepare2")}, {"duration": 1.0, "texture": ExtResource("jump_prepare3")}], "loop": false, "name": &"jump_prepare", "speed": 16.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("jump0")}, {"duration": 1.0, "texture": ExtResource("jump1")}, {"duration": 1.0, "texture": ExtResource("jump2")}, {"duration": 1.0, "texture": ExtResource("jump3")}], "loop": false, "name": &"jump", "speed": 16.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("fall0")}, {"duration": 1.0, "texture": ExtResource("fall1")}, {"duration": 1.0, "texture": ExtResource("fall2")}, {"duration": 1.0, "texture": ExtResource("fall3")}], "loop": false, "name": &"fall", "speed": 16.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("land0")}, {"duration": 1.0, "texture": ExtResource("land1")}, {"duration": 1.0, "texture": ExtResource("land2")}, {"duration": 1.0, "texture": ExtResource("land3")}], "loop": false, "name": &"land", "speed": 16.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("web_prepare0")}, {"duration": 1.0, "texture": ExtResource("web_prepare1")}, {"duration": 1.0, "texture": ExtResource("web_prepare2")}, {"duration": 1.0, "texture": ExtResource("web_prepare3")}], "loop": false, "name": &"web_prepare", "speed": 16.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("web0")}, {"duration": 1.0, "texture": ExtResource("web1")}, {"duration": 1.0, "texture": ExtResource("web2")}, {"duration": 1.0, "texture": ExtResource("web3")}], "loop": false, "name": &"web", "speed": 16.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("summon0")}, {"duration": 1.0, "texture": ExtResource("summon1")}, {"duration": 1.0, "texture": ExtResource("summon2")}, {"duration": 1.0, "texture": ExtResource("summon3")}], "loop": false, "name": &"summon", "speed": 16.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("defeat0")}, {"duration": 1.0, "texture": ExtResource("defeat1")}, {"duration": 1.0, "texture": ExtResource("defeat2")}, {"duration": 1.0, "texture": ExtResource("defeat3")}], "loop": false, "name": &"defeat", "speed": 16.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("transform0")}, {"duration": 1.0, "texture": ExtResource("transform1")}, {"duration": 1.0, "texture": ExtResource("transform2")}, {"duration": 1.0, "texture": ExtResource("transform3")}], "loop": false, "name": &"transform", "speed": 16.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("defeat_air0")}, {"duration": 1.0, "texture": ExtResource("defeat_air1")}, {"duration": 1.0, "texture": ExtResource("defeat_air2")}, {"duration": 1.0, "texture": ExtResource("defeat_air3")}], "loop": false, "name": &"defeat_air", "speed": 16.0}]

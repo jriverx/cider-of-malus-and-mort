@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/foliage/gentle_rose.png" id="gentle_rose"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/foliage/gentle_wine.png" id="gentle_wine"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/foliage/gentle_terra.png" id="gentle_terra"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/foliage/violent_rose.png" id="violent_rose"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/foliage/violent_wine.png" id="violent_wine"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/foliage/violent_terra.png" id="violent_terra"]
+
+[resource]
+animations = [
+{"name": &"gentle_rose", "loop": false, "speed": 1.0, "frames": [{"duration": 1.0, "texture": ExtResource("gentle_rose")}]},
+{"name": &"gentle_wine", "loop": false, "speed": 1.0, "frames": [{"duration": 1.0, "texture": ExtResource("gentle_wine")}]},
+{"name": &"gentle_terra", "loop": false, "speed": 1.0, "frames": [{"duration": 1.0, "texture": ExtResource("gentle_terra")}]},
+{"name": &"violent_rose", "loop": false, "speed": 1.0, "frames": [{"duration": 1.0, "texture": ExtResource("violent_rose")}]},
+{"name": &"violent_wine", "loop": false, "speed": 1.0, "frames": [{"duration": 1.0, "texture": ExtResource("violent_wine")}]},
+{"name": &"violent_terra", "loop": false, "speed": 1.0, "frames": [{"duration": 1.0, "texture": ExtResource("violent_terra")}]}
+]

@@ -20,6 +20,12 @@
 
 [ext_resource type="Texture2D" path="res://assets/ui/menu/logo.jpeg" id="thumb_logo"]
 
+[ext_resource type="Texture2D" path="res://assets/extras/thumbnails/designs_blemios.png" id="thumb_designs_blemios"]
+
+[ext_resource type="Texture2D" path="res://assets/extras/thumbnails/designs_burrow.png" id="thumb_designs_burrow"]
+
+[ext_resource type="Texture2D" path="res://assets/extras/thumbnails/designs_church.png" id="thumb_designs_church"]
+
 [sub_resource type="Resource" id="historia_0"]
 
 script = ExtResource("page")
@@ -264,8 +270,179 @@ thumbnail = ExtResource("thumb_logo")
 
 pages = Array[ExtResource("page")]([SubResource("logo_0")])
 
+[sub_resource type="Resource" id="designs_blemios_0"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,2048)
+tiles = Array[String](["res://assets/extras/pages/designs_blemios/00.png"])
+tile_heights = Array[int]([2048])
+
+[sub_resource type="Resource" id="designs_blemios_1"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,2048)
+tiles = Array[String](["res://assets/extras/pages/designs_blemios/01.png"])
+tile_heights = Array[int]([2048])
+
+[sub_resource type="Resource" id="designs_blemios_2"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,2048)
+tiles = Array[String](["res://assets/extras/pages/designs_blemios/02.png"])
+tile_heights = Array[int]([2048])
+
+[sub_resource type="Resource" id="designs_blemios_3"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,2048)
+tiles = Array[String](["res://assets/extras/pages/designs_blemios/03.png"])
+tile_heights = Array[int]([2048])
+
+[sub_resource type="Resource" id="designs_blemios_4"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,2048)
+tiles = Array[String](["res://assets/extras/pages/designs_blemios/04.png"])
+tile_heights = Array[int]([2048])
+
+[sub_resource type="Resource" id="designs_blemios_5"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,2048)
+tiles = Array[String](["res://assets/extras/pages/designs_blemios/05.png"])
+tile_heights = Array[int]([2048])
+
+[sub_resource type="Resource" id="designs_blemios"]
+script = ExtResource("document")
+document_id = &"designs_blemios"
+title = "Diseños · El Reino de los Blemios"
+thumbnail = ExtResource("thumb_designs_blemios")
+pages = Array[ExtResource("page")]([SubResource("designs_blemios_0"), SubResource("designs_blemios_1"), SubResource("designs_blemios_2"), SubResource("designs_blemios_3"), SubResource("designs_blemios_4"), SubResource("designs_blemios_5")])
+
+[sub_resource type="Resource" id="designs_burrow_0"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,2048)
+tiles = Array[String](["res://assets/extras/pages/designs_burrow/00.png"])
+tile_heights = Array[int]([2048])
+
+[sub_resource type="Resource" id="designs_burrow_1"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,2048)
+tiles = Array[String](["res://assets/extras/pages/designs_burrow/01.png"])
+tile_heights = Array[int]([2048])
+
+[sub_resource type="Resource" id="designs_burrow_2"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,2048)
+tiles = Array[String](["res://assets/extras/pages/designs_burrow/02.png"])
+tile_heights = Array[int]([2048])
+
+[sub_resource type="Resource" id="designs_burrow_3"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,2048)
+tiles = Array[String](["res://assets/extras/pages/designs_burrow/03.png"])
+tile_heights = Array[int]([2048])
+
+[sub_resource type="Resource" id="designs_burrow_4"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,2048)
+tiles = Array[String](["res://assets/extras/pages/designs_burrow/04.png"])
+tile_heights = Array[int]([2048])
+
+[sub_resource type="Resource" id="designs_burrow_5"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,2048)
+tiles = Array[String](["res://assets/extras/pages/designs_burrow/05.png"])
+tile_heights = Array[int]([2048])
+
+[sub_resource type="Resource" id="designs_burrow_6"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,2048)
+tiles = Array[String](["res://assets/extras/pages/designs_burrow/06.png"])
+tile_heights = Array[int]([2048])
+
+[sub_resource type="Resource" id="designs_burrow_7"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,2048)
+tiles = Array[String](["res://assets/extras/pages/designs_burrow/07.png"])
+tile_heights = Array[int]([2048])
+
+[sub_resource type="Resource" id="designs_burrow_8"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,2048)
+tiles = Array[String](["res://assets/extras/pages/designs_burrow/08.png"])
+tile_heights = Array[int]([2048])
+
+[sub_resource type="Resource" id="designs_burrow_9"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,2048)
+tiles = Array[String](["res://assets/extras/pages/designs_burrow/09.png"])
+tile_heights = Array[int]([2048])
+
+[sub_resource type="Resource" id="designs_burrow"]
+script = ExtResource("document")
+document_id = &"designs_burrow"
+title = "Diseños · La Madriguera"
+thumbnail = ExtResource("thumb_designs_burrow")
+pages = Array[ExtResource("page")]([SubResource("designs_burrow_0"), SubResource("designs_burrow_1"), SubResource("designs_burrow_2"), SubResource("designs_burrow_3"), SubResource("designs_burrow_4"), SubResource("designs_burrow_5"), SubResource("designs_burrow_6"), SubResource("designs_burrow_7"), SubResource("designs_burrow_8"), SubResource("designs_burrow_9")])
+
+[sub_resource type="Resource" id="designs_church_0"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,2048)
+tiles = Array[String](["res://assets/extras/pages/designs_church/00.png"])
+tile_heights = Array[int]([2048])
+
+[sub_resource type="Resource" id="designs_church_1"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,2048)
+tiles = Array[String](["res://assets/extras/pages/designs_church/01.png"])
+tile_heights = Array[int]([2048])
+
+[sub_resource type="Resource" id="designs_church_2"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,2048)
+tiles = Array[String](["res://assets/extras/pages/designs_church/02.png"])
+tile_heights = Array[int]([2048])
+
+[sub_resource type="Resource" id="designs_church_3"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,2048)
+tiles = Array[String](["res://assets/extras/pages/designs_church/03.png"])
+tile_heights = Array[int]([2048])
+
+[sub_resource type="Resource" id="designs_church_4"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,2048)
+tiles = Array[String](["res://assets/extras/pages/designs_church/04.png"])
+tile_heights = Array[int]([2048])
+
+[sub_resource type="Resource" id="designs_church_5"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,2048)
+tiles = Array[String](["res://assets/extras/pages/designs_church/05.png"])
+tile_heights = Array[int]([2048])
+
+[sub_resource type="Resource" id="designs_church_6"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,2048)
+tiles = Array[String](["res://assets/extras/pages/designs_church/06.png"])
+tile_heights = Array[int]([2048])
+
+[sub_resource type="Resource" id="designs_church_7"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,2048)
+tiles = Array[String](["res://assets/extras/pages/designs_church/07_00.png"])
+tile_heights = Array[int]([2048])
+
+[sub_resource type="Resource" id="designs_church_8"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,2048)
+tiles = Array[String](["res://assets/extras/pages/designs_church/08_00.png"])
+tile_heights = Array[int]([2048])
+
+[sub_resource type="Resource" id="designs_church"]
+script = ExtResource("document")
+document_id = &"designs_church"
+title = "Diseños · La Iglesia"
+thumbnail = ExtResource("thumb_designs_church")
+pages = Array[ExtResource("page")]([SubResource("designs_church_0"), SubResource("designs_church_1"), SubResource("designs_church_2"), SubResource("designs_church_3"), SubResource("designs_church_4"), SubResource("designs_church_5"), SubResource("designs_church_6"), SubResource("designs_church_7"), SubResource("designs_church_8")])
+
 [resource]
 
 script = ExtResource("catalog")
 
-documents = Array[ExtResource("document")]([SubResource("historia"), SubResource("personajes"), SubResource("madriguera"), SubResource("blemios"), SubResource("ratas"), SubResource("dragones"), SubResource("logo")])
+documents = Array[ExtResource("document")]([SubResource("historia"), SubResource("personajes"), SubResource("madriguera"), SubResource("blemios"), SubResource("ratas"), SubResource("dragones"), SubResource("logo"), SubResource("designs_blemios"), SubResource("designs_burrow"), SubResource("designs_church")])

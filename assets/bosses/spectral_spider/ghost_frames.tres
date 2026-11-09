@@ -1,0 +1,12 @@
+[gd_resource type="SpriteFrames" format=3]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/ghost/idle/00.png" id="idle0"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/ghost/idle/01.png" id="idle1"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/ghost/idle/02.png" id="idle2"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/ghost/idle/03.png" id="idle3"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/ghost/depart/00.png" id="depart0"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/ghost/depart/01.png" id="depart1"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/ghost/depart/02.png" id="depart2"]
+[ext_resource type="Texture2D" path="res://assets/bosses/spectral_spider/ghost/depart/03.png" id="depart3"]
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("idle0")}, {"duration": 1.0, "texture": ExtResource("idle1")}, {"duration": 1.0, "texture": ExtResource("idle2")}, {"duration": 1.0, "texture": ExtResource("idle3")}], "loop": true, "name": &"idle", "speed": 6.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("depart0")}, {"duration": 1.0, "texture": ExtResource("depart1")}, {"duration": 1.0, "texture": ExtResource("depart2")}, {"duration": 1.0, "texture": ExtResource("depart3")}], "loop": false, "name": &"depart", "speed": 16.0}]

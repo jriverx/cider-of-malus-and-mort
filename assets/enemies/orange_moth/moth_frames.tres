@@ -1,0 +1,28 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/orange_moth/fly/00.png" id="fly_00"]
+[ext_resource type="Texture2D" path="res://assets/enemies/orange_moth/fly/01.png" id="fly_01"]
+[ext_resource type="Texture2D" path="res://assets/enemies/orange_moth/fly/02.png" id="fly_02"]
+[ext_resource type="Texture2D" path="res://assets/enemies/orange_moth/fly/03.png" id="fly_03"]
+[ext_resource type="Texture2D" path="res://assets/enemies/orange_moth/fly/04.png" id="fly_04"]
+[ext_resource type="Texture2D" path="res://assets/enemies/orange_moth/fly/05.png" id="fly_05"]
+[ext_resource type="Texture2D" path="res://assets/enemies/orange_moth/fly/06.png" id="fly_06"]
+[ext_resource type="Texture2D" path="res://assets/enemies/orange_moth/fly/07.png" id="fly_07"]
+[ext_resource type="Texture2D" path="res://assets/enemies/orange_moth/hurt/00.png" id="hurt_00"]
+[ext_resource type="Texture2D" path="res://assets/enemies/orange_moth/hurt/01.png" id="hurt_01"]
+[ext_resource type="Texture2D" path="res://assets/enemies/orange_moth/hurt/02.png" id="hurt_02"]
+[ext_resource type="Texture2D" path="res://assets/enemies/orange_moth/hurt/03.png" id="hurt_03"]
+[ext_resource type="Texture2D" path="res://assets/enemies/orange_moth/defeat_air/00.png" id="defeat_air_00"]
+[ext_resource type="Texture2D" path="res://assets/enemies/orange_moth/defeat_air/01.png" id="defeat_air_01"]
+[ext_resource type="Texture2D" path="res://assets/enemies/orange_moth/defeat_air/02.png" id="defeat_air_02"]
+[ext_resource type="Texture2D" path="res://assets/enemies/orange_moth/defeat_air/03.png" id="defeat_air_03"]
+[ext_resource type="Texture2D" path="res://assets/enemies/orange_moth/defeat/00.png" id="defeat_00"]
+[ext_resource type="Texture2D" path="res://assets/enemies/orange_moth/defeat/01.png" id="defeat_01"]
+[ext_resource type="Texture2D" path="res://assets/enemies/orange_moth/defeat/02.png" id="defeat_02"]
+[ext_resource type="Texture2D" path="res://assets/enemies/orange_moth/defeat/03.png" id="defeat_03"]
+
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("fly_00")}, {"duration": 1.0, "texture": ExtResource("fly_01")}, {"duration": 1.0, "texture": ExtResource("fly_02")}, {"duration": 1.0, "texture": ExtResource("fly_03")}, {"duration": 1.0, "texture": ExtResource("fly_04")}, {"duration": 1.0, "texture": ExtResource("fly_05")}, {"duration": 1.0, "texture": ExtResource("fly_06")}, {"duration": 1.0, "texture": ExtResource("fly_07")}], "loop": true, "name": &"fly", "speed": 12.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("hurt_00")}, {"duration": 1.0, "texture": ExtResource("hurt_01")}, {"duration": 1.0, "texture": ExtResource("hurt_02")}, {"duration": 1.0, "texture": ExtResource("hurt_03")}], "loop": false, "name": &"hurt", "speed": 16.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("defeat_air_00")}, {"duration": 1.0, "texture": ExtResource("defeat_air_01")}, {"duration": 1.0, "texture": ExtResource("defeat_air_02")}, {"duration": 1.0, "texture": ExtResource("defeat_air_03")}], "loop": false, "name": &"defeat_air", "speed": 16.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("defeat_00")}, {"duration": 1.0, "texture": ExtResource("defeat_01")}, {"duration": 1.0, "texture": ExtResource("defeat_02")}, {"duration": 1.0, "texture": ExtResource("defeat_03")}], "loop": false, "name": &"defeat", "speed": 16.0}]

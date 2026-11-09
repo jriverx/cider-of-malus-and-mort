@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/arachnid_large/walk/00.png" id="walk0"]
+[ext_resource type="Texture2D" path="res://assets/enemies/arachnid_large/walk/01.png" id="walk1"]
+[ext_resource type="Texture2D" path="res://assets/enemies/arachnid_large/walk/02.png" id="walk2"]
+[ext_resource type="Texture2D" path="res://assets/enemies/arachnid_large/walk/03.png" id="walk3"]
+[ext_resource type="Texture2D" path="res://assets/enemies/arachnid_large/walk/04.png" id="walk4"]
+[ext_resource type="Texture2D" path="res://assets/enemies/arachnid_large/walk/05.png" id="walk5"]
+[ext_resource type="Texture2D" path="res://assets/enemies/arachnid_large/walk/06.png" id="walk6"]
+[ext_resource type="Texture2D" path="res://assets/enemies/arachnid_large/walk/07.png" id="walk7"]
+[ext_resource type="Texture2D" path="res://assets/enemies/arachnid_large/idle/00.png" id="idle0"]
+[ext_resource type="Texture2D" path="res://assets/enemies/arachnid_large/hurt/00.png" id="hurt0"]
+[ext_resource type="Texture2D" path="res://assets/enemies/arachnid_large/defeat_air/00.png" id="defeat_air0"]
+[ext_resource type="Texture2D" path="res://assets/enemies/arachnid_large/defeat_air/01.png" id="defeat_air1"]
+[ext_resource type="Texture2D" path="res://assets/enemies/arachnid_large/defeat/00.png" id="defeat0"]
+[ext_resource type="Texture2D" path="res://assets/enemies/arachnid_large/defeat/01.png" id="defeat1"]
+[ext_resource type="Texture2D" path="res://assets/enemies/arachnid_large/defeat/02.png" id="defeat2"]
+[ext_resource type="Texture2D" path="res://assets/enemies/arachnid_large/defeat/03.png" id="defeat3"]
+[ext_resource type="Texture2D" path="res://assets/enemies/arachnid_large/idle/00.png" id="fall0"]
+[ext_resource type="Texture2D" path="res://assets/enemies/arachnid_large/idle/00.png" id="land0"]
+
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("walk0")}, {"duration": 1.0, "texture": ExtResource("walk1")}, {"duration": 1.0, "texture": ExtResource("walk2")}, {"duration": 1.0, "texture": ExtResource("walk3")}, {"duration": 1.0, "texture": ExtResource("walk4")}, {"duration": 1.0, "texture": ExtResource("walk5")}, {"duration": 1.0, "texture": ExtResource("walk6")}, {"duration": 1.0, "texture": ExtResource("walk7")}], "loop": true, "name": &"walk", "speed": 16.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("idle0")}], "loop": true, "name": &"idle", "speed": 6.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("hurt0")}], "loop": false, "name": &"hurt", "speed": 16.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("defeat_air0")}, {"duration": 1.0, "texture": ExtResource("defeat_air1")}], "loop": false, "name": &"defeat_air", "speed": 16.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("defeat0")}, {"duration": 1.0, "texture": ExtResource("defeat1")}, {"duration": 1.0, "texture": ExtResource("defeat2")}, {"duration": 1.0, "texture": ExtResource("defeat3")}], "loop": false, "name": &"defeat", "speed": 16.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("fall0")}], "loop": false, "name": &"fall", "speed": 16.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("land0")}], "loop": false, "name": &"land", "speed": 16.0}]

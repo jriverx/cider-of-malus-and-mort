@@ -1,0 +1,9 @@
+[gd_resource type="SpriteFrames" format=3]
+[ext_resource type="Texture2D" path="res://assets/npcs/mouse/balanced/idle.png" id="idle"]
+[ext_resource type="Texture2D" path="res://assets/npcs/mouse/balanced/greet/01.png" id="greet_1"]
+[ext_resource type="Texture2D" path="res://assets/npcs/mouse/balanced/greet/02.png" id="greet_2"]
+[ext_resource type="Texture2D" path="res://assets/npcs/mouse/balanced/greet/03.png" id="greet_3"]
+[ext_resource type="Texture2D" path="res://assets/npcs/mouse/balanced/greet/04.png" id="greet_4"]
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("idle")}], "loop": true, "name": &"idle", "speed": 1.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("greet_1")},{"duration": 1.0, "texture": ExtResource("greet_2")},{"duration": 1.0, "texture": ExtResource("greet_3")},{"duration": 1.0, "texture": ExtResource("greet_4")}], "loop": false, "name": &"greet", "speed": 3.3333333}]

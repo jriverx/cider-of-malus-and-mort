@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/world_palette.gdshader" id="palette"]
+
+[resource]
+shader = ExtResource("palette")
+shader_parameter/saturation = 0.65
+shader_parameter/hue_offset = -0.008
+shader_parameter/brightness = 0.67
+shader_parameter/warmth = 0.04
