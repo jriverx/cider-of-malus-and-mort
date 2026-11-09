@@ -20,7 +20,6 @@ var _step: int = 0
 
 func _ready() -> void:
 	await hero.ready
-	hero.jumped.connect(_on_jump)
 	hero.dashed.connect(_on_dash)
 	hero.sword_swung.connect(_on_sword)
 	hero.damage_received.connect(_on_damage)
@@ -53,9 +52,6 @@ func _physics_process(delta: float) -> void:
 		_play($Landing, &"landing")
 	if grounded: _air_time = 0
 	_grounded = grounded
-
-func _on_jump() -> void:
-	if not hero.dead: _play($Jump, &"jump")
 
 func _on_dash() -> void:
 	if not hero.dead: _play($Dash, &"dash")

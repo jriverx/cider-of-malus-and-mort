@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" path="res://src/characters/elizabeth_foley.gd" id="script"]
 [ext_resource type="AudioStream" path="res://assets/audio/characters/elizabeth/elizabeth_ladder.wav" id="ladder"]
-[ext_resource type="AudioStream" path="res://assets/audio/characters/elizabeth/elizabeth_jump_sound.mp3" id="jump"]
 [ext_resource type="AudioStream" path="res://assets/audio/characters/elizabeth/elizabeth_dash.wav" id="dash"]
 [ext_resource type="AudioStream" path="res://assets/audio/characters/elizabeth/elizabeth_attack.mp3" id="attack"]
 [ext_resource type="AudioStream" path="res://assets/audio/characters/elizabeth/elizabeth_vertical_attack.wav" id="vertical"]
@@ -23,12 +22,6 @@ death_gain_db = PackedFloat32Array(-8.0)
 [node name="Steps" type="AudioStreamPlayer" parent="."]
 bus = &"Game"
 max_polyphony = 2
-
-[node name="Jump" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("jump")
-volume_db = 0.0
-max_polyphony = 2
-bus = &"Game"
 
 [node name="Sword" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("attack")
