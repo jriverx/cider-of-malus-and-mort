@@ -27,9 +27,10 @@ func apply(origin: Vector2) -> bool:
 	_origin = origin
 	host.call("_enter",&"idle")
 	var art := host.get("art") as AnimatedSprite2D
-	if art != null and art.sprite_frames.has_animation(&"hurt"):
-		art.play(&"hurt")
-		art.frame = art.sprite_frames.get_frame_count(&"hurt")-1
+	var clip: StringName = host.call("poison_pose_animation") if host.has_method("poison_pose_animation") else &"hurt"
+	if art != null and art.sprite_frames.has_animation(clip):
+		art.play(clip)
+		art.frame = art.sprite_frames.get_frame_count(clip)-1
 		art.pause()
 	_pulse()
 	return true

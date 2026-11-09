@@ -2,12 +2,12 @@ extends Node2D
 
 @export var recovery_bounds := Rect2(-128,-896,12544,2944)
 @export_range(16,192,1) var interaction_distance: float = 96.0
-@export_multiline var poison_reward_thought: String = "He absorbido el veneno del guardián al vencerlo. Ahora puedo lanzarlo con Q."
+@export_multiline var poison_reward_thought: String = "Has conseguido un quinto corazón y el poder de veneno. Pulsa Q para lanzarlo."
 @export_multiline var double_jump_hint: String = "Pulsa Espacio y vuelve a pulsarlo en el aire para usar el doble salto del Rey Conejo."
 @export_multiline var impact_hint: String = "Las losas con grietas se rompen con S + J en el aire. El impacto también daña a los enemigos cercanos."
 @export_multiline var introduction: Array[String] = [
-	"Elizabeth: Me llamo Elizabeth. Vengo de la madriguera del Rey Conejo. Busco el camino hacia la Manzana Sagrada",
-	"Topo: Has cruzado sus puestos de vigilancia. Puedes bajar la espada: este refugio está aislado de sus patrullas",
+	"Elizabeth: Me llamo Elizabeth. El Rey Conejo me dijo que debo cruzar estas canteras para llegar a la iglesia",
+	"Topo: Puedes bajar la espada. Este refugio está aislado de las patrullas Blemias",
 	"Elizabeth: Vi herramientas abandonadas y señales de lucha. ¿Qué ocurrió aquí?",
 	"Topo: Los Blemios nos expulsaron de las canteras. Saquearon las reservas y rompieron los apoyos de nuestra colonia",
 	"Topo: El techo cedió cuando intentamos cerrarles el paso. Conseguí salir con esta pierna; mi familia quedó al otro lado",
@@ -20,7 +20,7 @@ extends Node2D
 	"Topo: Gana altura y, en el aire, pulsa S y J para dejar caer tu peso sobre la piedra. Recupera el equilibrio antes de repetirlo",
 	"Elizabeth: Puedo abrir esa losa agrietada y alcanzar la escalera de regreso",
 	"Topo: Sí. Aquí puedes practicar sin peligro. Fuera del refugio vuelven sus patrullas; los del hacha no dejan pasar a nadie",
-	"Topo: Más allá de las cornisas está el camino al Reino de las Ratas. Un guardián enorme custodia su entrada. No te quedes delante de sus manos"
+	"Topo: Más allá de las cornisas está el camino a la iglesia. Un guardián enorme custodia el paso. No te quedes delante de sus manos"
 ]
 @onready var elizabeth: Elizabeth = $Elizabeth
 @onready var camera: Camera2D = $Elizabeth/Camera2D
@@ -420,13 +420,13 @@ func _on_departure() -> void:
 
 func _update_objective() -> void:
 	var text: String = "Explora las canteras"
-	if _flag(&"boss_defeated"): text = "Sigue hacia el paso"
+	if _flag(&"boss_defeated"): text = "Sigue el camino hacia la iglesia"
 	elif arena.active: text = "Vence al guardián de la cantera" if arena._intro_finished else ""
 	elif _flag(&"ground_pound"):
 		if not _flag(&"cave_floor_broken"): text = "Abre la losa agrietada del refugio"
 		elif not _flag(&"ladder_unlocked"): text = "Sigue el paso hacia las cornisas"
 		elif not _flag(&"ridge_floor_broken"): text = "Busca una bajada en la cornisa" if _flag(&"thought_5") else "Sigue el paso hacia las cornisas"
-		else: text = "Cruza la cantera hacia el paso"
+		else: text = "Cruza las canteras hacia la iglesia"
 	elif _flag(&"quest_accepted"):
 		text = "Vuelve con el cantero" if mechanism_count() == 2 else "Asegura el refugio\nContrapesos: %d/2" % mechanism_count()
 	elif _flag(&"mole_met"): text = "Habla con el cantero"

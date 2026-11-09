@@ -4,6 +4,13 @@ extends CharacterBody2D
 
 signal died
 
+const FLOWER_PALETTES = [
+	preload("res://assets/materials/red_foliage.tres"),
+	preload("res://assets/materials/mandrake_wine.tres"),
+	preload("res://assets/materials/mandrake_terracotta.tres")
+]
+
+
 @export_group("Golpes")
 @export_range(1, 100, 1) var hits_to_defeat: int = 3:
 	set(value):
@@ -35,6 +42,10 @@ signal died
 @export_range(0.1, 3, 0.01) var exposed_defeat_time: float = 0.8
 
 @export_group("Presentación")
+@export_enum("Rosa viejo", "Granate", "Terracota") var flower_tone: int = 0:
+	set(value):
+		flower_tone = clampi(value, 0, 2)
+		_refresh_visual()
 @export var animation_frames: SpriteFrames:
 	set(value):
 		animation_frames = value
@@ -92,6 +103,7 @@ func _refresh_visual() -> void:
 	if not is_inside_tree() or art == null:
 		return
 	$Visual.scale = Vector2.ONE * artwork_scale
+	art.material = FLOWER_PALETTES[flower_tone]
 	art.centered = false
 	art.offset = -frame_origin
 	if animation_frames != null:

@@ -1,14 +1,17 @@
 [gd_scene format=3]
-[ext_resource type="Texture2D" path="res://assets/enemies/rabbit_statue/idle/00.png" id="statue"]
-[ext_resource type="Texture2D" path="res://assets/enemies/rabbit_statue/cracks/02.png" id="cracks"]
+[ext_resource type="Material" path="res://assets/materials/rose_stone.tres" id="palette_rose_stone"]
+[ext_resource type="Texture2D" path="res://assets/enemies/rabbit_statue/redesign/idle/00.png" id="statue"]
+[ext_resource type="Texture2D" path="res://assets/enemies/rabbit_statue/redesign/cracks/02.png" id="cracks"]
 [node name="CrackedRabbitStatue" type="Node2D"]
 z_index = -1
 scale = Vector2(0.45, 0.45)
 [node name="Statue" type="Sprite2D" parent="."]
+material = ExtResource("palette_rose_stone")
 texture = ExtResource("statue")
 centered = false
 offset = Vector2(-256, -448)
 [node name="Cracks" type="Sprite2D" parent="."]
+material = ExtResource("palette_rose_stone")
 texture = ExtResource("cracks")
 centered = false
 offset = Vector2(-256, -448)

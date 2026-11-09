@@ -77,8 +77,7 @@ func _refresh() -> void:
 		var data: Dictionary = ControlLesson.get_lesson(_selected)
 		detail.get_node("Title").text = data.title
 		detail.get_node("Text").text = ControlScheme.lesson_text(_selected, _preview)
-		var path: String = "res://assets/characters/elizabeth/" + str(data.art)
-		detail.get_node("Art").texture = load(path) as Texture2D if ResourceLoader.exists(path) else null
+		ControlLesson.set_illustration(detail.get_node("Art"), _selected, ControlScheme.player(), SaveManager.snapshot())
 		detail.get_node("Availability").text = "Esta acción se habilita al conseguir la espada durante la aventura." if not ControlLesson.unlocked(_selected, ControlScheme.player(), SaveManager.snapshot()) else ""
 		_draw_keys(keys, _selected)
 	else: _draw_table()
@@ -100,7 +99,7 @@ func _draw_keys(container: HBoxContainer, id: StringName, height: float = 36.0) 
 
 func _draw_table() -> void:
 	_clear($List/Controls/Rows)
-	var names: Dictionary = {&"walk":"Caminar", &"jump":"Saltar", &"crouch":"Agacharse / gatear", &"attack":"Atacar", &"heal":"Curarse", &"interact":"Interactuar", &"dialogue":"Avanzar diálogo", &"ladder":"Escalar y salir", &"swim":"Nadar / salir del agua", &"double_jump":"Doble salto"}
+	var names: Dictionary = {&"walk":"Caminar", &"jump":"Saltar", &"crouch":"Agacharse / gatear", &"attack":"Atacar", &"heal":"Curarse", &"interact":"Interactuar", &"dialogue":"Avanzar diálogo", &"ladder":"Escalar y salir", &"swim":"Nadar / salir del agua", &"double_jump":"Doble salto", &"poison":"Veneno"}
 	for id: StringName in _ids:
 		var panel := PanelContainer.new()
 		var row := HBoxContainer.new()

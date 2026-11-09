@@ -1,4 +1,5 @@
 [gd_scene format=3]
+[ext_resource type="Material" path="res://assets/materials/muted_red.tres" id="palette_muted_red"]
 [ext_resource type="Script" path="res://src/effects/statue_shockwave.gd" id="controller"]
 [ext_resource type="SpriteFrames" path="res://assets/effects/rabbit_king/frames.tres" id="frames"]
 [sub_resource type="RectangleShape2D" id="Shape"]
@@ -13,6 +14,7 @@ script = ExtResource("controller")
 speed = 360.0
 maximum_distance = 1280.0
 [node name="Art" type="AnimatedSprite2D" parent="."]
+material = ExtResource("palette_muted_red")
 scale = Vector2(0.16, 0.16)
 texture_filter = 2
 sprite_frames = ExtResource("frames")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://src/characters/elizabeth.gd" id="1_controller"]
 [ext_resource type="PackedScene" path="res://scenes/characters/elizabeth_audio.tscn" id="foley"]

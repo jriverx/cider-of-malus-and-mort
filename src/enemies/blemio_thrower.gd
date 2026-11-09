@@ -267,7 +267,7 @@ func _on_animation_finished() -> void:
 func _target_allowed(candidate: Elizabeth, tracking: bool = false) -> bool:
 	if EncounterLimit.is_protected(candidate): return false
 	var limit := get_node_or_null("EncounterLimit") as EncounterLimit
-	return limit == null or (limit.allows_tracking(candidate) if tracking else limit.allows_target(candidate))
+	return limit == null or limit.allows_detection(candidate, lose_distance if tracking else detection_distance)
 
 func receive_poison(origin: Vector2) -> bool:
 	if dead or _suspended or _is_recovering(): return false

@@ -1,0 +1,66 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/enemies/ochre_arachnid.gd" id="script"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/arachnid_small/arachnid_frames.tres" id="frames"]
+[ext_resource type="Script" path="res://src/enemies/enemy_contact.gd" id="contact"]
+[ext_resource type="Script" path="res://src/enemies/healing_drop.gd" id="loot"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_hit_response.tscn" id="response"]
+[ext_resource type="PackedScene" path="res://scenes/effects/enemy_poison_status.tscn" id="poison"]
+[ext_resource type="PackedScene" path="res://scenes/audio/church_creature_audio.tscn" id="creature_audio"]
+[ext_resource type="AudioStream" path="res://assets/audio/enemies/church/scuttle_1.wav" id="sfx_step0"]
+[ext_resource type="AudioStream" path="res://assets/audio/enemies/church/scuttle_2.wav" id="sfx_step1"]
+[ext_resource type="AudioStream" path="res://assets/audio/enemies/church/scuttle_3.wav" id="sfx_step2"]
+[ext_resource type="AudioStream" path="res://assets/audio/enemies/church/heavy_step_1.wav" id="sfx_landing"]
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(46, 50)
+[sub_resource type="RectangleShape2D" id="touch"]
+size = Vector2(40, 36)
+[node name="Arachnid_small" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 8
+collision_mask = 1
+floor_snap_length = 8.0
+script = ExtResource("script")
+hits_to_defeat = 6
+patrol_speed = 38.0
+chase_speed = 100.0
+jump_enabled = true
+jump_distance = 160.0
+jump_impulse = 300.0
+jump_speed = 150.0
+footprint = Vector2(104, 64)
+body_size = Vector2(46, 50)
+walk_cycle_distance = 52.0
+animation_frames = ExtResource("frames")
+[node name="Presentation" type="Node2D" parent="."]
+[node name="Visual" type="Node2D" parent="Presentation"]
+scale = Vector2(0.45, 0.45)
+[node name="Art" type="AnimatedSprite2D" parent="Presentation/Visual"]
+texture_filter = 2
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+centered = false
+offset = Vector2(-256, -448)
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0, -25.0)
+shape = SubResource("body")
+[node name="Contact" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+script = ExtResource("contact")
+[node name="Collision" type="CollisionShape2D" parent="Contact"]
+position = Vector2(0, -22.0)
+shape = SubResource("touch")
+[node name="HitResponse" parent="." instance=ExtResource("response")]
+[node name="HealingDrop" type="Node" parent="."]
+script = ExtResource("loot")
+[node name="PoisonStatus" parent="." instance=ExtResource("poison")]
+position = Vector2(0, -25.0)
+scale = Vector2(0.65, 0.65)
+
+[node name="CreatureAudio" parent="." instance=ExtResource("creature_audio")]
+profile = 2
+step_volume_db = -7.0
+action_volume_db = -2.0
+step_streams = Array[AudioStream]([ExtResource("sfx_step0"),ExtResource("sfx_step1"),ExtResource("sfx_step2")])
+landing_stream = ExtResource("sfx_landing")

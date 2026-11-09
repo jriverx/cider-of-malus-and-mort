@@ -1,0 +1,104 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/audio/enemy_attack_audio.tscn" id="attack_audio"]
+[ext_resource type="AudioStream" path="res://assets/audio/enemies/blemios/throw.wav" id="attack_sound"]
+
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_hit_response.tscn" id="hit_response"]
+[ext_resource type="Script" path="res://src/enemies/blemio_limb_thrower.gd" id="script"]
+[ext_resource type="Script" path="res://src/enemies/enemy_contact.gd" id="contact"]
+[ext_resource type="Script" path="res://src/enemies/healing_drop.gd" id="loot"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/blemio_limb_thrower/frames.tres" id="frames"]
+[ext_resource type="AnimationLibrary" path="res://assets/enemies/blemio_limb_thrower/attack_poses.tres" id="poses"]
+[ext_resource type="PackedScene" path="res://scenes/effects/enemy_poison_status.tscn" id="poison_status"]
+[sub_resource type="RectangleShape2D" id="body"]
+resource_local_to_scene = true
+size = Vector2(66,108)
+[sub_resource type="CircleShape2D" id="detection"]
+resource_local_to_scene = true
+radius = 560.0
+[sub_resource type="RectangleShape2D" id="contact_shape"]
+resource_local_to_scene = true
+size = Vector2(62,100)
+[sub_resource type="Animation" id="hit"]
+resource_name = "hit"
+length = 0.12
+tracks/0/type = "value"
+tracks/0/path = NodePath("Presentation:position")
+tracks/0/keys = {"times": PackedFloat32Array(0,0.03,0.06,0.09,0.12), "transitions": PackedFloat32Array(1,1,1,1,1), "update": 0, "values": [Vector2(-2,0),Vector2(2,0),Vector2(-2,0),Vector2(1,0),Vector2(0,0)]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Presentation/Visual/Art:self_modulate")
+tracks/1/keys = {"times": PackedFloat32Array(0,0.08), "transitions": PackedFloat32Array(1,1), "update": 1, "values": [Color(1.8,1.8,1.8,1),Color(1,1,1,1)]}
+[sub_resource type="AnimationLibrary" id="reaction"]
+_data = {&"hit": SubResource("hit")}
+[node name="BlemioLimbThrower" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 8
+collision_mask = 1
+floor_snap_length = 6.0
+script = ExtResource("script")
+animation_frames = ExtResource("frames")
+[node name="Presentation" type="Node2D" parent="."]
+[node name="Visual" type="Node2D" parent="Presentation"]
+scale = Vector2(0.45,0.45)
+[node name="Art" type="AnimatedSprite2D" parent="Presentation/Visual"]
+texture_filter = 2
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+centered = false
+offset = Vector2(-256,-448)
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0,-54)
+shape = SubResource("body")
+[node name="Detector" type="Area2D" parent="."]
+position = Vector2(0,-54)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+[node name="Collision" type="CollisionShape2D" parent="Detector"]
+shape = SubResource("detection")
+[node name="Contact" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+script = ExtResource("contact")
+[node name="Collision" type="CollisionShape2D" parent="Contact"]
+position = Vector2(0,-50)
+shape = SubResource("contact_shape")
+[node name="ArmFacing" type="Node2D" parent="."]
+[node name="Release" type="Marker2D" parent="ArmFacing"]
+position = Vector2(48,-64)
+[node name="Probes" type="Node2D" parent="."]
+[node name="LeftFloor" type="RayCast2D" parent="Probes"]
+position = Vector2(-48,-24)
+target_position = Vector2(0,72)
+collision_mask = 1
+[node name="RightFloor" type="RayCast2D" parent="Probes"]
+position = Vector2(48,-24)
+target_position = Vector2(0,72)
+collision_mask = 1
+[node name="LeftWall" type="RayCast2D" parent="Probes"]
+position = Vector2(0,-58)
+target_position = Vector2(-48,0)
+collision_mask = 1
+[node name="RightWall" type="RayCast2D" parent="Probes"]
+position = Vector2(0,-58)
+target_position = Vector2(48,0)
+collision_mask = 1
+[node name="AttackPoses" type="AnimationPlayer" parent="."]
+libraries = {&"": ExtResource("poses")}
+[node name="HitReaction" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("reaction")}
+[node name="HealingDrop" type="Node" parent="."]
+script = ExtResource("loot")
+
+[node name="PoisonStatus" parent="." instance=ExtResource("poison_status")]
+
+[node name="HitResponse" parent="." instance=ExtResource("hit_response")]
+flash_enabled = false
+
+[node name="AttackAudio" parent="." instance=ExtResource("attack_audio")]
+action_state = &"throw"
+duration_property = &"throw_time"
+release_signal = &"arm_thrown"
+action_stream = ExtResource("attack_sound")
+action_gain_db = -2.5

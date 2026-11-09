@@ -1,0 +1,31 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/bosses/spectral_silk.gd" id="script"]
+[ext_resource type="SpriteFrames" path="res://assets/effects/spectral_spider/silk_frames.tres" id="silk"]
+[ext_resource type="SpriteFrames" path="res://assets/effects/pillbug/effects_frames.tres" id="dust"]
+[sub_resource type="RectangleShape2D" id="collision"]
+size = Vector2(34,14)
+[node name="SpectralSilk" type="CharacterBody2D" groups=["enemy_projectiles"]]
+collision_layer = 8
+collision_mask = 3
+script = ExtResource("script")
+gravity = 0.0
+lifetime = 2.0
+hit_damage = 1
+[node name="Art" type="Sprite2D" parent="."]
+[node name="Sprite" type="AnimatedSprite2D" parent="Art"]
+texture_filter = 2
+scale = Vector2(0.18,0.18)
+sprite_frames = ExtResource("silk")
+animation = &"silk"
+autoplay = "silk"
+centered = false
+offset = Vector2(-256,-320)
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("collision")
+[node name="Dust" type="AnimatedSprite2D" parent="."]
+visible = false
+scale = Vector2(0.08,0.08)
+sprite_frames = ExtResource("dust")
+animation = &"dust"
+centered = false
+offset = Vector2(-256,-448)

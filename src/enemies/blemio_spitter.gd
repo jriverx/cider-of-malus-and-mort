@@ -28,6 +28,7 @@ signal drop_emitted(drop: BlemioSpit)
 @export_range(1, 1200, 1) var detection_distance: float = 400.0
 @export_range(1, 1600, 1) var lose_distance: float = 560.0
 @export_range(16, 1200, 1) var attack_distance: float = 320.0
+@export_range(48, 320, 8) var approach_distance: float = 144.0
 @export_range(0.05, 3, 0.025) var preparation_time: float = 0.65
 @export_range(0.05, 2, 0.025) var spit_time: float = 0.375
 @export_range(0.05, 3, 0.025) var recovery_time: float = 0.625
@@ -184,12 +185,16 @@ func _choose_movement(delta: float) -> void:
 	if _player != null:
 		var difference: float = _player.global_position.x - global_position.x
 		if global_position.distance_to(_player.global_position) <= attack_distance and is_on_floor():
-			if _cooldown <= 0 and absf(difference) > 1:
-				_set_facing(1 if difference > 0 else -1)
+			if _cooldown <= 0:
+				if absf(difference) > 1: _set_facing(1 if difference > 0 else -1)
 				velocity.x = 0
 				_enter(&"windup", preparation_time)
 				return
 			state = &"idle"
+			if absf(difference) > approach_distance:
+				_set_facing(1 if difference > 0 else -1)
+				if _can_advance(facing): desired = facing * chase_speed
+				state = &"chase"
 		else:
 			if absf(difference) > 8:
 				_set_facing(1 if difference > 0 else -1)
@@ -404,7 +409,7 @@ func _exit_tree() -> void:
 func _target_allowed(candidate: Elizabeth, tracking: bool = false) -> bool:
 	if EncounterLimit.is_protected(candidate): return false
 	var limit := get_node_or_null("EncounterLimit") as EncounterLimit
-	return limit == null or (limit.allows_tracking(candidate) if tracking else limit.allows_target(candidate))
+	return limit == null or limit.allows_detection(candidate, lose_distance if tracking else detection_distance)
 
 func receive_poison(origin: Vector2) -> bool:
 	if dead or _suspended or _is_recovering(): return false

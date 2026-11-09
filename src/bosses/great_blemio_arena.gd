@@ -6,6 +6,7 @@ signal encounter_finished
 signal combat_started
 @export var boss_scene: PackedScene
 @export var minion_scene: PackedScene
+@export var minion_scenes: Array[PackedScene] = []
 @export var rock_scene: PackedScene
 @export var minimum_spawn_distance: float = 192.0
 @export var exit_distance: float = 96.0
@@ -21,6 +22,7 @@ var boss: GreatBlemio
 var player: Elizabeth
 var active: bool = false
 var completed: bool = false
+var _minion_rng := RandomNumberGenerator.new()
 var _generation: int = 0
 var _records: Dictionary = {}
 var _rocks: Array[WeakRef] = []
@@ -53,6 +55,8 @@ func start(hero: Elizabeth) -> void:
 	boss = boss_scene.instantiate()
 	boss.position = $BossSpawn.position
 	add_child(boss)
+	if boss.random_seed == 0: _minion_rng.randomize()
+	else: _minion_rng.seed = boss.random_seed
 	boss.rock_requested.connect(_on_rock)
 	boss.summon_requested.connect(_on_summon)
 	boss.cancel_projectiles_requested.connect(_clear_rocks)
@@ -79,18 +83,22 @@ func _physics_process(delta: float) -> void:
 			title.hide()
 			player.controls_enabled = true
 			combat_started.emit()
-		if boss.state == &"waiting":
-			for id: int in _records.keys():
-				var record: Dictionary = _records[id]
-				if record.defeated: continue
-				var enemy: Node2D = record.reference.get_ref()
-				if not is_instance_valid(enemy) or enemy.is_queued_for_deletion():
-					if not _replacements.has(id):
-						_replacements[id] = true
-						_replace_add.call_deferred(id, _generation)
-				elif not Rect2(global_position, Vector2(1280,900)).has_point(enemy.global_position):
-					enemy.global_position = record.spawn
-					enemy.velocity = Vector2.ZERO
+		for id: int in _records.keys():
+			var record: Dictionary = _records[id]
+			if record.defeated: continue
+			var enemy: Node2D = record.reference.get_ref()
+			if not is_instance_valid(enemy) or enemy.is_queued_for_deletion():
+				if not _replacements.has(id):
+					_replacements[id] = true
+					_replace_add.call_deferred(id, _generation)
+			elif not Rect2(global_position, Vector2(1280,900)).has_point(enemy.global_position):
+				enemy.global_position = record.spawn
+				enemy.velocity = Vector2.ZERO
+		if boss.state != &"waiting" and _records.size() < 2:
+			var living := false
+			for record: Dictionary in _records.values():
+				if not record.defeated: living = true
+			if not living: boss.minions_cleared()
 	_shake_left = maxf(0, _shake_left-delta)
 	_shake_time += delta
 	camera.offset = Vector2(sin(_shake_time*97),cos(_shake_time*73))*4*_shake_left/0.25 if _shake_left > 0 else Vector2.ZERO
@@ -121,6 +129,8 @@ func _clear_rocks() -> void:
 
 func _on_summon() -> void:
 	if not active or boss.dead or player.dead: return
+	if boss.minions_present: return
+	boss.minions_present = true
 	_generation += 1
 	_records.clear()
 	_replacements.clear()
@@ -129,10 +139,10 @@ func _on_summon() -> void:
 func _spawn_free(point: Vector2) -> bool:
 	if player.global_position.distance_to(point) < minimum_spawn_distance: return false
 	var shape := RectangleShape2D.new()
-	shape.size = Vector2(66,172)
+	shape.size = Vector2(144,248)
 	var query := PhysicsShapeQueryParameters2D.new()
 	query.shape = shape
-	query.transform = Transform2D(0,point+Vector2(0,-88))
+	query.transform = Transform2D(0,point+Vector2(0,-126))
 	query.collision_mask = 1|2|8
 	return get_world_2d().direct_space_state.intersect_shape(query,16).is_empty()
 
@@ -152,29 +162,36 @@ func _retry_missing(ticket: int) -> void:
 		_fill_missing.call_deferred(ticket)
 
 func _fill_missing(ticket: int) -> void:
+	if is_queued_for_deletion() or ticket != _generation or not active or boss.dead or player.dead or boss.state != &"waiting": return
 	for marker: Marker2D in $SpawnPoints.get_children():
 		if _records.size() == 2: return
 		if _spawn_free(marker.global_position): _add(_records.size(),marker.global_position,ticket)
 	if _records.size() < 2: _retry_missing(ticket)
 
-func _add(id: int, point: Vector2, ticket: int) -> void:
-	var enemy: BasicBlemio = minion_scene.instantiate()
+func _add(id: int, point: Vector2, ticket: int, chosen: PackedScene = null) -> void:
+	if chosen == null:
+		chosen = minion_scene if minion_scenes.is_empty() else minion_scenes[_minion_rng.randi_range(0,minion_scenes.size()-1)]
+	var enemy: CharacterBody2D = chosen.instantiate()
 	enemy.position = enemies.to_local(point)
-	enemy.cleanup_y = global_position.y+1800
-	enemy.initial_direction = 1 if player.global_position.x > point.x else -1
+	enemy.set("cleanup_y", global_position.y+1800)
+	enemy.set("initial_direction", 1 if player.global_position.x > point.x else -1)
 	enemies.add_child(enemy)
-	_records[id] = {"reference":weakref(enemy),"spawn":point,"defeated":false}
-	enemy.died.connect(_add_died.bind(id,ticket))
+	if enemy.has_method("cancel_projectiles"):
+		enemy.set("projectiles_path", enemy.get_path_to(projectiles))
+		enemy.set("projectile_bounds", world_bounds())
+	_records[id] = {"reference":weakref(enemy),"spawn":point,"defeated":false,"scene":chosen}
+	enemy.connect("died", _add_died.bind(id,ticket))
+
 
 func _replace_add(id: int, ticket: int) -> void:
 	_replacements.erase(id)
 	if ticket != _generation or not active or boss.dead or player.dead or not _records.has(id) or _records[id].defeated: return
-	_add(id,_records[id].spawn,ticket)
+	_add(id,_records[id].spawn,ticket,_records[id].scene)
 
 func _add_died(id: int, ticket: int) -> void:
 	if ticket != _generation or not active or not _records.has(id): return
 	_records[id].defeated = true
-	if _records.size() < 2: return
+	if _records.size() < 2 and boss.state == &"waiting": return
 	for record: Dictionary in _records.values():
 		if not record.defeated: return
 	boss.minions_cleared()
@@ -188,7 +205,9 @@ func _clear_adds() -> void:
 	_replacements.clear()
 	for enemy: Node in enemies.get_children():
 		enemy.get_node("Contact").active = false
-		enemy.get_node("PunchFacing/Punch").active = false
+		if enemy.has_method("suspend_attacks"): enemy.call("suspend_attacks")
+		var punch := enemy.get_node_or_null("PunchFacing/Punch")
+		if punch != null: punch.active = false
 		enemy.collision_layer = 0
 		enemy.set_physics_process(false)
 		enemy.queue_free()

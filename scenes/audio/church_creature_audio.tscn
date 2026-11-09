@@ -1,0 +1,20 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/audio/church_creature_audio.gd" id="script"]
+[node name="CreatureAudio" type="Node2D"]
+script = ExtResource("script")
+[node name="Wings" type="AudioStreamPlayer2D" parent="."]
+bus = &"Game"
+attenuation = 1.4
+panning_strength = 0.5
+[node name="Action" type="AudioStreamPlayer2D" parent="."]
+bus = &"Game"
+attenuation = 1.4
+panning_strength = 0.5
+[node name="StepA" type="AudioStreamPlayer2D" parent="."]
+bus = &"Game"
+attenuation = 1.4
+panning_strength = 0.5
+[node name="StepB" type="AudioStreamPlayer2D" parent="."]
+bus = &"Game"
+attenuation = 1.4
+panning_strength = 0.5

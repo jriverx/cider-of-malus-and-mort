@@ -1,9 +1,10 @@
 [gd_scene format=3]
 [ext_resource type="PackedScene" path="res://scenes/npcs/burrow_rabbit.tscn" id="base"]
-[ext_resource type="SpriteFrames" path="res://assets/npcs/quarry_mole/mole_frames.tres" id="frames"]
+[ext_resource type="SpriteFrames" path="res://assets/npcs/quarry_mole/natural/frames.tres" id="frames"]
 [node name="QuarryMole" instance=ExtResource("base")]
 repeatable_conversations = true
 [node name="Art" parent="Visual"]
+material = null
 sprite_frames = ExtResource("frames")
 [node name="HintAnchor" parent="."]
 position = Vector2(0,-140)

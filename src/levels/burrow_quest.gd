@@ -14,7 +14,7 @@ extends Node2D
 	"Conejo: Habla bajo. Aquí estás a salvo, pero ellos siguen ahí fuera",
 	"Elizabeth: Me llamo Elizabeth. Estoy buscando al rey",
 	"Conejo: Al rey… Hace semanas que no sabemos nada de él. Desde que llegó la Oscuridad, esto ya no es un lugar seguro",
-	"Elizabeth: En mi pueblo también están perdiendo el control. Un registro antiguo menciona al rey: puede saber dónde está la Manzana Sagrada",
+	"Elizabeth: En mi pueblo también hay enfermos. Un registro antiguo habla de la Manzana Sagrada y dice que el rey conoce el camino hasta ella",
 	"Conejo: Yo cerré el portón cuando empezaron los ataques. No sabía qué otra cosa hacer",
 	"Conejo: Y un derrumbe me dejó la pierna así. Apenas puedo salir de esta casa",
 	"Elizabeth: Necesito seguir. ¿Hay algo que pueda hacer por usted?",

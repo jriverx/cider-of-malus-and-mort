@@ -51,7 +51,7 @@ region_rect = Rect2(0,208,184,202)
 position = Vector2(78,-129)
 [node name="Handle" type="Sprite2D" parent="Spindle"]
 texture = ExtResource("crank")
-scale = Vector2(0.1,0.1)
+scale = Vector2(0.100000,0.100000)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {"":SubResource("lib1")}
 [node name="HintAnchor" type="Marker2D" parent="."]

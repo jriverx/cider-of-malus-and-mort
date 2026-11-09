@@ -49,7 +49,7 @@ func movement_bounds() -> Rect2:
 		var target: Node2D = _source.get("_player") as Node2D
 		if target == null: target = _source.get("_tracked_player") as Node2D
 		var distance: Variant = _source.get("lose_distance")
-		if is_instance_valid(target) and target.get("dead") != true and allows_tracking(target) and _source.global_position.distance_to(target.global_position) <= (float(distance) if distance != null else 640.0):
+		if is_instance_valid(target) and target.get("dead") != true and allows_detection(target, float(distance) if distance != null else 640.0) and _source.global_position.distance_to(target.global_position) <= (float(distance) if distance != null else 640.0):
 			movement = movement.grow_individual(chase_extension,0,chase_extension,0)
 	return movement
 
@@ -71,6 +71,14 @@ func allows_tracking(target: Node2D) -> bool:
 	if not bounds.has_area(): return true
 	var horizontal: float = maxf(target_margin.x, pursuit_margin)
 	return Rect2(home+bounds.position,bounds.size).grow_individual(horizontal,target_margin.y,horizontal,target_margin.y).has_point(target.global_position)
+
+## Movement bounds keep an enemy on its platform. Perception can reach beyond
+## that platform without allowing movement into a gap or a safe room.
+func allows_detection(target: Node2D, distance: float) -> bool:
+	if is_protected(target): return false
+	if not bounds.has_area(): return true
+	var horizontal: float = maxf(target_margin.x, distance)
+	return Rect2(home + bounds.position, bounds.size).grow_individual(horizontal, target_margin.y, horizontal, target_margin.y).has_point(target.global_position)
 
 func step_recovery(delta: float) -> bool:
 	if not recover_offscreen or not bounds.has_area() or _source.get("dead") == true or _source.get("arena_exiting") == true: return false

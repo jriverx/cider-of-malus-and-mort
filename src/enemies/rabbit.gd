@@ -280,6 +280,8 @@ func _step_defeat(delta: float) -> void:
 	if is_on_floor() and state == &"defeat_air":
 		state = &"defeat"
 		_play_clip(&"defeat")
+		# The airborne reaction already played; land directly in the collapse.
+		art.frame = mini(2, art.sprite_frames.get_frame_count(&"defeat") - 1)
 
 func _begin_encounter_recovery() -> void:
 	_set_idle()

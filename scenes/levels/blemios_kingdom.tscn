@@ -23,8 +23,7 @@
 [ext_resource type="Script" path="res://src/enemies/encounter_limit.gd" id="limit"]
 [ext_resource type="Script" path="res://src/world/quarry_mist.gd" id="mist"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/blemio_basic.tscn" id="basic"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/blemio_thrower.tscn" id="thrower"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/blemio_spitter.tscn" id="spitter"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/blemio_limb_thrower.tscn" id="limb_thrower"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/blemio_warrior.tscn" id="warrior"]
 [ext_resource type="Texture2D" path="res://assets/environments/blemios_kingdom/backgrounds/sky.png" id="sky"]
 [ext_resource type="Texture2D" path="res://assets/environments/blemios_kingdom/backgrounds/mountains.png" id="mountains"]
@@ -39,6 +38,8 @@
 [ext_resource type="Texture2D" path="res://assets/environments/blemios_kingdom/props/paper.png" id="paper_art"]
 [ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/house/terrain/edge.png" id="wood_edge"]
 [ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/house/terrain/fill.png" id="shelter_wood"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/props/ladder.png" id="green_ladder"]
+
 [sub_resource type="Shader" id="mountain_blend"]
 code = "shader_type canvas_item; varying vec2 local_position; void vertex(){local_position=VERTEX;} void fragment(){COLOR.a*=smoothstep(0.0,180.0,local_position.y);}"
 [sub_resource type="ShaderMaterial" id="mountain_material"]
@@ -970,6 +971,7 @@ position = Vector2(5504,624)
 position = Vector2(0,168)
 shape = SubResource("s32")
 [node name="Wood" parent="Ladders/CaveReturn"]
+texture = ExtResource("green_ladder")
 position = Vector2(-36,-288)
 region_rect = Rect2(0,0,128,1678.2222)
 [node name="Ascent" parent="Ladders" instance=ExtResource("ascent")]
@@ -990,7 +992,7 @@ position = Vector2(4096,864)
 [node name="Refuge" type="Node2D" parent="." groups=["peace_zones"]]
 position = Vector2(4096,864)
 script = ExtResource("peace")
-bounds = Rect2(-1280,-1504,3072,2144)
+bounds = Rect2(-256,-240,512,256)
 [node name="Enemies" type="Node2D" parent="."]
 
 [node name="02_basic" parent="Enemies" instance=ExtResource("basic")]
@@ -1004,7 +1006,7 @@ reset_method = &"_enter"
 reset_arguments = [&"idle"]
 target_margin = Vector2(128,0)
 persistence_id = &"bridge_patrol"
-[node name="08_thrower" parent="Enemies" instance=ExtResource("thrower")]
+[node name="08_thrower" parent="Enemies" instance=ExtResource("limb_thrower")]
 position = Vector2(6100,480)
 cleanup_y = 2304.0
 projectile_bounds = Rect2(0,-896,12288,2944)
@@ -1016,11 +1018,11 @@ reset_method = &"_enter"
 reset_arguments = [&"idle"]
 target_margin = Vector2(192,0)
 persistence_id = &"return_thrower"
-[node name="09_spitter" parent="Enemies" instance=ExtResource("spitter")]
+[node name="09_limb_thrower" parent="Enemies" instance=ExtResource("limb_thrower")]
 position = Vector2(4936,480)
 cleanup_y = 2304.0
 projectile_bounds = Rect2(0,-896,12288,2944)
-[node name="EncounterLimit" type="Node" parent="Enemies/09_spitter"]
+[node name="EncounterLimit" type="Node" parent="Enemies/09_limb_thrower"]
 script = ExtResource("limit")
 recover_offscreen = true
 bounds = Rect2(-160,-400,320,464)
@@ -1072,11 +1074,11 @@ reset_method = &"_enter"
 reset_arguments = [&"idle"]
 target_margin = Vector2(160,0)
 persistence_id = &"approach_patrol"
-[node name="14_spitter" parent="Enemies" instance=ExtResource("spitter")]
+[node name="14_limb_thrower" parent="Enemies" instance=ExtResource("limb_thrower")]
 position = Vector2(10336,480)
 cleanup_y = 2304.0
 projectile_bounds = Rect2(0,-896,12288,2944)
-[node name="EncounterLimit" type="Node" parent="Enemies/14_spitter"]
+[node name="EncounterLimit" type="Node" parent="Enemies/14_limb_thrower"]
 script = ExtResource("limit")
 recover_offscreen = true
 bounds = Rect2(-64,-400,128,464)
@@ -1178,7 +1180,7 @@ scale = Vector2(0.38,0.38)
 position = Vector2(8232,480)
 reading_id = &"paper_4"
 title = "Orden de cierre"
-text = "Por orden del guardián, nadie saldrá de la cantera con herramientas ni provisiones. Los mensajeros enviados al Reino de las Ratas no han vuelto. Quien cruce la cámara encontrará al responsable de mantener cerrado el paso."
+text = "Por orden del guardián, nadie saldrá de la cantera con herramientas ni provisiones. Los mensajeros que tomaron el camino de la iglesia no han vuelto. Quien cruce la cámara encontrará al responsable de mantener cerrado el paso."
 [node name="Art" parent="Readings/Paper4"]
 texture = ExtResource("paper_art")
 position = Vector2(0,-128)
@@ -1501,7 +1503,7 @@ kind = 1
 trigger_id = &"thought_1"
 once = true
 requires_ground = true
-text = "Este paso está destrozado. Tendré que cruzar por las rocas."
+text = "El rey dijo que los Blemios atacaron estas canteras. Apenas queda un camino entre las rocas."
 [node name="Collision" type="CollisionShape2D" parent="Triggers/Thought1"]
 shape = SubResource("s54")
 [node name="Thought3" type="Area2D" parent="Triggers"]

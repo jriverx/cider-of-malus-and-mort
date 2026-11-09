@@ -1,5 +1,7 @@
 [gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/world/cracked_rabbit_statue.tscn" id="decor"]
 
+[ext_resource type="PackedScene" path="res://scenes/world/cave_growth.tscn" id="growth"]
 [ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/cave/terrain/fill.png" id="fill"]
 [ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/cave/terrain/edge.png" id="edge"]
 [ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/cave/background.png" id="background"]
@@ -9,10 +11,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/quest_carrots.tscn" id="carrots"]
 [ext_resource type="PackedScene" path="res://scenes/world/burrow_ladder.tscn" id="ladder1"]
 [ext_resource type="PackedScene" path="res://scenes/world/burrow_ladder.tscn" id="ladder2"]
-[ext_resource type="PackedScene" path="res://scenes/world/cave_growth.tscn" id="growth"]
-[ext_resource type="Texture2D" path="res://assets/enemies/mandrake_aggressive/buried/00.png" id="danger_leaves"]
 [ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/props/low_roots.png" id="roots"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/props/rock_platform.png" id="rock"]
 [ext_resource type="PackedScene" path="res://scenes/world/cave_dust.tscn" id="dust"]
 
 [sub_resource type="RectangleShape2D" id="Solid01Shape"]
@@ -630,12 +629,6 @@ initial_direction = 1
 [node name="Scenery" type="Node2D" parent="."]
 
 
-[node name="Leaves01" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(320, 624)
-
-[node name="Wind" parent="Scenery/Leaves01" index="1"]
-speed_scale = 0.8
-
 [node name="Roots00" type="Sprite2D" parent="Scenery"]
 position = Vector2(420, 624)
 texture = ExtResource("roots")
@@ -645,72 +638,6 @@ scale = Vector2(0.15, 0.15)
 z_index = -5
 modulate = Color(0.78,0.75,0.65,1)
 flip_h = false
-
-[node name="Rock00" type="Sprite2D" parent="Scenery"]
-position = Vector2(256, 624)
-texture = ExtResource("rock")
-centered = false
-offset = Vector2(-256, -488)
-scale = Vector2(0.12, 0.12)
-z_index = -4
-modulate = Color(0.75,0.75,0.65,1)
-
-[node name="Leaves02" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(544, 624)
-
-[node name="Wind" parent="Scenery/Leaves02" index="1"]
-speed_scale = 0.9
-
-[node name="Leaves" parent="Scenery/Leaves02/Pivot" index="0"]
-texture = ExtResource("danger_leaves")
-flip_h = true
-
-[node name="Leaves03" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(1008, 624)
-
-[node name="Wind" parent="Scenery/Leaves03" index="1"]
-speed_scale = 1.0
-
-[node name="Leaves04" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(1472, 624)
-
-[node name="Wind" parent="Scenery/Leaves04" index="1"]
-speed_scale = 1.1
-
-[node name="Leaves" parent="Scenery/Leaves04/Pivot" index="0"]
-texture = ExtResource("danger_leaves")
-flip_h = false
-
-[node name="Leaves05" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(2048, 624)
-
-[node name="Wind" parent="Scenery/Leaves05" index="1"]
-speed_scale = 1.2000000000000002
-
-[node name="Rock04" type="Sprite2D" parent="Scenery"]
-position = Vector2(1984, 624)
-texture = ExtResource("rock")
-centered = false
-offset = Vector2(-256, -488)
-scale = Vector2(0.12, 0.12)
-z_index = -4
-modulate = Color(0.75,0.75,0.65,1)
-
-[node name="Leaves06" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(2400, 624)
-
-[node name="Wind" parent="Scenery/Leaves06" index="1"]
-speed_scale = 0.8
-
-[node name="Leaves" parent="Scenery/Leaves06/Pivot" index="0"]
-texture = ExtResource("danger_leaves")
-flip_h = true
-
-[node name="Leaves07" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(2816, 624)
-
-[node name="Wind" parent="Scenery/Leaves07" index="1"]
-speed_scale = 0.9
 
 [node name="Roots06" type="Sprite2D" parent="Scenery"]
 position = Vector2(2916, 624)
@@ -722,63 +649,6 @@ z_index = -5
 modulate = Color(0.78,0.75,0.65,1)
 flip_h = false
 
-[node name="Leaves08" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(3200, 624)
-
-[node name="Wind" parent="Scenery/Leaves08" index="1"]
-speed_scale = 1.0
-
-[node name="Leaves" parent="Scenery/Leaves08/Pivot" index="0"]
-texture = ExtResource("danger_leaves")
-flip_h = true
-
-[node name="Leaves09" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(3616, 624)
-
-[node name="Wind" parent="Scenery/Leaves09" index="1"]
-speed_scale = 1.1
-
-[node name="Rock08" type="Sprite2D" parent="Scenery"]
-position = Vector2(3552, 624)
-texture = ExtResource("rock")
-centered = false
-offset = Vector2(-256, -488)
-scale = Vector2(0.12, 0.12)
-z_index = -4
-modulate = Color(0.75,0.75,0.65,1)
-
-[node name="Leaves10" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(3960, 624)
-
-[node name="Wind" parent="Scenery/Leaves10" index="1"]
-speed_scale = 1.2000000000000002
-
-[node name="Leaves" parent="Scenery/Leaves10/Pivot" index="0"]
-texture = ExtResource("danger_leaves")
-flip_h = false
-
-[node name="Leaves11" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(288, 1136)
-
-[node name="Wind" parent="Scenery/Leaves11" index="1"]
-speed_scale = 0.8
-
-[node name="Leaves12" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(1056, 1136)
-
-[node name="Wind" parent="Scenery/Leaves12" index="1"]
-speed_scale = 0.9
-
-[node name="Leaves" parent="Scenery/Leaves12/Pivot" index="0"]
-texture = ExtResource("danger_leaves")
-flip_h = true
-
-[node name="Leaves13" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(1376, 1136)
-
-[node name="Wind" parent="Scenery/Leaves13" index="1"]
-speed_scale = 1.0
-
 [node name="Roots12" type="Sprite2D" parent="Scenery"]
 position = Vector2(1476, 1136)
 texture = ExtResource("roots")
@@ -788,72 +658,6 @@ scale = Vector2(0.15, 0.15)
 z_index = -5
 modulate = Color(0.78,0.75,0.65,1)
 flip_h = false
-
-[node name="Rock12" type="Sprite2D" parent="Scenery"]
-position = Vector2(1312, 1136)
-texture = ExtResource("rock")
-centered = false
-offset = Vector2(-256, -488)
-scale = Vector2(0.12, 0.12)
-z_index = -4
-modulate = Color(0.75,0.75,0.65,1)
-
-[node name="Leaves14" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(1664, 1136)
-
-[node name="Wind" parent="Scenery/Leaves14" index="1"]
-speed_scale = 1.1
-
-[node name="Leaves" parent="Scenery/Leaves14/Pivot" index="0"]
-texture = ExtResource("danger_leaves")
-flip_h = true
-
-[node name="Leaves15" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(2000, 1136)
-
-[node name="Wind" parent="Scenery/Leaves15" index="1"]
-speed_scale = 1.2000000000000002
-
-[node name="Leaves16" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(2448, 1136)
-
-[node name="Wind" parent="Scenery/Leaves16" index="1"]
-speed_scale = 0.8
-
-[node name="Leaves" parent="Scenery/Leaves16/Pivot" index="0"]
-texture = ExtResource("danger_leaves")
-flip_h = false
-
-[node name="Leaves17" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(3008, 1136)
-
-[node name="Wind" parent="Scenery/Leaves17" index="1"]
-speed_scale = 0.9
-
-[node name="Rock16" type="Sprite2D" parent="Scenery"]
-position = Vector2(2944, 1136)
-texture = ExtResource("rock")
-centered = false
-offset = Vector2(-256, -488)
-scale = Vector2(0.12, 0.12)
-z_index = -4
-modulate = Color(0.75,0.75,0.65,1)
-
-[node name="Leaves18" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(3600, 1136)
-
-[node name="Wind" parent="Scenery/Leaves18" index="1"]
-speed_scale = 1.0
-
-[node name="Leaves" parent="Scenery/Leaves18/Pivot" index="0"]
-texture = ExtResource("danger_leaves")
-flip_h = true
-
-[node name="Leaves19" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(3904, 1136)
-
-[node name="Wind" parent="Scenery/Leaves19" index="1"]
-speed_scale = 1.1
 
 [node name="Roots18" type="Sprite2D" parent="Scenery"]
 position = Vector2(4004, 1136)
@@ -865,63 +669,6 @@ z_index = -5
 modulate = Color(0.78,0.75,0.65,1)
 flip_h = false
 
-[node name="Leaves20" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(192, 1648)
-
-[node name="Wind" parent="Scenery/Leaves20" index="1"]
-speed_scale = 1.2000000000000002
-
-[node name="Leaves" parent="Scenery/Leaves20/Pivot" index="0"]
-texture = ExtResource("danger_leaves")
-flip_h = true
-
-[node name="Leaves21" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(576, 1648)
-
-[node name="Wind" parent="Scenery/Leaves21" index="1"]
-speed_scale = 0.8
-
-[node name="Rock20" type="Sprite2D" parent="Scenery"]
-position = Vector2(512, 1648)
-texture = ExtResource("rock")
-centered = false
-offset = Vector2(-256, -488)
-scale = Vector2(0.12, 0.12)
-z_index = -4
-modulate = Color(0.75,0.75,0.65,1)
-
-[node name="Leaves22" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(1024, 1648)
-
-[node name="Wind" parent="Scenery/Leaves22" index="1"]
-speed_scale = 0.9
-
-[node name="Leaves" parent="Scenery/Leaves22/Pivot" index="0"]
-texture = ExtResource("danger_leaves")
-flip_h = false
-
-[node name="Leaves23" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(1600, 1648)
-
-[node name="Wind" parent="Scenery/Leaves23" index="1"]
-speed_scale = 1.0
-
-[node name="Leaves24" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(2048, 1648)
-
-[node name="Wind" parent="Scenery/Leaves24" index="1"]
-speed_scale = 1.1
-
-[node name="Leaves" parent="Scenery/Leaves24/Pivot" index="0"]
-texture = ExtResource("danger_leaves")
-flip_h = true
-
-[node name="Leaves25" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(2560, 1648)
-
-[node name="Wind" parent="Scenery/Leaves25" index="1"]
-speed_scale = 1.2000000000000002
-
 [node name="Roots24" type="Sprite2D" parent="Scenery"]
 position = Vector2(2660, 1648)
 texture = ExtResource("roots")
@@ -932,40 +679,316 @@ z_index = -5
 modulate = Color(0.78,0.75,0.65,1)
 flip_h = false
 
-[node name="Rock24" type="Sprite2D" parent="Scenery"]
-position = Vector2(2496, 1648)
-texture = ExtResource("rock")
-centered = false
-offset = Vector2(-256, -488)
-scale = Vector2(0.12, 0.12)
-z_index = -4
-modulate = Color(0.75,0.75,0.65,1)
+[node name="Leaves01" parent="Scenery" instance=ExtResource("growth")]
+position = Vector2(320, 624)
+species = 0
+tone = 0
+
+[node name="Wind" parent="Scenery/Leaves01" index="1"]
+speed_scale = 0.8
+
+[node name="Leaves" parent="Scenery/Leaves01/Pivot" index="0"]
+flip_h = false
+
+[node name="Leaves02" parent="Scenery" instance=ExtResource("growth")]
+position = Vector2(544, 624)
+species = 1
+tone = 1
+
+[node name="Wind" parent="Scenery/Leaves02" index="1"]
+speed_scale = 0.9
+
+[node name="Leaves" parent="Scenery/Leaves02/Pivot" index="0"]
+flip_h = false
+
+[node name="Leaves03" parent="Scenery" instance=ExtResource("growth")]
+position = Vector2(1008, 624)
+species = 0
+tone = 1
+
+[node name="Wind" parent="Scenery/Leaves03" index="1"]
+speed_scale = 1.0
+
+[node name="Leaves" parent="Scenery/Leaves03/Pivot" index="0"]
+flip_h = true
+
+[node name="Leaves04" parent="Scenery" instance=ExtResource("growth")]
+position = Vector2(1472, 624)
+species = 1
+tone = 2
+
+[node name="Wind" parent="Scenery/Leaves04" index="1"]
+speed_scale = 1.1
+
+[node name="Leaves" parent="Scenery/Leaves04/Pivot" index="0"]
+flip_h = false
+
+[node name="Leaves05" parent="Scenery" instance=ExtResource("growth")]
+position = Vector2(2048, 624)
+species = 0
+tone = 2
+
+[node name="Wind" parent="Scenery/Leaves05" index="1"]
+speed_scale = 1.2
+
+[node name="Leaves" parent="Scenery/Leaves05/Pivot" index="0"]
+flip_h = false
+
+[node name="Leaves06" parent="Scenery" instance=ExtResource("growth")]
+position = Vector2(2400, 624)
+species = 1
+tone = 0
+
+[node name="Wind" parent="Scenery/Leaves06" index="1"]
+speed_scale = 0.8
+
+[node name="Leaves" parent="Scenery/Leaves06/Pivot" index="0"]
+flip_h = true
+
+[node name="Leaves07" parent="Scenery" instance=ExtResource("growth")]
+position = Vector2(2816, 624)
+species = 0
+tone = 0
+
+[node name="Wind" parent="Scenery/Leaves07" index="1"]
+speed_scale = 0.9
+
+[node name="Leaves" parent="Scenery/Leaves07/Pivot" index="0"]
+flip_h = false
+
+[node name="Leaves08" parent="Scenery" instance=ExtResource("growth")]
+position = Vector2(3200, 624)
+species = 1
+tone = 1
+
+[node name="Wind" parent="Scenery/Leaves08" index="1"]
+speed_scale = 1.0
+
+[node name="Leaves" parent="Scenery/Leaves08/Pivot" index="0"]
+flip_h = false
+
+[node name="Leaves09" parent="Scenery" instance=ExtResource("growth")]
+position = Vector2(3616, 624)
+species = 0
+tone = 1
+
+[node name="Wind" parent="Scenery/Leaves09" index="1"]
+speed_scale = 1.1
+
+[node name="Leaves" parent="Scenery/Leaves09/Pivot" index="0"]
+flip_h = true
+
+[node name="Leaves10" parent="Scenery" instance=ExtResource("growth")]
+position = Vector2(3944, 624)
+species = 1
+tone = 2
+
+[node name="Wind" parent="Scenery/Leaves10" index="1"]
+speed_scale = 1.2
+
+[node name="Leaves" parent="Scenery/Leaves10/Pivot" index="0"]
+flip_h = false
+
+[node name="Leaves11" parent="Scenery" instance=ExtResource("growth")]
+position = Vector2(288, 1136)
+species = 0
+tone = 2
+
+[node name="Wind" parent="Scenery/Leaves11" index="1"]
+speed_scale = 0.8
+
+[node name="Leaves" parent="Scenery/Leaves11/Pivot" index="0"]
+flip_h = false
+
+[node name="Leaves12" parent="Scenery" instance=ExtResource("growth")]
+position = Vector2(1056, 1136)
+species = 1
+tone = 0
+
+[node name="Wind" parent="Scenery/Leaves12" index="1"]
+speed_scale = 0.9
+
+[node name="Leaves" parent="Scenery/Leaves12/Pivot" index="0"]
+flip_h = true
+
+[node name="Leaves13" parent="Scenery" instance=ExtResource("growth")]
+position = Vector2(1376, 1136)
+species = 0
+tone = 0
+
+[node name="Wind" parent="Scenery/Leaves13" index="1"]
+speed_scale = 1.0
+
+[node name="Leaves" parent="Scenery/Leaves13/Pivot" index="0"]
+flip_h = false
+
+[node name="Leaves14" parent="Scenery" instance=ExtResource("growth")]
+position = Vector2(1664, 1136)
+species = 1
+tone = 1
+
+[node name="Wind" parent="Scenery/Leaves14" index="1"]
+speed_scale = 1.1
+
+[node name="Leaves" parent="Scenery/Leaves14/Pivot" index="0"]
+flip_h = false
+
+[node name="Leaves15" parent="Scenery" instance=ExtResource("growth")]
+position = Vector2(2000, 1136)
+species = 0
+tone = 1
+
+[node name="Wind" parent="Scenery/Leaves15" index="1"]
+speed_scale = 1.2
+
+[node name="Leaves" parent="Scenery/Leaves15/Pivot" index="0"]
+flip_h = true
+
+[node name="Leaves16" parent="Scenery" instance=ExtResource("growth")]
+position = Vector2(2448, 1136)
+species = 1
+tone = 2
+
+[node name="Wind" parent="Scenery/Leaves16" index="1"]
+speed_scale = 0.8
+
+[node name="Leaves" parent="Scenery/Leaves16/Pivot" index="0"]
+flip_h = false
+
+[node name="Leaves17" parent="Scenery" instance=ExtResource("growth")]
+position = Vector2(3008, 1136)
+species = 0
+tone = 2
+
+[node name="Wind" parent="Scenery/Leaves17" index="1"]
+speed_scale = 0.9
+
+[node name="Leaves" parent="Scenery/Leaves17/Pivot" index="0"]
+flip_h = false
+
+[node name="Leaves18" parent="Scenery" instance=ExtResource("growth")]
+position = Vector2(3600, 1136)
+species = 1
+tone = 0
+
+[node name="Wind" parent="Scenery/Leaves18" index="1"]
+speed_scale = 1.0
+
+[node name="Leaves" parent="Scenery/Leaves18/Pivot" index="0"]
+flip_h = true
+
+[node name="Leaves19" parent="Scenery" instance=ExtResource("growth")]
+position = Vector2(3904, 1136)
+species = 0
+tone = 0
+
+[node name="Wind" parent="Scenery/Leaves19" index="1"]
+speed_scale = 1.1
+
+[node name="Leaves" parent="Scenery/Leaves19/Pivot" index="0"]
+flip_h = false
+
+[node name="Leaves20" parent="Scenery" instance=ExtResource("growth")]
+position = Vector2(192, 1648)
+species = 1
+tone = 1
+
+[node name="Wind" parent="Scenery/Leaves20" index="1"]
+speed_scale = 1.2
+
+[node name="Leaves" parent="Scenery/Leaves20/Pivot" index="0"]
+flip_h = false
+
+[node name="Leaves21" parent="Scenery" instance=ExtResource("growth")]
+position = Vector2(576, 1648)
+species = 0
+tone = 1
+
+[node name="Wind" parent="Scenery/Leaves21" index="1"]
+speed_scale = 0.8
+
+[node name="Leaves" parent="Scenery/Leaves21/Pivot" index="0"]
+flip_h = true
+
+[node name="Leaves22" parent="Scenery" instance=ExtResource("growth")]
+position = Vector2(1024, 1648)
+species = 1
+tone = 2
+
+[node name="Wind" parent="Scenery/Leaves22" index="1"]
+speed_scale = 0.9
+
+[node name="Leaves" parent="Scenery/Leaves22/Pivot" index="0"]
+flip_h = false
+
+[node name="Leaves23" parent="Scenery" instance=ExtResource("growth")]
+position = Vector2(1600, 1648)
+species = 0
+tone = 2
+
+[node name="Wind" parent="Scenery/Leaves23" index="1"]
+speed_scale = 1.0
+
+[node name="Leaves" parent="Scenery/Leaves23/Pivot" index="0"]
+flip_h = false
+
+[node name="Leaves24" parent="Scenery" instance=ExtResource("growth")]
+position = Vector2(2048, 1648)
+species = 1
+tone = 0
+
+[node name="Wind" parent="Scenery/Leaves24" index="1"]
+speed_scale = 1.1
+
+[node name="Leaves" parent="Scenery/Leaves24/Pivot" index="0"]
+flip_h = true
+
+[node name="Leaves25" parent="Scenery" instance=ExtResource("growth")]
+position = Vector2(2560, 1648)
+species = 0
+tone = 0
+
+[node name="Wind" parent="Scenery/Leaves25" index="1"]
+speed_scale = 1.2
+
+[node name="Leaves" parent="Scenery/Leaves25/Pivot" index="0"]
+flip_h = false
 
 [node name="Leaves26" parent="Scenery" instance=ExtResource("growth")]
 position = Vector2(3040, 1648)
+species = 1
+tone = 1
 
 [node name="Wind" parent="Scenery/Leaves26" index="1"]
 speed_scale = 0.8
 
 [node name="Leaves" parent="Scenery/Leaves26/Pivot" index="0"]
-texture = ExtResource("danger_leaves")
-flip_h = true
+flip_h = false
 
 [node name="Leaves27" parent="Scenery" instance=ExtResource("growth")]
 position = Vector2(3552, 1648)
+species = 0
+tone = 1
 
 [node name="Wind" parent="Scenery/Leaves27" index="1"]
 speed_scale = 0.9
 
+[node name="Leaves" parent="Scenery/Leaves27/Pivot" index="0"]
+flip_h = true
+
 [node name="Leaves28" parent="Scenery" instance=ExtResource("growth")]
 position = Vector2(3840, 1648)
+species = 1
+tone = 2
 
 [node name="Wind" parent="Scenery/Leaves28" index="1"]
 speed_scale = 1.0
 
 [node name="Leaves" parent="Scenery/Leaves28/Pivot" index="0"]
-texture = ExtResource("danger_leaves")
 flip_h = false
+
+[node name="CrackedStatue1" parent="Scenery" instance=ExtResource("decor")]
+position = Vector2(2144, 1136)
 
 [node name="Atmosphere" type="Node2D" parent="."]
 
@@ -1012,6 +1035,12 @@ amount = 28
 [editable path="Enemies/Rabbit7"]
 
 [editable path="Enemies/Rabbit8"]
+
+[editable path="Atmosphere/Dust1"]
+
+[editable path="Atmosphere/Dust2"]
+
+[editable path="Atmosphere/Dust3"]
 
 [editable path="Scenery/Leaves01"]
 
@@ -1069,8 +1098,4 @@ amount = 28
 
 [editable path="Scenery/Leaves28"]
 
-[editable path="Atmosphere/Dust1"]
-
-[editable path="Atmosphere/Dust2"]
-
-[editable path="Atmosphere/Dust3"]
+[editable path="Scenery/CrackedStatue1"]

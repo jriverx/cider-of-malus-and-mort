@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/orange_moth.gd" id="script"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/orange_moth/moth_frames.tres" id="frames"]
+[ext_resource type="Script" path="res://src/enemies/enemy_contact.gd" id="contact"]
+[ext_resource type="Script" path="res://src/enemies/healing_drop.gd" id="loot"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_hit_response.tscn" id="hit_response"]
+[ext_resource type="PackedScene" path="res://scenes/effects/enemy_poison_status.tscn" id="poison"]
+
+[ext_resource type="PackedScene" path="res://scenes/audio/church_creature_audio.tscn" id="creature_audio"]
+[ext_resource type="AudioStream" path="res://assets/audio/enemies/church/moth_flap.wav" id="sfx_action"]
+[sub_resource type="CircleShape2D" id="body"]
+radius = 14.0
+[sub_resource type="CircleShape2D" id="contact_shape"]
+radius = 12.0
+
+[node name="OrangeMoth" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 8
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("script")
+animation_frames = ExtResource("frames")
+
+[node name="Presentation" type="Node2D" parent="."]
+[node name="Visual" type="Node2D" parent="Presentation"]
+scale = Vector2(0.2, 0.2)
+[node name="Art" type="AnimatedSprite2D" parent="Presentation/Visual"]
+texture_filter = 2
+sprite_frames = ExtResource("frames")
+animation = &"fly"
+centered = false
+offset = Vector2(-256, -320)
+
+[node name="Body" type="CollisionShape2D" parent="."]
+shape = SubResource("body")
+
+[node name="Contact" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+script = ExtResource("contact")
+[node name="Collision" type="CollisionShape2D" parent="Contact"]
+shape = SubResource("contact_shape")
+
+[node name="HitResponse" parent="." instance=ExtResource("hit_response")]
+[node name="HealingDrop" type="Node" parent="."]
+script = ExtResource("loot")
+[node name="PoisonStatus" parent="." instance=ExtResource("poison")]
+scale = Vector2(0.5, 0.5)
+
+[node name="CreatureAudio" parent="." instance=ExtResource("creature_audio")]
+profile = 1
+step_volume_db = -5.0
+action_volume_db = -4.0
+action_stream = ExtResource("sfx_action")

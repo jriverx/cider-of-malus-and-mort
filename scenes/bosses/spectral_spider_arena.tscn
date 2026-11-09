@@ -1,0 +1,133 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/bosses/spectral_spider_arena.gd" id="controller"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/spectral_spider.tscn" id="boss"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/arachnid_small.tscn" id="minion"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/arachnid_medium.tscn" id="small_arm"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/arachnid_large.tscn" id="small_axe"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/spectral_silk.tscn" id="rock"]
+[ext_resource type="Texture2D" path="res://assets/environments/blemios_kingdom/backgrounds/cave.png" id="background"]
+[ext_resource type="Texture2D" path="res://assets/environments/blemios_kingdom/terrain/fill.png" id="floor_art"]
+[ext_resource type="Texture2D" path="res://assets/environments/blemios_kingdom/terrain/edge.png" id="edge"]
+[ext_resource type="FontFile" path="res://assets/fonts/UnifrakturCook-Bold.ttf" id="font"]
+[ext_resource type="PackedScene" path="res://scenes/world/level_exit.tscn" id="exit"]
+[ext_resource type="SpriteFrames" path="res://assets/effects/pillbug/effects_frames.tres" id="dust"]
+[sub_resource type="RectangleShape2D" id="floor"]
+size = Vector2(2816,96)
+[sub_resource type="RectangleShape2D" id="wall"]
+size = Vector2(16,1024)
+[node name="SpectralSpiderArena" type="Node2D"]
+script = ExtResource("controller")
+boss_scene = ExtResource("boss")
+minion_scenes = Array[PackedScene]([ExtResource("minion"),ExtResource("small_arm"),ExtResource("small_axe")])
+silk_scene = ExtResource("rock")
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -20
+texture = ExtResource("background")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,2816,720)
+modulate = Color(0.22,0.24,0.23,1)
+[node name="Terrain" type="Node2D" parent="."]
+[node name="Floor" type="StaticBody2D" parent="Terrain"]
+collision_layer = 1
+collision_mask = 0
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Floor"]
+position = Vector2(1408,672)
+shape = SubResource("floor")
+[node name="Art" type="Sprite2D" parent="Terrain/Floor"]
+z_index = 5
+position = Vector2(0,624)
+texture = ExtResource("floor_art")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,2816,96)
+modulate = Color(0.55,0.58,0.54,1)
+[node name="Edge" type="Sprite2D" parent="Terrain/Floor"]
+z_index = 6
+position = Vector2(0,600)
+texture = ExtResource("edge")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,2816,128)
+modulate = Color(0.55,0.58,0.54,1)
+[node name="LeftWall" type="StaticBody2D" parent="Terrain"]
+position = Vector2(8,208)
+collision_layer = 1
+collision_mask = 0
+[node name="Collision" type="CollisionShape2D" parent="Terrain/LeftWall"]
+shape = SubResource("wall")
+[node name="RightWall" type="StaticBody2D" parent="Terrain"]
+position = Vector2(2296,208)
+collision_layer = 1
+collision_mask = 0
+[node name="Collision" type="CollisionShape2D" parent="Terrain/RightWall"]
+shape = SubResource("wall")
+[node name="EndWall" type="StaticBody2D" parent="Terrain"]
+position = Vector2(2808,208)
+collision_layer = 1
+collision_mask = 0
+[node name="Collision" type="CollisionShape2D" parent="Terrain/EndWall"]
+shape = SubResource("wall")
+[node name="Arrival" type="Marker2D" parent="."]
+position = Vector2(576,624)
+[node name="BossSpawn" type="Marker2D" parent="."]
+position = Vector2(1152,624)
+[node name="Camera2D" type="Camera2D" parent="."]
+enabled = false
+position = Vector2(960,360)
+position_smoothing_enabled = false
+limit_left = 0
+limit_top = 0
+limit_right = 2304
+limit_bottom = 720
+[node name="Enemies" type="Node2D" parent="."]
+[node name="Pickups" type="Node2D" parent="."]
+[node name="Projectiles" type="Node2D" parent="."]
+[node name="SpawnPoints" type="Node2D" parent="."]
+[node name="Point1" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(144,624)
+[node name="Point2" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(480,624)
+[node name="Point3" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1408,624)
+[node name="Point4" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(2160,624)
+
+[node name="Point5" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(896,624)
+[node name="Point6" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1824,624)
+[node name="Point7" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1120,624)
+[node name="Point8" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(2080,624)
+
+[node name="Exit" parent="." instance=ExtResource("exit")]
+position = Vector2(2688,624)
+[node name="Title" type="CanvasLayer" parent="."]
+layer = 9
+[node name="Text" type="Label" parent="Title"]
+visible = false
+offset_left = 140.0
+offset_top = 80.0
+offset_right = 1140.0
+offset_bottom = 160.0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 58
+theme_override_colors/font_color = Color(0.92,0.86,0.68,1)
+theme_override_colors/font_shadow_color = Color(0.09,0.02,0.03,1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 1
+text = "Araña Espectral"
+
+[node name="Dust" type="AnimatedSprite2D" parent="."]
+visible = false
+scale = Vector2(0.4,0.4)
+sprite_frames = ExtResource("dust")
+animation = &"dust"
+centered = false
+offset = Vector2(-256,-448)

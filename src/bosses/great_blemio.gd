@@ -26,8 +26,10 @@ signal defeat_finished
 @export var sweep_recovery: float = 1.6
 @export var roar_preparation: float = 0.85
 @export var roar_duration: float = 0.65
+@export_range(0.5, 20, 0.1) var summon_cover_duration: float = 6.0
 @export var decision_pause: float = 0.35
 @export var minimum_attacks_between_roars: int = 2
+@export_range(1, 8, 1) var distant_rock_weight: int = 3
 @export var slam_damage: int = 2
 @export var sweep_damage: int = 1
 @export_group("Presentación")
@@ -63,7 +65,6 @@ signal defeat_finished
 @onready var reaction: AnimationPlayer = $HitReaction
 @onready var dust: AnimatedSprite2D = $Dust
 @onready var fragments: AnimatedSprite2D = $Fragments
-@onready var roar_audio: AudioStreamPlayer = $Roar
 @onready var attack_audio: AudioStreamPlayer2D = $AttackAudio
 @onready var impact_audio: AudioStreamPlayer2D = $ImpactAudio
 
@@ -85,6 +86,7 @@ var _side: int = -1
 var _attack_x: float = 0
 var _attack: StringName = &""
 var _event_issued: bool = false
+var minions_present: bool = false
 var _first_roar: bool = false
 var _normals_since_roar: int = 2
 var _last_attack: StringName
@@ -131,7 +133,12 @@ func _physics_process(delta: float) -> void:
 		cancel_attacks()
 		return
 	if state == &"waiting":
+		_elapsed += delta
+		_seek()
 		_apply_pose()
+		if _elapsed >= _duration:
+			_normals_since_roar = 0
+			_enter(&"recover", slam_recovery)
 		return
 	var previous: float = _elapsed
 	var old_center: Vector2 = _damage_center()
@@ -209,7 +216,7 @@ func _enter(next: StringName, duration: float) -> void:
 	if next in [&"slam_prepare", &"throw_prepare", &"sweep_prepare"]:
 		_play_attack_sound(preparation_sound, _duration)
 	elif next == &"slam": _play_attack_sound(movement_sound, _duration)
-	if next == &"roar": roar_audio.play()
+	if next == &"roar": _play_attack_sound(preparation_sound, _duration)
 	core.collision_layer = 8 if vulnerable() else 0
 
 func _play_attack_sound(stream: AudioStream, duration: float) -> void:
@@ -234,10 +241,7 @@ func _prepare(action: StringName) -> void:
 	_attack_x = clampf(to_local(player.global_position).x, horizontal_limits.x, horizontal_limits.y)
 	_chosen_lean = 0
 	if action == &"slam":
-		var clip: Animation = timeline.get_animation(&"slam")
-		var track: int = clip.find_track(NodePath("Presentation/Visual/Facing/ImpactPoint:position"),Animation.TYPE_VALUE)
-		var anchor: Vector2 = clip.track_get_key_value(track,clip.track_get_key_count(track)-1) if track >= 0 else impact_point.position
-		var origin: float = anchor.x*facing.scale.x
+		var origin: float = _slam_anchor(_side).x
 		_chosen_lean = clampf(_attack_x-origin,-maximum_lean,maximum_lean)
 		_attack_x = origin+_chosen_lean
 	if action == &"roar":
@@ -260,8 +264,8 @@ func _next_state() -> void:
 		&"sweep": _enter(&"recover", sweep_recovery)
 		&"roar_prepare": _enter(&"roar", roar_duration)
 		&"roar":
-			roar_audio.stop()
-			_enter(&"waiting", 1)
+			attack_audio.stop()
+			_enter(&"waiting", summon_cover_duration)
 			summon_requested.emit()
 		&"recover":
 			if _attack != &"roar": _normals_since_roar += 1
@@ -279,19 +283,62 @@ func _choose_attack() -> void:
 	if _first_roar:
 		_prepare(&"roar")
 		return
-	var choices: Array[StringName] = [&"slam", &"throw"]
-	if phase >= 2: choices.append(&"sweep")
-	if phase == 3 and _normals_since_roar >= minimum_attacks_between_roars: choices.append(&"roar")
-	if _repeats >= 2: choices.erase(_last_attack)
+	var reachable: bool = _slam_can_reach_player()
+	var choices: Array[StringName] = [&"throw"]
+	if reachable: choices.append(&"slam")
+	else:
+		for _i: int in distant_rock_weight - 1: choices.append(&"throw")
+	if phase >= 2 and _sweep_can_reach_player(): choices.append(&"sweep")
+	if phase == 3 and not minions_present and _normals_since_roar >= minimum_attacks_between_roars: choices.append(&"roar")
+	# Do not force a punch that cannot reach just to avoid repeating a rock.
+	var alternatives: Array[StringName] = choices.filter(func(action: StringName): return action != _last_attack)
+	if _repeats >= 2 and not alternatives.is_empty(): choices = alternatives
 	var choice: StringName = choices[_rng.randi_range(0, choices.size()-1)]
 	_repeats = _repeats+1 if choice == _last_attack else 1
 	_last_attack = choice
 	_prepare(choice)
 
+func _slam_anchor(side: int) -> Vector2:
+	var clip: Animation = timeline.get_animation(&"slam")
+	var track: int = clip.find_track(NodePath("Presentation/Visual/Facing/ImpactPoint:position"), Animation.TYPE_VALUE)
+	var anchor: Vector2 = clip.track_get_key_value(track, clip.track_get_key_count(track)-1) if track >= 0 else impact_point.position
+	anchor.x *= 1 if side < 0 else -1
+	return visual.transform * anchor
+
+func _player_rect() -> Rect2:
+	var half: Vector2 = player.body.shape.get_rect().size * player.body.global_scale.abs() / global_scale.abs() * 0.5
+	return Rect2(to_local(player.body.global_position)-half, half*2)
+
+func _slam_can_reach_player() -> bool:
+	if not is_instance_valid(player) or player.dead: return false
+	var side: int = -1 if player.global_position.x < global_position.x else 1
+	var anchor: Vector2 = _slam_anchor(side)
+	var target_x: float = clampf(to_local(player.global_position).x, horizontal_limits.x, horizontal_limits.y)
+	anchor.x += clampf(target_x-anchor.x, -maximum_lean, maximum_lean)
+	return Rect2(anchor-impact_size*0.5, impact_size).intersects(_player_rect())
+
+func _sweep_can_reach_player() -> bool:
+	if not is_instance_valid(player) or player.dead: return false
+	var clip: Animation = timeline.get_animation(&"sweep")
+	var track: int = clip.find_track(NodePath("Presentation/Visual/Facing/SweepPoint:position"), Animation.TYPE_VALUE)
+	if track < 0: return false
+	var minimum: float = INF
+	var maximum: float = -INF
+	for i: int in clip.track_get_key_count(track):
+		var point: Vector2 = visual.transform * (clip.track_get_key_value(track,i) as Vector2)
+		minimum = minf(minimum, point.x)
+		maximum = maxf(maximum, point.x)
+	# The same animation is reflected toward the side observed at preparation.
+	if player.global_position.x >= global_position.x:
+		var old_minimum: float = minimum
+		minimum = -maximum
+		maximum = -old_minimum
+	return Rect2(Vector2(minimum-sweep_size.x*0.5,-sweep_height-sweep_size.y*0.5), Vector2(maximum-minimum+sweep_size.x,sweep_size.y)).intersects(_player_rect())
+
 func minions_cleared() -> void:
-	if not active or dead or _cancelled or state != &"waiting": return
-	_normals_since_roar = 0
-	_enter(&"recover", slam_recovery)
+	# Clearing the adds allows a later summon; cover always has its own fixed duration.
+	minions_present = false
+
 
 func _impact() -> void:
 	if not can_attack(): return
@@ -341,7 +388,7 @@ func receive_hit(_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 		dead = true
 		active = false
 		core.collision_layer = 0
-		roar_audio.stop()
+
 		attack_audio.stop()
 		impact_audio.stop()
 		_enter(&"defeat", defeat_duration)
@@ -352,7 +399,7 @@ func cancel_attacks() -> void:
 	_cancelled = true
 	active = false
 	core.collision_layer = 0
-	roar_audio.stop()
+
 	attack_audio.stop()
 	impact_audio.stop()
 	timeline.pause()

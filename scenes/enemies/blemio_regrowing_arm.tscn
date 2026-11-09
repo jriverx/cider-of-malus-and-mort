@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/blemio_arm.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/enemies/blemio_limb_thrower/projectile/00.png" id="arm"]
+[ext_resource type="SpriteFrames" path="res://assets/effects/pillbug/effects_frames.tres" id="dust"]
+
+[sub_resource type="RectangleShape2D" id="collision"]
+size = Vector2(46, 12)
+
+[node name="BlemioRegrowingArm" type="CharacterBody2D" groups=["enemy_projectiles"]]
+collision_layer = 8
+collision_mask = 3
+script = ExtResource("script")
+
+[node name="Art" type="Sprite2D" parent="."]
+texture_filter = 2
+texture = ExtResource("arm")
+scale = Vector2(0.14, 0.14)
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("collision")
+
+[node name="Dust" type="AnimatedSprite2D" parent="."]
+visible = false
+texture_filter = 2
+scale = Vector2(0.12, 0.12)
+modulate = Color(0.7, 0.78, 0.6, 1)
+sprite_frames = ExtResource("dust")
+animation = &"dust"
+centered = false
+offset = Vector2(-256, -448)

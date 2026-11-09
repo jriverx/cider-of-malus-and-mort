@@ -1,4 +1,5 @@
 [gd_scene format=3]
+[ext_resource type="Material" path="res://assets/materials/muted_red.tres" id="palette_muted_red"]
 
 [ext_resource type="PackedScene" path="res://scenes/enemies/enemy_hit_response.tscn" id="hit_response"]
 
@@ -47,6 +48,7 @@ animation_frames = ExtResource("2_frames")
 scale = Vector2(0.45, 0.45)
 
 [node name="Art" type="AnimatedSprite2D" parent="Visual"]
+material = ExtResource("palette_muted_red")
 texture_filter = 2
 sprite_frames = ExtResource("2_frames")
 animation = &"idle"

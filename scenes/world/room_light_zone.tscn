@@ -1,0 +1,8 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/world/room_light_zone.gd" id="script"]
+[node name="RoomLightZone" type="Node2D"]
+script = ExtResource("script")
+[node name="Darkness" type="Polygon2D" parent="."]
+z_index = 90
+color = Color(0.025, 0.035, 0.075, 0.70)
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)

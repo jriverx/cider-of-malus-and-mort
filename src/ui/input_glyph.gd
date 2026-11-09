@@ -33,7 +33,7 @@ func _refresh() -> void:
 	_family = [&"keyboard", &"xbox", &"playstation", &"switch"][device_override] if device_override >= 0 else &"keyboard"
 	if device_override < 0 and not Engine.is_editor_hint() and ControlScheme.using_gamepad: _family = ControlScheme.family
 	_label = caption if not caption.is_empty() else (ControlScheme.label_for(input_action, _family) if not Engine.is_editor_hint() else str(input_action).to_upper())
-	_stick = _family != &"keyboard" and DIRECTIONS.has(input_action) and caption.is_empty()
+	_stick = _family != &"keyboard" and (DIRECTIONS.has(input_action) or input_action == &"room_light") and caption.is_empty()
 	var width: float = glyph_height * 1.55 if _stick else maxf(glyph_height, _label.length() * glyph_height * 0.30 + 20)
 	custom_minimum_size = Vector2(width, glyph_height)
 	queue_redraw()
@@ -44,6 +44,11 @@ func _draw() -> void:
 	var face: bool = _family != &"keyboard" and input_action in [&"jump", &"attack", &"dash", &"interact", &"dialogue_advance", &"ui_accept", &"ui_back"]
 	if _stick and _joystick != null:
 		draw_texture_rect(_joystick, Rect2(Vector2.ZERO, Vector2.ONE * glyph_height), false)
+		if input_action == &"room_light":
+			# A press, rather than a direction: retain the console's L3 / LS label.
+			var press_font: Font = ThemeDB.fallback_font
+			draw_string(press_font, Vector2(glyph_height * 0.84, glyph_height * 0.66), _label, HORIZONTAL_ALIGNMENT_LEFT, -1, int(glyph_height * 0.36), silver)
+			return
 		var center := Vector2(glyph_height * 1.25, glyph_height * 0.50)
 		var direction: Vector2 = DIRECTIONS[input_action]
 		var tip: Vector2 = center + direction * glyph_height * 0.15

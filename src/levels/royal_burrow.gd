@@ -10,12 +10,13 @@ extends Node2D
 	"Elizabeth: Un vecino de las primeras galerías me habló de un cerrajero del palacio. ¿Vive aquí?",
 	"Ratón: Lo tienes delante. Aunque hace tiempo que no trabajo allí. ¿Y tú quién eres?",
 	"Elizabeth: Me llamo Elizabeth. Necesito hablar con el rey. Busco la Manzana Sagrada",
-	"Ratón: Ojalá pueda ayudarte. La Oscuridad también llegó hasta aquí; muchos se encerraron y otros dejaron de reconocer a sus vecinos",
+	"Ratón: Ojalá pueda ayudarte. Aquí también hay enfermos. Algunos dejaron de reconocer a sus vecinos; los demás no se atreven a salir",
 	"Ratón: Desde el palacio no responden. Quiero creer que, si conseguimos llegar al rey, todavía habrá algo que hacer",
 	"Ratón: Pero hay cuatro guardianes ante la puerta real. Parecen estatuas de conejo. No te fíes de que estén quietos: tendrás que detener a los cuatro",
 	"Ratón: Me falta una manivela del taller izquierdo y una piedra de afilar que dejé en la galería de abajo",
-	"Ratón: Tráeme las dos. Prepararé la cerradura y reforzaré el filo de tu espada. Lo necesitarás contra los guardianes",
-	"Ratón: Después tendrás que vencer a los cuatro. Mientras sigan en pie, no podremos abrir el paso",
+	"Ratón: Tráeme las dos. Prepararé la cerradura de la puerta real y reforzaré el filo de tu espada",
+	"Ratón: El camino al rey pasa por las cámaras de abajo. Tendrás que ir con cuidado",
+	"Ratón: Después tendrás que vencer a los cuatro. Mientras sigan en pie, la puerta real seguirá sellada",
 	"Elizabeth: Buscaré las herramientas. Volveré en cuanto las tenga"
 ]
 @export var guardian_explanation_index: int = 6
@@ -23,8 +24,9 @@ extends Node2D
 @export_multiline var delivery: Array[String] = [
 	"Elizabeth: Encontré las herramientas. Aquí están",
 	"Ratón: Gracias. A tu espada le vendrá bien un poco de trabajo antes de seguir",
-	"Ratón: Ya está. El filo aguantará mejor. También he preparado la cerradura: cuando caigan los cuatro guardianes, se abrirá el paso",
-	"Ratón: Ojalá encuentres al rey. Aún quiero creer que podemos salir de esta"
+	"Ratón: Ya está. El filo aguantará mejor y la cerradura de la puerta real está preparada",
+	"Ratón: Pero ten cuidado: no todos son estatuas inofensivas. Los cuatro guardias te atacarán en cuanto te vean",
+	"Ratón: La puerta real seguirá sellada hasta que los hayas vencido. Ojalá encuentres al rey, Elizabeth"
 ]
 @export_multiline var missing_crank: String = "Ratón: Ya tienes la piedra. Falta la manivela del taller izquierdo; con las dos podré preparar el paso y mejorar tu espada"
 @export_multiline var missing_stone: String = "Ratón: Traes la manivela. Aún necesito la piedra de afilar del taller bajo mi casa para terminar el trabajo"
@@ -33,9 +35,13 @@ extends Node2D
 @export_multiline var passage_ready: String = "Ratón: El paso al palacio está abierto. Ojalá encuentres al rey, Elizabeth"
 @export_group("Rey liberado")
 @export_multiline var king_messages: Array[String] = [
-	"Rey: La Oscuridad también me alcanzó. No sé cuánto tiempo he tenido a los míos encerrados aquí",
-	"Elizabeth: Me llamo Elizabeth. Busco la Manzana Sagrada. La Oscuridad se está extendiendo por todo el reino",
-	"Rey: Abriré el paso. Si encuentras esa manzana, aún puedes ayudarnos",
+	"Rey: No podía pensar con claridad. No sé cuánto tiempo he tenido a los míos encerrados aquí",
+	"Elizabeth: Me llamo Elizabeth. Busco la Manzana Sagrada. Dicen que puede curar la enfermedad que se está extendiendo por el reino",
+	"Rey: Conozco el camino. Primero tendrás que atravesar el Reino de los Blemios hasta llegar a una iglesia",
+	"Elizabeth: ¿Podré encontrar la manzana allí?",
+	"Rey: El camino sigue desde allí. Para llegar tendrás que cruzar unas canteras que atacaron los Blemios",
+	"Elizabeth: Entonces iré a la iglesia. No puedo volver sin una cura",
+	"Rey: Abriré el paso. Ten cuidado en las canteras",
 	"Rey: Llévate este don. Podrás impulsarte una vez más cuando estés en el aire"
 ]
 
@@ -108,8 +114,7 @@ func restore(saved: Dictionary) -> void:
 		&"king_entry": marker = room.get_node("Arrival")
 		&"king_defeated", &"burrow_completed": marker = room.get_node("VictoryRespawn")
 	if marker != null:
-		# An older optional-route save may be inside the arena without having
-		# helped the mouse. Return it to the safe side of the locked door.
+		# Older saves may precede the mandatory delivery for the royal door.
 		if id == &"king_entry" and route() != "helped": marker = galleries.get_node("GuardianRespawn")
 		_quest.set_sector(&"mouse_house" if id in [&"mouse_house", &"mouse_reward"] else &"royal")
 		_player.respawn_at(marker.global_position, saved.hearts, saved.charges)
@@ -368,7 +373,7 @@ func _configure_king(npc: LiberatedRabbitKing) -> void:
 	king = npc
 	if not king.ready_to_talk and not king.appeared.is_connected(update_hud): king.appeared.connect(update_hud,CONNECT_ONE_SHOT)
 	king.external_interaction = true
-	king.messages.assign(king_messages if not _flag("double_jump") else ["Rey: El paso está abierto. Ojalá encuentres la Manzana Sagrada, Elizabeth"])
+	king.messages.assign(king_messages if not _flag("double_jump") else ["Rey: El paso está abierto. Cruza el Reino de los Blemios y sigue hasta la iglesia, Elizabeth"])
 	if not king.dialogue_finished.is_connected(_on_king_dialogue_completed): king.dialogue_finished.connect(_on_king_dialogue_completed)
 
 func _on_king_dialogue_completed() -> void:

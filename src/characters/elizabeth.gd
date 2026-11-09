@@ -145,6 +145,7 @@ signal respawned
 @onready var _healing_icon_position: Vector2 = healing_icon.position
 @onready var ground_pound: ElizabethGroundPound = $GroundPound
 @onready var venom: ElizabethVenom = $Venom
+@onready var room_light: ElizabethRoomLight = get_node_or_null("RoomLightSpell") as ElizabethRoomLight
 
 var current_hearts: int = 3
 var current_healing_charges: int = 2
@@ -207,7 +208,8 @@ func _refresh_visual() -> void:
 	art.offset = -frame_origin
 	if animation_frames != null:
 		var combined: SpriteFrames = ground_pound.with_animations(animation_frames) if ground_pound != null else animation_frames
-		art.sprite_frames = venom.with_animations(combined) if venom != null else combined
+		combined = venom.with_animations(combined) if venom != null else combined
+		art.sprite_frames = room_light.with_animations(combined) if room_light != null else combined
 
 
 func _refresh_geometry() -> void:
@@ -230,6 +232,7 @@ func _physics_process(delta: float) -> void:
 	if not controls_enabled:
 		ground_pound.cancel()
 		venom.cancel()
+		if room_light != null: room_light.cancel()
 		_jump_buffer = 0.0
 		velocity.x = _presentation_walk_speed if not dead else 0.0
 		_apply_gravity(delta)
@@ -305,6 +308,11 @@ func _physics_process(delta: float) -> void:
 		_show_static(&"crouch_idle" if crouched else &"idle")
 		return
 
+	if room_light != null and room_light.active:
+		room_light.step(delta)
+		return
+	if room_light != null and Input.is_action_just_pressed(room_light.cast_action) and room_light.start():
+		return
 	if venom.active:
 		venom.step(delta)
 		return
@@ -427,6 +435,7 @@ func enter_water(area: Area2D) -> bool:
 	_cancel_heal()
 	ground_pound.cancel()
 	venom.cancel()
+	if room_light != null: room_light.cancel()
 	if action == &"dash":
 		_end_dash()
 	water = area
@@ -735,7 +744,7 @@ func _finish_action() -> void:
 func _on_animation_finished() -> void:
 	if art.animation != action or dead:
 		return
-	if ground_pound.is_active() or venom.active:
+	if ground_pound.is_active() or venom.active or (room_light != null and room_light.active):
 		return
 	if _is_hurt():
 		return
@@ -750,6 +759,7 @@ func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 		return false
 	ground_pound.cancel()
 	venom.cancel()
+	if room_light != null: room_light.cancel()
 	_cancel_heal()
 	if action == &"dash":
 		_end_dash()
@@ -798,6 +808,7 @@ func apply_stun(duration: float, effect_frames: SpriteFrames = null) -> void:
 		return
 	ground_pound.cancel()
 	venom.cancel()
+	if room_light != null: room_light.cancel()
 	_cancel_heal()
 	var selected_frames: SpriteFrames = effect_frames if effect_frames != null else _default_stun_frames
 	if stun_effect.sprite_frames != selected_frames:
@@ -940,6 +951,7 @@ func begin_dialogue(partner: Node) -> bool:
 	_dialogue_release_frames = 0
 	ground_pound.cancel()
 	venom.cancel()
+	if room_light != null: room_light.cancel()
 	_cancel_heal()
 	_jump_buffer = 0.0
 	_dash_left = 0.0
@@ -961,6 +973,7 @@ func stop_for_presentation() -> void:
 	_presentation_walk_speed = 0.0
 	ground_pound.cancel()
 	venom.cancel()
+	if room_light != null: room_light.cancel()
 	controls_enabled = false
 	_cancel_heal()
 	_jump_buffer = 0
@@ -990,6 +1003,7 @@ func respawn_at(spawn_position: Vector2, hearts: int, healing_charges: int) -> v
 	_dialogue_release_frames = 0
 	ground_pound.cancel(true)
 	venom.cancel(true)
+	if room_light != null: room_light.cancel()
 	_cancel_heal()
 	water = null
 	_water_lock = 0.0

@@ -7,20 +7,20 @@
 [ext_resource type="Script" path="res://src/enemies/blemio_warrior.gd" id="script"]
 [ext_resource type="Script" path="res://src/enemies/enemy_contact.gd" id="contact"]
 [ext_resource type="Script" path="res://src/enemies/healing_drop.gd" id="loot"]
-[ext_resource type="SpriteFrames" path="res://assets/enemies/blemio_warrior/warrior_frames.tres" id="frames"]
-[ext_resource type="AnimationLibrary" path="res://assets/enemies/blemio_warrior/attack_poses.tres" id="poses"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/blemio_warrior/redesign/frames.tres" id="frames"]
+[ext_resource type="AnimationLibrary" path="res://assets/enemies/blemio_warrior/redesign/attack_poses.tres" id="poses"]
 [ext_resource type="SpriteFrames" path="res://assets/effects/pillbug/effects_frames.tres" id="dust"]
 [ext_resource type="SpriteFrames" path="res://assets/effects/rabbit_statue/effects_frames.tres" id="ground"]
 [ext_resource type="PackedScene" path="res://scenes/effects/enemy_poison_status.tscn" id="poison_status"]
 [sub_resource type="RectangleShape2D" id="body"]
 resource_local_to_scene = true
-size = Vector2(72,188)
+size = Vector2(68,128)
 [sub_resource type="CircleShape2D" id="detection"]
 resource_local_to_scene = true
 radius = 560.0
 [sub_resource type="RectangleShape2D" id="contact_shape"]
 resource_local_to_scene = true
-size = Vector2(68,180)
+size = Vector2(64,120)
 [sub_resource type="RectangleShape2D" id="axe_shape"]
 resource_local_to_scene = true
 size = Vector2(34,28)
@@ -49,12 +49,12 @@ texture_filter = 2
 sprite_frames = ExtResource("frames")
 animation = &"idle"
 centered = false
-offset = Vector2(-384,-704)
+offset = Vector2(-256,-448)
 [node name="Body" type="CollisionShape2D" parent="."]
-position = Vector2(0,-94)
+position = Vector2(0,-64)
 shape = SubResource("body")
 [node name="Detector" type="Area2D" parent="."]
-position = Vector2(0,-94)
+position = Vector2(0,-64)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
@@ -67,7 +67,7 @@ monitoring = false
 monitorable = false
 script = ExtResource("contact")
 [node name="Collision" type="CollisionShape2D" parent="Contact"]
-position = Vector2(0,-90)
+position = Vector2(0,-60)
 shape = SubResource("contact_shape")
 [node name="AxeFacing" type="Node2D" parent="."]
 [node name="Axe" type="Area2D" parent="AxeFacing"]
@@ -76,10 +76,10 @@ collision_mask = 2
 monitoring = false
 monitorable = false
 [node name="Collision" type="CollisionShape2D" parent="AxeFacing/Axe"]
-position = Vector2(-72,-40)
+position = Vector2(72,-40)
 shape = SubResource("axe_shape")
 [node name="Impact" type="Marker2D" parent="AxeFacing"]
-position = Vector2(-107.78,0)
+position = Vector2(80,0)
 [node name="Waves" type="Node2D" parent="."]
 [node name="Probes" type="Node2D" parent="."]
 [node name="LeftFloor" type="RayCast2D" parent="Probes"]
@@ -91,11 +91,11 @@ position = Vector2(56,-24)
 target_position = Vector2(0,72)
 collision_mask = 1
 [node name="LeftWall" type="RayCast2D" parent="Probes"]
-position = Vector2(0,-100)
+position = Vector2(0,-70)
 target_position = Vector2(-56,0)
 collision_mask = 1
 [node name="RightWall" type="RayCast2D" parent="Probes"]
-position = Vector2(0,-100)
+position = Vector2(0,-70)
 target_position = Vector2(56,0)
 collision_mask = 1
 [node name="AttackPoses" type="AnimationPlayer" parent="."]

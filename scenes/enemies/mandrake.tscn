@@ -1,4 +1,5 @@
 [gd_scene format=3]
+[ext_resource type="Material" path="res://assets/materials/red_foliage.tres" id="palette_red_foliage"]
 
 [ext_resource type="PackedScene" path="res://scenes/enemies/enemy_hit_response.tscn" id="hit_response"]
 
@@ -64,6 +65,7 @@ shape = SubResource("ContactShape")
 scale = Vector2(0.45, 0.45)
 
 [node name="Art" type="AnimatedSprite2D" parent="Lift/Visual"]
+material = ExtResource("palette_red_foliage")
 z_index = -1
 texture_filter = 2
 sprite_frames = ExtResource("2_frames")

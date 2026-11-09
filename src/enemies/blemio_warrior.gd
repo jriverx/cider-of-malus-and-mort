@@ -47,11 +47,11 @@ signal ground_slammed(wave: BlemioWarriorWave)
 	set(value):
 		artwork_scale = value
 		_refresh_visual()
-@export var frame_origin := Vector2(384, 704):
+@export var frame_origin := Vector2(256, 448):
 	set(value):
 		frame_origin = value
 		_refresh_visual()
-@export_range(1, 300, 1) var walk_stride: float = 64.0
+@export_range(1, 300, 1) var walk_stride: float = 48.0
 @export_enum("Izquierda:-1", "Derecha:1") var initial_direction: int = -1
 
 @onready var art: AnimatedSprite2D = $Presentation/Visual/Art
@@ -229,7 +229,7 @@ func _find_target() -> Elizabeth:
 	return nearest
 
 func _can_see(candidate: Elizabeth) -> bool:
-	var ray := PhysicsRayQueryParameters2D.create(global_position + Vector2(0, -136), candidate.body.global_position, 1)
+	var ray := PhysicsRayQueryParameters2D.create(global_position + Vector2(0, -80), candidate.body.global_position, 1)
 	return get_world_2d().direct_space_state.intersect_ray(ray).is_empty()
 
 func _can_advance(direction: int) -> bool:
@@ -267,8 +267,8 @@ func _move(delta: float) -> void:
 
 func _set_facing(direction: int) -> void:
 	facing = -1 if direction < 0 else 1
-	if art != null: art.flip_h = facing > 0
-	$AxeFacing.scale.x = -float(facing)
+	if art != null: art.flip_h = facing < 0
+	$AxeFacing.scale.x = float(facing)
 
 func _play(clip: StringName, duration: float = 0) -> void:
 	if art.sprite_frames == null or not art.sprite_frames.has_animation(clip): return
@@ -310,8 +310,8 @@ func can_deal_contact_damage() -> bool:
 	return not dead and not _suspended and not _is_recovering() and (not is_instance_valid(_player) or not _player.dead)
 
 func occupied_rect() -> Rect2:
-	var rectangle := Rect2(-128, -304, 256, 304)
-	if dead: rectangle = Rect2(-160, -192 if not is_on_floor() else -112, 320, 192 if not is_on_floor() else 112)
+	var rectangle := Rect2(-88, -200, 176, 200)
+	if dead: rectangle = Rect2(-96, -136 if not is_on_floor() else -64, 192, 136 if not is_on_floor() else 64)
 	return Rect2(global_position + rectangle.position, rectangle.size)
 
 func _step_defeat(delta: float) -> void:

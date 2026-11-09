@@ -83,6 +83,13 @@ func load_game() -> void:
 		data.abilities = _legacy_abilities(data)
 	elif not _valid_abilities(data.get("abilities",null)):
 		return
+	# Victory includes both rewards, also for older snapshots that omitted them.
+	# Restore capacity before current health is applied; never refill saved lives.
+	if data.level == BLEMIOS_LEVEL and data.progress.get("boss_defeated",false):
+		data.progress[&"heart_five"] = true
+		data.progress[&"poison"] = true
+		data.abilities.maximum_hearts = 5
+		data.abilities.poison = true
 	if data.version < 8:
 		if data.level == DEFAULT_LEVEL:
 			data.progress[&"ladder_lesson"] = data.progress.get("sword",false) or CHECKPOINTS.find(StringName(data.checkpoint)) >= CHECKPOINTS.find(&"rabbit_sword")

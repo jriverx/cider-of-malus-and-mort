@@ -1,7 +1,7 @@
 [gd_scene format=3]
 [ext_resource type="PackedScene" path="res://scenes/ui/dialogue_prompt.tscn" id="advance"]
 [ext_resource type="Script" path="res://src/npcs/rabbit_king.gd" id="controller"]
-[ext_resource type="SpriteFrames" path="res://assets/npcs/rabbit_king/frames.tres" id="frames"]
+[ext_resource type="SpriteFrames" path="res://assets/npcs/rabbit_king/balanced/frames.tres" id="frames"]
 [ext_resource type="Texture2D" path="res://assets/ui/menu/button_normal.png" id="panel"]
 [sub_resource type="StyleBoxTexture" id="frame"]
 texture = ExtResource("panel")

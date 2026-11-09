@@ -13,6 +13,7 @@ var _closing: bool = false
 var _armed: bool = false
 var _id: StringName = &""
 var _queue: Array[Dictionary] = []
+var _persist: bool = true
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -21,11 +22,11 @@ func _ready() -> void:
 	ControlScheme.device_changed.connect(_refresh_keys)
 	SceneFlow.loading_started.connect(_on_loading)
 
-func request_lesson(id: StringName, owner: Node) -> void:
-	if ControlLesson.get_lesson(id).is_empty() or SaveManager.tutorial_seen(id) or _id == id: return
+func request_lesson(id: StringName, owner: Node, persist: bool = true) -> void:
+	if ControlLesson.get_lesson(id).is_empty() or (persist and SaveManager.tutorial_seen(id)) or _id == id: return
 	for item: Dictionary in _queue:
 		if item.id == id: return
-	_queue.append({"id": id, "owner": weakref(owner)})
+	_queue.append({"id": id, "owner": weakref(owner), "persist": persist})
 
 func _process(_delta: float) -> void:
 	if opened:
@@ -36,20 +37,22 @@ func _process(_delta: float) -> void:
 	if not is_instance_valid(owner):
 		_queue.pop_front()
 		return
+	if owner.has_method("can_show_lesson") and not owner.call("can_show_lesson", _queue[0].id): return
 	var hero: Node = ControlScheme.player()
 	if hero == null or hero.dead or not hero.controls_enabled or hero.is_in_dialogue() or hero.is_stunned(): return
-	if owner.get("suppressed") == true or owner.get_node("AutosaveNotice").visible: return
-	if hero._immune_left > 0.0 or hero.action in [&"heal", &"attack", &"attack_air", &"attack_crouch", &"dash"]: return
+	if (_queue[0].persist and owner.get("suppressed") == true) or owner.get_node("AutosaveNotice").visible: return
+	if hero._immune_left > 0.0 or hero.action in [&"heal", &"attack", &"attack_air", &"attack_crouch", &"dash", &"room_light"]: return
 	var item: Dictionary = _queue.pop_front()
-	if not SaveManager.tutorial_seen(item.id): _open(item.id)
+	if not item.persist or not SaveManager.tutorial_seen(item.id):
+		_persist = item.persist
+		_open(item.id)
 
 func _open(id: StringName) -> void:
 	_id = id
 	var data: Dictionary = ControlLesson.get_lesson(id)
 	title_label.text = data.title
 	body_label.text = data.text
-	var path: String = "res://assets/characters/elizabeth/" + str(data.art)
-	artwork.texture = load(path) as Texture2D if ResourceLoader.exists(path) else null
+	ControlLesson.set_illustration(artwork, id, ControlScheme.player(), SaveManager.snapshot())
 	_refresh_keys()
 	opened = true
 	_armed = false
@@ -94,7 +97,7 @@ func _request_close() -> void:
 	while ControlScheme.held_navigation(): await get_tree().process_frame
 	await get_tree().process_frame
 	if not opened or _id != closing_id or SceneFlow.loading_active: return
-	SaveManager.mark_tutorial_seen(_id)
+	if _persist: SaveManager.mark_tutorial_seen(_id)
 	var completed: StringName = _id
 	overlay.hide()
 	opened = false

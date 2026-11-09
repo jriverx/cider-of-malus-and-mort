@@ -2,28 +2,56 @@ class_name ControlLesson
 extends RefCounted
 ## Controls and explanations share these definitions. Art is reused from gameplay.
 const LESSONS: Dictionary = {
-	&"walk": {"title": "Caminar", "text": "Avanza hacia la derecha o regresa por el camino. Puedes detenerte cuando quieras para observar el bosque.", "actions": [&"move_left", &"move_right"], "art": "unarmed/idle/00.png"},
-	&"crouch": {"title": "Agacharse y gatear", "text": "Mantén pulsado agacharse y avanza para pasar bajo las raíces. Suelta el botón para levantarte cuando haya espacio.", "actions": [&"move_down", &"move_left", &"move_right"], "art": "unarmed/crouch_idle/00.png"},
-	&"jump": {"title": "Saltar", "text": "Pulsa para saltar. Mantén la dirección para avanzar en el aire y suelta antes el salto si necesitas llegar menos alto.", "actions": [&"jump"], "art": "unarmed/jump/00.png"},
-	&"swim": {"title": "Nadar y salir del agua", "text": "Elizabeth flota sin perder vida. Nada hacia una orilla y salta para salir. Dentro del agua no puedes hacer dash ni agacharte.", "actions": [&"move_left", &"move_right", &"jump"], "art": "unarmed/swim/00.png"},
-	&"dash": {"title": "Dash", "text": "Cruza rápidamente el espacio que tienes delante, también en el aire. Úsalo para salir de la caída de las bellotas: el dash no evita el daño por sí solo.", "actions": [&"dash"], "art": "unarmed/dash/00.png"},
-	&"interact": {"title": "Examinar e interactuar", "text": "El círculo blanco señala un objeto o una persona con quien puedes interactuar. Acércate: aparecerá el botón cuando Elizabeth pueda usarlo. Suelta el botón entre pulsaciones.", "actions": [&"interact"], "art": "unarmed/idle/00.png"},
-	&"dialogue": {"title": "Avanzar una conversación", "text": "Inicia la conversación con interactuar. Después, pulsa confirmar para avanzar cada mensaje. En teclado se utiliza E para ambas acciones. Suelta el botón entre pulsaciones.", "actions": [&"dialogue_advance"], "art": "idle/00.png"},
-	&"pause": {"title": "Pausa", "text": "Abre la pausa para continuar, consultar los controles y tutoriales, ajustar las opciones o volver al menú principal. Al volver al juego, suelta el botón para evitar una acción accidental.", "actions": [&"ui_cancel"], "art": "unarmed/idle/00.png"},
-	&"ladder": {"title": "Subir y bajar escaleras", "text": "Usa arriba y abajo para trepar. Al llegar al borde superior, salta hacia un lado para salir. Los huecos se cruzan saltando.", "actions": [&"move_up", &"move_down", &"jump", &"move_left", &"move_right"], "art": "climb/00.png"},
-	&"attack": {"title": "La espada", "text": "Da un espadazo de pie, agachada o en el aire. Deja terminar el movimiento y apártate: golpear varias veces no siempre interrumpirá al enemigo.", "actions": [&"attack"], "art": "attack/02.png"},
-	&"heal": {"title": "Recuperar un corazón", "text": "Pulsa una vez y permanece quieta en el suelo durante 1,25 segundos. Recuperarás un corazón y gastarás una carga. Moverte, saltar, atacar o recibir daño cancela la curación sin gastar la carga.", "actions": [&"heal"], "art": "idle/00.png"},
-	&"healing_pickup": {"title": "Reservas de curación", "text": "Los corazones que dejan algunos enemigos añaden una carga de curación, hasta un máximo de tres. No recuperan vida directamente. Si tienes las reservas llenas, puedes volver a recogerlos después.", "actions": [&"heal"], "art": "idle/00.png"},
-	&"double_jump": {"title": "El don del Rey Conejo", "text": "Has recibido un cuarto corazón de capacidad y un salto adicional. Pulsa salto de nuevo en el aire para impulsarte otra vez. Tocar el suelo recupera ese salto; el límite del dash aéreo se conserva.", "actions": [&"jump", &"jump"], "art": "jump/00.png"},
-	&"double_jump_practice": {"title": "Cruzar con el doble salto", "text": "El don del Rey Conejo te permite volver a saltar en el aire. Pulsa salto, suéltalo y vuelve a pulsarlo antes de caer para alcanzar la siguiente plataforma.", "actions": [&"jump", &"jump"], "art": "jump/00.png"},
-	&"ground_pound": {"title": "Impacto descendente", "text": "Gana altura y, en el aire, mantén abajo y pulsa ataque. Elizabeth caerá con fuerza: el impacto causa 2 de daño a los enemigos cercanos y rompe las losas con grietas. Puedes repetirlo tras completar el movimiento y volver a saltar.", "actions": [&"move_down", &"attack"], "art": "ground_pound/fall/00.png"},
-	&"breakable": {"title": "La piedra debilitada", "text": "Las losas atravesadas por grietas ceden ante el impacto descendente. Salta sobre ellas, mantén abajo y pulsa ataque. También puedes usarlo para atacar a un grupo de enemigos.", "actions": [&"move_down", &"attack"], "art": "ground_pound/fall/00.png"},
-	&"poison": {"title": "Veneno y quinto corazón", "text": "Tu capacidad de vida ha aumentado a cinco corazones. Lanza veneno hacia delante: alcanza al primer enemigo, lo paraliza 1 segundo y causa 1 de daño cada segundo durante 6 segundos. Su recarga es de 6 segundos y no atraviesa paredes.", "actions": [&"poison"], "art": "venom/venom/02.png"},
-	&"sword_upgrade": {"title": "Un filo más fuerte", "text": "El ratón ha mejorado tu espada. Cada espadazo causa ahora 2 de daño, con el mismo alcance y los mismos movimientos. Los caparazones y las defensas del enemigo siguen protegiéndolo.", "actions": [&"attack"], "art": "attack/02.png"}
+	&"room_light": {"title": "Sello de vigilia", "text": "Las salas con un sello de luna y sol responden a este hechizo. Desde el suelo, cambia su luz: en la oscuridad las arañas duermen y no hacen daño; con luz despiertan. El icono gris indica que aquí no se puede usar. No afecta a la cámara del jefe.", "actions": [&"room_light"], "art_animation": &"room_light", "art_frame": 2, "art_source": &"body"},
+	&"walk": {"title": "Caminar", "text": "Avanza hacia la derecha o regresa por el camino. Puedes detenerte cuando quieras para observar el bosque.", "actions": [&"move_left", &"move_right"], "art_animation": &"idle", "art_frame": 0, "art_source": &"body"},
+	&"crouch": {"title": "Agacharse y gatear", "text": "Mantén pulsado agacharse y avanza para pasar bajo las raíces. Suelta el botón para levantarte cuando haya espacio.", "actions": [&"move_down", &"move_left", &"move_right"], "art_animation": &"crouch_idle", "art_frame": 0, "art_source": &"body"},
+	&"jump": {"title": "Saltar", "text": "Pulsa para saltar. Mantén la dirección para avanzar en el aire y suelta antes el salto si necesitas llegar menos alto.", "actions": [&"jump"], "art_animation": &"jump", "art_frame": 0, "art_source": &"body"},
+	&"swim": {"title": "Nadar y salir del agua", "text": "Elizabeth flota sin perder vida. Nada hacia una orilla y salta para salir. Dentro del agua no puedes hacer dash ni agacharte.", "actions": [&"move_left", &"move_right", &"jump"], "art_animation": &"swim", "art_frame": 0, "art_source": &"water"},
+	&"dash": {"title": "Dash", "text": "Cruza rápidamente el espacio que tienes delante, también en el aire. Úsalo para salir de la caída de las bellotas: el dash no evita el daño por sí solo.", "actions": [&"dash"], "art_animation": &"dash", "art_frame": 0, "art_source": &"body"},
+	&"interact": {"title": "Examinar e interactuar", "text": "El círculo blanco señala un objeto o una persona con quien puedes interactuar. Acércate: aparecerá el botón cuando Elizabeth pueda usarlo. Suelta el botón entre pulsaciones.", "actions": [&"interact"], "art_animation": &"idle", "art_frame": 0, "art_source": &"body"},
+	&"dialogue": {"title": "Avanzar una conversación", "text": "Inicia la conversación con interactuar. Después, pulsa confirmar para avanzar cada mensaje. En teclado se utiliza E para ambas acciones. Suelta el botón entre pulsaciones.", "actions": [&"dialogue_advance"], "art_animation": &"idle", "art_frame": 0, "art_source": &"body"},
+	&"pause": {"title": "Pausa", "text": "Abre la pausa para continuar, consultar los controles y tutoriales, ajustar las opciones o volver al menú principal. Al volver al juego, suelta el botón para evitar una acción accidental.", "actions": [&"ui_cancel"], "art_animation": &"idle", "art_frame": 0, "art_source": &"body"},
+	&"ladder": {"title": "Subir y bajar escaleras", "text": "Usa arriba y abajo para trepar. Al llegar al borde superior, salta hacia un lado para salir. Los huecos se cruzan saltando.", "actions": [&"move_up", &"move_down", &"jump", &"move_left", &"move_right"], "art_animation": &"climb", "art_frame": 0, "art_source": &"body"},
+	&"attack": {"title": "La espada", "text": "Da un espadazo de pie, agachada o en el aire. Deja terminar el movimiento y apártate: golpear varias veces no siempre interrumpirá al enemigo.", "actions": [&"attack"], "art_animation": &"attack", "art_frame": 2, "art_source": &"body"},
+	&"heal": {"title": "Recuperar un corazón", "text": "Pulsa una vez y permanece quieta en el suelo durante 1,25 segundos. Recuperarás un corazón y gastarás una carga. Moverte, saltar, atacar o recibir daño cancela la curación sin gastar la carga.", "actions": [&"heal"], "art_animation": &"idle", "art_frame": 0, "art_source": &"body"},
+	&"healing_pickup": {"title": "Reservas de curación", "text": "Los corazones que dejan algunos enemigos añaden una carga de curación, hasta un máximo de tres. No recuperan vida directamente. Si tienes las reservas llenas, puedes volver a recogerlos después.", "actions": [&"heal"], "art_animation": &"idle", "art_frame": 0, "art_source": &"body"},
+	&"double_jump": {"title": "El don del Rey Conejo", "text": "Has recibido un cuarto corazón de capacidad y un salto adicional. Pulsa salto de nuevo en el aire para impulsarte otra vez. Tocar el suelo recupera ese salto; el límite del dash aéreo se conserva.", "actions": [&"jump", &"jump"], "art_animation": &"jump", "art_frame": 0, "art_source": &"body"},
+	&"double_jump_practice": {"title": "Cruzar con el doble salto", "text": "El don del Rey Conejo te permite volver a saltar en el aire. Pulsa salto, suéltalo y vuelve a pulsarlo antes de caer para alcanzar la siguiente plataforma.", "actions": [&"jump", &"jump"], "art_animation": &"jump", "art_frame": 0, "art_source": &"body"},
+	&"ground_pound": {"title": "Impacto descendente", "text": "Gana altura y, en el aire, mantén abajo y pulsa ataque. Elizabeth caerá con fuerza: el impacto daña a los enemigos cercanos con un punto más que tu espada y rompe las losas con grietas. Puedes repetirlo tras completar el movimiento y volver a saltar.", "actions": [&"move_down", &"attack"], "art_animation": &"pound_fall", "art_frame": 0, "art_source": &"ground_pound"},
+	&"breakable": {"title": "La piedra debilitada", "text": "Las losas atravesadas por grietas ceden ante el impacto descendente. Salta sobre ellas, mantén abajo y pulsa ataque. También puedes usarlo para atacar a un grupo de enemigos.", "actions": [&"move_down", &"attack"], "art_animation": &"pound_fall", "art_frame": 0, "art_source": &"ground_pound"},
+	&"poison": {"title": "Veneno y quinto corazón", "text": "Tu capacidad de vida ha aumentado a cinco corazones. Lanza veneno hacia delante: alcanza al primer enemigo, lo paraliza 1 segundo y causa 1 de daño cada segundo durante 6 segundos. Su recarga es de 6 segundos y no atraviesa paredes.", "actions": [&"poison"], "art_animation": &"venom", "art_frame": 2, "art_source": &"venom"},
+	&"sword_upgrade": {"title": "Un filo más fuerte", "text": "El ratón ha mejorado tu espada. Cada espadazo causa ahora 2 de daño, con el mismo alcance y los mismos movimientos. Los caparazones y las defensas del enemigo siguen protegiéndolo.", "actions": [&"attack"], "art_animation": &"attack", "art_frame": 2, "art_source": &"body"}
 }
 
 static func get_lesson(id: StringName) -> Dictionary:
 	return LESSONS.get(id, {})
+
+static func set_illustration(target: TextureRect, id: StringName, hero: Node = null, saved: Dictionary = {}) -> void:
+	var data: Dictionary = get_lesson(id)
+	target.material = null
+	var animation: StringName = data.get("art_animation", &"idle")
+	var frames: SpriteFrames
+	var visual: AnimatedSprite2D = hero.get_node_or_null("Visual/Art") as AnimatedSprite2D if is_instance_valid(hero) else null
+	if visual != null:
+		# The journal uses the same skin and updated frames as the actual player.
+		frames = visual.sprite_frames
+		target.material = visual.material
+	if frames == null or not frames.has_animation(animation):
+		var path: String
+		match data.get("art_source", &"body"):
+			&"ground_pound": path = "res://assets/characters/elizabeth/ground_pound/ground_pound_frames.tres"
+			&"venom": path = "res://assets/characters/elizabeth/venom/venom_frames.tres"
+			&"water": path = "res://assets/characters/elizabeth/unarmed/elizabeth_frames.tres"
+			_:
+				var armed: bool = saved.get("progress", {}).get("sword", false) or saved.get("level", "") == "res://scenes/levels/blemios_kingdom.tscn"
+				if is_instance_valid(hero): armed = hero.get("can_attack") == true
+				if id in [&"attack", &"sword_upgrade", &"heal", &"healing_pickup"]: armed = true
+				path = "res://assets/characters/elizabeth/elizabeth_frames.tres" if armed else "res://assets/characters/elizabeth/unarmed/elizabeth_frames.tres"
+		frames = load(path) as SpriteFrames
+	target.texture = null
+	if frames != null and frames.has_animation(animation) and frames.get_frame_count(animation) > 0:
+		var frame: int = clampi(int(data.get("art_frame", 0)), 0, frames.get_frame_count(animation) - 1)
+		target.texture = frames.get_frame_texture(animation, frame)
 
 static func explanation(id: StringName, pad: bool, bindings: Dictionary) -> String:
 	var jump: String = bindings[&"jump"]
@@ -46,8 +74,9 @@ static func explanation(id: StringName, pad: bool, bindings: Dictionary) -> Stri
 		&"double_jump", &"double_jump_practice": return "El don del Rey Conejo aumenta tu capacidad a cuatro corazones y permite otro salto en el aire. Pulsa %s, suéltalo y vuelve a pulsarlo antes de caer. Tocar suelo recupera ese salto." % jump
 		&"ground_pound", &"breakable":
 			var input: String = "En el aire, inclina el joystick hacia abajo y pulsa %s; también sirve abajo en la cruceta." % attack if pad else "En el aire, mantén S y pulsa J."
-			return input + " El impacto rompe las losas con grietas y causa 2 de daño a enemigos cercanos. Puedes repetirlo tras completar el movimiento y volver a saltar."
+			return input + " El impacto rompe las losas con grietas y daña a los enemigos cercanos con un punto más que tu espada. Puedes repetirlo tras completar el movimiento y volver a saltar."
 		&"poison": return "Tu capacidad ha aumentado a cinco corazones. Pulsa %s para lanzar veneno al frente: paraliza al primer enemigo durante 1 segundo y causa 1 de daño cada segundo durante 6 segundos. Recarga en 6 segundos; no atraviesa paredes." % bindings[&"poison"]
+		&"room_light": return "Pulsa %s desde el suelo para encender o apagar toda la sala marcada con el sello de luna y sol. En la oscuridad las arañas duermen y son inofensivas; la luz las despierta. Luna azul: apagada. Sol dorado: encendida. Icono gris: fuera de una sala compatible. Recibir daño interrumpe el gesto. No afecta al jefe." % bindings[&"room_light"]
 		&"pause": return "Pulsa %s para abrir la pausa. Puedes consultar Controles y Tutoriales, ajustar las opciones o volver al menú. Al continuar, suelta %s para evitar una acción accidental." % [bindings[&"ui_cancel"], bindings[&"ui_accept"]]
 	return str(get_lesson(id).get("text", ""))
 
@@ -90,5 +119,6 @@ static func available(hero: Node, saved: Dictionary = {}) -> Array[StringName]:
 	if int(hero.get("maximum_air_jumps")) > 0: result.append(&"double_jump")
 	if hero.get("can_ground_pound"): result.append(&"ground_pound")
 	if hero.get("can_poison"): result.append(&"poison")
+	if hero.get_node_or_null("RoomLightSpell") != null: result.append(&"room_light")
 	if int(hero.get("sword_damage")) >= 2: result.append(&"sword_upgrade")
 	return result

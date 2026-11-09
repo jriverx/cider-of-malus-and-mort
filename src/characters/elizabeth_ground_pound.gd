@@ -6,7 +6,11 @@ signal impacted(point: Vector2)
 signal cooldown_changed(remaining: float, duration: float)
 
 @export var animation_frames: SpriteFrames
-@export_range(1, 20, 1) var damage: int = 2
+## Read at impact, so every present or future sword upgrade carries over.
+var damage: int:
+	get:
+		var wielder := get_parent() as Elizabeth
+		return wielder.sword_damage + 1 if is_instance_valid(wielder) else 2
 @export_range(0, 30, 0.1) var cooldown: float = 0.0
 @export_range(0.05, 1, 0.01) var preparation_duration: float = 0.25
 @export_range(200, 2400, 10) var descent_speed: float = 1100.0

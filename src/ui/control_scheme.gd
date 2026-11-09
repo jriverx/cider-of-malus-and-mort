@@ -6,7 +6,7 @@ var playstation: bool = false
 var family: StringName = &"xbox"
 var active_device: int = -1
 const BUTTONS: Dictionary = {&"jump": JOY_BUTTON_A, &"attack": JOY_BUTTON_X, &"dash": JOY_BUTTON_B, &"interact": JOY_BUTTON_Y, &"heal": JOY_BUTTON_LEFT_SHOULDER, &"poison": JOY_BUTTON_RIGHT_SHOULDER}
-const KEYS: Dictionary = {&"move_left": "A", &"move_right": "D", &"move_up": "W", &"move_down": "S", &"jump": "Espacio", &"attack": "J", &"dash": "Shift", &"interact": "E", &"dialogue_advance": "E", &"heal": "F", &"poison": "Q", &"ui_cancel": "Esc", &"ui_accept": "Enter"}
+const KEYS: Dictionary = {&"move_left": "A", &"move_right": "D", &"move_up": "W", &"move_down": "S", &"jump": "Espacio", &"attack": "J", &"dash": "Shift", &"interact": "E", &"dialogue_advance": "E", &"heal": "F", &"poison": "Q", &"room_light": "L", &"ui_cancel": "Esc", &"ui_accept": "Enter"}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -97,6 +97,7 @@ func label_for(action: StringName, device_family: StringName) -> String:
 	if device_family == &"keyboard": return "Esc" if action == &"ui_back" else str(KEYS.get(action, action))
 	if action == &"dialogue_advance": action = &"ui_accept"
 	var ps: bool = device_family == &"playstation"
+	if action == &"room_light": return "L3" if ps else "LS"
 	if action == &"ui_back": return "○" if ps else ("A" if device_family == &"switch" else "B")
 	var directions: Dictionary = {&"move_left": "Stick ←", &"move_right": "Stick →", &"move_up": "Stick ↑", &"move_down": "Stick ↓"}
 	if directions.has(action): return directions[action]
@@ -108,7 +109,7 @@ func label_for(action: StringName, device_family: StringName) -> String:
 	return str(names.get(action, action))
 
 func held_navigation() -> bool:
-	for action: StringName in [&"ui_accept", &"ui_cancel", &"jump", &"attack", &"dash", &"interact", &"heal", &"poison"]:
+	for action: StringName in [&"ui_accept", &"ui_cancel", &"jump", &"attack", &"dash", &"interact", &"heal", &"poison", &"room_light"]:
 		if Input.is_action_pressed(action): return true
 	return Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
 

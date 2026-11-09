@@ -1,0 +1,175 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/church.gd" id="controller"]
+[ext_resource type="PackedScene" path="res://scenes/characters/elizabeth.tscn" id="hero"]
+[ext_resource type="PackedScene" path="res://scenes/ui/forest_hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pause"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/devil_fly.tscn" id="devil_fly"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/orange_moth.tscn" id="moth"]
+[ext_resource type="Script" path="res://src/levels/church_hud.gd" id="church_hud"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/arachnid_small.tscn" id="small_arachnid"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/arachnid_medium.tscn" id="medium_arachnid"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/arachnid_large.tscn" id="large_arachnid"]
+
+[ext_resource type="PackedScene" path="res://scenes/bosses/spectral_spider_arena.tscn" id="spider_arena"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/room_light_zone.tscn" id="light_room"]
+[ext_resource type="Script" path="res://src/characters/elizabeth_room_light.gd" id="light_spell"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/elizabeth/room_light/frames.tres" id="light_frames"]
+[ext_resource type="Script" path="res://src/ui/room_light_status.gd" id="light_status"]
+[ext_resource type="Script" path="res://src/ui/input_glyph.gd" id="input_glyph"]
+
+[sub_resource type="RectangleShape2D" id="FloorShape"]
+size = Vector2(3840, 96)
+
+[sub_resource type="RectangleShape2D" id="WallShape"]
+size = Vector2(32, 1232)
+
+[sub_resource type="RectangleShape2D" id="EnemySpawnShape"]
+size = Vector2(80, 80)
+
+[sub_resource type="RectangleShape2D" id="small_spawn"]
+size = Vector2(104, 64)
+
+[sub_resource type="RectangleShape2D" id="medium_spawn"]
+size = Vector2(156, 96)
+
+[sub_resource type="RectangleShape2D" id="large_spawn"]
+size = Vector2(224, 120)
+
+[node name="Church" type="Node2D"]
+script = ExtResource("controller")
+devil_fly_scene = ExtResource("devil_fly")
+moth_scene = ExtResource("moth")
+boss_arena_scene = ExtResource("spider_arena")
+small_arachnid_scene = ExtResource("small_arachnid")
+small_arachnid_spawn_shape = SubResource("small_spawn")
+medium_arachnid_scene = ExtResource("medium_arachnid")
+medium_arachnid_spawn_shape = SubResource("medium_spawn")
+large_arachnid_scene = ExtResource("large_arachnid")
+large_arachnid_spawn_shape = SubResource("large_spawn")
+enemy_spawn_shape = SubResource("EnemySpawnShape")
+metadata/level_size = Vector2(3840, 720)
+
+[node name="Background" type="Polygon2D" parent="."]
+z_index = -20
+color = Color(0.94, 0.94, 0.925, 1)
+polygon = PackedVector2Array(0, 0, 3840, 0, 3840, 720, 0, 720)
+
+[node name="Terrain" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1920, 672)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Floor"]
+shape = SubResource("FloorShape")
+
+[node name="Art" type="Polygon2D" parent="Terrain/Floor"]
+color = Color(0.74, 0.76, 0.74, 1)
+polygon = PackedVector2Array(-1920, -48, 1920, -48, 1920, 48, -1920, 48)
+
+[node name="LeftWall" type="StaticBody2D" parent="Terrain"]
+position = Vector2(-16, 104)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/LeftWall"]
+shape = SubResource("WallShape")
+
+[node name="Art" type="Polygon2D" parent="Terrain/LeftWall"]
+color = Color(0.74, 0.76, 0.74, 1)
+polygon = PackedVector2Array(-16, -616, 16, -616, 16, 616, -16, 616)
+
+[node name="RightWall" type="StaticBody2D" parent="Terrain"]
+position = Vector2(3856, 104)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/RightWall"]
+shape = SubResource("WallShape")
+
+[node name="Art" type="Polygon2D" parent="Terrain/RightWall"]
+color = Color(0.74, 0.76, 0.74, 1)
+polygon = PackedVector2Array(-16, -616, 16, -616, 16, 616, -16, 616)
+
+[node name="Start" type="Marker2D" parent="."]
+position = Vector2(160, 624)
+
+[node name="Enemies" type="Node2D" parent="."]
+[node name="Pickups" type="Node2D" parent="."]
+[node name="SpawnPoints" type="Node2D" parent="."]
+[node name="Point1" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(480, 440)
+[node name="Point2" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(896, 440)
+[node name="Point3" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1312, 440)
+[node name="Point4" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1728, 440)
+[node name="Point5" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(2144, 440)
+[node name="Point6" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(2560, 440)
+[node name="Point7" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(2976, 440)
+[node name="Point8" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(3392, 440)
+
+[node name="LightRoom" parent="." instance=ExtResource("light_room")]
+position = Vector2(1280, 0)
+
+[node name="Elizabeth" parent="." groups=["player"] instance=ExtResource("hero")]
+position = Vector2(160, 624)
+initial_direction = 1
+maximum_hearts = 5
+initial_healing_charges = 2
+sword_damage = 2
+maximum_air_jumps = 1
+can_ground_pound = true
+can_poison = true
+
+[node name="RoomLightSpell" type="Node2D" parent="Elizabeth"]
+script = ExtResource("light_spell")
+animation_frames = ExtResource("light_frames")
+rooms = Array[NodePath]([NodePath("../../LightRoom")])
+
+[node name="Camera2D" type="Camera2D" parent="Elizabeth"]
+position = Vector2(0, -264)
+limit_left = 0
+limit_right = 3840
+limit_top = 0
+limit_bottom = 720
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+
+[node name="Interface" parent="." instance=ExtResource("hud")]
+script = ExtResource("church_hud")
+
+[node name="AutosaveNotice" parent="Interface" index="4"]
+visible = false
+
+[node name="RoomLightStatus" type="Control" parent="Interface"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 124.0
+offset_right = 108.0
+offset_bottom = 164.0
+mouse_filter = 2
+script = ExtResource("light_status")
+
+[node name="Key" type="Control" parent="Interface/RoomLightStatus"]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 4.0
+offset_right = 84.0
+offset_bottom = 36.0
+mouse_filter = 2
+script = ExtResource("input_glyph")
+input_action = &"room_light"
+glyph_height = 28.0
+
+[node name="PauseMenu" parent="." instance=ExtResource("pause")]
+
+[editable path="Interface"]

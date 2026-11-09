@@ -234,12 +234,19 @@ func _physics_process(delta: float) -> void:
 
 func _target_in_range() -> Elizabeth:
 	if _has_player() and global_position.distance_to(_player.global_position) <= lose_distance: return _player
+	var nearest: Elizabeth
+	var distance: float = ($Detector/Collision.shape as CircleShape2D).radius
 	for player: Node2D in detector.get_overlapping_bodies():
 		if player is Elizabeth and not player.dead:
 			var limit: EncounterLimit = get_node_or_null("EncounterLimit") as EncounterLimit
-			if limit != null and not limit.allows_target(player): continue
-			return player as Elizabeth
-	return null
+			if EncounterLimit.is_protected(player) or (limit != null and not limit.allows_detection(player, distance)): continue
+			var current: float = global_position.distance_to(player.global_position)
+			if current <= distance:
+				var ray := PhysicsRayQueryParameters2D.create(global_position + Vector2(0, -24), player.body.global_position, 1)
+				if not get_world_2d().direct_space_state.intersect_ray(ray).is_empty(): continue
+				nearest = player as Elizabeth
+				distance = current
+	return nearest
 
 
 func _toward_player() -> int:
@@ -251,7 +258,7 @@ func _toward_player() -> int:
 
 func _has_player() -> bool:
 	var limit: EncounterLimit = get_node_or_null("EncounterLimit") as EncounterLimit
-	return is_instance_valid(_player) and not _player.dead and not EncounterLimit.is_protected(_player) and global_position.distance_to(_player.global_position) <= lose_distance and (limit == null or limit.allows_tracking(_player))
+	return is_instance_valid(_player) and not _player.dead and not EncounterLimit.is_protected(_player) and global_position.distance_to(_player.global_position) <= lose_distance and (limit == null or limit.allows_detection(_player, lose_distance))
 
 
 func _steering_direction(away: bool = false) -> int:

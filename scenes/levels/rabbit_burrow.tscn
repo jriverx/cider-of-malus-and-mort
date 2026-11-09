@@ -706,7 +706,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 message_id = &"1"
-text = "Cada día la Oscuridad llega a otra casa. Y cada vez cuesta más encontrar fruta sana"
+text = "Cada día hay más enfermos en el pueblo. Tengo que encontrar una forma de ayudarlos"
 
 [node name="Collision" type="CollisionShape2D" parent="Messages/Thought1"]
 shape = SubResource("ThoughtShape0")
@@ -718,7 +718,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 message_id = &"2"
-text = "Los remedios ya no bastan. No puedo quedarme esperando"
+text = "Nadie ha conseguido curarlos. No puedo quedarme esperando"
 
 [node name="Collision" type="CollisionShape2D" parent="Messages/Thought2"]
 shape = SubResource("ThoughtShape1")
@@ -730,7 +730,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 message_id = &"3"
-text = "Los libros hablan de una manzana capaz de detener la Oscuridad"
+text = "Un registro antiguo habla de la Manzana Sagrada. Dice que puede curar esta enfermedad"
 
 [node name="Collision" type="CollisionShape2D" parent="Messages/Thought3"]
 shape = SubResource("ThoughtShape2")
@@ -742,7 +742,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 message_id = &"4"
-text = "El Rey Conejo custodiaba el camino hasta ella. Espero que aún lo recuerde"
+text = "Según el registro, el Rey Conejo sabe cómo seguir hacia la Manzana Sagrada"
 
 [node name="Collision" type="CollisionShape2D" parent="Messages/Thought4"]
 shape = SubResource("ThoughtShape3")
@@ -754,7 +754,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 message_id = &"5"
-text = "Todavía hay lugares que la Oscuridad no ha alcanzado"
+text = "Aquí todavía queda fruta sana. En el pueblo cada vez es más difícil encontrarla"
 
 [node name="Collision" type="CollisionShape2D" parent="Messages/Thought5"]
 shape = SubResource("ThoughtShape4")
