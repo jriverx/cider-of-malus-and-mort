@@ -1,5 +1,0 @@
-[gd_scene format=3]
-
-[ext_resource type="PackedScene" path="res://scenes/enemies/blemio_limb_thrower.tscn" id="replacement"]
-
-[node name="BlemioLimbThrower" instance=ExtResource("replacement")]

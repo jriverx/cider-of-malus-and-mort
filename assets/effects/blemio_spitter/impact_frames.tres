@@ -1,8 +1,0 @@
-[gd_resource type="SpriteFrames" format=3]
-[ext_resource type="Texture2D" path="res://assets/effects/blemio_spitter/impact/00.png" id="frame0"]
-[ext_resource type="Texture2D" path="res://assets/effects/blemio_spitter/impact/01.png" id="frame1"]
-[ext_resource type="Texture2D" path="res://assets/effects/blemio_spitter/impact/02.png" id="frame2"]
-[ext_resource type="Texture2D" path="res://assets/effects/blemio_spitter/impact/03.png" id="frame3"]
-
-[resource]
-animations = [{"name": &"impact", "speed": 16.0, "loop": false, "frames": [{"duration": 1.0, "texture": ExtResource("frame0")}, {"duration": 1.0, "texture": ExtResource("frame1")}, {"duration": 1.0, "texture": ExtResource("frame2")}, {"duration": 1.0, "texture": ExtResource("frame3")}]}]
