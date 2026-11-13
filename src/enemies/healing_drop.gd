@@ -22,7 +22,7 @@ func _on_defeated() -> void:
 	if _spent: return
 	_spent = true
 	var source: Node2D = get_parent() as Node2D
-	if source.get("arena_exiting") == true or pickup_scene == null or not roll(): return
+	if source.get("arena_exiting") == true or source.get("fell_into_void") == true or pickup_scene == null or not roll(): return
 	var sector: Node = source.get_parent()
 	while sector != null and not sector.has_node("Pickups"):
 		sector = sector.get_parent()

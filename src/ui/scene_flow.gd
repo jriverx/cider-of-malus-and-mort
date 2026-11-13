@@ -35,11 +35,12 @@ func _input(event: InputEvent) -> void:
 	if loading_active or (defeat_active and event.is_action("ui_cancel")):
 		get_viewport().set_input_as_handled()
 
-func show_defeat(level_path: String) -> void:
+func show_defeat(level_path: String, saved_charges: int = -1) -> void:
 	if blocks_pause(): return
 	_retry_path = level_path
 	var hero: Node = get_tree().current_scene.get_node_or_null("Elizabeth")
 	_retry_healing_charges = int(hero.current_healing_charges) if hero != null else -1
+	if saved_charges >= 0: _retry_healing_charges = saved_charges
 	SaveManager.notice_shown = true
 	defeat_active = true
 	get_tree().paused = true

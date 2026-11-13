@@ -4,12 +4,13 @@ extends Node2D
 @export var ring_color := Color(0.96, 0.97, 0.93)
 @export_range(5, 16, 1) var ring_radius: float = 9.0
 @export var action: StringName = &"interact"
+@export var marker_draw_layer: int = 80
 var _points: Array[Dictionary] = []
 var _ready_target: Node2D
 var _glyph: InputGlyph
 
 func _ready() -> void:
-	z_index = 80
+	z_index = marker_draw_layer
 	_glyph = InputGlyph.new()
 	_glyph.input_action = action
 	_glyph.glyph_height = 42
@@ -36,7 +37,8 @@ func _process(_delta: float) -> void:
 		var distance: float = hero.global_position.distance_to(candidate.global_position)
 		if distance > discovery_distance or absf(hero.global_position.y - candidate.global_position.y) > 176: continue
 		var query := PhysicsRayQueryParameters2D.create(hero.global_position + Vector2(0,-72), candidate.global_position + Vector2(0,-72), 1)
-		if not get_world_2d().direct_space_state.intersect_ray(query).is_empty(): continue
+		var obstruction := get_world_2d().direct_space_state.intersect_ray(query)
+		if not obstruction.is_empty() and obstruction.collider != candidate and not candidate.is_ancestor_of(obstruction.collider): continue
 		var anchor := candidate.get_node_or_null("HintAnchor") as Node2D
 		var point: Vector2 = to_local(anchor.global_position if anchor != null else candidate.global_position+Vector2(0,-160))
 		_points.append({"point": point, "ready": candidate == _ready_target})

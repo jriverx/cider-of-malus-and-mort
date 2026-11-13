@@ -28,6 +28,7 @@ signal respawned
 @export var can_ground_pound: bool = false
 @export var can_poison: bool = false
 @export var controls_enabled: bool = true
+@export var attracts_healing: bool = false
 
 @export_group("Natación")
 @export_range(1, 600, 1) var swim_speed: float = 150.0
@@ -621,7 +622,18 @@ func _apply_sword_damage() -> void:
 
 
 func _available_ladder(vertical: float) -> Area2D:
-	for area: Area2D in ladder_detector.get_overlapping_areas():
+	# A ladder may deploy while the sensor is already inside its entry.
+	# Use the current physics state rather than a cached overlap event.
+	var sensor := ladder_detector.get_node("Collision") as CollisionShape2D
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = sensor.shape
+	query.transform = sensor.global_transform
+	query.collision_mask = ladder_detector.collision_mask
+	query.collide_with_areas = true
+	query.collide_with_bodies = false
+	for hit: Dictionary in get_world_2d().direct_space_state.intersect_shape(query, 16):
+		var area := hit.collider as Area2D
+		if area == null: continue
 		if not area.is_in_group("ladders") or not area.has_method("climbing_limits"):
 			continue
 		var limits: Vector2 = area.call("climbing_limits", standing_collision.get_rect().size.y)

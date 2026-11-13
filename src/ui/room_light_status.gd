@@ -1,30 +1,24 @@
 extends Control
-## Gold sun / blue crescent / grey sealed circle. No permanent tutorial text.
+## Painted medallions; gameplay only selects the room's current state.
 @export_node_path("Node2D") var spell_path := NodePath("../../Elizabeth/RoomLightSpell")
+@export var lit_texture: Texture2D
+@export var unlit_texture: Texture2D
+@export var unavailable_texture: Texture2D
 @onready var spell: ElizabethRoomLight = get_node(spell_path) as ElizabethRoomLight
-@onready var key: InputGlyph = $Key
+@onready var icon: TextureRect = $Icon
 
 func _process(_delta: float) -> void:
 	visible = spell.enabled and not spell.hero.dead
-	key.modulate.a = 1.0 if spell.available() else 0.32
 	queue_redraw()
+	if not visible: return
+	if not spell.available(): icon.texture = unavailable_texture
+	else: icon.texture = lit_texture if spell.room.lit else unlit_texture
 
 func _draw() -> void:
-	if not is_instance_valid(spell): return
-	var usable: bool = spell.available()
-	var on: bool = usable and spell.room.lit
-	var silver := Color(0.9, 0.88, 0.79, 1 if usable else 0.3)
-	var center := Vector2(19, 19)
-	draw_circle(center, 18, Color(0.035, 0.04, 0.065, 0.9))
-	draw_arc(center, 18, 0, TAU, 40, silver, 1.5, true)
-	if on:
-		draw_circle(center, 6, Color(1, 0.83, 0.36))
-		for i: int in 8:
-			var d := Vector2.from_angle(i * TAU / 8)
-			draw_line(center + d * 9, center + d * 13, silver, 1.5, true)
-	elif usable:
-		draw_arc(center - Vector2(3, 0), 9, -PI * 0.65, PI * 0.65, 26, Color(0.64, 0.74, 1), 3, true)
-		draw_circle(center + Vector2(8, -5), 1.5, silver)
-	else:
-		draw_arc(center, 8, 0, TAU, 24, silver, 1.2, true)
-		draw_line(center + Vector2(-10, 10), center + Vector2(10, -10), silver, 1.5, true)
+	if not is_instance_valid(spell) or not visible or not spell.room is ChurchRoom: return
+	var room := spell.room as ChurchRoom
+	if room.lit or room.darkness_remaining <= 0: return
+	var fraction := clampf(room.darkness_remaining / room.darkness_duration, 0.0, 1.0)
+	var center := icon.position + icon.size * 0.5
+	var radius := maxf(icon.size.x, icon.size.y) * 0.5 + 3
+	draw_arc(center, radius, -PI * 0.5, -PI * 0.5 + TAU * fraction, 48, Color(0.84, 0.88, 0.97), 2.0, true)

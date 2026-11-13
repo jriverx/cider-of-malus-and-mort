@@ -1,0 +1,12 @@
+[gd_resource type="SpriteFrames" format=3]
+[ext_resource type="Texture2D" path="res://assets/enemies/arachnid_small/emerge/00.png" id="f0"]
+[ext_resource type="Texture2D" path="res://assets/enemies/arachnid_small/emerge/01.png" id="f1"]
+[ext_resource type="Texture2D" path="res://assets/enemies/arachnid_small/emerge/02.png" id="f2"]
+[ext_resource type="Texture2D" path="res://assets/enemies/arachnid_small/emerge/03.png" id="f3"]
+[ext_resource type="Texture2D" path="res://assets/enemies/arachnid_small/emerge/04.png" id="f4"]
+[ext_resource type="Texture2D" path="res://assets/enemies/arachnid_small/emerge/05.png" id="f5"]
+[ext_resource type="Texture2D" path="res://assets/enemies/arachnid_small/emerge/06.png" id="f6"]
+[ext_resource type="Texture2D" path="res://assets/enemies/arachnid_small/idle/00.png" id="settled"]
+
+[resource]
+animations = [{"frames":[{"duration":1.0,"texture":ExtResource("f0")},{"duration":1.0,"texture":ExtResource("f1")},{"duration":1.0,"texture":ExtResource("f2")},{"duration":1.0,"texture":ExtResource("f3")},{"duration":1.0,"texture":ExtResource("f4")},{"duration":1.0,"texture":ExtResource("f5")},{"duration":1.0,"texture":ExtResource("f6")},{"duration":2.0,"texture":ExtResource("settled")}],"loop":false,"name":&"emerge","speed":16.0}]

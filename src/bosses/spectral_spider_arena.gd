@@ -173,6 +173,7 @@ func _create_minion(record: Dictionary) -> void:
 	# Each defeated summon supplies one healing charge; ordinary spiders keep their loot rate.
 	(enemy.get_node("HealingDrop") as HealingDrop).probability = 1.0
 	enemies.add_child(enemy)
+	enemy.begin_emergence()
 	# Summoned spiders join the encounter even when the enlarged arena separates them.
 	enemy.lose_distance = combat_width
 	enemy._player = player

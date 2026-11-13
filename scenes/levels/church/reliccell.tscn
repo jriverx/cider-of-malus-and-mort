@@ -1,0 +1,147 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/world/church_room.gd" id="e0"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/catacomb.png" id="e1"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/terrain/fill.png" id="e2"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/props/sconce_off.png" id="e3"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/props/sconce_on.png" id="e4"]
+
+[sub_resource type="RectangleShape2D" id="s0"]
+size = Vector2(768, 64)
+
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(640, 64)
+
+[sub_resource type="RectangleShape2D" id="s2"]
+size = Vector2(32, 384)
+
+[sub_resource type="RectangleShape2D" id="s3"]
+size = Vector2(32, 384)
+
+[sub_resource type="Shader" id="room_shadow"]
+code = "shader_type canvas_item; varying vec2 local_position; uniform vec2 bounds_start; uniform vec2 bounds_end; void vertex(){local_position=VERTEX;} void fragment(){vec2 a=local_position-bounds_start; vec2 b=bounds_end-local_position; float d=min(min(a.x,a.y),min(b.x,b.y)); COLOR.a*=smoothstep(0.0,28.0,d); }"
+[sub_resource type="ShaderMaterial" id="room_shadow_material"]
+shader = SubResource("room_shadow")
+shader_parameter/bounds_start = Vector2(42,64)
+shader_parameter/bounds_end = Vector2(726, 384)
+
+[node name="RelicCell" type="Node2D" groups=["church_rooms"]]
+script = ExtResource("e0")
+position = Vector2(1472, 960)
+room_size = Vector2(768, 448)
+room_title = "RelicCell"
+theme = 2
+enabled = false
+ambient_shadow = 0.43
+starts_lit = true
+darkness_opacity = 0.52
+interior_inset = Vector4(42,64,42,64)
+enemies_path = NodePath("../../../Enemies")
+camera_bounds = Rect2(0, -512, 2816, 1984)
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("e1")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 903.5294117647059, 451.7647058823529)
+scale = Vector2(0.85, 0.85)
+z_index = -20
+modulate = Color(0.69, 0.7, 0.73, 1)
+region_rect = Rect2(1731.764705882353, 572.2352941176471, 903.5294117647059, 451.7647058823529)
+[node name="Floor0" type="StaticBody2D" parent="."]
+position = Vector2(0, 384)
+collision_layer = 1
+collision_mask = 0
+[node name="Collision" type="CollisionShape2D" parent="Floor0"]
+position = Vector2(384.0, 32.0)
+shape = SubResource("s0")
+[node name="Art" type="Sprite2D" parent="Floor0"]
+position = Vector2(0, 0)
+texture = ExtResource("e2")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(2944, 2688, 1536, 128)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+modulate = Color(0.66, 0.68, 0.69, 1)
+[node name="Roof128" type="StaticBody2D" parent="."]
+position = Vector2(128, 0)
+collision_layer = 1
+collision_mask = 0
+[node name="Collision" type="CollisionShape2D" parent="Roof128"]
+position = Vector2(320.0, 32.0)
+shape = SubResource("s1")
+[node name="Art" type="Sprite2D" parent="Roof128"]
+position = Vector2(0, 0)
+texture = ExtResource("e2")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(3200, 1920, 1280, 128)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+modulate = Color(0.66, 0.68, 0.69, 1)
+[node name="LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(-32, 0)
+collision_layer = 1
+collision_mask = 0
+[node name="Collision" type="CollisionShape2D" parent="LeftWall"]
+position = Vector2(16.0, 192.0)
+shape = SubResource("s2")
+[node name="Art" type="Sprite2D" parent="LeftWall"]
+position = Vector2(0, 0)
+texture = ExtResource("e2")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(2880, 1920, 64, 768)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+modulate = Color(0.66, 0.68, 0.69, 1)
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(768, 0)
+collision_layer = 1
+collision_mask = 0
+[node name="Collision" type="CollisionShape2D" parent="RightWall"]
+position = Vector2(16.0, 192.0)
+shape = SubResource("s3")
+[node name="Art" type="Sprite2D" parent="RightWall"]
+position = Vector2(0, 0)
+texture = ExtResource("e2")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(4480, 1920, 64, 768)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+modulate = Color(0.66, 0.68, 0.69, 1)
+[node name="Darkness" type="Polygon2D" parent="."]
+material = SubResource("room_shadow_material")
+z_index = 90
+color = Color(0.025, 0.035, 0.075, 0)
+polygon = PackedVector2Array(0,0,768,0,768,448,0,448)
+[node name="Fixtures" type="Node2D" parent="."]
+
+[node name="Dust" type="CPUParticles2D" parent="."]
+z_index = -5
+amount = 8
+lifetime = 18.0
+preprocess = 18.0
+randomness = 0.5
+emission_shape = 3
+gravity = Vector2(0, -0.5)
+direction = Vector2(1, -0.2)
+spread = 30.0
+initial_velocity_min = 2.0
+initial_velocity_max = 5.0
+scale_amount_min = 0.7
+scale_amount_max = 1.6
+color = Color(0.72,0.69,0.63,0.2)
+position = Vector2(384.0, 192.0)
+emission_rect_extents = Vector2(384.0, 192.0)

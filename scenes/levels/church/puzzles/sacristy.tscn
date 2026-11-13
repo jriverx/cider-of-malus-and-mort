@@ -1,0 +1,91 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/world/church_room.gd" id="room"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/house.png" id="bg"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/terrain/wood.png" id="wood"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/props/sconce_off.png" id="off"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/props/sconce_on.png" id="on"]
+
+
+[node name="Sacristy" type="Node2D" groups=["church_rooms"]]
+script = ExtResource("room")
+position = Vector2(8128, -896)
+room_size = Vector2(1248, 704)
+room_title = "Sacristía"
+theme = 3
+enabled = true
+starts_lit = true
+manual_light_enabled = true
+darkness_opacity = 0.56
+interior_inset = Vector4(0, 64, 0, 64)
+enemies_path = NodePath("../../../Enemies")
+camera_bounds = Rect2(7968, -1568, 3552, 2048)
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("bg")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(9562.35, 271.059, 1468.24, 828.235)
+scale = Vector2(0.85, 0.85)
+z_index = -20
+modulate = Color(0.86, 0.82, 0.79, 1)
+
+[node name="Darkness" type="Polygon2D" parent="."]
+z_index = 90
+color = Color(0.025, 0.03, 0.055, 0)
+polygon = PackedVector2Array(0, 64, 1248, 64, 1248, 640, 0, 640)
+
+[node name="Fixtures" type="Node2D" parent="."]
+
+
+[node name="Lamp0" type="Node2D" parent="Fixtures"]
+position = Vector2(224, 280)
+
+[node name="Unlit" type="Sprite2D" parent="Fixtures/Lamp0"]
+position = Vector2(0, 0)
+texture = ExtResource("off")
+texture_filter = 2
+scale = Vector2(0.18, 0.18)
+z_index = -4
+
+[node name="Lit" type="Sprite2D" parent="Fixtures/Lamp0"]
+position = Vector2(0, 0)
+texture = ExtResource("on")
+texture_filter = 2
+scale = Vector2(0.18, 0.18)
+z_index = -4
+
+[node name="Lamp1" type="Node2D" parent="Fixtures"]
+position = Vector2(832, 280)
+
+[node name="Unlit" type="Sprite2D" parent="Fixtures/Lamp1"]
+position = Vector2(0, 0)
+texture = ExtResource("off")
+texture_filter = 2
+scale = Vector2(0.18, 0.18)
+z_index = -4
+
+[node name="Lit" type="Sprite2D" parent="Fixtures/Lamp1"]
+position = Vector2(0, 0)
+texture = ExtResource("on")
+texture_filter = 2
+scale = Vector2(0.18, 0.18)
+z_index = -4
+
+[node name="Dust" type="CPUParticles2D" parent="."]
+position = Vector2(624, 300)
+z_index = -6
+amount = 18
+lifetime = 8.0
+preprocess = 8.0
+emission_shape = 3
+emission_rect_extents = Vector2(560, 240)
+direction = Vector2(1, -0.1)
+spread = 35.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 5.0
+scale_amount_min = 0.6
+scale_amount_max = 1.1
+color = Color(0.69, 0.61, 0.45, 0.22)

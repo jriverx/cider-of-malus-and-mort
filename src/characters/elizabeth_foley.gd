@@ -6,7 +6,7 @@ signal sound_played(event: StringName, stream: AudioStream)
 ## Playback gains preserve the supplied files without changing their samples.
 @export var death_gain_db := PackedFloat32Array([-8.0])
 @export_range(0, 0.3, 0.01) var sword_start_offset: float = 0.12
-@export_enum("grass", "stone", "wood") var surface_material: String = "grass"
+@export_enum("grass", "stone", "wood", "sand") var surface_material: String = "grass"
 @export_range(-12, 0, 0.5) var footstep_gain_db: float = -3.0
 @onready var hero: Elizabeth = get_parent() as Elizabeth
 @onready var death: AudioStreamPlayer = $Death

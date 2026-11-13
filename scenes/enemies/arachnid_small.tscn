@@ -10,6 +10,8 @@
 [ext_resource type="AudioStream" path="res://assets/audio/enemies/church/scuttle_2.wav" id="sfx_step1"]
 [ext_resource type="AudioStream" path="res://assets/audio/enemies/church/scuttle_3.wav" id="sfx_step2"]
 [ext_resource type="AudioStream" path="res://assets/audio/enemies/church/heavy_step_1.wav" id="sfx_landing"]
+[ext_resource type="Texture2D" path="res://assets/effects/sleep/zzz.png" id="sleep_art"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/arachnid_small/emerge/frames.tres" id="emergence"]
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(46, 50)
 [sub_resource type="RectangleShape2D" id="touch"]
@@ -19,6 +21,8 @@ collision_layer = 8
 collision_mask = 1
 floor_snap_length = 8.0
 script = ExtResource("script")
+emergence_frames = ExtResource("emergence")
+emergence_duration = 0.9
 hits_to_defeat = 6
 patrol_speed = 38.0
 chase_speed = 100.0
@@ -64,3 +68,9 @@ step_volume_db = -7.0
 action_volume_db = -2.0
 step_streams = Array[AudioStream]([ExtResource("sfx_step0"),ExtResource("sfx_step1"),ExtResource("sfx_step2")])
 landing_stream = ExtResource("sfx_landing")
+
+[node name="SleepIndicator" type="Sprite2D" parent="."]
+texture_filter = 4
+visible = false
+z_index = 95
+texture = ExtResource("sleep_art")

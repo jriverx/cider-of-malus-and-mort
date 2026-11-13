@@ -9,6 +9,8 @@ signal appeared(pickup: HealingPickup)
 @export_range(0, 500, 1) var initial_pop: float = 240.0
 @export_range(0, 2, 0.05) var pickup_delay: float = 0.35
 @export var cleanup_y: float = 1800.0
+@export var attraction_distance: float = 160.0
+@export var attraction_speed: float = 180.0
 @onready var detector: Area2D = $Detector
 var _pickup_wait: float = 0.0
 
@@ -28,6 +30,14 @@ func spawn_in(container: Node, origin: Vector2) -> void:
 
 func _physics_process(delta: float) -> void:
 	velocity.y = minf(950.0, velocity.y + gravity * delta)
+	velocity.x = 0
+	var hero := get_tree().get_first_node_in_group("player") as Elizabeth
+	if _pickup_wait <= 0 and is_instance_valid(hero) and hero.attracts_healing and not hero.dead and hero.current_healing_charges < hero.maximum_healing_charges:
+		var aim := hero.global_position + Vector2(0, -32)
+		if global_position.distance_to(aim) <= attraction_distance:
+			var ray := PhysicsRayQueryParameters2D.create(global_position, aim, 1)
+			if get_world_2d().direct_space_state.intersect_ray(ray).is_empty():
+				velocity = (aim - global_position).normalized() * attraction_speed
 	move_and_slide()
 	_pickup_wait = maxf(0, _pickup_wait - delta)
 	if _pickup_wait <= 0:

@@ -13,6 +13,11 @@ var _effects: Array[AudioStreamPlayer] = []
 # Bite: LucasDuff, CC0, https://freesound.org/people/LucasDuff/sounds/467701/
 # Fall: artisticdude, CC0, https://opengameart.org/content/swishes-sound-pack
 const EFFECT_FILES: Dictionary = {
+	# Fantozzi, CC0: https://opengameart.org/content/fantozzis-footsteps-grasssand-stone
+	# Sand recordings trimmed by their author, normalized to -24 dB RMS.
+	&"sand_0": ["res://assets/audio/world/sand_step_1.wav", -8.0],
+	&"sand_1": ["res://assets/audio/world/sand_step_2.wav", -8.0],
+	&"sand_2": ["res://assets/audio/world/sand_step_3.wav", -8.0],
 	# Calibrated against rendered playback (including mono/stereo mixing).
 	# Foreground effects target -24 LUFS; footsteps target -35 in Foley.
 	&"wood_gate": ["res://assets/audio/world/rabbit_gate_open.wav", 3.5],

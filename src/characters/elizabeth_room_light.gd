@@ -8,7 +8,7 @@ signal light_switched(room: RoomLightZone)
 @export var enabled: bool = true
 @export var cast_action: StringName = &"room_light"
 @export_range(0.25, 2, 0.05) var cast_duration: float = 0.65
-@export_range(0.1, 3, 0.05) var recovery: float = 0.35
+@export_range(0, 12, 0.05) var recovery: float = 0.35
 @export var pulse_offset := Vector2(44, -121)
 @export var rooms: Array[NodePath] = []
 var active: bool = false
@@ -19,6 +19,7 @@ var _wait: float = 0
 var _switched: bool = false
 var _pulse: float = 0
 @onready var hero: Elizabeth = get_parent() as Elizabeth
+@onready var sigil: Sprite2D = get_node_or_null("CastSigil") as Sprite2D
 
 func with_animations(base: SpriteFrames) -> SpriteFrames:
 	if animation_frames == null or base == null: return base
@@ -43,10 +44,10 @@ func _physics_process(delta: float) -> void:
 			if candidate != null and candidate.contains_actor(hero):
 				room = candidate
 				break
-	queue_redraw()
+	_update_sigil()
 
 func available() -> bool:
-	return enabled and is_instance_valid(room) and room.contains_actor(hero)
+	return enabled and is_instance_valid(room) and room.contains_actor(hero) and (not room.has_method("can_cast_from") or room.call("can_cast_from", hero))
 
 func start() -> bool:
 	if not available() or active or _wait > 0 or hero.dead or not hero.controls_enabled: return false
@@ -98,15 +99,13 @@ func cancel() -> void:
 		if hero.action == &"room_light": hero._finish_action()
 	_casting_room = null
 	_pulse = 0
-	queue_redraw()
+	_update_sigil()
 
-func _draw() -> void:
-	if _pulse <= 0 or not is_instance_valid(hero): return
-	var point := Vector2(pulse_offset.x * hero.facing, pulse_offset.y)
+func _update_sigil() -> void:
+	if sigil == null: return
+	sigil.visible = _pulse > 0 and is_instance_valid(hero)
+	if not sigil.visible: return
 	var phase := 1.0 - _pulse / 0.4
-	var tint := Color(0.95, 0.84, 0.52, (1.0 - phase) * 0.9)
-	draw_arc(point, 6 + phase * 34, 0, TAU, 32, tint, 1.5, true)
-	draw_circle(point, 4, tint)
-	for i: int in 6:
-		var d := Vector2.from_angle(i * TAU / 6 + phase)
-		draw_line(point + d * (10 + phase * 14), point + d * (15 + phase * 18), tint, 1.5, true)
+	sigil.position = Vector2(pulse_offset.x * hero.facing, pulse_offset.y)
+	sigil.scale = Vector2.ONE * (30.0 + phase * 12.0) / sigil.texture.get_height()
+	sigil.modulate = Color(1, 0.94, 0.75, 1.0 - phase)

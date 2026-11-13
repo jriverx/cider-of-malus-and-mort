@@ -45,6 +45,7 @@ signal died
 @onready var poison: EnemyPoisonStatus = $PoisonStatus
 var remaining_hits: int = 6
 var dead: bool = false
+var fell_into_void: bool = false
 var state: StringName = &"idle"
 var facing: int = -1
 var _player: Elizabeth
@@ -56,6 +57,7 @@ var _attack_wait: float = 0.0
 var _attack_direction := Vector2.LEFT
 var _suspended: bool = false
 var _corpse_fading: bool = false
+var _falling: bool = false
 
 
 func _ready() -> void:
@@ -76,7 +78,10 @@ func _physics_process(delta: float) -> void:
 	if dead:
 		_step_defeat(delta)
 		return
-	if not flight_bounds.grow(128).has_point(global_position):
+	if global_position.y > flight_bounds.end.y + 128.0:
+		_defeat_from_fall()
+		return
+	if not _falling and not flight_bounds.grow(128).has_point(global_position):
 		global_position = _bounded(_home)
 		velocity = Vector2.ZERO
 	_clock += delta
@@ -87,11 +92,14 @@ func _physics_process(delta: float) -> void:
 	if _suspended:
 		velocity = Vector2.ZERO
 		return
-	if poison.is_paralyzed():
+	if poison.is_paralyzed() or _falling:
+		motion_mode = CharacterBody2D.MOTION_MODE_GROUNDED
 		velocity.x = move_toward(velocity.x, 0.0, acceleration * delta)
 		velocity.y = minf(950.0, velocity.y + gravity * delta)
 		move_and_slide()
+		_falling = not is_on_floor() and global_position.y > flight_bounds.end.y
 		return
+	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	_player = _find_target()
 	_elapsed += delta
 	match state:
@@ -228,6 +236,20 @@ func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1, with_reacti
 		_enter(&"hurt", hurt_recovery)
 		_attack_wait = maxf(_attack_wait, 0.15)
 	return true
+
+
+func _defeat_from_fall() -> void:
+	if dead: return
+	fell_into_void = true
+	remaining_hits = 0
+	dead = true
+	contact.active = false
+	sting.active = false
+	poses.stop()
+	collision_layer = 0
+	poison.clear()
+	died.emit()
+	queue_free()
 
 
 func _step_defeat(delta: float) -> void:

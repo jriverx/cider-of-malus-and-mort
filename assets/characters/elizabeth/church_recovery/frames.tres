@@ -1,0 +1,7 @@
+[gd_resource type="SpriteFrames" format=3]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/church_recovery/00.png" id="f0"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/church_recovery/01.png" id="f1"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/church_recovery/02.png" id="f2"]
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/church_recovery/03.png" id="f3"]
+[resource]
+animations = [{"name": &"recover", "loop": false, "speed": 16.0, "frames": [{"duration":1.0,"texture":ExtResource("f0")},{"duration":1.0,"texture":ExtResource("f1")},{"duration":1.0,"texture":ExtResource("f2")},{"duration":1.0,"texture":ExtResource("f3")}]}]

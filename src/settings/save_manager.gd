@@ -5,7 +5,9 @@ signal save_started
 signal save_finished(success: bool)
 
 const DEFAULT_LEVEL: String = "res://scenes/levels/rabbit_burrow.tscn"
-const SAVE_VERSION: int = 8
+const SAVE_VERSION: int = 12
+const CHURCH_LEVEL: String = "res://scenes/levels/church.tscn"
+const CHURCH_CHECKPOINTS: Array[StringName] = [&"church_start", &"crypt_landing", &"sword_recovered", &"trial_cleared", &"house_arrival", &"final_door", &"spider_entry", &"spider_defeated", &"church_completed"]
 const BLEMIOS_LEVEL: String = "res://scenes/levels/blemios_kingdom.tscn"
 const BLEMIOS_CHECKPOINTS: Array[StringName] = [&"quarry_start", &"mole_refuge", &"impact_learned", &"ascent_clear", &"great_blemio_entry", &"great_blemio_defeated", &"quarry_completed"]
 const BLEMIOS_ENEMY_IDS: Array[StringName] = [&"bridge_patrol", &"return_thrower", &"ascent_spitter", &"ridge_patrol", &"lower_patrol", &"ridge_warrior", &"approach_patrol", &"approach_spitter"]
@@ -52,14 +54,21 @@ func load_game() -> void:
 	if config.load(storage_path) != OK:
 		return
 	var data: Variant = config.get_value("game", "snapshot", {})
-	if not data is Dictionary or data.get("version") not in [2, 3, 4, 5, 6, 7, SAVE_VERSION]:
+	if not data is Dictionary or data.get("version") not in [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, SAVE_VERSION]:
 		return
-	if data.get("level") not in [DEFAULT_LEVEL, BLEMIOS_LEVEL] or not StringName(data.get("checkpoint", "")) in checkpoints_for(str(data.get("level"))):
+	if data.get("level") not in [DEFAULT_LEVEL, BLEMIOS_LEVEL, CHURCH_LEVEL] or not StringName(data.get("checkpoint", "")) in checkpoints_for(str(data.get("level"))):
 		return
 	if not data.get("hearts") is int or data.hearts < 1 or not data.get("charges") is int or data.charges < 0:
 		return
 	if not data.get("progress") is Dictionary:
 		return
+	if data.level == CHURCH_LEVEL:
+		for key: Variant in data.progress:
+			if key == "room_lights":
+				if not data.progress[key] is Dictionary: return
+				for state: Variant in data.progress[key].values():
+					if not state is bool: return
+			elif not data.progress[key] is bool: return
 	for key: StringName in progress_keys_for(str(data.level)):
 		if not data.progress.get(key, false) is bool:
 			return
@@ -100,6 +109,20 @@ func load_game() -> void:
 	for id: Variant in defeated_enemies:
 		if not id is String and not id is StringName: return
 		if data.level != BLEMIOS_LEVEL or not StringName(id) in BLEMIOS_ENEMY_IDS: return
+	if data.version < 10 and data.level == CHURCH_LEVEL:
+		_migrate_church_puzzles(data)
+	if data.version < 11 and data.level == CHURCH_LEVEL:
+		_migrate_church_wings(data)
+	if data.version < 12 and data.level == CHURCH_LEVEL:
+		var started := false
+		for key: String in ["puzzle_1_completed", "puzzle_2_completed", "puzzle_3_completed", "puzzle_4_completed", "has_bell_crank", "light_owned", "door_WestEntry", "door_EastEntry", "door_SacristyDoor", "door_courtyard_exit", "boss_intro_seen", "boss_defeated"]:
+			started = started or data.progress.get(key, false) == true
+		data.progress["garden_gate_examined"] = started
+		# Blackouts are temporary effects, not an indefinitely saved room state.
+		data.progress["room_lights"] = {}
+		var lessons: Array = data.get("tutorials_seen", []).duplicate()
+		lessons.erase(&"room_light"); lessons.erase(&"church_relic")
+		data["tutorials_seen"] = lessons
 	data.version = SAVE_VERSION
 	# The mouse's delivery is mandatory now. Keep old files readable, but an
 	# abandoned optional route no longer hides the resident or the tools.
@@ -112,6 +135,55 @@ func load_game() -> void:
 		for id: Variant in seen:
 			if id is String or id is StringName: _tutorials_seen.append(StringName(id))
 	_record = data.duplicate(true)
+
+func _migrate_church_wings(data: Dictionary) -> void:
+	# Mechanism identities stay stable although their order has changed.
+	# Never replace the checkpoint's recorded health, charges or combat upgrades.
+	var state: Dictionary = data.progress
+	var complete := true
+	for id: int in range(1, 5):
+		complete = complete and state.get("puzzle_%d_completed" % id, false) == true
+	complete = complete or CHURCH_CHECKPOINTS.find(StringName(data.checkpoint)) >= CHURCH_CHECKPOINTS.find(&"final_door") or state.get("boss_defeated", false)
+	if complete:
+		for key: String in ["puzzle_1_completed", "puzzle_2_completed", "puzzle_3_completed", "puzzle_4_completed", "has_bell_crank", "bell_crank_installed", "bell_sequence_ready", "bell_stair_released", "light_owned"]:
+			state[key] = true
+	else:
+		state["puzzle_1_completed"] = false
+		state["courtyard_exit_unlocked"] = false
+		state["door_courtyard_exit"] = false
+		state["door_apse_lock"] = false
+		state["light_owned"] = state.get("light_owned", false) and state.get("puzzle_4_completed", false)
+		state["bell_stair_released"] = state.get("bell_access_unlocked", false) and state.get("puzzle_2_completed", false) and state.get("puzzle_3_completed", false)
+		if not state["light_owned"]:
+			var lights: Dictionary = state.get("room_lights", {}).duplicate()
+			for room: String in ["NaveRear", "Mechanism", "Archive"]: lights[room] = true
+			state["room_lights"] = lights
+			var seen: Array = data.get("tutorials_seen", []).duplicate()
+			seen.erase(&"room_light"); seen.erase(&"church_relic")
+			data["tutorials_seen"] = seen
+	var both: bool = state.get("puzzle_2_completed", false) and state.get("puzzle_3_completed", false)
+	state["archive_door_unlocked"] = both
+	state["sacristy_door_unlocked"] = true
+	state["bell_access_unlocked"] = both
+	state["courtyard_exit_unlocked"] = complete
+	if not both: state["door_ArchiveDoor"] = false
+	data.abilities["room_light"] = state["light_owned"]
+
+func _migrate_church_puzzles(data: Dictionary) -> void:
+	# Only the house puzzle block changed; keep resources, abilities and completed
+	# catacomb/boss encounters. Old house checkpoints use the safe arrival marker.
+	var old_progress: Dictionary = data.progress
+	var retained: Dictionary = {}
+	for key: String in ["sword_lost", "sword_recovered", "trial_intro", "trial_cleared", "house_arrived", "light_owned", "attraction", "broken_relic_slab", "entry_ladder", "hollow_ground_heard", "boss_intro_seen", "boss_defeated", "completed"]:
+		if old_progress.has(key): retained[key] = old_progress[key]
+	var point := CHURCH_CHECKPOINTS.find(StringName(data.checkpoint))
+	if point >= CHURCH_CHECKPOINTS.find(&"spider_entry") or old_progress.get("boss_defeated", false):
+		for key: String in ["puzzle_1_completed", "puzzle_2_completed", "puzzle_3_completed", "puzzle_4_completed", "has_bell_crank", "bell_crank_installed", "bell_sequence_ready", "archive_door_unlocked", "sacristy_door_unlocked", "bell_access_unlocked", "courtyard_exit_unlocked", "door_ArchiveDoor", "door_SacristyDoor", "door_courtyard_exit", "door_apse_lock", "house_arrived"]:
+			retained[key] = true
+	elif point >= CHURCH_CHECKPOINTS.find(&"house_arrival"):
+		data.checkpoint = "house_arrival"
+		retained["house_arrived"] = true
+	data.progress = retained
 
 func reach_checkpoint(checkpoint: StringName, player: Elizabeth, progress: Dictionary, defeated_rabbits: Array[StringName] = [], level: String = DEFAULT_LEVEL, defeated_enemies: Array[StringName] = []) -> bool:
 	var points: Array[StringName] = checkpoints_for(level)
@@ -142,6 +214,12 @@ func _merge_enemy_defeats(ids: Array[StringName], level: String) -> Array[String
 func _merge_progress(progress: Dictionary, level: String = DEFAULT_LEVEL) -> Dictionary:
 	var result: Dictionary = {}
 	var previous: Dictionary = _record.get("progress", {}) if _record.get("level",DEFAULT_LEVEL) == level else {}
+	if level == CHURCH_LEVEL:
+		result = previous.duplicate(true)
+		for key: Variant in progress:
+			if key == "room_lights": result[key] = progress[key].duplicate()
+			elif progress[key] is bool: result[key] = previous.get(key, false) or progress[key]
+		return result
 	for key: StringName in progress_keys_for(level):
 		result[key] = previous.get(key,false) == true or progress.get(key,false) == true
 	if level == DEFAULT_LEVEL:
@@ -179,15 +257,18 @@ func clear_game() -> bool:
 	save_changed.emit()
 	return true
 func checkpoints_for(level: String) -> Array[StringName]:
+	if level == CHURCH_LEVEL: return CHURCH_CHECKPOINTS
 	return BLEMIOS_CHECKPOINTS if level == BLEMIOS_LEVEL else CHECKPOINTS
 
 func progress_keys_for(level: String) -> Array[StringName]:
+	if level == CHURCH_LEVEL: return []
 	return BLEMIOS_PROGRESS_KEYS if level == BLEMIOS_LEVEL else PROGRESS_KEYS+ROYAL_PROGRESS_KEYS
 
 func capture_abilities(player: Elizabeth) -> Dictionary:
 	return {"maximum_hearts":player.maximum_hearts,"sword_damage":player.sword_damage,
 		"double_jump":player.maximum_air_jumps > 0,"ground_pound":player.can_ground_pound,
-		"poison":player.can_poison}
+		"poison":player.can_poison,"attracts_healing":player.attracts_healing,
+		"room_light":player.room_light != null and player.room_light.enabled}
 
 func restore_abilities(player: Elizabeth, data: Dictionary) -> void:
 	var abilities: Dictionary = data.get("abilities",_legacy_abilities(data))
@@ -196,6 +277,8 @@ func restore_abilities(player: Elizabeth, data: Dictionary) -> void:
 	player.sword_damage = int(abilities.get("sword_damage",1))
 	player.can_ground_pound = abilities.get("ground_pound",false)
 	player.can_poison = abilities.get("poison",false)
+	player.attracts_healing = abilities.get("attracts_healing", false)
+	if player.room_light != null: player.room_light.enabled = abilities.get("room_light", false)
 
 func _legacy_abilities(data: Dictionary) -> Dictionary:
 	var flags: Dictionary = data.get("progress",{})
@@ -205,15 +288,25 @@ func _legacy_abilities(data: Dictionary) -> Dictionary:
 
 func _valid_abilities(value: Variant) -> bool:
 	if not value is Dictionary: return false
-	if not value.get("maximum_hearts") is int or value.maximum_hearts < 1 or value.maximum_hearts > 5: return false
+	if not value.get("maximum_hearts") is int or value.maximum_hearts < 1 or value.maximum_hearts > 6: return false
 	if not value.get("sword_damage") is int or value.sword_damage < 1: return false
 	for key: String in ["double_jump","ground_pound","poison"]:
 		if not value.get(key) is bool: return false
+	for key: String in ["attracts_healing", "room_light"]:
+		if value.has(key) and not value[key] is bool: return false
 	return true
 
+func update_church_progress(player: Elizabeth, progress: Dictionary) -> void:
+	if not has_save() or level_path() != CHURCH_LEVEL: return
+	var next := snapshot()
+	next.progress = _merge_progress(progress, CHURCH_LEVEL)
+	next.abilities = capture_abilities(player)
+	if next != _record: _write(next)
+
 func prepare_level_transfer(level: String, player: Elizabeth) -> bool:
-	if level != BLEMIOS_LEVEL or player.dead: return false
-	_pending_entry = {"version":SAVE_VERSION,"level":level,"checkpoint":"quarry_start",
+	if level not in [BLEMIOS_LEVEL, CHURCH_LEVEL] or player.dead: return false
+	var checkpoint: String = "church_start" if level == CHURCH_LEVEL else "quarry_start"
+	_pending_entry = {"version":SAVE_VERSION,"level":level,"checkpoint":checkpoint,
 		"hearts":player.current_hearts,"charges":player.current_healing_charges,
 		"progress":{},"defeated_rabbits":[],"defeated_enemies":[],"abilities":capture_abilities(player)}
 	notice_shown = true

@@ -1,0 +1,38 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/world/church_puzzle_slab.gd" id="code"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/terrain/fill.png" id="stone"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/puzzles/crown.png" id="glyph"]
+
+[sub_resource type="RectangleShape2D" id="shape_1"]
+size = Vector2(192, 64)
+
+[node name="PuzzleSlab" type="StaticBody2D" groups=["church_puzzle_slabs"]]
+script = ExtResource("code")
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, 32)
+shape = SubResource("shape_1")
+
+[node name="Art" type="Node2D" parent="."]
+
+
+[node name="Stone" type="Sprite2D" parent="Art"]
+position = Vector2(-96, 0)
+texture = ExtResource("stone")
+texture_filter = 2
+scale = Vector2(0.5, 0.5)
+z_index = 0
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 384, 128)
+texture_repeat = 2
+modulate = Color(0.82,0.8,0.72,1)
+
+[node name="Glyph" type="Sprite2D" parent="Art"]
+position = Vector2(0, 28)
+texture = ExtResource("glyph")
+texture_filter = 2
+scale = Vector2(0.056, 0.056)
+z_index = 1

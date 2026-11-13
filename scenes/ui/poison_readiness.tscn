@@ -1,6 +1,8 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://src/ui/poison_readiness.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/ui/abilities/poison.png" id="painted_icon"]
 [node name="PoisonReadiness" type="Control"]
+texture_filter = 4
 visible = false
 offset_left = 24.0
 offset_top = 68.0
@@ -8,3 +10,19 @@ offset_right = 56.0
 offset_bottom = 100.0
 mouse_filter = 2
 script = ExtResource("script")
+
+[node name="Icon" type="TextureProgressBar" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+value = 100.0
+fill_mode = 4
+nine_patch_stretch = true
+radial_initial_angle = 270.0
+texture_under = ExtResource("painted_icon")
+texture_progress = ExtResource("painted_icon")
+tint_under = Color(0.28, 0.26, 0.32, 1)

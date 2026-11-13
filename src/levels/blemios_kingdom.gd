@@ -415,6 +415,8 @@ func _on_player_died() -> void:
 func _on_departure() -> void:
 	progress[&"level_completed"] = true
 	_save(&"quarry_completed")
+	if level_exit.destination_scene_path == SaveManager.CHURCH_LEVEL:
+		SaveManager.prepare_level_transfer(SaveManager.CHURCH_LEVEL, elizabeth)
 	_busy = true
 	hud.suppressed = true
 

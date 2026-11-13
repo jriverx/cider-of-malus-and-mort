@@ -1602,6 +1602,7 @@ shape = SubResource("s63")
 position = Vector2(10496,-144)
 embedded = true
 [node name="LevelExit" parent="." instance=ExtResource("exit")]
+destination_scene_path = "res://scenes/levels/church.tscn"
 position = Vector2(12160,480)
 enabled = false
 [node name="Elizabeth" parent="." groups=["player"] instance=ExtResource("hero")]

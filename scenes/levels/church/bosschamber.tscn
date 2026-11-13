@@ -1,0 +1,170 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/world/church_room.gd" id="e0"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/nave.png" id="e1"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/terrain/fill.png" id="e2"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/props/sconce_off.png" id="e3"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/props/sconce_on.png" id="e4"]
+
+[sub_resource type="RectangleShape2D" id="s0"]
+size = Vector2(2816, 64)
+
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(2816, 64)
+
+[sub_resource type="RectangleShape2D" id="s2"]
+size = Vector2(32, 1344)
+
+[sub_resource type="Shader" id="room_shadow"]
+code = "shader_type canvas_item; varying vec2 local_position; uniform vec2 bounds_start; uniform vec2 bounds_end; void vertex(){local_position=VERTEX;} void fragment(){vec2 a=local_position-bounds_start; vec2 b=bounds_end-local_position; float d=min(min(a.x,a.y),min(b.x,b.y)); COLOR.a*=smoothstep(0.0,28.0,d); }"
+[sub_resource type="ShaderMaterial" id="room_shadow_material"]
+shader = SubResource("room_shadow")
+shader_parameter/bounds_start = Vector2(42,64)
+shader_parameter/bounds_end = Vector2(2774, 1344)
+
+[node name="BossChamber" type="Node2D" groups=["church_rooms"]]
+script = ExtResource("e0")
+position = Vector2(13312, -960)
+room_size = Vector2(2816, 1408)
+room_title = "BossChamber"
+theme = 4
+enabled = false
+starts_lit = true
+darkness_opacity = 0.52
+interior_inset = Vector4(42,64,42,64)
+enemies_path = NodePath("../../../Enemies")
+camera_bounds = Rect2(10560, -1088, 5824, 1568)
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("e1")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 3312.9411764705883, 1581.1764705882354)
+scale = Vector2(0.85, 0.85)
+z_index = -20
+modulate = Color(0.84, 0.84, 0.86, 1)
+region_rect = Rect2(15661.176470588236, -557.1764705882354, 3312.9411764705883, 1581.1764705882354)
+[node name="Floor0" type="StaticBody2D" parent="."]
+position = Vector2(0, 1344)
+collision_layer = 1
+collision_mask = 0
+[node name="Collision" type="CollisionShape2D" parent="Floor0"]
+position = Vector2(1408.0, 32.0)
+shape = SubResource("s0")
+[node name="Art" type="Sprite2D" parent="Floor0"]
+position = Vector2(0, 0)
+texture = ExtResource("e2")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(26624, 768, 5632, 128)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+[node name="Roof0" type="StaticBody2D" parent="."]
+position = Vector2(0, 0)
+collision_layer = 1
+collision_mask = 0
+[node name="Collision" type="CollisionShape2D" parent="Roof0"]
+position = Vector2(1408.0, 32.0)
+shape = SubResource("s1")
+[node name="Art" type="Sprite2D" parent="Roof0"]
+position = Vector2(0, 0)
+texture = ExtResource("e2")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(26624, -1920, 5632, 128)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(2816, 0)
+collision_layer = 1
+collision_mask = 0
+[node name="Collision" type="CollisionShape2D" parent="RightWall"]
+position = Vector2(16.0, 672.0)
+shape = SubResource("s2")
+[node name="Art" type="Sprite2D" parent="RightWall"]
+position = Vector2(0, 0)
+texture = ExtResource("e2")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(32256, -1920, 64, 2688)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+[node name="Darkness" type="Polygon2D" parent="."]
+material = SubResource("room_shadow_material")
+z_index = 90
+color = Color(0.025, 0.035, 0.075, 0)
+polygon = PackedVector2Array(0,0,2816,0,2816,1408,0,1408)
+[node name="Fixtures" type="Node2D" parent="."]
+[node name="Lamp0" type="Node2D" parent="Fixtures"]
+position = Vector2(704.0, 1044)
+[node name="Unlit" type="Sprite2D" parent="Fixtures/Lamp0"]
+position = Vector2(0, 0)
+texture = ExtResource("e3")
+texture_filter = 2
+z_index = -4
+scale = Vector2(0.21875, 0.21875)
+modulate = Color(1, 1, 1, 0)
+[node name="Lit" type="Sprite2D" parent="Fixtures/Lamp0"]
+position = Vector2(0, 0)
+texture = ExtResource("e4")
+texture_filter = 2
+z_index = 91
+scale = Vector2(0.21875, 0.21875)
+modulate = Color(1, 1, 1, 1)
+[node name="Lamp1" type="Node2D" parent="Fixtures"]
+position = Vector2(1408.0, 1044)
+[node name="Unlit" type="Sprite2D" parent="Fixtures/Lamp1"]
+position = Vector2(0, 0)
+texture = ExtResource("e3")
+texture_filter = 2
+z_index = -4
+scale = Vector2(0.21875, 0.21875)
+modulate = Color(1, 1, 1, 0)
+[node name="Lit" type="Sprite2D" parent="Fixtures/Lamp1"]
+position = Vector2(0, 0)
+texture = ExtResource("e4")
+texture_filter = 2
+z_index = 91
+scale = Vector2(0.21875, 0.21875)
+modulate = Color(1, 1, 1, 1)
+[node name="Lamp2" type="Node2D" parent="Fixtures"]
+position = Vector2(2112.0, 1044)
+[node name="Unlit" type="Sprite2D" parent="Fixtures/Lamp2"]
+position = Vector2(0, 0)
+texture = ExtResource("e3")
+texture_filter = 2
+z_index = -4
+scale = Vector2(0.21875, 0.21875)
+modulate = Color(1, 1, 1, 0)
+[node name="Lit" type="Sprite2D" parent="Fixtures/Lamp2"]
+position = Vector2(0, 0)
+texture = ExtResource("e4")
+texture_filter = 2
+z_index = 91
+scale = Vector2(0.21875, 0.21875)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Dust" type="CPUParticles2D" parent="."]
+z_index = -5
+amount = 8
+lifetime = 18.0
+preprocess = 18.0
+randomness = 0.5
+emission_shape = 3
+gravity = Vector2(0, -0.5)
+direction = Vector2(1, -0.2)
+spread = 30.0
+initial_velocity_min = 2.0
+initial_velocity_max = 5.0
+scale_amount_min = 0.7
+scale_amount_max = 1.6
+color = Color(0.72,0.69,0.63,0.2)
+position = Vector2(1408.0, 672.0)
+emission_rect_extents = Vector2(1408.0, 672.0)

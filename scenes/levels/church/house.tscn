@@ -1,0 +1,1376 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/levels/church_puzzles.gd" id="code"]
+[ext_resource type="PackedScene" path="res://scenes/levels/church/puzzles/naverear.tscn" id="NaveRear"]
+[ext_resource type="PackedScene" path="res://scenes/levels/church/puzzles/antechamber.tscn" id="Antechamber"]
+[ext_resource type="PackedScene" path="res://scenes/levels/church/puzzles/sacristy.tscn" id="Sacristy"]
+[ext_resource type="PackedScene" path="res://scenes/levels/church/puzzles/archive.tscn" id="Archive"]
+[ext_resource type="PackedScene" path="res://scenes/levels/church/puzzles/mechanism.tscn" id="Mechanism"]
+[ext_resource type="PackedScene" path="res://scenes/levels/church/puzzles/belfry.tscn" id="Belfry"]
+[ext_resource type="Script" path="res://src/world/church_puzzle_sequence.gd" id="sequence"]
+[ext_resource type="Script" path="res://src/world/church_switch_panel.gd" id="panel"]
+[ext_resource type="Script" path="res://src/world/church_interactable.gd" id="interaction"]
+[ext_resource type="PackedScene" path="res://scenes/world/church_side_door.tscn" id="door"]
+[ext_resource type="PackedScene" path="res://scenes/world/church_puzzle_control.tscn" id="control"]
+[ext_resource type="PackedScene" path="res://scenes/world/church_puzzle_slab.tscn" id="slab"]
+[ext_resource type="Script" path="res://src/world/quarry_ladder.gd" id="ladder_code"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/props/ladder.png" id="ladder"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/terrain/wood.png" id="wood"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/terrain/fill.png" id="stone"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/house.png" id="background"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/items/bell_crank_loose.png" id="crank"]
+[ext_resource type="AudioStream" path="res://assets/audio/world/church_bell.mp3" id="bell_sound"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/puzzles/crown.png" id="crown"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/puzzles/snake.png" id="snake"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/puzzles/apple.png" id="apple"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/puzzles/bell.png" id="bell"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/props/desk.png" id="desk"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/props/lectern.png" id="lectern"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/props/bench.png" id="bench"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/props/altar.png" id="altar"]
+
+[ext_resource type="Texture2D" path="res://assets/environments/church/puzzles/lever.png" id="lever"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/puzzles/lever_on.png" id="lever_on"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/puzzles/chain.png" id="chain"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/puzzles/padlock.png" id="padlock"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/puzzles/bell_mount_empty.png" id="bell_mount_empty"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/puzzles/bell_mount_crank.png" id="bell_mount_crank"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/church_vigil_crystal.tscn" id="vigil_crystal"]
+
+[sub_resource type="AtlasTexture" id="pull_chain_links"]
+atlas = ExtResource("chain")
+region = Rect2(316, 340, 256, 1404)
+
+[sub_resource type="AtlasTexture" id="hanger_links"]
+atlas = ExtResource("chain")
+region = Rect2(388, 300, 112, 1200)
+
+[sub_resource type="RectangleShape2D" id="shape_1"]
+size = Vector2(208, 64)
+
+[sub_resource type="RectangleShape2D" id="shape_2"]
+size = Vector2(464, 64)
+
+[sub_resource type="RectangleShape2D" id="shape_3"]
+size = Vector2(512, 64)
+
+[sub_resource type="RectangleShape2D" id="shape_4"]
+size = Vector2(448, 64)
+
+[sub_resource type="RectangleShape2D" id="shape_5"]
+size = Vector2(416, 64)
+
+[sub_resource type="RectangleShape2D" id="shape_6"]
+size = Vector2(704, 64)
+
+[sub_resource type="RectangleShape2D" id="shape_7"]
+size = Vector2(1264, 64)
+
+[sub_resource type="RectangleShape2D" id="shape_8"]
+size = Vector2(1088, 64)
+
+[sub_resource type="RectangleShape2D" id="shape_9"]
+size = Vector2(848, 64)
+
+[sub_resource type="RectangleShape2D" id="shape_10"]
+size = Vector2(1632, 64)
+
+[sub_resource type="RectangleShape2D" id="shape_11"]
+size = Vector2(1728, 64)
+
+[sub_resource type="RectangleShape2D" id="shape_12"]
+size = Vector2(1824, 64)
+
+[sub_resource type="RectangleShape2D" id="shape_13"]
+size = Vector2(32, 1984)
+
+[sub_resource type="RectangleShape2D" id="shape_14"]
+size = Vector2(32, 640)
+
+[sub_resource type="RectangleShape2D" id="shape_15"]
+size = Vector2(32, 1072)
+
+[sub_resource type="RectangleShape2D" id="shape_16"]
+size = Vector2(32, 432)
+
+[sub_resource type="RectangleShape2D" id="shape_17"]
+size = Vector2(32, 432)
+
+[sub_resource type="Animation" id="deploy_RightStair"]
+resource_name = "deploy"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/path = NodePath("Wood:visible")
+tracks/0/keys = {"times":PackedFloat32Array(0,0.8),"transitions":PackedFloat32Array(1,1),"update":1,"values":[false,true]}
+[sub_resource type="AnimationLibrary" id="lib_deploy_RightStair"]
+_data = {&"deploy":SubResource("deploy_RightStair")}
+
+[sub_resource type="RectangleShape2D" id="shape_18"]
+size = Vector2(128, 784)
+
+[sub_resource type="Animation" id="deploy_BellStair"]
+resource_name = "deploy"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/path = NodePath("Wood:visible")
+tracks/0/keys = {"times":PackedFloat32Array(0,0.8),"transitions":PackedFloat32Array(1,1),"update":1,"values":[false,true]}
+[sub_resource type="AnimationLibrary" id="lib_deploy_BellStair"]
+_data = {&"deploy":SubResource("deploy_BellStair")}
+
+[sub_resource type="RectangleShape2D" id="shape_19"]
+size = Vector2(128, 784)
+
+[sub_resource type="Animation" id="install"]
+resource_name = "install"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/path = NodePath("Art/Glyph:modulate")
+tracks/0/keys = {"times":PackedFloat32Array(0,0.18,0.6),"transitions":PackedFloat32Array(1,1,1),"update":0,"values":[Color(1.2,1.08,0.78,1),Color(1.5,1.35,1.05,1),Color(1.2,1.08,0.78,1)]}
+[sub_resource type="AnimationLibrary" id="install_lib"]
+_data = {&"install":SubResource("install")}
+[sub_resource type="Animation" id="ring"]
+resource_name = "ring"
+length = 2.4
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/path = NodePath("BellMotion/Pivot:rotation")
+tracks/0/keys = {"times":PackedFloat32Array(0,0.18,0.58,0.98,1.38,1.78,2.15,2.4),"transitions":PackedFloat32Array(1,1,1,1,1,1,1,1),"update":0,"values":[0.0,-0.10,0.10,-0.08,0.08,-0.05,0.035,0.0]}
+tracks/1/type = "method"
+tracks/1/path = NodePath(".")
+tracks/1/keys = {"times":PackedFloat32Array(0.18,0.98,1.78),"transitions":PackedFloat32Array(1,1,1),"values":[{"method":&"_bell_strike","args":[]},{"method":&"_bell_strike","args":[]},{"method":&"_bell_strike","args":[]}]}
+tracks/2/type = "value"
+tracks/2/path = NodePath("BellMotion/Pivot/PullChain:rotation")
+tracks/2/keys = {"times":PackedFloat32Array(0,0.18,0.58,0.98,1.38,1.78,2.15,2.4),"transitions":PackedFloat32Array(1,1,1,1,1,1,1,1),"update":0,"values":[0.0,0.075,-0.075,0.06,-0.06,0.0375,-0.02625,0.0]}
+[sub_resource type="AnimationLibrary" id="ring_lib"]
+_data = {&"ring":SubResource("ring")}
+
+[sub_resource type="RectangleShape2D" id="left_stair_lip"]
+size = Vector2(16, 64)
+
+[node name="House" type="Node2D"]
+script = ExtResource("code")
+bell_sound = ExtResource("bell_sound")
+
+[node name="NaveRear" parent="." instance=ExtResource("NaveRear")]
+
+
+[node name="Antechamber" parent="." instance=ExtResource("Antechamber")]
+
+
+[node name="Sacristy" parent="." instance=ExtResource("Sacristy")]
+
+
+[node name="Archive" parent="." instance=ExtResource("Archive")]
+
+
+[node name="Mechanism" parent="." instance=ExtResource("Mechanism")]
+
+
+[node name="Belfry" parent="." instance=ExtResource("Belfry")]
+
+
+[node name="Sequences" type="Node" parent="."]
+
+
+[node name="Slabs" type="Node" parent="Sequences"]
+script = ExtResource("sequence")
+puzzle_id = 1
+solution = Array[StringName]([&"crown",&"snake",&"apple"])
+
+[node name="Archive" type="Node" parent="Sequences"]
+script = ExtResource("sequence")
+puzzle_id = 3
+solution = Array[StringName]([&"snake",&"apple",&"crown"])
+
+[node name="Bell" type="Node" parent="Sequences"]
+script = ExtResource("sequence")
+puzzle_id = 4
+solution = Array[StringName]([&"snake",&"crown",&"apple"])
+
+[node name="Panel" type="Node" parent="Sequences"]
+script = ExtResource("panel")
+
+[node name="Floor0" type="StaticBody2D" parent="NaveRear"]
+position = Vector2(0, 640)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="NaveRear/Floor0"]
+position = Vector2(104, 32)
+shape = SubResource("shape_1")
+
+[node name="Art" type="Sprite2D" parent="NaveRear/Floor0"]
+position = Vector2(0, 0)
+texture = ExtResource("stone")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(16000, 768, 416, 128)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+
+[node name="Floor1" type="StaticBody2D" parent="NaveRear"]
+position = Vector2(336, 640)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="NaveRear/Floor1"]
+position = Vector2(232, 32)
+shape = SubResource("shape_2")
+
+[node name="Art" type="Sprite2D" parent="NaveRear/Floor1"]
+position = Vector2(0, 0)
+texture = ExtResource("stone")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(16672, 768, 928, 128)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+
+[node name="Floor2" type="StaticBody2D" parent="NaveRear"]
+position = Vector2(992, 640)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="NaveRear/Floor2"]
+position = Vector2(256, 32)
+shape = SubResource("shape_3")
+
+[node name="Art" type="Sprite2D" parent="NaveRear/Floor2"]
+position = Vector2(0, 0)
+texture = ExtResource("stone")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(17984, 768, 1024, 128)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+
+[node name="Floor3" type="StaticBody2D" parent="NaveRear"]
+position = Vector2(1696, 640)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="NaveRear/Floor3"]
+position = Vector2(224, 32)
+shape = SubResource("shape_4")
+
+[node name="Art" type="Sprite2D" parent="NaveRear/Floor3"]
+position = Vector2(0, 0)
+texture = ExtResource("stone")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(19392, 768, 896, 128)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+
+[node name="Floor4" type="StaticBody2D" parent="NaveRear"]
+position = Vector2(2336, 640)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="NaveRear/Floor4"]
+position = Vector2(208, 32)
+shape = SubResource("shape_5")
+
+[node name="Art" type="Sprite2D" parent="NaveRear/Floor4"]
+position = Vector2(0, 0)
+texture = ExtResource("stone")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(20672, 768, 832, 128)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+
+[node name="Floor" type="StaticBody2D" parent="Antechamber"]
+position = Vector2(0, 640)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Antechamber/Floor"]
+position = Vector2(352, 32)
+shape = SubResource("shape_6")
+
+[node name="Art" type="Sprite2D" parent="Antechamber/Floor"]
+position = Vector2(0, 0)
+texture = ExtResource("wood")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(21504, 768, 1408, 128)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+
+[node name="Floor" type="StaticBody2D" parent="Sacristy"]
+position = Vector2(-16, 640)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Sacristy/Floor"]
+position = Vector2(632, 32)
+shape = SubResource("shape_7")
+
+[node name="Art" type="Sprite2D" parent="Sacristy/Floor"]
+position = Vector2(0, 0)
+texture = ExtResource("wood")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(16224, -512, 2528, 128)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+
+[node name="Floor" type="StaticBody2D" parent="Archive"]
+position = Vector2(0, 640)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Archive/Floor"]
+position = Vector2(544, 32)
+shape = SubResource("shape_8")
+
+[node name="Art" type="Sprite2D" parent="Archive/Floor"]
+position = Vector2(0, 0)
+texture = ExtResource("wood")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(18752, -512, 2176, 128)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+
+[node name="Floor" type="StaticBody2D" parent="Mechanism"]
+position = Vector2(0, 640)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Mechanism/Floor"]
+position = Vector2(424, 32)
+shape = SubResource("shape_9")
+
+[node name="Art" type="Sprite2D" parent="Mechanism/Floor"]
+position = Vector2(0, 0)
+texture = ExtResource("wood")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(20928, -512, 1696, 128)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+
+[node name="Floor" type="StaticBody2D" parent="Belfry"]
+position = Vector2(0, 640)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Belfry/Floor"]
+position = Vector2(816, 32)
+shape = SubResource("shape_10")
+
+[node name="Art" type="Sprite2D" parent="Belfry/Floor"]
+position = Vector2(0, 0)
+texture = ExtResource("wood")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(16256, -1792, 3264, 128)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+
+[node name="MiddleRoof" type="StaticBody2D" parent="."]
+position = Vector2(9760, -896)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="MiddleRoof"]
+position = Vector2(864, 32)
+shape = SubResource("shape_11")
+
+[node name="Art" type="Sprite2D" parent="MiddleRoof"]
+position = Vector2(0, 0)
+texture = ExtResource("wood")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(19520, -1792, 3456, 128)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+
+[node name="BellRoof" type="StaticBody2D" parent="."]
+position = Vector2(7968, -1536)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="BellRoof"]
+position = Vector2(912, 32)
+shape = SubResource("shape_12")
+
+[node name="Art" type="Sprite2D" parent="BellRoof"]
+position = Vector2(0, 0)
+texture = ExtResource("wood")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(15936, -3072, 3648, 128)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+
+[node name="WestWall" type="StaticBody2D" parent="."]
+position = Vector2(7968, -1536)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="WestWall"]
+position = Vector2(16, 992)
+shape = SubResource("shape_13")
+
+[node name="Art" type="Sprite2D" parent="WestWall"]
+position = Vector2(0, 0)
+texture = ExtResource("wood")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(15936, -3072, 64, 3968)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+
+[node name="BellEastWall" type="StaticBody2D" parent="."]
+position = Vector2(9760, -1536)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="BellEastWall"]
+position = Vector2(16, 320)
+shape = SubResource("shape_14")
+
+[node name="Art" type="Sprite2D" parent="BellEastWall"]
+position = Vector2(0, 0)
+texture = ExtResource("wood")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(19520, -3072, 64, 1280)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+
+[node name="EastWall" type="StaticBody2D" parent="."]
+position = Vector2(11440, -896)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="EastWall"]
+position = Vector2(16, 536)
+shape = SubResource("shape_15")
+
+[node name="Art" type="Sprite2D" parent="EastWall"]
+position = Vector2(0, 0)
+texture = ExtResource("wood")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(22880, -1792, 64, 2144)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+
+[node name="ArchiveLintel" type="StaticBody2D" parent="."]
+position = Vector2(10448, -896)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="ArchiveLintel"]
+position = Vector2(16, 216)
+shape = SubResource("shape_16")
+
+[node name="Art" type="Sprite2D" parent="ArchiveLintel"]
+position = Vector2(0, 0)
+texture = ExtResource("wood")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(20896, -1792, 64, 864)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+
+[node name="SacristyLintel" type="StaticBody2D" parent="."]
+position = Vector2(9360, -896)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="SacristyLintel"]
+position = Vector2(16, 216)
+shape = SubResource("shape_17")
+
+[node name="Art" type="Sprite2D" parent="SacristyLintel"]
+position = Vector2(0, 0)
+texture = ExtResource("wood")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(18720, -1792, 64, 864)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+
+[node name="LeftStairBackground" type="Sprite2D" parent="."]
+position = Vector2(8000, -896)
+texture = ExtResource("background")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(9411.76, 271.059, 150.588, 752.941)
+scale = Vector2(0.85, 0.85)
+z_index = -20
+modulate = Color(0.78,0.74,0.69,1)
+
+[node name="RightStairBackground" type="Sprite2D" parent="."]
+position = Vector2(11328, -256)
+texture = ExtResource("background")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(13327.1, 271.059, 150.588, 752.941)
+scale = Vector2(0.85, 0.85)
+z_index = -20
+modulate = Color(0.78,0.74,0.69,1)
+
+[node name="BellStairUpperBackground" type="Sprite2D" parent="."]
+position = Vector2(8000, -1536)
+texture = ExtResource("background")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(9411.765, 271.059, 150.588, 752.941)
+scale = Vector2(0.85, 0.85)
+z_index = -20
+modulate = Color(0.78,0.74,0.69,1)
+
+[node name="RightStair" type="Area2D" parent="." groups=["ladders"]]
+position = Vector2(11392, -256)
+script = ExtResource("ladder_code")
+collision_layer = 4
+collision_mask = 2
+requires_jump_exit = true
+top_platform_path = NodePath("")
+initially_locked = false
+
+[node name="Collision" type="CollisionShape2D" parent="RightStair"]
+position = Vector2(0, 248)
+shape = SubResource("shape_18")
+
+[node name="Wood" type="Sprite2D" parent="RightStair"]
+position = Vector2(-36, 0)
+texture = ExtResource("ladder")
+texture_filter = 2
+scale = Vector2(0.423529, 0.423529)
+z_index = -1
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 170, 1511.11)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="RightStair"]
+libraries = {&"":SubResource("lib_deploy_RightStair")}
+
+[node name="BellStair" type="Area2D" parent="." groups=["ladders"]]
+position = Vector2(8064, -896)
+script = ExtResource("ladder_code")
+collision_layer = 0
+collision_mask = 2
+requires_jump_exit = true
+top_platform_path = NodePath("")
+initially_locked = true
+
+[node name="Collision" type="CollisionShape2D" parent="BellStair"]
+position = Vector2(0, 248)
+shape = SubResource("shape_19")
+
+[node name="Wood" type="Sprite2D" parent="BellStair"]
+position = Vector2(-36, 0)
+texture = ExtResource("ladder")
+texture_filter = 2
+scale = Vector2(0.423529, 0.423529)
+z_index = -1
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 170, 1511.11)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="BellStair"]
+libraries = {&"":SubResource("lib_deploy_BellStair")}
+
+[node name="ArchiveDoor" type="Node2D" parent="." groups=["church_interactions"]]
+position = Vector2(10464, -256)
+script = ExtResource("interaction")
+kind = 3
+item_id = &"ArchiveDoor"
+display_name = "Puerta bloqueada"
+unlock_condition = &"archive_door_unlocked"
+locked_message = "Dos cables mantienen trabado el cierre. Cada uno viene de un ala distinta."
+gate_paths = Array[NodePath]([NodePath("Gate")])
+
+[node name="HintAnchor" type="Marker2D" parent="ArchiveDoor"]
+position = Vector2(0, -160)
+
+[node name="Gate" parent="ArchiveDoor" instance=ExtResource("door")]
+
+
+[node name="LockMark" type="Sprite2D" parent="ArchiveDoor"]
+position = Vector2(0,-112)
+texture = ExtResource("padlock")
+scale = Vector2(0.035,0.035)
+z_index = 2
+modulate = Color(0.8, 0.22, 0.13, 1)
+
+[node name="SacristyDoor" type="Node2D" parent="." groups=["church_interactions"]]
+position = Vector2(9376, -256)
+script = ExtResource("interaction")
+kind = 3
+item_id = &"SacristyDoor"
+display_name = "Puerta bloqueada"
+unlock_condition = &""
+locked_message = "Tres relieves sujetan el cerrojo. Parece que falta encontrar su orden."
+gate_paths = Array[NodePath]([NodePath("Gate")])
+
+[node name="HintAnchor" type="Marker2D" parent="SacristyDoor"]
+position = Vector2(0, -160)
+
+[node name="Gate" parent="SacristyDoor" instance=ExtResource("door")]
+
+
+[node name="LockMark" type="Sprite2D" parent="SacristyDoor"]
+position = Vector2(0,-112)
+texture = ExtResource("padlock")
+scale = Vector2(0.035,0.035)
+z_index = 2
+modulate = Color(0.8, 0.22, 0.13, 1)
+
+[node name="CourtyardExit" type="Node2D" parent="." groups=["church_interactions"]]
+position = Vector2(11456, 384)
+script = ExtResource("interaction")
+kind = 3
+item_id = &"courtyard_exit"
+display_name = "Puerta bloqueada"
+unlock_condition = &"courtyard_exit_unlocked"
+locked_message = "El cerrojo está unido a los relieves del suelo. No hay cerradura ni pestillo en este lado."
+gate_paths = Array[NodePath]([NodePath("Gate")])
+
+[node name="HintAnchor" type="Marker2D" parent="CourtyardExit"]
+position = Vector2(0, -160)
+
+[node name="Gate" parent="CourtyardExit" instance=ExtResource("door")]
+
+
+[node name="LockMark" type="Sprite2D" parent="CourtyardExit"]
+position = Vector2(0,-112)
+texture = ExtResource("padlock")
+scale = Vector2(0.035,0.035)
+z_index = 2
+modulate = Color(0.8, 0.22, 0.13, 1)
+
+[node name="Slab_snake" parent="." instance=ExtResource("slab")]
+position = Vector2(8896, 384)
+symbol = &"snake"
+
+[node name="Glyph" parent="Slab_snake/Art" index="1"]
+texture = ExtResource("snake")
+
+[node name="Slab_crown" parent="." instance=ExtResource("slab")]
+position = Vector2(9600, 384)
+symbol = &"crown"
+
+[node name="Glyph" parent="Slab_crown/Art" index="1"]
+texture = ExtResource("crown")
+
+[node name="Slab_apple" parent="." instance=ExtResource("slab")]
+position = Vector2(10240, 384)
+symbol = &"apple"
+
+[node name="Glyph" parent="Slab_apple/Art" index="1"]
+texture = ExtResource("apple")
+
+[node name="slab_inscription" parent="." instance=ExtResource("control")]
+position = Vector2(8448, 384)
+operation = "read"
+puzzle_id = 0
+item_id = &"slab_inscription"
+display_name = "Indicaciones para tocar la campana"
+description = "«Primero silba la serpiente; después responde la corona; el fruto guarda el último golpe. Solo entonces tira de la cadena».\n\nEl campanero anotó estas instrucciones junto a un dibujo de la campana. En el margen escribió: «El Señor Oscuro custodia la Manzana Sagrada en el Jardín del Edén»."
+
+[node name="Art" parent="slab_inscription" index="1"]
+visible = false
+
+[node name="slab_inscription_Stand" type="Sprite2D" parent="."]
+position = Vector2(8448, 333.373)
+texture = ExtResource("lectern")
+texture_filter = 2
+scale = Vector2(0.163842, 0.163842)
+z_index = -3
+
+[node name="circuit_inscription" parent="." instance=ExtResource("control")]
+position = Vector2(8896, -256)
+operation = "read"
+puzzle_id = 0
+item_id = &"circuit_inscription"
+display_name = "Cuaderno del sacristán"
+description = "«Los extremos deben velar; el centro debe descansar».\n\nEl dibujo muestra las tres palancas del ala opuesta y un cable que asciende hasta el Campanario. «Mantén estable el circuito antes de soltar el torno de la escalera». "
+
+[node name="Art" parent="circuit_inscription" index="1"]
+visible = false
+
+[node name="circuit_inscription_Stand" type="Sprite2D" parent="."]
+position = Vector2(8896, -306.627)
+texture = ExtResource("lectern")
+texture_filter = 2
+scale = Vector2(0.163842, 0.163842)
+z_index = -3
+
+[node name="archive_instructions" parent="." instance=ExtResource("control")]
+position = Vector2(10624, -256)
+operation = "read"
+puzzle_id = 0
+item_id = &"archive_instructions"
+display_name = "Orden de los custodios"
+description = "«La serpiente guardó el fruto; el fruto quedó bajo la corona».\n\nUn grabado señala los tres relieves del Archivo. Su ajuste libera la abrazadera de la manivela y la traba del panel.\n\nAl dorso quedan unos trazos muy tenues. El papel refleja el brillo de las lámparas."
+room_path = NodePath("../Mechanism")
+lighting_requirement = 1
+
+[node name="Art" parent="archive_instructions" index="1"]
+visible = false
+
+[node name="archive_instructions_Stand" type="Sprite2D" parent="."]
+position = Vector2(10624, -306.627)
+texture = ExtResource("lectern")
+texture_filter = 2
+scale = Vector2(0.163842, 0.163842)
+z_index = -3
+
+[node name="Switch1" parent="." instance=ExtResource("control")]
+position = Vector2(10784, -256)
+operation = "switch"
+puzzle_id = 2
+item_id = &"Switch1"
+display_name = "Palanca 1"
+switch_index = 0
+inactive_texture = ExtResource("lever")
+active_texture = ExtResource("lever_on")
+
+[node name="Glyph" parent="Switch1/Art" index="0"]
+texture = ExtResource("lever")
+scale = Vector2(0.11, 0.11)
+
+[node name="Switch2" parent="." instance=ExtResource("control")]
+position = Vector2(10944, -256)
+operation = "switch"
+puzzle_id = 2
+item_id = &"Switch2"
+display_name = "Palanca 2"
+switch_index = 1
+inactive_texture = ExtResource("lever")
+active_texture = ExtResource("lever_on")
+
+[node name="Glyph" parent="Switch2/Art" index="0"]
+texture = ExtResource("lever")
+scale = Vector2(0.11, 0.11)
+
+[node name="Switch3" parent="." instance=ExtResource("control")]
+position = Vector2(11104, -256)
+operation = "switch"
+puzzle_id = 2
+item_id = &"Switch3"
+display_name = "Palanca 3"
+switch_index = 2
+inactive_texture = ExtResource("lever")
+active_texture = ExtResource("lever_on")
+
+[node name="Glyph" parent="Switch3/Art" index="0"]
+texture = ExtResource("lever")
+scale = Vector2(0.11, 0.11)
+
+[node name="P3_crown" parent="." instance=ExtResource("control")]
+position = Vector2(9504, -256)
+operation = "symbol"
+puzzle_id = 3
+item_id = &"P3_crown"
+display_name = "Relieve de la corona"
+symbol = &"crown"
+
+[node name="Glyph" parent="P3_crown/Art" index="0"]
+texture = ExtResource("crown")
+scale = Vector2(0.088, 0.088)
+
+[node name="P3_apple" parent="." instance=ExtResource("control")]
+position = Vector2(9696, -256)
+operation = "symbol"
+puzzle_id = 3
+item_id = &"P3_apple"
+display_name = "Relieve de la manzana"
+symbol = &"apple"
+
+[node name="Glyph" parent="P3_apple/Art" index="0"]
+texture = ExtResource("apple")
+scale = Vector2(0.088, 0.088)
+
+[node name="P3_snake" parent="." instance=ExtResource("control")]
+position = Vector2(9888, -256)
+operation = "symbol"
+puzzle_id = 3
+item_id = &"P3_snake"
+display_name = "Relieve de la serpiente"
+symbol = &"snake"
+
+[node name="Glyph" parent="P3_snake/Art" index="0"]
+texture = ExtResource("snake")
+scale = Vector2(0.088, 0.088)
+
+[node name="P4_crown" parent="." instance=ExtResource("control")]
+position = Vector2(8480, -896)
+operation = "symbol"
+puzzle_id = 4
+item_id = &"P4_crown"
+display_name = "Relieve de la corona"
+symbol = &"crown"
+
+[node name="Glyph" parent="P4_crown/Art" index="0"]
+texture = ExtResource("crown")
+scale = Vector2(0.088, 0.088)
+
+[node name="P4_apple" parent="." instance=ExtResource("control")]
+position = Vector2(8672, -896)
+operation = "symbol"
+puzzle_id = 4
+item_id = &"P4_apple"
+display_name = "Relieve de la manzana"
+symbol = &"apple"
+
+[node name="Glyph" parent="P4_apple/Art" index="0"]
+texture = ExtResource("apple")
+scale = Vector2(0.088, 0.088)
+
+[node name="P4_snake" parent="." instance=ExtResource("control")]
+position = Vector2(8864, -896)
+operation = "symbol"
+puzzle_id = 4
+item_id = &"P4_snake"
+display_name = "Relieve de la serpiente"
+symbol = &"snake"
+
+[node name="Glyph" parent="P4_snake/Art" index="0"]
+texture = ExtResource("snake")
+scale = Vector2(0.088, 0.088)
+
+[node name="HiddenMarks" type="Node2D" parent="Mechanism"]
+visible = false
+
+[node name="snake" type="Sprite2D" parent="Mechanism/HiddenMarks"]
+position = Vector2(448, 200)
+texture = ExtResource("snake")
+texture_filter = 2
+scale = Vector2(0.075, 0.075)
+z_index = -2
+modulate = Color(1.2,1.1,0.76,1)
+
+[node name="apple" type="Sprite2D" parent="Mechanism/HiddenMarks"]
+position = Vector2(640, 200)
+texture = ExtResource("apple")
+texture_filter = 2
+scale = Vector2(0.075, 0.075)
+z_index = -2
+modulate = Color(1.2,1.1,0.76,1)
+
+[node name="crown" type="Sprite2D" parent="Mechanism/HiddenMarks"]
+position = Vector2(256, 200)
+texture = ExtResource("crown")
+texture_filter = 2
+scale = Vector2(0.075, 0.075)
+z_index = -2
+modulate = Color(1.2,1.1,0.76,1)
+
+[node name="BellCrank" parent="." instance=ExtResource("control")]
+position = Vector2(8384, -256)
+operation = "crank"
+puzzle_id = 0
+item_id = &"BellCrank"
+display_name = "Manivela del Campanario"
+
+[node name="Glyph" parent="BellCrank/Art" index="0"]
+texture = ExtResource("crank")
+scale = Vector2(0.055, 0.055)
+position = Vector2(-24, -22)
+
+[node name="HintAnchor" parent="BellCrank" index="0"]
+position = Vector2(-24, -174)
+
+[node name="CrankSocket" parent="." instance=ExtResource("control")]
+position = Vector2(9056, -896)
+operation = "repair"
+puzzle_id = 0
+item_id = &"CrankSocket"
+display_name = "Mecanismo de la campana"
+inactive_texture = ExtResource("bell_mount_empty")
+active_texture = ExtResource("bell_mount_crank")
+
+[node name="Glyph" parent="CrankSocket/Art" index="0"]
+texture = ExtResource("bell_mount_empty")
+scale = Vector2(0.12,0.12)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CrankSocket" index="2"]
+libraries = {&"":SubResource("install_lib")}
+
+[node name="BellRope" parent="." instance=ExtResource("control")]
+position = Vector2(9248, -896)
+operation = "ring"
+puzzle_id = 0
+item_id = &"BellRope"
+display_name = "Tirar de la cadena"
+
+[node name="Art" parent="BellRope" index="1"]
+visible = false
+
+[node name="BellMotion" type="Node2D" parent="."]
+position = Vector2(9248, -896)
+
+[node name="Pivot" type="Node2D" parent="BellMotion"]
+position = Vector2(0, -464)
+z_index = -2
+
+[node name="Bell" type="Sprite2D" parent="BellMotion/Pivot"]
+position = Vector2(0, 124)
+texture = ExtResource("bell")
+texture_filter = 2
+scale = Vector2(0.23, 0.23)
+z_index = 0
+
+[node name="PullChain" type="Node2D" parent="BellMotion/Pivot"]
+position = Vector2(0, 238)
+z_index = -1
+
+[node name="Links" type="Sprite2D" parent="BellMotion/Pivot/PullChain"]
+texture = SubResource("pull_chain_links")
+texture_filter = 2
+centered = false
+offset = Vector2(-128, 0)
+scale = Vector2(0.1, 0.1)
+
+[node name="BellAnimation" type="AnimationPlayer" parent="."]
+libraries = {&"":SubResource("ring_lib")}
+
+[node name="BellSound" type="AudioStreamPlayer" parent="."]
+bus = &"Game"
+volume_db = -7.0
+max_polyphony = 3
+
+[node name="ArrivalBench" type="Sprite2D" parent="."]
+position = Vector2(8176, 327.024)
+texture = ExtResource("bench")
+texture_filter = 2
+scale = Vector2(0.195122, 0.195122)
+z_index = -3
+
+[node name="SacristyTable" type="Sprite2D" parent="."]
+position = Vector2(8384, -316.057)
+texture = ExtResource("desk")
+texture_filter = 2
+scale = Vector2(0.287356, 0.287356)
+z_index = -3
+
+[node name="SacristyBench" type="Sprite2D" parent="."]
+position = Vector2(8736, -311.958)
+texture = ExtResource("bench")
+texture_filter = 2
+scale = Vector2(0.191638, 0.191638)
+z_index = -3
+
+[node name="ArchiveDesk" type="Sprite2D" parent="."]
+position = Vector2(10080, -313.655)
+texture = ExtResource("desk")
+texture_filter = 2
+scale = Vector2(0.275862, 0.275862)
+z_index = -3
+
+[node name="HintAnchor" parent="Switch1" index="0"]
+position = Vector2(0, -176)
+
+[node name="HintAnchor" parent="Switch2" index="0"]
+position = Vector2(0, -176)
+
+[node name="HintAnchor" parent="Switch3" index="0"]
+position = Vector2(0, -176)
+
+[node name="Hanger" type="Sprite2D" parent="BellMotion"]
+position = Vector2(0,-576)
+texture = SubResource("hanger_links")
+texture_filter = 2
+centered = false
+offset = Vector2(-56, 0)
+scale = Vector2(0.1,0.1)
+z_index = -4
+
+[node name="Stone" parent="Slab_snake/Art" index="0"]
+region_rect = Rect2(17600, 768, 384, 128)
+modulate = Color(1,1,1,1)
+
+[node name="Stone" parent="Slab_crown/Art" index="0"]
+region_rect = Rect2(19008, 768, 384, 128)
+modulate = Color(1,1,1,1)
+
+[node name="Stone" parent="Slab_apple/Art" index="0"]
+region_rect = Rect2(20288, 768, 384, 128)
+modulate = Color(1,1,1,1)
+[node name="LeftUpperLip" type="StaticBody2D" parent="."]
+position = Vector2(8000, -256)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="LeftUpperLip"]
+position = Vector2(8, 32)
+shape = SubResource("left_stair_lip")
+
+[node name="Art" type="Sprite2D" parent="LeftUpperLip"]
+texture = ExtResource("stone")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(16000, -512, 32, 128)
+scale = Vector2(0.5, 0.5)
+modulate = Color(0.82, 0.8, 0.72, 1)
+
+[node name="WestStair" type="Area2D" parent="." groups=["ladders"]]
+position = Vector2(8064, -256)
+script = ExtResource("ladder_code")
+collision_layer = 4
+collision_mask = 2
+requires_jump_exit = true
+top_platform_path = NodePath("")
+initially_locked = false
+
+[node name="Collision" type="CollisionShape2D" parent="WestStair"]
+position = Vector2(0, 248)
+shape = SubResource("shape_18")
+
+[node name="Wood" type="Sprite2D" parent="WestStair"]
+position = Vector2(-36, 0)
+texture = ExtResource("ladder")
+texture_filter = 2
+scale = Vector2(0.423529, 0.423529)
+z_index = -1
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 170, 1511.11)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="WestStair"]
+libraries = {&"":SubResource("lib_deploy_RightStair")}
+
+[node name="WestEntry" type="Node2D" parent="." groups=["church_interactions"]]
+position = Vector2(8256, -256)
+script = ExtResource("interaction")
+kind = 3
+item_id = &"WestEntry"
+display_name = "Abrir puerta"
+unlock_condition = &""
+locked_message = "Tres relieves sujetan el cerrojo. Parece que falta encontrar su orden."
+gate_paths = Array[NodePath]([NodePath("Gate")])
+
+[node name="HintAnchor" type="Marker2D" parent="WestEntry"]
+position = Vector2(0, -160)
+
+[node name="Gate" parent="WestEntry" instance=ExtResource("door")]
+
+
+[node name="LockMark" type="Sprite2D" parent="WestEntry"]
+position = Vector2(0,-112)
+texture = ExtResource("padlock")
+scale = Vector2(0.035,0.035)
+z_index = 2
+modulate = Color(0.8, 0.22, 0.13, 1)
+
+[node name="WestEntryLintel" type="StaticBody2D" parent="."]
+position = Vector2(8240, -896)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="WestEntryLintel"]
+position = Vector2(16, 216)
+shape = SubResource("shape_17")
+
+[node name="Art" type="Sprite2D" parent="WestEntryLintel"]
+position = Vector2(0, 0)
+texture = ExtResource("wood")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(18720, -1792, 64, 864)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+
+[node name="EastEntry" type="Node2D" parent="." groups=["church_interactions"]]
+position = Vector2(11216, -256)
+script = ExtResource("interaction")
+kind = 3
+item_id = &"EastEntry"
+display_name = "Abrir puerta"
+unlock_condition = &""
+locked_message = "Tres relieves sujetan el cerrojo. Parece que falta encontrar su orden."
+gate_paths = Array[NodePath]([NodePath("Gate")])
+
+[node name="HintAnchor" type="Marker2D" parent="EastEntry"]
+position = Vector2(0, -160)
+
+[node name="Gate" parent="EastEntry" instance=ExtResource("door")]
+
+
+[node name="LockMark" type="Sprite2D" parent="EastEntry"]
+position = Vector2(0,-112)
+texture = ExtResource("padlock")
+scale = Vector2(0.035,0.035)
+z_index = 2
+modulate = Color(0.8, 0.22, 0.13, 1)
+
+[node name="EastEntryLintel" type="StaticBody2D" parent="."]
+position = Vector2(11200, -896)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="EastEntryLintel"]
+position = Vector2(16, 216)
+shape = SubResource("shape_17")
+
+[node name="Art" type="Sprite2D" parent="EastEntryLintel"]
+position = Vector2(0, 0)
+texture = ExtResource("wood")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(18720, -1792, 64, 864)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+
+[node name="SlabMarks" parent="." instance=ExtResource("control")]
+position = Vector2(10624, -256)
+operation = "read"
+puzzle_id = 0
+item_id = &"slab_marks"
+display_name = "La nota oculta de las losas"
+description = "Con las lámparas apagadas se lee el dorso de la página: «Primero gobernó la Corona; después llegó la Serpiente; por último nació la Manzana».\n\nLas figuras coinciden con las tres losas de la nave inferior. «Apaga allí las lámparas y que responda la fuerza que viene de lo alto. Cada piedra conservará su ajuste aunque vuelva la luz»."
+required_progress = &"light_owned"
+room_path = NodePath("../Mechanism")
+lighting_requirement = 2
+
+[node name="Art" parent="SlabMarks" index="1"]
+visible = false
+
+[node name="BelfryRelease" parent="." instance=ExtResource("control")]
+position = Vector2(8592, -256)
+operation = "release_stair"
+puzzle_id = 2
+item_id = &"belfry_release"
+display_name = "Torno de la escalera"
+switch_index = 0
+inactive_texture = ExtResource("lever")
+active_texture = ExtResource("lever_on")
+
+[node name="Glyph" parent="BelfryRelease/Art" index="0"]
+texture = ExtResource("lever")
+scale = Vector2(0.11, 0.11)
+
+[node name="CrankRetainer" type="Node2D" parent="."]
+position = Vector2(8360, -382)
+
+[node name="Chain" type="Sprite2D" parent="CrankRetainer"]
+texture = ExtResource("chain")
+scale = Vector2(0.04, 0.04)
+rotation = 1.5707963
+z_index = -3
+
+[node name="Lock" type="Sprite2D" parent="CrankRetainer"]
+texture = ExtResource("padlock")
+scale = Vector2(0.026, 0.026)
+z_index = -2
+modulate = Color(0.8, 0.22, 0.13, 1)
+
+[node name="VigilCrystal" parent="." instance=ExtResource("vigil_crystal")]
+position = Vector2(9568, -896)
+required_progress = &"puzzle_4_completed"
+
+[node name="VigilCrystalStand" type="Sprite2D" parent="."]
+position = Vector2(9568, -920)
+texture = ExtResource("altar")
+scale = Vector2(0.08233276, 0.08233276)
+z_index = -3
+
+[node name="WestStairBackground" type="Sprite2D" parent="."]
+position = Vector2(8000, -256)
+texture = ExtResource("background")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(9411.76, 271.059, 150.588, 752.941)
+scale = Vector2(0.85, 0.85)
+z_index = -20
+modulate = Color(0.78, 0.74, 0.69, 1)
+[node name="Art" parent="Switch1" index="1"]
+position = Vector2(0, -104)
+z_index = -4
+
+[node name="Art" parent="Switch2" index="1"]
+position = Vector2(0, -104)
+z_index = -4
+
+[node name="Art" parent="Switch3" index="1"]
+position = Vector2(0, -104)
+z_index = -4
+
+[node name="Art" parent="BelfryRelease" index="1"]
+position = Vector2(0, -104)
+z_index = -4
+
+[node name="HintAnchor" parent="BelfryRelease" index="0"]
+position = Vector2(0, -176)
+
+[node name="Art" parent="P3_crown" index="1"]
+position = Vector2(0, -104)
+z_index = -4
+
+[node name="HintAnchor" parent="P3_crown" index="0"]
+position = Vector2(0, -166)
+
+[node name="Art" parent="P3_apple" index="1"]
+position = Vector2(0, -104)
+z_index = -4
+
+[node name="HintAnchor" parent="P3_apple" index="0"]
+position = Vector2(0, -166)
+
+[node name="Art" parent="P3_snake" index="1"]
+position = Vector2(0, -104)
+z_index = -4
+
+[node name="HintAnchor" parent="P3_snake" index="0"]
+position = Vector2(0, -166)
+
+[node name="Art" parent="P4_crown" index="1"]
+position = Vector2(0, -104)
+z_index = -4
+
+[node name="HintAnchor" parent="P4_crown" index="0"]
+position = Vector2(0, -166)
+
+[node name="Art" parent="P4_apple" index="1"]
+position = Vector2(0, -104)
+z_index = -4
+
+[node name="HintAnchor" parent="P4_apple" index="0"]
+position = Vector2(0, -166)
+
+[node name="Art" parent="P4_snake" index="1"]
+position = Vector2(0, -104)
+z_index = -4
+
+[node name="HintAnchor" parent="P4_snake" index="0"]
+position = Vector2(0, -166)
+
+[node name="Art" parent="CrankSocket" index="1"]
+position = Vector2(0, -104)
+z_index = -4
+
+[node name="HintAnchor" parent="CrankSocket" index="0"]
+position = Vector2(0, -166)
+
+[node name="PopulationSpawns" type="Node2D" parent="."]
+
+[node name="Point01" type="Marker2D" parent="PopulationSpawns"]
+position = Vector2(8608, 384)
+
+[node name="Point02" type="Marker2D" parent="PopulationSpawns"]
+position = Vector2(9184, 384)
+
+[node name="Point03" type="Marker2D" parent="PopulationSpawns"]
+position = Vector2(9952, 384)
+
+[node name="Point04" type="Marker2D" parent="PopulationSpawns"]
+position = Vector2(10496, 384)
+
+[node name="Point05" type="Marker2D" parent="PopulationSpawns"]
+position = Vector2(10944, 384)
+
+[node name="Point06" type="Marker2D" parent="PopulationSpawns"]
+position = Vector2(11168, 384)
+
+[node name="Point07" type="Marker2D" parent="PopulationSpawns"]
+position = Vector2(8720, -256)
+
+[node name="Point08" type="Marker2D" parent="PopulationSpawns"]
+position = Vector2(9152, -256)
+
+[node name="Point09" type="Marker2D" parent="PopulationSpawns"]
+position = Vector2(10144, -256)
+
+[node name="Point10" type="Marker2D" parent="PopulationSpawns"]
+position = Vector2(10848, -256)
+
+[node name="Point11" type="Marker2D" parent="PopulationSpawns"]
+position = Vector2(8800, -896)
+
+[node name="Point12" type="Marker2D" parent="PopulationSpawns"]
+position = Vector2(9408, -896)
+
+[editable path="slab_inscription"]
+
+[editable path="circuit_inscription"]
+
+[editable path="archive_instructions"]
+
+[editable path="Switch1"]
+
+[editable path="Switch2"]
+
+[editable path="Switch3"]
+
+[editable path="P3_crown"]
+
+[editable path="P3_apple"]
+
+[editable path="P3_snake"]
+
+[editable path="P4_crown"]
+
+[editable path="P4_apple"]
+
+[editable path="P4_snake"]
+
+[editable path="BellCrank"]
+
+[editable path="CrankSocket"]
+
+[editable path="BellRope"]
+
+[editable path="Slab_snake"]
+
+[editable path="Slab_crown"]
+
+[editable path="Slab_apple"]
+
+[editable path="BelfryRelease"]
+
+[editable path="SlabMarks"]

@@ -1,0 +1,256 @@
+[gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/sky.png" id="e0"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/terrain/fill.png" id="e1"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/terrain/sand.png" id="e2"]
+[ext_resource type="Script" path="res://src/world/church_entrance_ladder.gd" id="e3"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/props/ladder.png" id="e4"]
+[ext_resource type="Script" path="res://src/world/church_interactable.gd" id="e5"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/props/lectern.png" id="e6"]
+[ext_resource type="PackedScene" path="res://scenes/world/quarry_structure.tscn" id="e7"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/terrain/sand_lid.png" id="e8"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/catacomb.png" id="e9"]
+[ext_resource type="Script" path="res://src/world/church_trigger.gd" id="e10"]
+
+[sub_resource type="RectangleShape2D" id="start"]
+size = Vector2(512, 960)
+
+[sub_resource type="RectangleShape2D" id="middle"]
+size = Vector2(384, 960)
+
+[sub_resource type="RectangleShape2D" id="approach"]
+size = Vector2(320, 960)
+
+[sub_resource type="RectangleShape2D" id="boundary"]
+size = Vector2(64, 1984)
+
+[sub_resource type="RectangleShape2D" id="retaining"]
+size = Vector2(64, 576)
+
+[sub_resource type="RectangleShape2D" id="ladder"]
+size = Vector2(128, 1104)
+
+[sub_resource type="RectangleShape2D" id="top_entry_shape"]
+size = Vector2(176, 160)
+
+[sub_resource type="RectangleShape2D" id="lid"]
+size = Vector2(128, 960)
+
+[sub_resource type="Animation" id="deploy_EntryLadder"]
+resource_name = &"deploy"
+length = 0.8
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/path = NodePath("Wood:visible")
+tracks/0/interp = 1
+tracks/0/keys = {"times":PackedFloat32Array(0,0.8),"transitions":PackedFloat32Array(1,1),"update":1,"values":[false,true]}
+[sub_resource type="AnimationLibrary" id="lib_EntryLadder"]
+_data = {&"deploy":SubResource("deploy_EntryLadder")}
+
+[sub_resource type="Shader" id="packed_sand_shader"]
+code = "shader_type canvas_item;\nuniform sampler2D ordinary_sand : source_color, repeat_enable, filter_linear;\nuniform float block_width = 256.0;\nuniform float edge_blend = 32.0;\nuniform float variation : hint_range(0.0, 1.0) = 0.12;\nvarying float block_x;\nvoid vertex() { block_x = VERTEX.x; }\nvoid fragment() {\n    float weight = smoothstep(0.0, edge_blend, min(block_x, block_width - block_x)) * variation;\n    vec3 sand = mix(texture(ordinary_sand, UV).rgb, texture(TEXTURE, UV).rgb, weight);\n    COLOR = vec4(sand, COLOR.a);\n}"
+
+[sub_resource type="ShaderMaterial" id="packed_sand_material"]
+shader = SubResource("packed_sand_shader")
+shader_parameter/ordinary_sand = ExtResource("e2")
+
+
+[sub_resource type="RectangleShape2D" id="fall_zone"]
+size = Vector2(128, 192)
+
+[node name="Exterior" type="Node2D"]
+[node name="Sky" type="Sprite2D" parent="."]
+position = Vector2(0, -512)
+texture = ExtResource("e0")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 811.2068965517241, 941.0)
+scale = Vector2(1.9723698193411265, 1.9723698193411265)
+z_index = -30
+[node name="SkyEntranceBlend" type="Sprite2D" parent="."]
+position = Vector2(1600, -512)
+texture = ExtResource("e0")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(811.2068965517241, 0, 97.3448275862069, 486.7241379310345)
+scale = Vector2(1.9723698193411265, 1.9723698193411265)
+z_index = -30
+[node name="BuriedPassageBackground" type="Sprite2D" parent="."]
+position = Vector2(1472, 384)
+texture = ExtResource("e9")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(1731.764705882353, -105.41176470588235, 150.58823529411765, 1129.4117647058824)
+scale = Vector2(0.85, 0.85)
+modulate = Color(0.69, 0.7, 0.73, 1)
+z_index = -25
+
+[node name="StartGround" type="StaticBody2D" parent="."]
+position = Vector2(0, 384)
+collision_layer = 1
+collision_mask = 0
+[node name="Collision" type="CollisionShape2D" parent="StartGround"]
+position = Vector2(256, 480)
+shape = SubResource("start")
+[node name="Art" type="Sprite2D" parent="StartGround"]
+texture = ExtResource("e2")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(0, 768, 1024, 1920)
+scale = Vector2(0.5, 0.5)
+
+[node name="MiddleGround" type="StaticBody2D" parent="."]
+position = Vector2(640, 384)
+collision_layer = 1
+collision_mask = 0
+[node name="Collision" type="CollisionShape2D" parent="MiddleGround"]
+position = Vector2(192, 480)
+shape = SubResource("middle")
+[node name="Art" type="Sprite2D" parent="MiddleGround"]
+texture = ExtResource("e2")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(1280, 768, 768, 1920)
+scale = Vector2(0.5, 0.5)
+
+[node name="ApproachGround" type="StaticBody2D" parent="."]
+position = Vector2(1152, 384)
+collision_layer = 1
+collision_mask = 0
+[node name="Collision" type="CollisionShape2D" parent="ApproachGround"]
+position = Vector2(160, 480)
+shape = SubResource("approach")
+[node name="Art" type="Sprite2D" parent="ApproachGround"]
+texture = ExtResource("e2")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(2304, 768, 640, 1920)
+scale = Vector2(0.5, 0.5)
+
+[node name="LeftBoundary" type="StaticBody2D" parent="."]
+position = Vector2(-64, -512)
+collision_layer = 1
+collision_mask = 0
+[node name="Collision" type="CollisionShape2D" parent="LeftBoundary"]
+position = Vector2(32, 992)
+shape = SubResource("boundary")
+[node name="Art" type="Sprite2D" parent="LeftBoundary"]
+texture = ExtResource("e1")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(-128, -1024, 128, 3968)
+scale = Vector2(0.5, 0.5)
+
+[node name="EntryRetainingWall" type="StaticBody2D" parent="."]
+position = Vector2(1600, 384)
+collision_layer = 1
+collision_mask = 0
+[node name="Collision" type="CollisionShape2D" parent="EntryRetainingWall"]
+position = Vector2(32, 288)
+shape = SubResource("retaining")
+[node name="Art" type="Sprite2D" parent="EntryRetainingWall"]
+texture = ExtResource("e1")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(3200, 768, 128, 1152)
+scale = Vector2(0.5, 0.5)
+
+[node name="EntryLadder" type="Area2D" parent="." groups=["ladders"]]
+position = Vector2(1536, 384)
+script = ExtResource("e3")
+collision_layer = 0
+collision_mask = 2
+requires_jump_exit = true
+top_platform_path = NodePath("")
+initially_locked = true
+[node name="Collision" type="CollisionShape2D" parent="EntryLadder"]
+position = Vector2(0, 408)
+shape = SubResource("ladder")
+[node name="TopEntry" type="CollisionShape2D" parent="EntryLadder"]
+position = Vector2(32, -72)
+shape = SubResource("top_entry_shape")
+[node name="Wood" type="Sprite2D" parent="EntryLadder"]
+visible = false
+position = Vector2(-36, -48)
+texture = ExtResource("e4")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 170, 2380)
+scale = Vector2(0.4235294117647059, 0.4235294117647059)
+z_index = -1
+[node name="AnimationPlayer" type="AnimationPlayer" parent="EntryLadder"]
+libraries = {"":SubResource("lib_EntryLadder")}
+[node name="EntranceSign" type="Node2D" parent="." groups=["church_interactions"]]
+position = Vector2(1320, 384)
+script = ExtResource("e5")
+kind = 1
+item_id = &"church_entrance_sign"
+display_name = "La Iglesia"
+description = "La Iglesia. Lugar de vigilia y refugio de los viajeros."
+[node name="HintAnchor" type="Marker2D" parent="EntranceSign"]
+position = Vector2(0, -136)
+[node name="Art" type="Sprite2D" parent="EntranceSign"]
+position = Vector2(0, -55.62)
+texture = ExtResource("e6")
+texture_filter = 2
+z_index = 3
+scale = Vector2(0.18, 0.18)
+[node name="BreakableSlab" parent="." groups=["church_structures"] instance=ExtResource("e7")]
+position = Vector2(1536, 384)
+progress_key = &"relic_slab"
+[node name="Collision" parent="BreakableSlab" index="0"]
+position = Vector2(0, 480)
+shape = SubResource("lid")
+[node name="Stone" parent="BreakableSlab/Art" index="0"]
+material = SubResource("packed_sand_material")
+texture = ExtResource("e8")
+position = Vector2(-64, 0)
+scale = Vector2(0.5, 0.5)
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(2944, 768, 256, 1920)
+
+[node name="FallSafePoints" type="Node2D" parent="."]
+[node name="Start" type="Marker2D" parent="FallSafePoints"]
+position = Vector2(160, 384)
+[node name="FirstLeft" type="Marker2D" parent="FallSafePoints"]
+position = Vector2(432, 384)
+[node name="FirstRight" type="Marker2D" parent="FallSafePoints"]
+position = Vector2(720, 384)
+[node name="SecondLeft" type="Marker2D" parent="FallSafePoints"]
+position = Vector2(944, 384)
+[node name="SecondRight" type="Marker2D" parent="FallSafePoints"]
+position = Vector2(1232, 384)
+[node name="FirstFall" type="Area2D" parent="." groups=["church_triggers"]]
+position = Vector2(576, 1248)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("e10")
+trigger_id = &"exterior_fall_first"
+[node name="Collision" type="CollisionShape2D" parent="FirstFall"]
+shape = SubResource("fall_zone")
+[node name="SecondFall" type="Area2D" parent="." groups=["church_triggers"]]
+position = Vector2(1088, 1248)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("e10")
+trigger_id = &"exterior_fall_second"
+[node name="Collision" type="CollisionShape2D" parent="SecondFall"]
+shape = SubResource("fall_zone")

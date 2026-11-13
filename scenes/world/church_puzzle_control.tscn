@@ -1,0 +1,23 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/world/church_puzzle_control.gd" id="code"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/terrain/fill.png" id="stone"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/puzzles/crown.png" id="glyph"]
+
+
+[node name="PuzzleControl" type="Node2D" groups=["church_interactions", "church_puzzle_controls"]]
+script = ExtResource("code")
+kind = 2
+
+[node name="HintAnchor" type="Marker2D" parent="."]
+position = Vector2(0, -174)
+
+[node name="Art" type="Node2D" parent="."]
+position = Vector2(0, -104)
+z_index = -1
+
+[node name="Glyph" type="Sprite2D" parent="Art"]
+position = Vector2(0, 0)
+texture = ExtResource("glyph")
+texture_filter = 2
+scale = Vector2(0.088, 0.088)
+z_index = 1

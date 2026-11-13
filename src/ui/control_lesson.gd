@@ -2,7 +2,7 @@ class_name ControlLesson
 extends RefCounted
 ## Controls and explanations share these definitions. Art is reused from gameplay.
 const LESSONS: Dictionary = {
-	&"room_light": {"title": "Sello de vigilia", "text": "Las salas con un sello de luna y sol responden a este hechizo. Desde el suelo, cambia su luz: en la oscuridad las arañas duermen y no hacen daño; con luz despiertan. El icono gris indica que aquí no se puede usar. No afecta a la cámara del jefe.", "actions": [&"room_light"], "art_animation": &"room_light", "art_frame": 2, "art_source": &"body"},
+	&"room_light": {"title": "Sello de vigilia", "text": "Desde cualquier punto de una sala compatible y estando de pie en el suelo, el cristal apaga sus lámparas durante 4 segundos. La oscuridad revela marcas y duerme a las arañas; siguen siendo vulnerables. Después las lámparas se encienden y las arañas despiertan. Volver a usarlo mientras está oscuro enciende antes, sin prolongar el efecto. No funciona en las catacumbas ni durante el jefe.", "actions": [&"room_light"], "art_animation": &"room_light", "art_frame": 2, "art_source": &"body"},
 	&"walk": {"title": "Caminar", "text": "Avanza hacia la derecha o regresa por el camino. Puedes detenerte cuando quieras para observar el bosque.", "actions": [&"move_left", &"move_right"], "art_animation": &"idle", "art_frame": 0, "art_source": &"body"},
 	&"crouch": {"title": "Agacharse y gatear", "text": "Mantén pulsado agacharse y avanza para pasar bajo las raíces. Suelta el botón para levantarte cuando haya espacio.", "actions": [&"move_down", &"move_left", &"move_right"], "art_animation": &"crouch_idle", "art_frame": 0, "art_source": &"body"},
 	&"jump": {"title": "Saltar", "text": "Pulsa para saltar. Mantén la dirección para avanzar en el aire y suelta antes el salto si necesitas llegar menos alto.", "actions": [&"jump"], "art_animation": &"jump", "art_frame": 0, "art_source": &"body"},
@@ -24,11 +24,20 @@ const LESSONS: Dictionary = {
 }
 
 static func get_lesson(id: StringName) -> Dictionary:
+	match id:
+		&"room_light": return {"title":"Luz y oscuridad", "text":"Desde cualquier punto de una sala compatible y estando de pie en el suelo, el cristal apaga sus lámparas durante 4 segundos. La oscuridad revela marcas y duerme a las arañas; siguen siendo vulnerables. Después las lámparas se encienden y las arañas despiertan. Volver a usarlo mientras está oscuro enciende antes, sin prolongar el efecto. No funciona en las catacumbas ni durante el jefe.", "actions":[&"room_light"], "art_animation":&"room_light", "art_frame":2, "art_source":&"body"}
+		&"church_relic": return {"title":"Cristal de vigilia", "text":"Desde cualquier punto de una sala compatible y estando de pie en el suelo, el cristal apaga sus lámparas durante 4 segundos. La oscuridad revela marcas y duerme a las arañas; siguen siendo vulnerables. Después las lámparas se encienden y las arañas despiertan. Volver a usarlo mientras está oscuro enciende antes, sin prolongar el efecto. No funciona en las catacumbas ni durante el jefe.", "actions":[&"interact"], "texture_path":"res://assets/environments/church/items/light_charm.png"}
+		&"church_attraction": return {"title":"Atracción de corazones", "text":"Los corazones cercanos se acercarán a Elizabeth si tiene espacio para una carga de curación. La atracción alcanza 160 px, respeta las paredes y no aumenta el botín ni recupera vida automáticamente.", "actions":[], "texture_path":"res://assets/environments/church/items/attraction_charm.png"}
+		&"church_search": return {"title":"Los libros de la casa", "text":"Examina documentos e inscripciones con E. Las notas de una habitación pueden explicar mecanismos de otra. Puedes volver a leerlas y regresar por los caminos abiertos.", "actions":[&"interact"], "texture_path":"res://assets/environments/church/props/lectern.png"}
+		&"church_refuges": return {"title":"Refugios sobre las tumbas", "text":"Los insectos vuelan entre las plataformas de la cripta. Puedes evitarlos usando los distintos niveles: trepa por las escaleras y salta hacia una plataforma. Observa su recorrido antes de continuar. Aquí el cristal no controla la oscuridad.", "actions":[&"jump"], "art_animation":&"jump", "art_frame":0}
 	return LESSONS.get(id, {})
 
 static func set_illustration(target: TextureRect, id: StringName, hero: Node = null, saved: Dictionary = {}) -> void:
 	var data: Dictionary = get_lesson(id)
 	target.material = null
+	if data.has("texture_path"):
+		target.texture = load(data.texture_path) as Texture2D
+		return
 	var animation: StringName = data.get("art_animation", &"idle")
 	var frames: SpriteFrames
 	var visual: AnimatedSprite2D = hero.get_node_or_null("Visual/Art") as AnimatedSprite2D if is_instance_valid(hero) else null
@@ -76,7 +85,7 @@ static func explanation(id: StringName, pad: bool, bindings: Dictionary) -> Stri
 			var input: String = "En el aire, inclina el joystick hacia abajo y pulsa %s; también sirve abajo en la cruceta." % attack if pad else "En el aire, mantén S y pulsa J."
 			return input + " El impacto rompe las losas con grietas y daña a los enemigos cercanos con un punto más que tu espada. Puedes repetirlo tras completar el movimiento y volver a saltar."
 		&"poison": return "Tu capacidad ha aumentado a cinco corazones. Pulsa %s para lanzar veneno al frente: paraliza al primer enemigo durante 1 segundo y causa 1 de daño cada segundo durante 6 segundos. Recarga en 6 segundos; no atraviesa paredes." % bindings[&"poison"]
-		&"room_light": return "Pulsa %s desde el suelo para encender o apagar toda la sala marcada con el sello de luna y sol. En la oscuridad las arañas duermen y son inofensivas; la luz las despierta. Luna azul: apagada. Sol dorado: encendida. Icono gris: fuera de una sala compatible. Recibir daño interrumpe el gesto. No afecta al jefe." % bindings[&"room_light"]
+		&"room_light": return "Pulsa %s de pie y en el suelo de una sala compatible. Las lámparas se apagan 4 segundos: aparecen marcas y las arañas duermen. Después se encienden solas. Volver a pulsar las enciende antes; no alarga la oscuridad. No funciona en las catacumbas ni durante el jefe." % bindings[&"room_light"]
 		&"pause": return "Pulsa %s para abrir la pausa. Puedes consultar Controles y Tutoriales, ajustar las opciones o volver al menú. Al continuar, suelta %s para evitar una acción accidental." % [bindings[&"ui_cancel"], bindings[&"ui_accept"]]
 	return str(get_lesson(id).get("text", ""))
 
@@ -119,6 +128,9 @@ static func available(hero: Node, saved: Dictionary = {}) -> Array[StringName]:
 	if int(hero.get("maximum_air_jumps")) > 0: result.append(&"double_jump")
 	if hero.get("can_ground_pound"): result.append(&"ground_pound")
 	if hero.get("can_poison"): result.append(&"poison")
-	if hero.get_node_or_null("RoomLightSpell") != null: result.append(&"room_light")
+	var light := hero.get_node_or_null("RoomLightSpell")
+	if light != null and light.get("enabled") == true: result.append(&"room_light")
+	for id: StringName in [&"church_relic", &"church_attraction", &"church_search", &"church_refuges"]:
+		if SaveManager.tutorial_seen(id): result.append(id)
 	if int(hero.get("sword_damage")) >= 2: result.append(&"sword_upgrade")
 	return result

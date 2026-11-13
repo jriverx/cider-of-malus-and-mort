@@ -1,0 +1,49 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/levels/church/apseapproach.tscn" id="approach"]
+[ext_resource type="PackedScene" path="res://scenes/levels/church/bosschamber.tscn" id="boss"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/terrain/wood.png" id="wood"]
+
+[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/house.png" id="threshold_bg"]
+
+[sub_resource type="RectangleShape2D" id="shape_1"]
+size = Vector2(64, 64)
+
+[node name="End" type="Node2D"]
+
+
+[node name="ApseApproach" parent="." instance=ExtResource("approach")]
+
+
+[node name="BossChamber" parent="." instance=ExtResource("boss")]
+
+
+[node name="Threshold" type="StaticBody2D" parent="."]
+position = Vector2(11456, 384)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Threshold"]
+position = Vector2(32, 32)
+shape = SubResource("shape_1")
+
+[node name="Art" type="Sprite2D" parent="Threshold"]
+position = Vector2(0, 0)
+texture = ExtResource("wood")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(22912, 768, 128, 128)
+scale = Vector2(0.5, 0.5)
+z_index = 0
+
+[node name="ThresholdBackground" type="Sprite2D" parent="."]
+position = Vector2(11456,-256)
+texture = ExtResource("threshold_bg")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(13477.65,271.06,75.29412,752.94118)
+scale = Vector2(0.85,0.85)
+z_index = -20
+modulate = Color(0.86,0.82,0.79,1)

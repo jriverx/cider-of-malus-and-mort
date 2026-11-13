@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/church_interactable.gd" id="interaction"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/items/light_charm.png" id="crystal"]
+
+[node name="VigilCrystal" type="Node2D" groups=["church_interactions"]]
+script = ExtResource("interaction")
+kind = 4
+item_id = &"vigil_crystal"
+display_name = "Cristal de vigilia"
+
+[node name="HintAnchor" type="Marker2D" parent="."]
+position = Vector2(0, -156)
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(0, -76)
+texture = ExtResource("crystal")
+scale = Vector2(0.16, 0.16)
+z_index = 91
