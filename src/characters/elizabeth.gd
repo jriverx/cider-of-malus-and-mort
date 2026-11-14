@@ -941,7 +941,7 @@ func grant_heart_upgrade(capacity: int = 4) -> void:
 	if maximum_hearts >= capacity: return
 	var added: int = capacity-maximum_hearts
 	maximum_hearts = capacity
-	restore_hearts(added)
+	restore_hearts(maximum_hearts)
 	heart_capacity_increased.emit(added)
 
 func grant_poison() -> void:
