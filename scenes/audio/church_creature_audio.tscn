@@ -1,7 +1,9 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://src/audio/church_creature_audio.gd" id="script"]
+[ext_resource type="AudioStream" path="res://assets/audio/enemies/church/spider_chitter.wav" id="spider_voice"]
 [node name="CreatureAudio" type="Node2D"]
 script = ExtResource("script")
+spider_voice_stream = ExtResource("spider_voice")
 [node name="Wings" type="AudioStreamPlayer2D" parent="."]
 bus = &"Game"
 attenuation = 1.4
@@ -10,6 +12,12 @@ panning_strength = 0.5
 bus = &"Game"
 attenuation = 1.4
 panning_strength = 0.5
+[node name="Voice" type="AudioStreamPlayer2D" parent="."]
+bus = &"Game"
+attenuation = 1.4
+panning_strength = 0.5
+[node name="Presentation" type="AudioStreamPlayer" parent="."]
+bus = &"Game"
 [node name="StepA" type="AudioStreamPlayer2D" parent="."]
 bus = &"Game"
 attenuation = 1.4

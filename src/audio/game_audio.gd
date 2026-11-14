@@ -25,10 +25,13 @@ const EFFECT_FILES: Dictionary = {
 	&"gate_close": ["res://assets/audio/world/gate_close.wav", -4.5],
 	&"door_open": ["res://assets/audio/world/door_open.wav", 4.5],
 	&"door_close": ["res://assets/audio/world/door_close.wav", 1.5],
+	&"bell_crank_install": ["res://assets/audio/world/bell_crank_install.wav", -3.0],
 	&"stone_break": ["res://assets/audio/world/stone_break.wav", -5.0],
 	&"ground_wave": ["res://assets/audio/world/stone_shockwave.wav", -6.0],
 	&"king_landing": ["res://assets/audio/world/king_landing.wav", -10.0],
 	&"king_fall": ["res://assets/audio/world/king_fall.wav", -8.0],
+	# Supplied TomMusic stone landing, with the original impact and cloth tail.
+	&"crypt_landing": ["res://assets/audio/characters/elizabeth/elizabeth_crypt_landing.wav", -4.0],
 	&"king_bite": ["res://assets/audio/world/king_monster_bite.wav", -6.5],
 	&"discovery": ["res://assets/audio/world/discovery.wav", -4.0],
 	&"armor": ["res://assets/audio/world/armor_rebound.wav", -3.0],

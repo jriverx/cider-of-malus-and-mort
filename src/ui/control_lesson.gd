@@ -3,9 +3,9 @@ extends RefCounted
 ## Controls and explanations share these definitions. Art is reused from gameplay.
 const LESSONS: Dictionary = {
 	&"room_light": {"title": "Sello de vigilia", "text": "Desde cualquier punto de una sala compatible y estando de pie en el suelo, el cristal apaga sus lámparas durante 4 segundos. La oscuridad revela marcas y duerme a las arañas; siguen siendo vulnerables. Después las lámparas se encienden y las arañas despiertan. Volver a usarlo mientras está oscuro enciende antes, sin prolongar el efecto. No funciona en las catacumbas ni durante el jefe.", "actions": [&"room_light"], "art_animation": &"room_light", "art_frame": 2, "art_source": &"body"},
-	&"walk": {"title": "Caminar", "text": "Avanza hacia la derecha o regresa por el camino. Puedes detenerte cuando quieras para observar el bosque.", "actions": [&"move_left", &"move_right"], "art_animation": &"idle", "art_frame": 0, "art_source": &"body"},
+	&"walk": {"title": "Caminar", "text": "Avanza hacia la derecha o regresa por el camino.", "actions": [&"move_left", &"move_right"], "art_animation": &"idle", "art_frame": 0, "art_source": &"body"},
 	&"crouch": {"title": "Agacharse y gatear", "text": "Mantén pulsado agacharse y avanza para pasar bajo las raíces. Suelta el botón para levantarte cuando haya espacio.", "actions": [&"move_down", &"move_left", &"move_right"], "art_animation": &"crouch_idle", "art_frame": 0, "art_source": &"body"},
-	&"jump": {"title": "Saltar", "text": "Pulsa para saltar. Mantén la dirección para avanzar en el aire y suelta antes el salto si necesitas llegar menos alto.", "actions": [&"jump"], "art_animation": &"jump", "art_frame": 0, "art_source": &"body"},
+	&"jump": {"title": "Saltar", "text": "Pulsa para saltar. Mantén la dirección para avanzar en el aire.", "actions": [&"jump"], "art_animation": &"jump", "art_frame": 0, "art_source": &"body"},
 	&"swim": {"title": "Nadar y salir del agua", "text": "Elizabeth flota sin perder vida. Nada hacia una orilla y salta para salir. Dentro del agua no puedes hacer dash ni agacharte.", "actions": [&"move_left", &"move_right", &"jump"], "art_animation": &"swim", "art_frame": 0, "art_source": &"water"},
 	&"dash": {"title": "Dash", "text": "Cruza rápidamente el espacio que tienes delante, también en el aire. Úsalo para salir de la caída de las bellotas: el dash no evita el daño por sí solo.", "actions": [&"dash"], "art_animation": &"dash", "art_frame": 0, "art_source": &"body"},
 	&"interact": {"title": "Examinar e interactuar", "text": "El círculo blanco señala un objeto o una persona con quien puedes interactuar. Acércate: aparecerá el botón cuando Elizabeth pueda usarlo. Suelta el botón entre pulsaciones.", "actions": [&"interact"], "art_animation": &"idle", "art_frame": 0, "art_source": &"body"},
@@ -29,7 +29,6 @@ static func get_lesson(id: StringName) -> Dictionary:
 		&"church_relic": return {"title":"Cristal de vigilia", "text":"Desde cualquier punto de una sala compatible y estando de pie en el suelo, el cristal apaga sus lámparas durante 4 segundos. La oscuridad revela marcas y duerme a las arañas; siguen siendo vulnerables. Después las lámparas se encienden y las arañas despiertan. Volver a usarlo mientras está oscuro enciende antes, sin prolongar el efecto. No funciona en las catacumbas ni durante el jefe.", "actions":[&"interact"], "texture_path":"res://assets/environments/church/items/light_charm.png"}
 		&"church_attraction": return {"title":"Atracción de corazones", "text":"Los corazones cercanos se acercarán a Elizabeth si tiene espacio para una carga de curación. La atracción alcanza 160 px, respeta las paredes y no aumenta el botín ni recupera vida automáticamente.", "actions":[], "texture_path":"res://assets/environments/church/items/attraction_charm.png"}
 		&"church_search": return {"title":"Los libros de la casa", "text":"Examina documentos e inscripciones con E. Las notas de una habitación pueden explicar mecanismos de otra. Puedes volver a leerlas y regresar por los caminos abiertos.", "actions":[&"interact"], "texture_path":"res://assets/environments/church/props/lectern.png"}
-		&"church_refuges": return {"title":"Refugios sobre las tumbas", "text":"Los insectos vuelan entre las plataformas de la cripta. Puedes evitarlos usando los distintos niveles: trepa por las escaleras y salta hacia una plataforma. Observa su recorrido antes de continuar. Aquí el cristal no controla la oscuridad.", "actions":[&"jump"], "art_animation":&"jump", "art_frame":0}
 	return LESSONS.get(id, {})
 
 static func set_illustration(target: TextureRect, id: StringName, hero: Node = null, saved: Dictionary = {}) -> void:
@@ -69,10 +68,10 @@ static func explanation(id: StringName, pad: bool, bindings: Dictionary) -> Stri
 	var advance: String = bindings[&"dialogue_advance"]
 	var direction: String = "el joystick izquierdo o la cruceta" if pad else "A/D"
 	match id:
-		&"walk": return "Usa %s para avanzar o regresar. Suelta la dirección para detenerte y observar el camino." % direction
+		&"walk": return "Usa %s para avanzar o regresar." % direction
 		&"crouch":
-			return "Inclina el joystick izquierdo hacia abajo y hacia un lado para gatear bajo las raíces. También puedes usar abajo y un lado en la cruceta. Deja de indicar abajo para levantarte cuando haya espacio." if pad else "Mantén S y usa A/D para gatear bajo las raíces. Suelta S para levantarte cuando haya espacio."
-		&"jump": return "Pulsa %s para saltar. Usa %s para avanzar en el aire. Si sueltas %s antes, el salto será más corto." % [jump, direction, jump]
+			return "Inclina el joystick izquierdo hacia abajo y hacia un lado para gatear bajo las raíces. También puedes usar abajo y un lado en la cruceta. Deja de inclinar el joystick hacia abajo para levantarte cuando haya espacio." if pad else "Mantén S y usa A/D para gatear bajo las raíces. Suelta S para levantarte cuando haya espacio."
+		&"jump": return "Pulsa %s para saltar. Usa %s para avanzar en el aire." % [jump, direction]
 		&"swim": return "Elizabeth flota sin perder vida. Nada hacia los lados con %s y pulsa %s para salir por una orilla. En el agua no puedes hacer dash ni agacharte." % [direction, jump]
 		&"dash": return "Pulsa %s para cruzar rápidamente el espacio que tienes delante, también en el aire. Úsalo para escapar de la caída de bellotas. El dash no te hace invulnerable." % bindings[&"dash"]
 		&"interact": return "El círculo blanco señala algo que puedes examinar o usar. Acércate y pulsa %s cuando aparezca. Para avanzar una conversación, %s. Suelta %s entre interacciones." % [interact, "pulsa " + advance if pad else "vuelve a pulsar E", advance]
@@ -130,7 +129,7 @@ static func available(hero: Node, saved: Dictionary = {}) -> Array[StringName]:
 	if hero.get("can_poison"): result.append(&"poison")
 	var light := hero.get_node_or_null("RoomLightSpell")
 	if light != null and light.get("enabled") == true: result.append(&"room_light")
-	for id: StringName in [&"church_relic", &"church_attraction", &"church_search", &"church_refuges"]:
+	for id: StringName in [&"church_relic", &"church_attraction", &"church_search"]:
 		if SaveManager.tutorial_seen(id): result.append(id)
 	if int(hero.get("sword_damage")) >= 2: result.append(&"sword_upgrade")
 	return result

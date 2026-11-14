@@ -4,7 +4,7 @@ extends Node2D
 signal progress_changed(changes: Dictionary)
 # dsp9000, Old Church Bell.wav (CC0): https://freesound.org/people/dsp9000/sounds/76405/
 @export var bell_sound: AudioStream
-@export_multiline var notebook_glare_thought: String = "Hay algo más escrito… El reflejo de las lámparas no me deja distinguirlo."
+@export_multiline var notebook_glare_thought: String = "El reflejo de las lámparas no me deja leer lo que hay al otro lado de la página. Tal vez pueda apagarlas."
 var progress: Dictionary = {}
 var _controls: Array[ChurchPuzzleControl] = []
 var _plates: Array[ChurchPuzzleSlab] = []
@@ -68,7 +68,6 @@ func _apply_state(initial: bool = false) -> void:
 			door.completed = already_open and unlocked
 		door.get_node("LockMark").visible = not unlocked and not gate.is_open
 		door.get_node("LockMark").modulate = Color(0.8, 0.22, 0.13)
-		door.display_name = "Puerta bloqueada" if not unlocked else "Abrir puerta"
 	for control: ChurchPuzzleControl in _controls:
 		if control.operation == "crank": control.visible = not flag("has_bell_crank")
 		elif control.operation == "repair":
@@ -92,9 +91,9 @@ func authorize_interaction(control: ChurchInteractable) -> bool:
 	if control is ChurchPuzzleControl and control.operation == "read": return true
 	if control == $CourtyardExit:
 		_commit({"garden_gate_examined": true})
-		_message("garden_gate_examined", "La puerta del jardín está cerrada. Los cables del cerrojo se reparten por la iglesia. Tendré que liberarlos.")
+		_message("garden_gate_examined", "La salida al patio sigue bloqueada. Parece que hay otros mecanismos en la iglesia que mantienen cerrada la puerta.")
 	else:
-		_message("find_exit_first", "El cable de este cierre llega hasta la antesala. Debo comprobar primero la salida.")
+		_message("find_exit_first", "Este cierre parece estar conectado con la entrada. Será mejor revisar esa puerta primero.")
 	return false
 
 func _light_changed(_lit: bool) -> void:
@@ -126,14 +125,14 @@ func _refresh_panel() -> void:
 func _on_plate(symbol: StringName, plate: ChurchPuzzleSlab) -> void:
 	if not _hero.controls_enabled or _hero.dead: return
 	if not flag("garden_gate_examined"):
-		_message("find_exit_first", "El cable de este cierre llega hasta la antesala. Debo comprobar primero la salida.")
+		_message("find_exit_first", "Este cierre parece estar conectado con la entrada. Será mejor revisar esa puerta primero.")
 		return
 	if not flag("slabs_discovered"): _commit({"slabs_discovered": true})
 	if not flag("light_owned") or not flag("puzzle_4_completed"):
-		_message("slabs_asleep", "La piedra no responde. Parece que algo mantiene dormido el mecanismo.")
+		_message("slabs_asleep", "La losa no responde. Quizá tenga que activar algo más antes de intentarlo.")
 		return
 	if $NaveRear.lit:
-		_message("slabs_lamps", "El resplandor de las lámparas borra las marcas de la piedra.")
+		_message("slabs_lamps", "La luz no me deja distinguir los símbolos de la piedra. Tal vez deba apagar las lámparas.")
 		return
 	var accepted: bool = $Sequences/Slabs.submit(symbol)
 	plate.flash(accepted)
@@ -146,25 +145,25 @@ func _on_sequence_error(id: int) -> void:
 	else:
 		for control: ChurchPuzzleControl in _controls:
 			if control.puzzle_id == id and control.operation in ["symbol", "switch"]: control.flash(false)
-	_message("sequence_error_" + str(id), "El circuito no está equilibrado. Debo revisar los ajustes." if id == 2 else "El mecanismo ha vuelto al principio. Debo revisar el orden.")
+	_message("sequence_error_" + str(id), "No ha funcionado. Debo comprobar si las palancas están en la posición correcta." if id == 2 else "Los símbolos han vuelto a su posición inicial. Debo intentar otro orden.")
 
 func _on_sequence_complete(id: int) -> void:
 	if id == 1:
 		_commit({"puzzle_1_completed": true})
 		GameAudio.play_effect(&"gate_close", _hero, -8)
-		_message("courtyard_unlocked", "El cierre de la salida ha cedido.")
+		_message("courtyard_unlocked", "¡Funcionó! Parece que la puerta de salida se ha desbloqueado.")
 	elif id == 3:
 		_commit({"puzzle_3_completed": true})
-		_message("crank_released", "He oído soltarse un cierre al otro lado del Archivo.")
+		_message("crank_released", "He escuchado un ruido cerca del Archivo. Parece que algo se ha desbloqueado.")
 	else:
 		_commit({"bell_sequence_ready": true})
-		_message("bell_ready", "El cable ya tiene tensión. Ahora puedo hacer sonar la campana.")
+		_message("bell_ready", "¡Los controles están en la posición correcta! Ahora puedo intentar tocar la campana.")
 	GameAudio.play_effect(&"discovery", _hero, -5)
 
 func _on_panel_complete() -> void:
 	_commit({"puzzle_2_completed": true})
 	GameAudio.play_effect(&"discovery", _hero, -5)
-	_message("circuit_powered", "El circuito está estable. Un cable transmite la fuerza hacia arriba.")
+	_message("circuit_powered", "¡Las palancas han funcionado! He escuchado que algo se movió en la parte superior de la iglesia.")
 
 func interact(control: ChurchPuzzleControl) -> void:
 	match control.operation:
@@ -179,10 +178,10 @@ func interact(control: ChurchPuzzleControl) -> void:
 		"switch":
 			if not flag("panel_discovered"): _commit({"panel_discovered": true})
 			if not flag("puzzle_3_completed"):
-				_message("panel_retained", "Las palancas están retenidas. Un cable se pierde entre las estanterías del Archivo.")
+				_message("panel_retained", "No puedo mover las palancas. Parece que algo en el Archivo las mantiene bloqueadas.")
 				return
 			if panel.solved:
-				_message("panel_fixed", "El circuito está estable. No conviene tocarlo."); return
+				_message("panel_fixed", "Las palancas ya están en la posición correcta. Mejor no tocarlas."); return
 			panel.toggle(control.switch_index)
 			if panel.solved or panel._touched.has(false): control.flash(true)
 			GameAudio.play_effect(&"armor", control, -13)
@@ -197,11 +196,11 @@ func interact(control: ChurchPuzzleControl) -> void:
 		"crank":
 			if flag("has_bell_crank"): return
 			if not flag("puzzle_3_completed"):
-				_message("crank_retained", "Una abrazadera sujeta la manivela. Su cable se pierde entre los libros del Archivo.")
+				_message("crank_retained", "La manivela está asegurada con un cierre. Su cable se pierde entre los libros del Archivo.")
 				return
 			_commit({"has_bell_crank": true})
 			GameAudio.play_effect(&"discovery", control, -5)
-			_message("crank_found", "Una manivela. La placa dice «Campanario».")
+			_message("crank_found", "¡La manivela del Campanario! Seguro que me servirá más adelante.")
 		"release_stair":
 			if flag("bell_stair_released"): return
 			if not flag("bell_access_unlocked"):
@@ -210,24 +209,24 @@ func interact(control: ChurchPuzzleControl) -> void:
 			_commit({"bell_stair_released": true})
 			$BellStair.deploy()
 			GameAudio.play_effect(&"gate_close", control, -8)
-			_message("stair_released", "La escalera ha bajado.")
+			_message("stair_released", "¡La escalera ha bajado! Ahora puedo continuar.")
 		"repair":
 			if not flag("has_bell_crank"):
 				_message("bell_missing", "Parece que falta una pieza del mecanismo."); return
 			if flag("bell_crank_installed"):
-				_message("bell_repaired", "La manivela está firme. Faltan los ajustes de los tres controles."); return
+				_message("bell_repaired", "La manivela ya está colocada. Ahora tengo que ajustar los tres controles."); return
 			_commit({"bell_crank_installed": true})
 			$CrankSocket/AnimationPlayer.play(&"install")
-			GameAudio.play_effect(&"door_open", control, -8)
+			GameAudio.play_effect(&"bell_crank_install", control)
 		"ring":
 			if flag("puzzle_4_completed"): return
 			if not flag("bell_crank_installed"):
 				_message("bell_missing", "Parece que falta una pieza del mecanismo."); return
 			if not flag("bell_sequence_ready"):
-				_message("bell_not_ready", "El cable sigue flojo. Los tres controles deben ajustar la tensión."); return
+				_message("bell_not_ready", "La cadena no se mueve. Debo encontrar la combinación correcta de los tres controles."); return
 			_commit({"puzzle_4_completed": true})
 			$BellAnimation.play(&"ring")
-			_message("crystal_awake", "La vibración ha despertado un brillo junto a la campana.")
+			_message("crystal_awake", "¡La campana ha sonado! Espera... ¿Qué es eso que ha aparecido?")
 
 func _on_notebook_closed() -> void:
 	if notebook_glare_thought.is_empty() or flag("read_slab_marks") or flag("puzzle_1_completed"): return
@@ -236,7 +235,8 @@ func _on_notebook_closed() -> void:
 
 func _bell_strike() -> void:
 	if bell_sound == null: return
-	$BellSound.stream = bell_sound
+	# Keep the previous toll's resonance while the next strike begins.
+	if $BellSound.stream != bell_sound: $BellSound.stream = bell_sound
 	$BellSound.play()
 
 func _message(id: String, text: String) -> void:

@@ -9,11 +9,16 @@ signal cue_played(cue: StringName)
 @export var action_stream: AudioStream
 @export var step_streams: Array[AudioStream] = []
 @export var landing_stream: AudioStream
+@export_group("Common spiders")
+@export var spider_voice_stream: AudioStream
+@export_range(-40, 0, 0.5) var spider_voice_volume_db: float = -6.0
+@export_range(1, 8, 0.1) var spider_voice_interval: float = 3.5
 @export_group("Spectral boss")
 @export var transformation_stream: AudioStream
 @export var web_stream: AudioStream
 @export var summon_stream: AudioStream
 @export var collapse_stream: AudioStream
+@export_range(-40, 6, 0.5) var presentation_volume_db: float = 4.0
 @export_group("Mix")
 @export_range(-40, 6, 0.5) var loop_volume_db: float = -4.0
 @export_range(-40, 6, 0.5) var action_volume_db: float = -2.0
@@ -22,12 +27,15 @@ signal cue_played(cue: StringName)
 @onready var actor: CharacterBody2D = get_parent() as CharacterBody2D
 @onready var wings: AudioStreamPlayer2D = $Wings
 @onready var action: AudioStreamPlayer2D = $Action
+@onready var voice: AudioStreamPlayer2D = $Voice
+@onready var presentation: AudioStreamPlayer = $Presentation
 @onready var feet: Array[AudioStreamPlayer2D] = [$StepA, $StepB]
 var _previous: StringName
 var _fired: bool = false
 var _last_position := Vector2.ZERO
 var _distance: float = 0.0
 var _step_index: int = 0
+var _voice_wait: float = 0.0
 
 func _ready() -> void:
 	_last_position = actor.global_position
@@ -42,8 +50,11 @@ func _ready() -> void:
 	wings.volume_db = loop_volume_db
 	action.stream = action_stream
 	action.volume_db = action_volume_db
-	for voice: AudioStreamPlayer2D in [wings, action, feet[0], feet[1]]:
-		voice.max_distance = audible_distance
+	voice.stream = spider_voice_stream
+	voice.volume_db = spider_voice_volume_db
+	presentation.volume_db = presentation_volume_db
+	for output: AudioStreamPlayer2D in [wings, action, voice, feet[0], feet[1]]:
+		output.max_distance = audible_distance
 	if profile == 1: actor.ready.connect(_connect_animation, CONNECT_ONE_SHOT)
 
 func _connect_animation() -> void:
@@ -52,7 +63,10 @@ func _connect_animation() -> void:
 func _can_be_heard() -> bool:
 	if not actor.is_visible_in_tree() or actor.get("_suspended") == true or actor.get("_cancelled") == true: return false
 	var hero := get_tree().get_first_node_in_group("player") as Elizabeth
-	return is_instance_valid(hero) and not hero.dead and hero.global_position.distance_to(actor.global_position) <= audible_distance
+	if not is_instance_valid(hero) or hero.dead: return false
+	# The introduction is an arena event, audible even from the entrance.
+	if profile == 5 and actor.active and actor.state in [&"ghost", &"depart", &"transform"]: return true
+	return hero.global_position.distance_to(actor.global_position) <= audible_distance
 
 func _available() -> bool:
 	return not actor.dead and actor.get("light_sleeping") != true and _can_be_heard()
@@ -63,7 +77,8 @@ func _paralyzed() -> bool:
 	if profile == 5: return float(actor.get("_stun_left")) > 0
 	return false
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	_voice_wait = maxf(0.0, _voice_wait - delta)
 	var moved: float = absf(actor.global_position.x - _last_position.x)
 	_last_position = actor.global_position
 	if profile == 5 and actor.dead and _can_be_heard():
@@ -76,12 +91,17 @@ func _physics_process(_delta: float) -> void:
 		stop_all()
 		return
 	var frozen: bool = _paralyzed()
-	for voice: AudioStreamPlayer2D in [wings, action, feet[0], feet[1]]: voice.stream_paused = frozen
+	presentation.stream_paused = frozen
+	for output: AudioStreamPlayer2D in [wings, action, voice, feet[0], feet[1]]: output.stream_paused = frozen
 	if frozen: return
 	if profile == 0 and wings.stream != null and not wings.playing:
 		wings.play()
 		cue_played.emit(&"wings")
 	var state: StringName = actor.state
+	if profile in [2, 3, 4] and state in [&"walk", &"prepare", &"jump"] and is_instance_valid(actor.get("_player")) and _voice_wait <= 0.0 and voice.stream != null:
+		voice.play()
+		_voice_wait = spider_voice_interval
+		cue_played.emit(&"spider_voice")
 	if state != _previous:
 		_previous = state
 		_fired = false
@@ -118,10 +138,11 @@ func _physics_process(_delta: float) -> void:
 
 func _event(stream: AudioStream, cue: StringName, duration: float = 0.0) -> void:
 	if stream == null: return
-	action.stream = stream
-	action.stream_paused = false
-	action.pitch_scale = clampf(stream.get_length() / duration, 0.75, 1.35) if duration > 0.0 else 1.0
-	action.play()
+	var output: Node = presentation if cue in [&"ghost_depart", &"transformation"] else action
+	output.stream = stream
+	output.stream_paused = false
+	output.pitch_scale = clampf(stream.get_length() / duration, 0.75, 1.35) if duration > 0.0 else 1.0
+	output.play()
 	cue_played.emit(cue)
 
 func _moth_frame() -> void:
@@ -133,15 +154,17 @@ func _moth_frame() -> void:
 
 func _step(cue: StringName, gain: float = 0, special: AudioStream = null) -> void:
 	if step_streams.is_empty() and special == null: return
-	var voice: AudioStreamPlayer2D = feet[_step_index % feet.size()]
-	voice.stream = special if special != null else step_streams[_step_index % step_streams.size()]
+	var output: AudioStreamPlayer2D = feet[_step_index % feet.size()]
+	output.stream = special if special != null else step_streams[_step_index % step_streams.size()]
 	_step_index += 1
-	voice.volume_db = step_volume_db + gain
-	voice.play()
+	output.volume_db = step_volume_db + gain
+	output.play()
 	cue_played.emit(cue)
 
 func stop_all() -> void:
 	wings.stop()
 	action.stop()
-	for voice: AudioStreamPlayer2D in feet: voice.stop()
+	voice.stop()
+	presentation.stop()
+	for output: AudioStreamPlayer2D in feet: output.stop()
 	_distance = 0

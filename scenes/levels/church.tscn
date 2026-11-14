@@ -31,6 +31,12 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/lore_reader.tscn" id="e29"]
 [ext_resource type="Script" path="res://src/ui/interaction_markers.gd" id="e30"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="e31"]
+[ext_resource type="PackedScene" path="res://scenes/audio/level_soundscape.tscn" id="soundscape"]
+[ext_resource type="Script" path="res://src/audio/church_soundscape.gd" id="church_soundscape"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/church_journey_loop.ogg" id="journey_music"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/church_safe_space_loop.ogg" id="safe_music"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/church_cave_loop.ogg" id="cave_ambience"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/boss_loop.ogg" id="boss_music"]
 
 [ext_resource type="Script" path="res://src/levels/church_spider_population.gd" id="population"]
 [sub_resource type="RectangleShape2D" id="s0"]
@@ -148,15 +154,15 @@ position = Vector2(15936, 384)
 [node name="Entrance" parent="Ghosts" instance=ExtResource("e15")]
 position = Vector2(4352, 192)
 visible = true
-messages = Array[String](["Fantasma: Un paso más y te quedarás aquí. ¿Qué buscas?","Elizabeth: Me llamo Elizabeth. El Rey Conejo me indicó este camino. Busco la Manzana Sagrada para detener Cider.","Fantasma: El rey ya no decide quién atraviesa esta iglesia. Mi señor ordenó sellar el paso.","Elizabeth: En las canteras vi lo que está haciendo la enfermedad. No puedo regresar sin una cura.","Fantasma: Entonces tendrás que seguir sin tu espada."])
+messages = Array[String](["Fantasma: ¿Quién eres y qué haces aquí?", "Elizabeth: Me llamo Elizabeth. El Rey Conejo me dijo que aquí encontraría a alguien que pudiera ayudarme", "Fantasma: Entonces has llegado demasiado tarde. Ya no queda nadie que pueda ayudarte", "Elizabeth: ¿Qué ocurrió aquí?", "Fantasma: Eso ya no importa. Deberías marcharte mientras todavía puedas", "Elizabeth: No puedo regresar. Estoy buscando la Manzana Sagrada para acabar con la Oscuridad que está enfermando a mi pueblo", "Fantasma: ¿La Manzana Sagrada? Así que eso es lo que buscas...", "Elizabeth: ¿Sabes dónde puedo encontrarla?", "Fantasma: Sé que deberías irte", "Elizabeth: No pienso marcharme sin encontrar una cura", "Fantasma: Entonces tendrás que continuar sin tu espada"])
 [node name="Trial" parent="Ghosts" instance=ExtResource("e15")]
 position = Vector2(8448, 1824)
 visible = false
-messages = Array[String](["Fantasma: No saldrás viva de estas catacumbas."])
+messages = Array[String](["Fantasma: ¿Todavía sigues con vida? No importa cuánto lo intentes, nunca saldrás de estas catacumbas"])
 [node name="Final" parent="Ghosts" instance=ExtResource("e15")]
 position = Vector2(14464, 384)
 visible = false
-messages = Array[String](["Elizabeth: Has cerrado cada salida desde que llegué. ¿A quién estás protegiendo?","Fantasma: Al Señor Oscuro. Nadie llegará al Jardín del Edén mientras yo guarde este paso.","Elizabeth: Cider ya alcanzó la madriguera y las canteras. La manzana puede salvar a quienes siguen allí.","Fantasma: Mi señor sabía que vendrías. Esta vez no habrá otra salida."])
+messages = Array[String](["Elizabeth: ¡Otra vez tú! ¿Por qué te empeñas tanto en impedirme el paso?", "Fantasma: Porque tengo órdenes de proteger este lugar. Nadie debe llegar al Jardín del Edén", "Elizabeth: ¿El Jardín del Edén? ¿Es allí donde se encuentra la Manzana Sagrada?", "Fantasma: Así es. Pero mi señor no permitirá que nadie se acerque a ella", "Elizabeth: ¿Tu señor?", "Fantasma: El Señor Oscuro. Él gobierna estas tierras y nadie se atreve a desafiarlo", "Elizabeth: Si la manzana puede salvar a mi pueblo, no puedo permitir que me detengas", "Fantasma: No comprendes a quién te estás enfrentando. Mi señor es mucho más poderoso de lo que imaginas", "Elizabeth: Eso no cambia lo que tengo que hacer. ¡Apártate de mi camino!", "Fantasma: ¡Entonces morirás aquí!"])
 [node name="BossArena" parent="." instance=ExtResource("e16")]
 position = Vector2(13312, -240)
 [node name="BossTrigger" type="Area2D" parent="." groups=["church_triggers"]]
@@ -244,3 +250,15 @@ marker_draw_layer = 120
 [node name="SpiderPopulation" type="Node" parent="."]
 script = ExtResource("population")
 spider_scenes = Array[PackedScene]([ExtResource("e13"),ExtResource("e12"),ExtResource("e14")])
+
+[node name="Soundscape" parent="." instance=ExtResource("soundscape")]
+script = ExtResource("church_soundscape")
+exploration_music = ExtResource("journey_music")
+underground_music = ExtResource("safe_music")
+battle_music = ExtResource("boss_music")
+music_volume_db = -9.0
+battle_trim_db = -2.4
+
+[node name="CatacombAmbience" type="AudioStreamPlayer" parent="Soundscape"]
+stream = ExtResource("cave_ambience")
+bus = &"Game"

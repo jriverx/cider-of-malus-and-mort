@@ -110,9 +110,6 @@ tracks/0/keys = {"times":PackedFloat32Array(0,0.8),"transitions":PackedFloat32Ar
 [sub_resource type="AnimationLibrary" id="lib_AscentLadder"]
 _data = {&"deploy":SubResource("deploy_AscentLadder")}
 
-[sub_resource type="RectangleShape2D" id="s24"]
-size = Vector2(96, 160)
-
 [sub_resource type="RectangleShape2D" id="s28"]
 size = Vector2(32, 1232)
 
@@ -397,15 +394,6 @@ scale = Vector2(0.4235294117647059, 0.4235294117647059)
 z_index = -1
 [node name="AnimationPlayer" type="AnimationPlayer" parent="AscentLadder"]
 libraries = {"":SubResource("lib_AscentLadder")}
-[node name="RefugeHint" type="Area2D" parent="." groups=["church_triggers"]]
-position = Vector2(4848, 1824)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("e6")
-trigger_id = &"refuge"
-[node name="Collision" type="CollisionShape2D" parent="RefugeHint"]
-position = Vector2(0, -80.0)
-shape = SubResource("s24")
 [node name="TrialEntrance" parent="." instance=ExtResource("e8")]
 position = Vector2(7424, 1824)
 [node name="TrialLintel" type="StaticBody2D" parent="."]
@@ -516,7 +504,7 @@ metadata/drop_direction = -1
 [node name="BattleMusic" type="AudioStreamPlayer" parent="SpiderTrial"]
 stream = ExtResource("e18")
 bus = &"Music"
-volume_db = -4.0
+volume_db = -11.4
 
 [node name="CatacombShade" type="Polygon2D" parent="."]
 z_index = 90

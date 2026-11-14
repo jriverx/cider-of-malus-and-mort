@@ -7,7 +7,7 @@ extends Node2D
 @export var recovery_frames: SpriteFrames
 @export var item_names: Dictionary = {}
 @export_multiline var hollow_ground_thought: String = "Este suelo suena hueco…"
-@export_multiline var sword_found_thought: String = "Mi espada… Está ahí. La necesito para defenderme."
+@export_multiline var sword_found_thought: String = "¡Mi espada! Ahí está. Tengo que recuperarla."
 @export_range(1, 6, 1) var exterior_fall_damage: int = 1
 @export_range(0.05, 1.0, 0.025) var exterior_fall_fade: float = 0.175
 @onready var elizabeth: Elizabeth = $Elizabeth
@@ -25,6 +25,7 @@ var _rooms: Array[ChurchRoom] = []
 var _interactions: Array[ChurchInteractable] = []
 var _interaction_armed: bool = false
 var _busy: bool = true
+var _crypt_fall_active: bool = false
 var _started: bool = false
 var _ghost: ChurchGhost
 var _dialogue_kind: StringName
@@ -196,7 +197,7 @@ func _arrive_house() -> void:
 	GameAudio.play_effect(&"gate_close", $Geometry/Catacombs/TrialExit)
 	progress["house_arrived"] = true
 	_save(&"house_arrival")
-	hud.queue_thought("house", "Habitaciones sobre las tumbas. Alguien siguió viviendo aquí.")
+	hud.queue_thought("house", "Estas habitaciones parecen abandonadas. Quizá encuentre algo que explique qué ocurrió aquí.")
 	_update_objective()
 
 func _check_hollow_ground() -> void:
@@ -322,7 +323,7 @@ func interact_with(chosen: ChurchInteractable) -> void:
 		return
 	if chosen.kind == 8:
 		if not elizabeth.room_light.enabled:
-			reader.open("Un soporte vacío", "Una pequeña cavidad atraviesa el hierro. Falta algo que pueda devolverle la luz.")
+			reader.open("Un soporte vacío. Parece que antes había algo aquí.", "Hay una pequeña abertura en el soporte. Quizá deba colocar algo aquí.")
 		elif not elizabeth.room_light.start(): hud.queue_thought("station_wait", "El cristal todavía está recuperando su brillo.")
 		return
 	if not chosen.has_light():
@@ -393,7 +394,6 @@ func _on_trigger(id: StringName, _hero: Elizabeth) -> void:
 		_enter_trial()
 	elif id == &"house" and _flag("trial_cleared") and not _flag("house_arrived"):
 		_arrive_house()
-	elif id == &"refuge": hud.show_lesson(&"church_refuges")
 	elif id == &"boss" and _flag("door_apse_lock") and not _flag("boss_defeated") and not arena.active:
 		_save(&"spider_entry")
 		arena.get_node("Terrain/LeftWall/Collision").set_deferred("disabled", false)
@@ -425,6 +425,7 @@ func _finish_trial_intro() -> void:
 	_update_objective()
 
 func _drop_into_crypt() -> void:
+	_crypt_fall_active = true
 	camera.offset.x = 0
 	elizabeth.stop_for_presentation()
 	var sword: Sprite2D = $TheftSword
@@ -448,6 +449,9 @@ func _drop_into_crypt() -> void:
 		if not shut and elizabeth.global_position.y > clear_below:
 			trap.close(); shut = true
 		await get_tree().physics_frame
+	# Cinematic control lock suppresses ordinary Foley landing detection.
+	GameAudio.play_effect(&"crypt_landing", elizabeth)
+	_crypt_fall_active = false
 	var combined := elizabeth.art.sprite_frames.duplicate() as SpriteFrames
 	combined.add_animation(&"church_recover"); combined.set_animation_loop(&"church_recover", false); combined.set_animation_speed(&"church_recover", 16)
 	for i: int in recovery_frames.get_frame_count(&"recover"): combined.add_frame(&"church_recover", recovery_frames.get_frame_texture(&"recover", i))
@@ -455,7 +459,7 @@ func _drop_into_crypt() -> void:
 	await elizabeth.art.animation_finished
 	elizabeth._finish_action(); elizabeth.controls_enabled = true; _busy = false
 	_save(&"crypt_landing")
-	hud.queue_thought("lost_sword", "Me ha quitado la espada antes de abrir el suelo. Tendré que encontrar un camino hasta él.")
+	hud.queue_thought("lost_sword", "¡Me ha quitado la espada! Tengo que recuperarla y encontrar una forma de salir de aquí.")
 	_update_objective()
 
 func _start_trial() -> void:
@@ -489,15 +493,12 @@ func _on_trial_completed() -> void:
 	_save(&"trial_cleared"); _update_objective()
 
 func _on_boss_finished() -> void:
-	if _flag("boss_defeated"): return
+	if elizabeth.dead or _flag("boss_defeated"): return
 	progress["boss_defeated"] = true
-	if elizabeth.maximum_hearts < 6:
-		elizabeth.maximum_hearts = 6
-		elizabeth.restore_hearts(1)
-		elizabeth.heart_capacity_increased.emit(1)
+	elizabeth.grant_heart_upgrade(6)
 	elizabeth.sword_damage += 1
 	_save(&"spider_defeated")
-	hud.queue_thought("reward", "La fuerza del espectro se desvanece. Mi espada pesa menos… y aún queda camino.")
+	hud.queue_thought("reward", "Por fin ha desaparecido... Si el fantasma decía la verdad, este camino me llevará al Jardín del Edén.")
 	_update_objective()
 
 func _on_departure() -> void:

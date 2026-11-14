@@ -622,9 +622,9 @@ position = Vector2(10464, -256)
 script = ExtResource("interaction")
 kind = 3
 item_id = &"ArchiveDoor"
-display_name = "Puerta bloqueada"
+display_name = "Puerta del Archivo"
 unlock_condition = &"archive_door_unlocked"
-locked_message = "Dos cables mantienen trabado el cierre. Cada uno viene de un ala distinta."
+locked_message = "La puerta está bloqueada. Dos mecanismos parecen mantenerla cerrada."
 gate_paths = Array[NodePath]([NodePath("Gate")])
 
 [node name="HintAnchor" type="Marker2D" parent="ArchiveDoor"]
@@ -645,9 +645,9 @@ position = Vector2(9376, -256)
 script = ExtResource("interaction")
 kind = 3
 item_id = &"SacristyDoor"
-display_name = "Puerta bloqueada"
+display_name = "Puerta de la Sacristía"
 unlock_condition = &""
-locked_message = "Tres relieves sujetan el cerrojo. Parece que falta encontrar su orden."
+locked_message = "Hay tres símbolos junto a la puerta. Tal vez sean la clave para abrirla."
 gate_paths = Array[NodePath]([NodePath("Gate")])
 
 [node name="HintAnchor" type="Marker2D" parent="SacristyDoor"]
@@ -668,9 +668,9 @@ position = Vector2(11456, 384)
 script = ExtResource("interaction")
 kind = 3
 item_id = &"courtyard_exit"
-display_name = "Puerta bloqueada"
+display_name = "Salida al patio"
 unlock_condition = &"courtyard_exit_unlocked"
-locked_message = "El cerrojo está unido a los relieves del suelo. No hay cerradura ni pestillo en este lado."
+locked_message = "La puerta no tiene ninguna cerradura visible. Debe existir otra forma de abrirla."
 gate_paths = Array[NodePath]([NodePath("Gate")])
 
 [node name="HintAnchor" type="Marker2D" parent="CourtyardExit"]
@@ -713,7 +713,7 @@ operation = "read"
 puzzle_id = 0
 item_id = &"slab_inscription"
 display_name = "Indicaciones para tocar la campana"
-description = "«Primero silba la serpiente; después responde la corona; el fruto guarda el último golpe. Solo entonces tira de la cadena».\n\nEl campanero anotó estas instrucciones junto a un dibujo de la campana. En el margen escribió: «El Señor Oscuro custodia la Manzana Sagrada en el Jardín del Edén»."
+description = "«Para hacer sonar la campana, primero deben ajustarse los tres mecanismos.\nLa serpiente será la primera en despertar, después vendrá la corona y, por último, la manzana.\nUna vez activados en el orden correcto, bastará con tirar de la cadena».\n"
 
 [node name="Art" parent="slab_inscription" index="1"]
 visible = false
@@ -731,7 +731,7 @@ operation = "read"
 puzzle_id = 0
 item_id = &"circuit_inscription"
 display_name = "Cuaderno del sacristán"
-description = "«Los extremos deben velar; el centro debe descansar».\n\nEl dibujo muestra las tres palancas del ala opuesta y un cable que asciende hasta el Campanario. «Mantén estable el circuito antes de soltar el torno de la escalera». "
+description = "«El sistema de iluminación vuelve a presentar problemas. Para mantenerlo funcionando correctamente, las tres palancas deben permanecer en las siguientes posiciones:\nLa primera y la tercera deben estar encendidas, mientras que la segunda debe permanecer apagada.\nNo debe utilizarse el torno de la escalera hasta comprobar que el mecanismo funciona correctamente»."
 
 [node name="Art" parent="circuit_inscription" index="1"]
 visible = false
@@ -749,7 +749,7 @@ operation = "read"
 puzzle_id = 0
 item_id = &"archive_instructions"
 display_name = "Orden de los custodios"
-description = "«La serpiente guardó el fruto; el fruto quedó bajo la corona».\n\nUn grabado señala los tres relieves del Archivo. Su ajuste libera la abrazadera de la manivela y la traba del panel.\n\nAl dorso quedan unos trazos muy tenues. El papel refleja el brillo de las lámparas."
+description = "«Los tres relieves del Archivo deben activarse siguiendo el orden establecido por los antiguos custodios.\n\nPrimero la serpiente, que protegió el fruto. Después la manzana, que descansaba bajo la corona. Finalmente, la corona, que gobernaba sobre ambos.\n\nAl completar la secuencia, los mecanismos que permanecen cerrados podrán volver a utilizarse».\n\nAl dar vuelta a la página, se distinguen unas marcas muy tenues, pero el reflejo de las lámparas impide leerlas."
 room_path = NodePath("../Mechanism")
 lighting_requirement = 1
 
@@ -975,7 +975,8 @@ libraries = {&"":SubResource("ring_lib")}
 
 [node name="BellSound" type="AudioStreamPlayer" parent="."]
 bus = &"Game"
-volume_db = -7.0
+volume_db = -1.0
+max_polyphony = 3
 max_polyphony = 3
 
 [node name="ArrivalBench" type="Sprite2D" parent="."]
@@ -1172,7 +1173,7 @@ operation = "read"
 puzzle_id = 0
 item_id = &"slab_marks"
 display_name = "La nota oculta de las losas"
-description = "Con las lámparas apagadas se lee el dorso de la página: «Primero gobernó la Corona; después llegó la Serpiente; por último nació la Manzana».\n\nLas figuras coinciden con las tres losas de la nave inferior. «Apaga allí las lámparas y que responda la fuerza que viene de lo alto. Cada piedra conservará su ajuste aunque vuelva la luz»."
+description = "Con las lámparas apagadas, ahora se puede leer lo que estaba escrito al otro lado de la página:\n\n«Las tres losas de la nave deben activarse en el orden correcto.\n\nPrimero la corona, después la serpiente y, por último, la manzana.\n\nPara activarlas, apaga las lámparas y golpéalas desde arriba. Una vez activadas, conservarán su posición aunque vuelva la luz»."
 required_progress = &"light_owned"
 room_path = NodePath("../Mechanism")
 lighting_requirement = 2

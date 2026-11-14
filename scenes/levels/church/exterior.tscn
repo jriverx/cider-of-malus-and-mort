@@ -202,8 +202,8 @@ position = Vector2(1320, 384)
 script = ExtResource("e5")
 kind = 1
 item_id = &"church_entrance_sign"
-display_name = "La Iglesia"
-description = "La Iglesia. Lugar de vigilia y refugio de los viajeros."
+display_name = "Iglesia"
+description = "Una inscripción junto a la entrada dice:\n\n«Que estas puertas permanezcan abiertas para todo viajero que busque refugio. Que la luz de este lugar nunca se extinga»."
 [node name="HintAnchor" type="Marker2D" parent="EntranceSign"]
 position = Vector2(0, -136)
 [node name="Art" type="Sprite2D" parent="EntranceSign"]

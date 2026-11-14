@@ -66,6 +66,17 @@ func _crossfade(stream: AudioStream) -> void:
 	if is_instance_valid(_fade): _fade.kill()
 	_selected = stream
 	var previous: AudioStreamPlayer = _current
+	# Finish interrupted fades without leaving a second voice running.
+	for voice: AudioStreamPlayer in [_a, _b]:
+		if voice != previous: voice.stop()
+	if stream == null:
+		_current = null
+		if previous == null: return
+		_fade = create_tween()
+		if _tutorial_music: _fade.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		_fade.tween_property(previous, "volume_linear", 0.0, crossfade_duration)
+		_fade.tween_callback(previous.stop)
+		return
 	_current = _b if _current == _a else _a
 	_current.stop()
 	_current.stream = stream
