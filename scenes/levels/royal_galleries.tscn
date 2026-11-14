@@ -1438,7 +1438,7 @@ text = "Quienes han caído bajo la Oscuridad ya no reconocen a sus vecinos. Algu
 position = Vector2(2688, 1008)
 reading_id = &"paper_3"
 title = "Galerías cerradas"
-text = "Los derrumbes han cortado la galería de suministros. Las puertas seguirán cerradas para contener la Oscuridad. Hay familias al otro lado. No sabemos cuánto alimento les queda."
+text = "Los derrumbes han cortado la galería de suministros. Las puertas seguirán cerradas para contener la Oscuridad."
 
 [node name="Paper4" parent="Papers" instance=ExtResource("paper")]
 position = Vector2(1024, 1648)

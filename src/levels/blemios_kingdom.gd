@@ -6,21 +6,33 @@ extends Node2D
 @export_multiline var double_jump_hint: String = "Pulsa Espacio y vuelve a pulsarlo en el aire para usar el doble salto del Rey Conejo."
 @export_multiline var impact_hint: String = "Las losas con grietas se rompen con S + J en el aire. El impacto también daña a los enemigos cercanos."
 @export_multiline var introduction: Array[String] = [
-	"Elizabeth: Me llamo Elizabeth. El Rey Conejo me dijo que debo cruzar estas canteras para llegar a la iglesia",
-	"Topo: Puedes bajar la espada. Este refugio está aislado de las patrullas Blemias",
-	"Elizabeth: Vi herramientas abandonadas y señales de lucha. ¿Qué ocurrió aquí?",
-	"Topo: Los Blemios nos expulsaron de las canteras. Saquearon las reservas y rompieron los apoyos de nuestra colonia",
-	"Topo: El techo cedió cuando intentamos cerrarles el paso. Conseguí salir con esta pierna; mi familia quedó al otro lado",
-	"Topo: Aquí no pueden entrar, pero los dos contrapesos del refugio se han soltado. Hay uno a cada lado. Con esta pierna no llego hasta ellos",
-	"Topo: Reactívalos y vuelve a verme. Te enseñaré a partir la piedra sin destrozar el filo de esa espada",
-	"Elizabeth: Revisaré los dos soportes. Necesitamos que este techo aguante"
+	"Elizabeth: Hola, me llamo Elizabeth. El Rey Conejo me advirtió que los Blemios tomaron estas canteras, necesito cruzarlas para llegar a la iglesia",
+	"Topo: Hola Elizabeth, este refugio está fuera del alcance de sus patrullas",
+	"Elizabeth: ¿Qué sucedió exactamente?",
+	"Topo: Cuando la Oscuridad arruinó las cosechas, empezaron a exigir parte de nuestras reservas. Decían que sus tierras también se estaban quedando sin alimentos",
+	"Elizabeth: ¿Y por eso tomaron la cantera?",
+	"Topo: No solo por la comida. Este lugar guardaba provisiones y comunicaba con varios territorios. Quien controle el paso decide quién puede comerciar y quién puede recibir suministros",
+	"Elizabeth: Aprovecharon el caos para quedarse con todo",
+	"Topo: Primero se llevaron los cargamentos. Después ocuparon las entradas y expulsaron a quienes se resistieron",
+	"Topo: Cuando intentamos detenerlos, destruyeron los soportes de los túneles para obligarnos a salir. Parte de la cantera terminó derrumbándose",
+	"Topo: Logré escapar, pero me herí la pierna. Mi familia quedó atrapada al otro lado. Espero que hayan encontrado otra salida",
+	"Elizabeth: Lo siento mucho. ¿Hay algo que pueda hacer para ayudarte?",
+	"Topo: Los dos contrapesos que sostienen este refugio se han soltado. Hay uno a cada lado y, con esta pierna, no puedo alcanzarlos",
+	"Topo: Si consigues asegurarlos, te enseñaré una técnica para romper las piedras agrietadas sin dañar tu espada. Te ayudará a atravesar los caminos bloqueados",
+	"Elizabeth: De acuerdo. Revisaré los contrapesos antes de que este lugar también se derrumbe"
 ]
 @export_multiline var gratitude: Array[String] = [
-	"Topo: La viga ya no se mueve. Este refugio aguantará. Gracias, Elizabeth",
-	"Topo: Gana altura y, en el aire, pulsa S y J para dejar caer tu peso sobre la piedra. Recupera el equilibrio antes de repetirlo",
-	"Elizabeth: Puedo abrir esa losa agrietada y alcanzar la escalera de regreso",
-	"Topo: Sí. Aquí puedes practicar sin peligro. Fuera del refugio vuelven sus patrullas; los del hacha no dejan pasar a nadie",
-	"Topo: Más allá de las cornisas está el camino a la iglesia. Un guardián enorme custodia el paso. No te quedes delante de sus manos"
+	"Topo: Los soportes están firmes otra vez. Gracias, Elizabeth",
+	"Elizabeth: Me alegra haber podido ayudar. Ahora debo encontrar una forma de continuar hacia la iglesia",
+	"Topo: Creo que esto te servirá. Usamos esta técnica para romper las piedras más frágiles.",
+	"Topo: Salta y, mientras estés en el aire, pulsa S y J para caer con fuerza. Así podrás romper las losas agrietadas",
+	"Elizabeth: Entonces podré abrir el camino que estaba bloqueado",
+	"Topo: Exactamente. Aquí puedes practicar sin peligro.",
+	"Topo: Pero ten cuidado cuando salgas. Los Blemios atacan a cualquiera que vean",
+	"Elizabeth: ¿Y qué hay del camino hacia la iglesia?",
+	"Topo: Está más allá de las cornisas, pero el Gran Blemio vigila la salida y no te permitirá que pases.",
+	"Elizabeth: Tendré cuidado. Espero que puedas encontrar a tu familia",
+	"Topo: Eso espero yo también. Buena suerte, Elizabeth"
 ]
 @onready var elizabeth: Elizabeth = $Elizabeth
 @onready var camera: Camera2D = $Elizabeth/Camera2D
@@ -263,19 +275,20 @@ func _talk() -> void:
 		if not _flag(&"quest_accepted"):
 			_dialogue_kind = &"intro"
 			mole.messages.assign(introduction)
-			if mechanism_count() == 2: mole.messages.append("Elizabeth: He puesto en marcha los dos contrapesos de las galerías")
+			if mechanism_count() == 2: mole.messages.append("Elizabeth: He puesto en marcha los dos soportes del refugio")
 		elif not _flag(&"ground_pound") and mechanism_count() == 2:
 			_dialogue_kind = &"reward"
 			mole.messages.assign(gratitude)
 		else:
 			_dialogue_kind = &"reminder"
 			var missing: Array[String] = []
-			if not _flag(&"mechanism_left"): missing.append("el de la galería izquierda")
-			if not _flag(&"mechanism_right"): missing.append("el de la galería derecha")
-			var reminder: String = "Topo: Sigue el paso hacia las cornisas. No te quedes delante de los que llevan hacha"
-			if not missing.is_empty(): reminder = "Topo: Falta " + " y ".join(missing) + ". La roca aguanta, pero no por mucho tiempo"
-			elif _flag(&"ground_pound") and not _flag(&"cave_floor_broken"): reminder = "Topo: Prueba el impacto en la losa agrietada de la derecha. Aquí puedes practicar sin acercarte a las patrullas"
-			elif not _flag(&"ladder_unlocked"): reminder = "Topo: La escalera de las cornisas está sujeta por otro bloque agrietado. Puedes partirlo de la misma forma"
+			if not _flag(&"mechanism_left"): missing.append("el de la parte izquierda")
+			if not _flag(&"mechanism_right"): missing.append("el de la parte derecha")
+			var reminder: String = "Topo: Sigue tu camino Elizabeth."
+			if missing.size() == 2: reminder = "Topo: Todavía faltan los dos contrapesos, el izquierdo y el derecho. Ayúdame a asegurarlos antes de que el techo ceda"
+			elif not missing.is_empty(): reminder = "Topo: Falta " + missing[0] + ". El refugio no aguantará mucho tiempo así"
+			elif _flag(&"ground_pound") and not _flag(&"cave_floor_broken"): reminder = "Topo: Puedes practicar el impacto descendente con la losa agrietada de la derecha. Aquí estarás a salvo de las patrullas"
+			elif not _flag(&"ladder_unlocked"): reminder = "Topo: La escalera de las cornisas está sujeta por otro bloque agrietado. Puedes romperlo con el impacto descendente"
 			mole.messages.assign([reminder])
 		progress[&"mole_met"] = true
 		_save(&"mole_refuge")
@@ -283,7 +296,7 @@ func _talk() -> void:
 	_update_objective()
 
 func _on_mole_message(index: int) -> void:
-	if _dialogue_kind == &"reward" and index == 1:
+	if _dialogue_kind == &"reward" and index == 3:
 		mole.art.play(&"teach")
 		mole.art.pause()
 

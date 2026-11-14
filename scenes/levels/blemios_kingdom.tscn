@@ -1153,7 +1153,7 @@ color = Color(0.78,0.77,0.67,0.25)
 position = Vector2(2400,480)
 reading_id = &"paper_1"
 title = "Raciones requisadas"
-text = "La patrulla Blemia exige otra parte de cada cargamento. A quienes se negaron les rompieron las herramientas. Ocultad las últimas reservas en el refugio: los excavadores que quedan no pueden volver a la colonia."
+text = "Las patrullas Blemias han vuelto a exigir parte de nuestras provisiones. Dicen que sus tierras también sufren por la Oscuridad, pero cada vez se llevan más. A quienes protestaron los atacaron. Hemos escondido las últimas reservas en el refugio."
 [node name="Art" parent="Readings/Paper1"]
 texture = ExtResource("paper_art")
 position = Vector2(0,-128)
@@ -1162,7 +1162,7 @@ scale = Vector2(0.38,0.38)
 position = Vector2(4330,864)
 reading_id = &"paper_2"
 title = "El último refugio"
-text = "Los Blemios irrumpieron mientras aún había familias en las galerías. Derribaron los apoyos para obligarnos a salir. Cerramos este ramal y reforzamos su techo. Aquí no han entrado. Mantened los dos contrapesos sujetos."
+text = "Los Blemios entraron cuando todavía había familias trabajando en los túneles. Destruyeron los soportes para obligarnos a abandonar las canteras, y parte del techo se vino abajo. Cerramos este camino y reforzamos el refugio. Que nadie descuide los dos contrapesos: son lo único que mantiene el techo firme."
 [node name="Art" parent="Readings/Paper2"]
 texture = ExtResource("paper_art")
 position = Vector2(0,-128)
@@ -1171,7 +1171,7 @@ scale = Vector2(0.38,0.38)
 position = Vector2(5008,1248)
 reading_id = &"paper_3"
 title = "Cuaderno del cantero"
-text = "La piedra sana sostiene el peso sin ceder. Las losas con grietas abiertas no sirven de apoyo. Un impacto desde arriba basta para partirlas; la cámara inferior permite practicar y volver por la escalera sin cruzar las patrullas."
+text = "Las piedras enteras resisten los golpes, pero las losas agrietadas pueden romperse con un impacto desde arriba. La parte inferior del refugio es un buen lugar para practicar. Desde allí se puede volver por la escalera sin acercarse a las patrullas."
 [node name="Art" parent="Readings/Paper3"]
 texture = ExtResource("paper_art")
 position = Vector2(0,-128)
@@ -1180,7 +1180,7 @@ scale = Vector2(0.38,0.38)
 position = Vector2(8232,480)
 reading_id = &"paper_4"
 title = "Orden de cierre"
-text = "Por orden del guardián, nadie saldrá de la cantera con herramientas ni provisiones. Los mensajeros que tomaron el camino de la iglesia no han vuelto. Quien cruce la cámara encontrará al responsable de mantener cerrado el paso."
+text = "Por orden del Gran Blemio, ningún cargamento de alimentos ni herramientas saldrá de las canteras sin autorización. El camino hacia la iglesia permanecerá cerrado a comerciantes y viajeros. Los mensajeros que intentaron cruzarlo no han regresado. El Gran Blemio vigila la salida."
 [node name="Art" parent="Readings/Paper4"]
 texture = ExtResource("paper_art")
 position = Vector2(0,-128)

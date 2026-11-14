@@ -18,7 +18,7 @@ signal entry_finished
 @export_range(0.1, 2, 0.05) var entry_walk_duration: float = 0.65
 @export_range(16, 256, 1) var entry_walk_distance: float = 96.0
 @export_multiline var entry_thought: String = "No hay nadie… ¿Dónde estará el rey?"
-@export var boss_title: String = "Rey Conejo Maldito"
+@export var boss_title: String = "Rey Conejo Oscuro"
 @export_range(0.1, 8, 0.1) var thought_duration: float = 2.2
 @export_range(0.1, 3, 0.05) var entry_fall_duration: float = 0.8
 @export_range(0.1, 4, 0.1) var title_duration: float = 1.6

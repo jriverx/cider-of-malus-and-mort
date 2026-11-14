@@ -7,12 +7,12 @@ extends Node2D
 @export_group("Ratón: presentación")
 @export_multiline var introduction: Array[String] = [
 	"Ratón: No esperaba visitas. ¿Buscas algo?",
-	"Elizabeth: Un vecino de las primeras galerías me habló de un cerrajero del palacio. ¿Vive aquí?",
+	"Elizabeth: El conejo de las primeras galerías me habló de un cerrajero del palacio. ¿Vive aquí?",
 	"Ratón: Lo tienes delante. Aunque hace tiempo que no trabajo allí. ¿Y tú quién eres?",
 	"Elizabeth: Me llamo Elizabeth. Necesito hablar con el rey. Busco la Manzana Sagrada",
-	"Ratón: Ojalá pueda ayudarte. Aquí también hay enfermos. Algunos dejaron de reconocer a sus vecinos; los demás no se atreven a salir",
+	"Ratón: Ojalá pueda ayudarte. Aquí también hay enfermos. Algunos dejaron de reconocer a sus vecinos, los demás no se atreven a salir",
 	"Ratón: Desde el palacio no responden. Quiero creer que, si conseguimos llegar al rey, todavía habrá algo que hacer",
-	"Ratón: Pero hay cuatro guardianes ante la puerta real. Parecen estatuas de conejo. No te fíes de que estén quietos: tendrás que detener a los cuatro",
+	"Ratón: Pero hay cuatro guardianes ante la puerta real. Estatuas de conejo. No te fíes de que estén quietos, tendrás que detener a los cuatro",
 	"Ratón: Me falta una manivela del taller izquierdo y una piedra de afilar que dejé en la galería de abajo",
 	"Ratón: Tráeme las dos. Prepararé la cerradura de la puerta real y reforzaré el filo de tu espada",
 	"Ratón: El camino al rey pasa por las cámaras de abajo. Tendrás que ir con cuidado",
@@ -28,21 +28,23 @@ extends Node2D
 	"Ratón: Pero ten cuidado: no todos son estatuas inofensivas. Los cuatro guardias te atacarán en cuanto te vean",
 	"Ratón: La puerta real seguirá sellada hasta que los hayas vencido. Ojalá encuentres al rey, Elizabeth"
 ]
-@export_multiline var missing_crank: String = "Ratón: Ya tienes la piedra. Falta la manivela del taller izquierdo; con las dos podré preparar el paso y mejorar tu espada"
+@export_multiline var missing_crank: String = "Ratón: Ya tienes la piedra. Falta la manivela del taller izquierdo. Con las dos podré preparar el paso y mejorar tu espada"
 @export_multiline var missing_stone: String = "Ratón: Traes la manivela. Aún necesito la piedra de afilar del taller bajo mi casa para terminar el trabajo"
 @export_multiline var missing_both: String = "Ratón: Busca la manivela en el taller izquierdo y la piedra de afilar debajo de mi casa. Tráeme las dos antes de enfrentarte a los guardianes"
 @export_multiline var helped_reminder: String = "Ratón: La cerradura está preparada. Quedan %d guardianes antes de que puedas pasar. Cuídate, Elizabeth"
 @export_multiline var passage_ready: String = "Ratón: El paso al palacio está abierto. Ojalá encuentres al rey, Elizabeth"
 @export_group("Rey liberado")
 @export_multiline var king_messages: Array[String] = [
-	"Rey: No podía pensar con claridad. No sé cuánto tiempo he tenido a los míos encerrados aquí",
-	"Elizabeth: Me llamo Elizabeth. Busco la Manzana Sagrada. Dicen que puede curar la enfermedad que se está extendiendo por el reino",
-	"Rey: Conozco el camino. Primero tendrás que atravesar el Reino de los Blemios hasta llegar a una iglesia",
-	"Elizabeth: ¿Podré encontrar la manzana allí?",
-	"Rey: El camino sigue desde allí. Para llegar tendrás que cruzar unas canteras que atacaron los Blemios",
-	"Elizabeth: Entonces iré a la iglesia. No puedo volver sin una cura",
-	"Rey: Abriré el paso. Ten cuidado en las canteras",
-	"Rey: Llévate este don. Podrás impulsarte una vez más cuando estés en el aire"
+	"Rey: No sé qué me pasó. No sé cuánto tiempo he estado así",
+	"Elizabeth: Me llamo Elizabeth. Busco la Manzana Sagrada. Dicen que puede curar la oscuridad que se está extendiendo por el reino",
+	"Rey: Conozco el camino. Tendrás que continuar por las cantera de los topos hasta llegar a la iglesia donde conseguirás más información.",
+	"Elizabeth: ¿Hay algún peligro en las canteras?",
+	"Rey: Los Blemios se han apoderado de ellas. Desde que comenzó la oscuridad aprovecharon el caos para conquistar las tierras vecinas.",
+	"Elizabeth: ¿Por qué atacaron a los topos?",
+	"Rey: No lo sé con certeza. Lo último que supe antes de que la Oscuridad me dominara fue que habían saqueado sus reservas y cerrado el paso hacia la iglesia",
+	"Elizabeth: Tendré que ir. No puedo volver sin una cura",
+	"Rey: Entonces ten mucho cuidado. Los Blemios no dejarán que atravieses sus territorios fácilmente",
+	"Rey: Llévate este don. Podrás saltar una vez más cuando estés en el aire"
 ]
 
 @onready var galleries: Node2D = $"../RoyalGallery"
@@ -373,7 +375,7 @@ func _configure_king(npc: LiberatedRabbitKing) -> void:
 	king = npc
 	if not king.ready_to_talk and not king.appeared.is_connected(update_hud): king.appeared.connect(update_hud,CONNECT_ONE_SHOT)
 	king.external_interaction = true
-	king.messages.assign(king_messages if not _flag("double_jump") else ["Rey: El paso está abierto. Cruza el Reino de los Blemios y sigue hasta la iglesia, Elizabeth"])
+	king.messages.assign(king_messages if not _flag("double_jump") else ["Rey: El paso está abierto. Cruza la cantera y sigue hasta la iglesia, Elizabeth"])
 	if not king.dialogue_finished.is_connected(_on_king_dialogue_completed): king.dialogue_finished.connect(_on_king_dialogue_completed)
 
 func _on_king_dialogue_completed() -> void:
@@ -403,7 +405,7 @@ func stop_risks() -> void:
 
 func update_hud() -> void:
 	var objective: String = "Busca al Rey Conejo"
-	if _flag("level_completed"): objective = "Sigue por la salida"
+	if _flag("level_completed"): objective = "Continúa por la salida"
 	elif _flag("king_defeated"): objective = "Habla con el Rey Conejo" if is_instance_valid(king) and king.ready_to_talk else ""
 	elif arena.active: objective = "Defiéndete del Rey Conejo"
 	elif door.is_open or door.opening: objective = "Entra en los aposentos del rey"
@@ -413,9 +415,9 @@ func update_hud() -> void:
 			objective = "Entrega las herramientas al ratón"
 		else:
 			var tasks: Array[String] = []
-			if not _flag("tool_crank"): tasks.append("Busca la manivela en el taller izquierdo")
-			if not _flag("tool_stone"): tasks.append("Busca la piedra de afilar bajo la casa")
+			if not _flag("tool_crank"): tasks.append("Busca la manivela")
+			if not _flag("tool_stone"): tasks.append("Busca la piedra de afilar")
 			objective = "\n".join(tasks)
 	elif _flag("guardians_known"):
-		objective = "Habla con el cerrajero del palacio"
+		objective = "Habla con el cerrajero"
 	_hud.set_objective(objective)

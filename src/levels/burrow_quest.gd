@@ -10,35 +10,35 @@ extends Node2D
 @export var forest_nodes: Array[NodePath] = [^"Background", ^"Terrain", ^"Roots", ^"Ponds", ^"Scenery", ^"Hazards", ^"Ending", ^"Checkpoints", ^"Messages"]
 @export_group("Conversación inicial")
 @export_multiline var introduction: Array[String] = [
-	"Elizabeth: Disculpe. Los conejos del túnel han intentado atacarme",
-	"Conejo: Habla bajo. Aquí estás a salvo, pero ellos siguen ahí fuera",
-	"Elizabeth: Me llamo Elizabeth. Estoy buscando al rey",
+	"Elizabeth: Disculpe. ¿Qué está pasando? Los conejos han intentado atacarme",
+	"Conejo: Tranquila, aquí estás a salvo ¿Quién eres?",
+	"Elizabeth: Me llamo Elizabeth. Estoy buscando al Rey Conejo",
 	"Conejo: Al rey… Hace semanas que no sabemos nada de él. Desde que llegó la Oscuridad, esto ya no es un lugar seguro",
-	"Elizabeth: En mi pueblo también hay enfermos. Un registro antiguo habla de la Manzana Sagrada y dice que el rey conoce el camino hasta ella",
-	"Conejo: Yo cerré el portón cuando empezaron los ataques. No sabía qué otra cosa hacer",
-	"Conejo: Y un derrumbe me dejó la pierna así. Apenas puedo salir de esta casa",
-	"Elizabeth: Necesito seguir. ¿Hay algo que pueda hacer por usted?",
-	"Conejo: Usa mi espada para despejar las galerías. En el refugio de abajo queda una reserva de zanahorias que sigue sana. Tráemela",
-	"Conejo: Ataca y apártate; otro golpe no siempre los detendrá. Si vuelves con el camino despejado y la comida, te abriré el paso",
+	"Elizabeth: En mi pueblo también hay enfermos y oscuridad. Un registro antiguo habla de la Manzana Sagrada y dice que el rey conoce el camino hasta ella",
+	"Conejo: Tal vez así sea pero tuve que cerrar el portón cuando empezaron los ataques. No sabía qué otra cosa hacer",
+	"Conejo: Y un derrumbe me hirió la pierna. Apenas puedo salir de esta casa",
+	"Elizabeth: Necesito ir a verlo. ¿Hay algo que pueda hacer por usted?",
+	"Conejo: Te daré mi espada para despejar esta parte de la madriguera y en la parte de abajo quedan unas zanahorias sanas. Tráemelas",
+	"Conejo: Ataca y apártate, otro golpe no siempre los detendrá. Si vuelves con el camino despejado y la comida, abriré el portón",
 	"Elizabeth: De acuerdo. Volveré en cuanto pueda"
 ]
 @export var food_request_index: int = 8
 @export_group("Conversación de entrega")
 @export_multiline var conclusion: Array[String] = [
-	"Elizabeth: Ya he despejado las galerías. Aquí tienes las zanahorias",
+	"Elizabeth: Ya he despejado esta parte. Aquí tienes las zanahorias",
 	"Conejo: Gracias. Con esto podré aguantar unos días",
-	"Conejo: Más allá vive un antiguo cerrajero del palacio. Tiene una casa entre las galerías. Quizá sepa cómo llegar hasta el rey",
+	"Conejo: Más allá vive un antiguo cerrajero del palacio. Tiene una casa cerca de aquí. Puede que te ayude a llegar hasta el rey",
 	"Conejo: Ten cuidado. Si la Oscuridad ha llegado hasta aquí, puede que también lo haya alcanzado"
 ]
 @export_group("Pensamientos e instrucciones")
 @export_multiline var encounter_thought: String = "¿Por qué me atacan? Algo no va bien aquí"
 @export_multiline var attack_hint: String = "Presiona J para atacar · También puedes atacar agachada o en el aire"
-@export_multiline var heal_hint: String = "Presiona F para recuperar un corazón · Quédate quieta durante 1,25 segundos"
+@export_multiline var heal_hint: String = "Presiona F para recuperar un corazón"
 @export_multiline var ladder_hint: String = "W/S para trepar · Espacio + A/D para salir de la escalera"
-@export_multiline var missing_food: String = "Conejo: Aún necesitamos las zanahorias sanas del refugio inferior"
-@export_multiline var missing_rabbits: String = "Conejo: Todavía quedan %d conejos dominados por la Oscuridad en las galerías"
-@export_multiline var missing_both: String = "Conejo: Quedan %d conejos en las galerías y falta la comida del refugio inferior"
-@export_multiline var food_already_found: String = "Conejo: Esas zanahorias que traes… Son las del refugio. Guárdalas. Llévate mi espada y despeja también las galerías; entonces podré abrirte el paso"
+@export_multiline var missing_food: String = "Conejo: Aún necesito las zanahorias sanas de abajo"
+@export_multiline var missing_rabbits: String = "Conejo: Todavía quedan %d conejos dominados por la Oscuridad"
+@export_multiline var missing_both: String = "Conejo: Quedan %d conejos en las galerías y falta la comida"
+@export_multiline var food_already_found: String = "Conejo: Esas zanahorias que traes… Dámelas. Llévate mi espada y despeja también las galerías, entonces podré abrirte el paso"
 
 @onready var galleries: Node2D = $"../Galleries"
 @onready var house: Node2D = $"../QuestHouse"
