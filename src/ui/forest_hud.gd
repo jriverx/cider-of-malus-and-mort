@@ -4,10 +4,15 @@ extends CanvasLayer
 signal continue_requested
 signal thought_started(id: String)
 
+@export_group("Autoguardado")
+@export_range(1.0, 4.0, 0.05) var save_indicator_duration: float = 2.1
+@export_range(0.3, 2.5, 0.05) var save_blink_period: float = 1.4
+
 @onready var message_panel: PanelContainer = $Message
 @onready var message_label: Label = $Message/Text
 @onready var notice: Control = $AutosaveNotice
 @onready var save_icon: Control = $SaveIndicator
+@onready var notice_icon: TextureRect = $AutosaveNotice/Center/Panel/List/Icon
 @onready var save_error: Label = $SaveError
 var hint: String = ""
 var suppressed: bool = false
@@ -16,6 +21,8 @@ var _thought: String = ""
 var _thought_id: String = ""
 var _remaining: float = 0.0
 var _save_left: float = 0.0
+var _save_elapsed: float = 0.0
+var _notice_elapsed: float = 0.0
 var _error_left: float = 0.0
 var _pickup_left: float = 0.0
 
@@ -56,6 +63,8 @@ func _layout_vitals() -> void:
 	$PoisonReadiness.position = Vector2($HeartHUD.position.x, $HeartHUD.position.y + $HeartHUD.size.y + 12.0)
 
 func show_notice() -> void:
+	_notice_elapsed = 0.0
+	notice_icon.modulate.a = 1.0
 	notice.show()
 	$AutosaveNotice/Center/Panel/List/Continue.grab_focus()
 
@@ -73,6 +82,7 @@ func clear_messages() -> void:
 	_remaining = 0.0
 
 func _process(delta: float) -> void:
+	if _save_left > 0.0: _save_elapsed += delta
 	_save_left = maxf(0.0, _save_left - delta)
 	_error_left = maxf(0.0, _error_left - delta)
 	_pickup_left = maxf(0.0, _pickup_left - delta)
@@ -80,8 +90,11 @@ func _process(delta: float) -> void:
 	$HealingGain.modulate.a = minf(1.0, _pickup_left * 3.0)
 	save_icon.visible = _save_left > 0.0
 	save_error.visible = _error_left > 0.0
-	if save_icon.visible: $SaveIndicator/Ring.rotation += delta * 2.5
-	if notice.visible: return
+	if save_icon.visible: save_icon.modulate.a = _save_blink_alpha(_save_elapsed)
+	if notice.visible:
+		_notice_elapsed += delta
+		notice_icon.modulate.a = _save_blink_alpha(_notice_elapsed)
+		return
 	var lesson: StringName = _lesson_for_hint(hint)
 	if lesson != &"" and not suppressed: show_lesson(lesson)
 	if suppressed:
@@ -105,13 +118,20 @@ func _process(delta: float) -> void:
 	if not text.is_empty(): message_label.text = ControlScheme.format_text(text)
 	message_panel.modulate.a = move_toward(message_panel.modulate.a, 0.0 if text.is_empty() else 1.0, delta * 4.0)
 
+func _save_blink_alpha(elapsed: float) -> float:
+	return lerpf(0.15, 1.0, (1.0 + cos(TAU * elapsed / save_blink_period)) * 0.5)
+
 func _on_save_finished(success: bool) -> void:
 	if success:
-		_save_left = maxf(_save_left, 1.25)
+		if _save_left <= 0.0: _save_elapsed = 0.0
+		_save_left = maxf(_save_left, save_indicator_duration)
+		save_icon.modulate.a = _save_blink_alpha(_save_elapsed)
 		_error_left = 0.0
 	else:
 		_save_left = 0.0
 		_error_left = 4.0
+	save_icon.visible = _save_left > 0.0
+	save_error.visible = _error_left > 0.0
 
 func set_healing(current: int, _maximum: int) -> void:
 	$Healing/Count.text = "× %d" % current

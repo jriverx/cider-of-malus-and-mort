@@ -4,8 +4,7 @@
 [ext_resource type="Script" path="res://src/ui/forest_hud.gd" id="script"]
 [ext_resource type="PackedScene" path="res://scenes/ui/heart_hud.tscn" id="hearts"]
 [ext_resource type="Theme" path="res://assets/ui/menu/menu_theme.tres" id="theme"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/autosave.svg" id="icon"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/save_ring.svg" id="ring"]
+[ext_resource type="Texture2D" path="res://assets/ui/autosave/apple.png" id="icon"]
 
 [ext_resource type="Texture2D" path="res://assets/ui/hearts/heart_full.png" id="heart"]
 
@@ -60,21 +59,21 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -76.0
-offset_top = -78.0
-offset_right = -20.0
-offset_bottom = -22.0
+offset_left = -72.0
+offset_top = -72.0
+offset_right = -24.0
+offset_bottom = -24.0
 mouse_filter = 2
 
-[node name="Icon" type="Sprite2D" parent="SaveIndicator"]
-position = Vector2(28, 28)
+[node name="Icon" type="TextureRect" parent="SaveIndicator"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture_filter = 4
 texture = ExtResource("icon")
-scale = Vector2(0.6, 0.6)
-
-[node name="Ring" type="Sprite2D" parent="SaveIndicator"]
-position = Vector2(28, 28)
-texture = ExtResource("ring")
-scale = Vector2(0.64, 0.64)
+expand_mode = 1
+stretch_mode = 5
 
 [node name="SaveError" type="Label" parent="."]
 anchor_left = 1.0
@@ -120,7 +119,8 @@ theme_override_constants/separation = 20
 
 [node name="Icon" type="TextureRect" parent="AutosaveNotice/Center/Panel/List"]
 layout_mode = 2
-custom_minimum_size = Vector2(64, 64)
+custom_minimum_size = Vector2(72, 72)
+texture_filter = 4
 texture = ExtResource("icon")
 expand_mode = 1
 stretch_mode = 5
@@ -128,7 +128,7 @@ stretch_mode = 5
 [node name="Text" type="Label" parent="AutosaveNotice/Center/Panel/List"]
 layout_mode = 2
 custom_minimum_size = Vector2(650, 96)
-text = "Este juego guarda la partida automáticamente.\nCuando aparezca este símbolo, se está guardando tu progreso."
+text = "Este juego guarda la partida automáticamente.\nLa manzana titila en la esquina inferior derecha\ncuando se guarda tu progreso."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
