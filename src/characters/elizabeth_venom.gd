@@ -24,8 +24,14 @@ func with_animations(base: SpriteFrames) -> SpriteFrames:
 		combined.add_animation(clip)
 		combined.set_animation_loop(clip,false)
 		combined.set_animation_speed(clip,animation_frames.get_animation_speed(clip))
+		# A stolen sword must not reappear in the armed casting drawings. Keep
+		# the unarmed body's idle/fall poses, retaining the four cast exposures
+		# and the same burst timing. Armed casts keep their existing drawings.
+		var unarmed_pose: StringName = &"fall" if clip == &"venom_air" else &"idle"
+		var use_unarmed_pose: bool = not base.has_animation(&"attack") and base.has_animation(unarmed_pose)
 		for index: int in animation_frames.get_frame_count(clip):
-			combined.add_frame(clip,animation_frames.get_frame_texture(clip,index),animation_frames.get_frame_duration(clip,index))
+			var texture: Texture2D = base.get_frame_texture(unarmed_pose, mini(index, base.get_frame_count(unarmed_pose) - 1)) if use_unarmed_pose else animation_frames.get_frame_texture(clip,index)
+			combined.add_frame(clip,texture,animation_frames.get_frame_duration(clip,index))
 	return combined
 
 func _physics_process(delta: float) -> void:
@@ -33,7 +39,8 @@ func _physics_process(delta: float) -> void:
 	if hero.controls_enabled and not hero.dead: remaining = maxf(0,remaining-delta)
 
 func start() -> bool:
-	if not hero.can_poison or not hero.can_attack or not hero.controls_enabled or hero.is_in_dialogue() or hero.dead or hero.is_stunned() or hero.is_swimming(): return false
+	# Venom is a learned power, independent of carrying the sword.
+	if not hero.can_poison or not hero.controls_enabled or hero.is_in_dialogue() or hero.dead or hero.is_stunned() or hero.is_swimming(): return false
 	if remaining > 0 or active or hero.ground_pound.is_active() or hero.active_ladder != null or hero.action not in [&"",&"jump_start"]: return false
 	if EncounterLimit.is_protected(hero) or (hero.crouched and not hero._can_stand()): return false
 	if not hero.art.sprite_frames.has_animation(&"venom"): return false
