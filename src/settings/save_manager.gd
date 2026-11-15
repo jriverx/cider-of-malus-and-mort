@@ -3,6 +3,11 @@ extends Node
 signal save_changed
 signal save_started
 signal save_finished(success: bool)
+signal completion_changed(completed: bool)
+
+const COMPLETION_LEVELS: Array[StringName] = [&"burrow", &"blemios", &"church", &"eden"]
+var completion_storage_path: String = "user://completion.cfg"
+var _completed_levels: Array[StringName] = []
 
 const DEFAULT_LEVEL: String = "res://scenes/levels/rabbit_burrow.tscn"
 const SAVE_VERSION: int = 12
@@ -36,7 +41,50 @@ func begin_level_visit() -> void:
 	notice_shown = false
 
 func _ready() -> void:
+	load_completion()
 	load_game()
+
+func load_completion() -> void:
+	_completed_levels.clear()
+	var config := ConfigFile.new()
+	if config.load(completion_storage_path) != OK: return
+	var levels: Variant = config.get_value("completion", "levels", [])
+	if not levels is Array: return
+	for id: StringName in COMPLETION_LEVELS:
+		if id in levels: _completed_levels.append(id)
+
+func is_game_completed() -> bool:
+	for id: StringName in COMPLETION_LEVELS:
+		if id not in _completed_levels: return false
+	return true
+
+func mark_level_completed(id: StringName) -> bool:
+	if id not in COMPLETION_LEVELS: return false
+	if id in _completed_levels: return true
+	var levels: Array[StringName] = _completed_levels.duplicate()
+	levels.append(id)
+	var config := ConfigFile.new()
+	config.set_value("completion", "levels", levels)
+	var temporary: String = completion_storage_path + ".tmp"
+	var error: Error = config.save(temporary)
+	if error == OK:
+		error = DirAccess.rename_absolute(ProjectSettings.globalize_path(temporary), ProjectSettings.globalize_path(completion_storage_path))
+	if error != OK:
+		push_warning("No se pudo registrar el nivel completado: " + error_string(error))
+		return false
+	_completed_levels = levels
+	completion_changed.emit(is_game_completed())
+	return true
+
+func _recognize_completed_save() -> void:
+	# Only explicit endings count. Starting a later level proves no earlier win.
+	match _record.get("level", ""):
+		DEFAULT_LEVEL:
+			if _record.progress.get("level_completed", false) or _record.checkpoint == "burrow_completed": mark_level_completed(&"burrow")
+		BLEMIOS_LEVEL:
+			if _record.progress.get("level_completed", false) or _record.checkpoint == "quarry_completed": mark_level_completed(&"blemios")
+		CHURCH_LEVEL:
+			if _record.progress.get("completed", false) or _record.checkpoint == "church_completed": mark_level_completed(&"church")
 
 func has_save() -> bool:
 	return not _record.is_empty()
@@ -135,6 +183,7 @@ func load_game() -> void:
 		for id: Variant in seen:
 			if id is String or id is StringName: _tutorials_seen.append(StringName(id))
 	_record = data.duplicate(true)
+	_recognize_completed_save()
 
 func _migrate_church_wings(data: Dictionary) -> void:
 	# Mechanism identities stay stable although their order has changed.

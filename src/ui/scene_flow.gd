@@ -30,6 +30,7 @@ func blocks_pause() -> bool:
 	return loading_active or defeat_active
 
 func _input(event: InputEvent) -> void:
+	ControlScheme.observe_input(event)
 	# Neither Escape nor a gameplay action can dismiss death or leak through
 	# the loading screen. Let defeat buttons keep their normal UI navigation.
 	if loading_active or (defeat_active and event.is_action("ui_cancel")):

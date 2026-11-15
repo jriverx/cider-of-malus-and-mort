@@ -5,6 +5,8 @@ var using_gamepad: bool = false
 var playstation: bool = false
 var family: StringName = &"xbox"
 var active_device: int = -1
+const STICK_ACTIVITY_DEADZONE: float = 0.18
+const TRIGGER_ACTIVITY_DEADZONE: float = 0.12
 const BUTTONS: Dictionary = {&"jump": JOY_BUTTON_A, &"attack": JOY_BUTTON_X, &"dash": JOY_BUTTON_B, &"interact": JOY_BUTTON_Y, &"heal": JOY_BUTTON_LEFT_SHOULDER, &"poison": JOY_BUTTON_RIGHT_SHOULDER}
 const KEYS: Dictionary = {&"move_left": "A", &"move_right": "D", &"move_up": "W", &"move_down": "S", &"jump": "Espacio", &"attack": "J", &"dash": "Shift", &"interact": "E", &"dialogue_advance": "E", &"heal": "F", &"poison": "Q", &"room_light": "L", &"ui_cancel": "Esc", &"ui_accept": "Enter"}
 
@@ -32,18 +34,34 @@ func _ready() -> void:
 
 func _button(action: StringName, button: JoyButton) -> void:
 	var event := InputEventJoypadButton.new()
+	# UI and gameplay bindings belong to the active controller, not port zero.
+	event.device = -1
 	event.button_index = button
 	if not InputMap.action_has_event(action, event): InputMap.action_add_event(action, event)
 
 func _input(event: InputEvent) -> void:
+	observe_input(event)
+
+func observe_input(event: InputEvent) -> void:
+	# Modal children receive _input before autoloads and can consume it. They
+	# report it here first; repeated observations of one event are harmless.
+	if event.is_echo(): return
 	if event is InputEventJoypadButton and event.pressed:
 		_select_pad(event.device)
-	elif event is InputEventJoypadMotion and absf(event.axis_value) > 0.55:
-		_select_pad(event.device)
+	elif event is InputEventJoypadMotion:
+		var trigger: bool = event.axis in [JOY_AXIS_TRIGGER_LEFT, JOY_AXIS_TRIGGER_RIGHT]
+		if (trigger and event.axis_value > TRIGGER_ACTIVITY_DEADZONE) or (not trigger and event.axis in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y, JOY_AXIS_RIGHT_X, JOY_AXIS_RIGHT_Y] and absf(event.axis_value) > STICK_ACTIVITY_DEADZONE):
+			_select_pad(event.device)
 	elif (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed():
-		if using_gamepad:
-			using_gamepad = false
-			device_changed.emit()
+		_select_keyboard()
+	elif event is InputEventMouseMotion and event.relative.length_squared() > 4.0 and using_gamepad:
+		_select_keyboard()
+
+func _select_keyboard() -> void:
+	if not using_gamepad: return
+	using_gamepad = false
+	active_device = -1
+	device_changed.emit()
 
 func _select_pad(device: int) -> void:
 	var changed: bool = not using_gamepad or active_device != device
@@ -72,13 +90,19 @@ static func identify_family(pad_name: String, info: Dictionary, guid: String = "
 	return &"xbox"
 
 func _refresh_family(emit_change: bool = true) -> void:
+	var previous: StringName = family
 	if GameSettings.controller_style > 0:
 		family = [&"xbox", &"playstation", &"switch"][GameSettings.controller_style - 1]
-	elif active_device >= 0 and Input.get_connected_joypads().has(active_device):
-		family = identify_family(Input.get_joy_name(active_device), Input.get_joy_info(active_device), Input.get_joy_guid(active_device))
+	elif active_device >= 0:
+		var metadata: Dictionary = _device_metadata(active_device)
+		family = identify_family(metadata.name, metadata.info, metadata.guid)
 	else: family = &"xbox"
 	playstation = family == &"playstation"
-	if emit_change: device_changed.emit()
+	if emit_change and family != previous: device_changed.emit()
+
+func _device_metadata(device: int) -> Dictionary:
+	if not Input.get_connected_joypads().has(device): return {"name": "", "info": {}, "guid": ""}
+	return {"name": Input.get_joy_name(device), "info": Input.get_joy_info(device), "guid": Input.get_joy_guid(device)}
 
 func device_label() -> String:
 	if not using_gamepad: return "Teclado · PC"
@@ -86,9 +110,9 @@ func device_label() -> String:
 
 func _on_connection(device: int, connected: bool) -> void:
 	if not connected and device == active_device:
-		using_gamepad = false
-		active_device = -1
-		device_changed.emit()
+		_select_keyboard()
+	elif connected and using_gamepad and device == active_device:
+		_refresh_family()
 
 func glyph(action: StringName) -> String:
 	return label_for(action, family if using_gamepad else &"keyboard")

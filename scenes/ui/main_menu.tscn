@@ -1,13 +1,31 @@
 [gd_scene format=3]
 
-[ext_resource type="AudioStream" path="res://assets/audio/menu/menu_music.ogg" id="music"]
+[ext_resource type="AudioStream" path="res://assets/audio/menu/forest_storm_loop.ogg" id="storm"]
+[ext_resource type="AudioStream" path="res://assets/audio/menu/forest_day_loop.ogg" id="calm"]
+[ext_resource type="Script" path="res://src/audio/menu_ambience.gd" id="ambience"]
 [ext_resource type="Script" path="res://src/ui/menu_button.gd" id="button"]
 [ext_resource type="Script" path="res://src/ui/main_menu.gd" id="script"]
 [ext_resource type="Theme" path="res://assets/ui/menu/menu_theme.tres" id="theme"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/logo.jpeg" id="logo"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/burrow_background.png" id="backdrop"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/logo_circle.png" id="logo"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu_forest.tscn" id="backdrop"]
+[ext_resource type="Theme" path="res://assets/ui/menu/main_navigation_theme.tres" id="navigation"]
 [ext_resource type="PackedScene" path="res://scenes/ui/level_select.tscn" id="levels"]
 [ext_resource type="PackedScene" path="res://scenes/ui/options_menu.tscn" id="options"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu_hints.tscn" id="hints"]
+[ext_resource type="Theme" path="res://assets/ui/menu/settings_theme.tres" id="readable"]
+[ext_resource type="FontFile" path="res://assets/fonts/UnifrakturCook-Bold.ttf" id="font"]
+
+[sub_resource type="StyleBoxEmpty" id="transparent"]
+
+[sub_resource type="Gradient" id="shade_gradient"]
+offsets = PackedFloat32Array(0, 0.24, 0.48, 0.72, 1)
+colors = PackedColorArray(0.005, 0.007, 0.008, 0.82, 0.005, 0.007, 0.008, 0.64, 0.005, 0.007, 0.008, 0.2, 0, 0, 0, 0, 0, 0, 0, 0)
+[sub_resource type="GradientTexture2D" id="shade"]
+gradient = SubResource("shade_gradient")
+width = 1280
+height = 720
+fill_from = Vector2(0, 0)
+fill_to = Vector2(1, 0)
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -19,17 +37,16 @@ grow_vertical = 2
 theme = ExtResource("theme")
 script = ExtResource("script")
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="Background" parent="." instance=ExtResource("backdrop")]
 layout_mode = 1
+
+[node name="Readability" type="TextureRect" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("backdrop")
+texture = SubResource("shade")
 expand_mode = 1
-stretch_mode = 6
 
 [node name="OptionsShade" type="ColorRect" parent="."]
 visible = false
@@ -43,89 +60,99 @@ mouse_filter = 2
 color = Color(0.008, 0.006, 0.01, 0.38)
 
 [node name="Home" type="MarginContainer" parent="."]
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 48
-theme_override_constants/margin_top = 64
-theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 64
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 40
 
-[node name="Columns" type="HBoxContainer" parent="Home"]
+[node name="Columns" type="VBoxContainer" parent="Home"]
 layout_mode = 2
-theme_override_constants/separation = 40
-
-[node name="Buttons" type="VBoxContainer" parent="Home/Columns"]
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_constants/separation = 20
-
-[node name="Play" type="Button" parent="Home/Columns/Buttons"]
-script = ExtResource("button")
-custom_minimum_size = Vector2(336, 88)
-layout_mode = 2
-text = "Jugar"
-focus_neighbor_top = NodePath("../Quit")
-focus_neighbor_bottom = NodePath("../Options")
-
-
-[node name="Continue" type="Button" parent="Home/Columns/Buttons"]
-visible = false
-script = ExtResource("button")
-custom_minimum_size = Vector2(336, 88)
-layout_mode = 2
-text = "Continuar"
-
-[node name="NewGame" type="Button" parent="Home/Columns/Buttons"]
-visible = false
-script = ExtResource("button")
-custom_minimum_size = Vector2(336, 88)
-layout_mode = 2
-text = "Nueva partida"
-
-[node name="Options" type="Button" parent="Home/Columns/Buttons"]
-script = ExtResource("button")
-custom_minimum_size = Vector2(336, 88)
-layout_mode = 2
-text = "Opciones"
-focus_neighbor_top = NodePath("../Play")
-focus_neighbor_bottom = NodePath("../Quit")
-
-
-[node name="Extras" type="Button" parent="Home/Columns/Buttons"]
-script = ExtResource("button")
-custom_minimum_size = Vector2(336, 88)
-layout_mode = 2
-text = "Extras"
-
-[node name="Quit" type="Button" parent="Home/Columns/Buttons"]
-script = ExtResource("button")
-custom_minimum_size = Vector2(336, 88)
-layout_mode = 2
-text = "Salir"
-focus_neighbor_top = NodePath("../Options")
-focus_neighbor_bottom = NodePath("../Play")
+theme_override_constants/separation = 32
 
 [node name="Logo" type="TextureRect" parent="Home/Columns"]
 layout_mode = 2
-size_flags_horizontal = 3
+custom_minimum_size = Vector2(228, 228)
+size_flags_horizontal = 0
 mouse_filter = 2
 texture = ExtResource("logo")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Buttons" type="VBoxContainer" parent="Home/Columns"]
+layout_mode = 2
+custom_minimum_size = Vector2(310, 0)
+size_flags_horizontal = 0
+theme = ExtResource("navigation")
+theme_override_constants/separation = 8
+
+[node name="Play" type="Button" parent="Home/Columns/Buttons"]
+script = ExtResource("button")
+custom_minimum_size = Vector2(310, 46)
+layout_mode = 2
+text = "Jugar"
+alignment = 0
+
+[node name="Continue" type="Button" parent="Home/Columns/Buttons"]
+visible = false
+script = ExtResource("button")
+custom_minimum_size = Vector2(310, 46)
+layout_mode = 2
+text = "Continuar"
+alignment = 0
+
+[node name="NewGame" type="Button" parent="Home/Columns/Buttons"]
+visible = false
+script = ExtResource("button")
+custom_minimum_size = Vector2(310, 46)
+layout_mode = 2
+text = "Nueva partida"
+alignment = 0
+
+[node name="Options" type="Button" parent="Home/Columns/Buttons"]
+script = ExtResource("button")
+custom_minimum_size = Vector2(310, 46)
+layout_mode = 2
+text = "Opciones"
+alignment = 0
+
+[node name="Extras" type="Button" parent="Home/Columns/Buttons"]
+script = ExtResource("button")
+custom_minimum_size = Vector2(310, 46)
+layout_mode = 2
+text = "Extras"
+alignment = 0
+
+[node name="Quit" type="Button" parent="Home/Columns/Buttons"]
+script = ExtResource("button")
+custom_minimum_size = Vector2(310, 46)
+layout_mode = 2
+text = "Salir"
+alignment = 0
+
 [node name="LevelSelect" parent="." instance=ExtResource("levels")]
 visible = false
 layout_mode = 1
+
+[node name="HomeHints" parent="." instance=ExtResource("hints")]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = -60.0
+offset_right = -64.0
+offset_bottom = -20.0
+theme = ExtResource("readable")
 
 [node name="Options" parent="." instance=ExtResource("options")]
 visible = false
 layout_mode = 1
 
 [node name="NewGameConfirmation" type="Control" parent="."]
+theme = ExtResource("readable")
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -137,41 +164,74 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(0.01, 0.008, 0.01, 0.85)
-[node name="Center" type="CenterContainer" parent="NewGameConfirmation"]
+[node name="Title" type="Label" parent="NewGameConfirmation"]
+offset_left = 64.0
+offset_top = 38.0
+offset_right = 800.0
+offset_bottom = 100.0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 44
+text = "Nueva partida"
+[node name="Center" type="MarginContainer" parent="NewGameConfirmation"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 200
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 110
 [node name="Panel" type="PanelContainer" parent="NewGameConfirmation/Center"]
 layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("transparent")
 [node name="List" type="VBoxContainer" parent="NewGameConfirmation/Center/Panel"]
 custom_minimum_size = Vector2(680, 0)
 layout_mode = 2
 theme_override_constants/separation = 20
 [node name="Text" type="Label" parent="NewGameConfirmation/Center/Panel/List"]
-custom_minimum_size = Vector2(680, 90)
+custom_minimum_size = Vector2(680, 110)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Se borrará la partida guardada. ¿Quieres empezar una nueva?"
 autowrap_mode = 3
-horizontal_alignment = 1
+horizontal_alignment = 0
 vertical_alignment = 1
 [node name="Cancel" type="Button" parent="NewGameConfirmation/Center/Panel/List"]
 script = ExtResource("button")
-custom_minimum_size = Vector2(336, 88)
+custom_minimum_size = Vector2(336, 52)
+size_flags_horizontal = 0
+theme = ExtResource("navigation")
+alignment = 0
 layout_mode = 2
 text = "Cancelar"
 focus_neighbor_top = NodePath("../Confirm")
 focus_neighbor_bottom = NodePath("../Confirm")
 [node name="Confirm" type="Button" parent="NewGameConfirmation/Center/Panel/List"]
 script = ExtResource("button")
-custom_minimum_size = Vector2(336, 88)
+custom_minimum_size = Vector2(336, 52)
+size_flags_horizontal = 0
+theme = ExtResource("navigation")
+alignment = 0
 layout_mode = 2
 text = "Empezar de nuevo"
 focus_neighbor_top = NodePath("../Cancel")
 focus_neighbor_bottom = NodePath("../Cancel")
 
-[node name="MenuMusic" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("music")
-volume_db = -7.5
-autoplay = true
-bus = &"Music"
+[node name="Hints" parent="NewGameConfirmation" instance=ExtResource("hints")]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = -60.0
+offset_right = -64.0
+offset_bottom = -20.0
+
+[node name="MenuAmbience" type="AudioStreamPlayer" parent="."]
+script = ExtResource("ambience")
+storm_stream = ExtResource("storm")
+calm_stream = ExtResource("calm")
+storm_trim_db = 3.5
+calm_trim_db = 6.3
+bus = &"Game"

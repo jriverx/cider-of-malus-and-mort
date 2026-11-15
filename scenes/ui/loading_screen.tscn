@@ -1,7 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="Theme" path="res://assets/ui/menu/menu_theme.tres" id="theme"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/burrow_background.png" id="background"]
+[ext_resource type="Theme" path="res://assets/ui/menu/settings_theme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu_forest.tscn" id="background"]
+[ext_resource type="FontFile" path="res://assets/fonts/UnifrakturCook-Bold.ttf" id="font"]
 
 [sub_resource type="StyleBoxFlat" id="track"]
 bg_color = Color(0.18, 0.17, 0.18, 1)
@@ -27,14 +28,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 theme = ExtResource("theme")
 
-[node name="Background" type="TextureRect" parent="Overlay"]
+[node name="Background" parent="Overlay" instance=ExtResource("background")]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-texture = ExtResource("background")
-expand_mode = 1
-stretch_mode = 6
 
 [node name="Dim" type="ColorRect" parent="Overlay"]
 layout_mode = 1
@@ -56,6 +51,7 @@ theme_override_constants/separation = 28
 [node name="Text" type="Label" parent="Overlay/Center/List"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 52
+theme_override_fonts/font = ExtResource("font")
 text = "Cargando…"
 horizontal_alignment = 1
 

@@ -83,6 +83,7 @@ func _refresh_keys() -> void:
 
 func _input(event: InputEvent) -> void:
 	if not opened: return
+	ControlScheme.observe_input(event)
 	if event is InputEventKey or event is InputEventJoypadButton:
 		# Block combat, interaction and Escape from reaching any other modal.
 		if not event.is_action("ui_accept") and not event.is_action("ui_focus_next") and not event.is_action("ui_focus_prev"):

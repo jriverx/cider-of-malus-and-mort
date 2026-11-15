@@ -26,6 +26,13 @@
 
 [ext_resource type="Texture2D" path="res://assets/extras/thumbnails/designs_church.png" id="thumb_designs_church"]
 
+[ext_resource type="Texture2D" path="res://assets/extras/thumbnails/save_apple.png" id="thumb_identity"]
+[ext_resource type="Texture2D" path="res://assets/extras/thumbnails/church_story.png" id="thumb_church_storyboard"]
+[ext_resource type="Texture2D" path="res://assets/extras/thumbnails/church_map.png" id="thumb_church_map"]
+[ext_resource type="Texture2D" path="res://assets/extras/thumbnails/eden_guardian.png" id="thumb_designs_eden"]
+[ext_resource type="Texture2D" path="res://assets/extras/thumbnails/eden_pdf_1.png" id="thumb_eden_document"]
+[ext_resource type="Script" path="res://src/ui/extra_character.gd" id="character"]
+
 [sub_resource type="Resource" id="historia_0"]
 
 script = ExtResource("page")
@@ -62,6 +69,7 @@ script = ExtResource("document")
 
 document_id = &"historia"
 
+section = "Documentos del desarrollo"
 title = "Historia original"
 
 thumbnail = ExtResource("thumb_historia")
@@ -134,6 +142,7 @@ script = ExtResource("document")
 
 document_id = &"personajes"
 
+section = "Documentos del desarrollo"
 title = "Diseño de personajes"
 
 thumbnail = ExtResource("thumb_personajes")
@@ -176,6 +185,7 @@ script = ExtResource("document")
 
 document_id = &"madriguera"
 
+section = "Storyboards originales"
 title = "Storyboard de La Madriguera del Conejo"
 
 thumbnail = ExtResource("thumb_madriguera")
@@ -198,6 +208,7 @@ script = ExtResource("document")
 
 document_id = &"blemios"
 
+section = "Storyboards originales"
 title = "Storyboard de Blemios"
 
 thumbnail = ExtResource("thumb_blemios")
@@ -220,6 +231,7 @@ script = ExtResource("document")
 
 document_id = &"ratas"
 
+section = "Storyboards originales"
 title = "Storyboard del Rey de las Ratas"
 
 thumbnail = ExtResource("thumb_ratas")
@@ -242,6 +254,7 @@ script = ExtResource("document")
 
 document_id = &"dragones"
 
+section = "Storyboards originales"
 title = "Storyboard de Dragones"
 
 thumbnail = ExtResource("thumb_dragones")
@@ -264,6 +277,7 @@ script = ExtResource("document")
 
 document_id = &"logo"
 
+section = "Identidad visual"
 title = "Logo original"
 
 thumbnail = ExtResource("thumb_logo")
@@ -306,12 +320,37 @@ pixel_size = Vector2i(3072,2048)
 tiles = Array[String](["res://assets/extras/pages/designs_blemios/05.png"])
 tile_heights = Array[int]([2048])
 
+[sub_resource type="Resource" id="extra_blemio_basic"]
+script = ExtResource("page")
+pixel_size = Vector2i(1536,1024)
+title = "Blemio básico"
+tiles = Array[String](["res://assets/extras/pages/new_designs_blemios/blemio_basic.png"])
+tile_rects = Array[Rect2i]([Rect2i(0,0,1536,1024)])
+overview_path = "res://assets/extras/pages/new_designs_blemios/blemio_basic_overview.png"
+
+[sub_resource type="Resource" id="extra_blemio_warrior"]
+script = ExtResource("page")
+pixel_size = Vector2i(1536,1024)
+title = "Blemio guerrero"
+tiles = Array[String](["res://assets/extras/pages/new_designs_blemios/blemio_warrior.png"])
+tile_rects = Array[Rect2i]([Rect2i(0,0,1536,1024)])
+overview_path = "res://assets/extras/pages/new_designs_blemios/blemio_warrior_overview.png"
+
+[sub_resource type="Resource" id="extra_blemio_arm"]
+script = ExtResource("page")
+pixel_size = Vector2i(1535,1024)
+title = "Blemio lanzando extremidad"
+tiles = Array[String](["res://assets/extras/pages/new_designs_blemios/blemio_arm.png"])
+tile_rects = Array[Rect2i]([Rect2i(0,0,1535,1024)])
+overview_path = "res://assets/extras/pages/new_designs_blemios/blemio_arm_overview.png"
+
 [sub_resource type="Resource" id="designs_blemios"]
 script = ExtResource("document")
 document_id = &"designs_blemios"
+section = "El Reino de los Blemios"
 title = "Diseños · El Reino de los Blemios"
 thumbnail = ExtResource("thumb_designs_blemios")
-pages = Array[ExtResource("page")]([SubResource("designs_blemios_0"), SubResource("designs_blemios_1"), SubResource("designs_blemios_2"), SubResource("designs_blemios_3"), SubResource("designs_blemios_4"), SubResource("designs_blemios_5")])
+pages = Array[ExtResource("page")]([SubResource("designs_blemios_0"), SubResource("designs_blemios_1"), SubResource("designs_blemios_2"), SubResource("designs_blemios_3"), SubResource("designs_blemios_4"), SubResource("designs_blemios_5"), SubResource("extra_blemio_basic"), SubResource("extra_blemio_warrior"), SubResource("extra_blemio_arm")])
 
 [sub_resource type="Resource" id="designs_burrow_0"]
 script = ExtResource("page")
@@ -376,6 +415,7 @@ tile_heights = Array[int]([2048])
 [sub_resource type="Resource" id="designs_burrow"]
 script = ExtResource("document")
 document_id = &"designs_burrow"
+section = "La Madriguera"
 title = "Diseños · La Madriguera"
 thumbnail = ExtResource("thumb_designs_burrow")
 pages = Array[ExtResource("page")]([SubResource("designs_burrow_0"), SubResource("designs_burrow_1"), SubResource("designs_burrow_2"), SubResource("designs_burrow_3"), SubResource("designs_burrow_4"), SubResource("designs_burrow_5"), SubResource("designs_burrow_6"), SubResource("designs_burrow_7"), SubResource("designs_burrow_8"), SubResource("designs_burrow_9")])
@@ -434,15 +474,406 @@ pixel_size = Vector2i(3072,2048)
 tiles = Array[String](["res://assets/extras/pages/designs_church/08_00.png"])
 tile_heights = Array[int]([2048])
 
+[sub_resource type="Resource" id="extra_church_fly"]
+script = ExtResource("page")
+pixel_size = Vector2i(1536,1024)
+title = "Caballo del Diablo"
+tiles = Array[String](["res://assets/extras/pages/new_designs_church/church_fly.png"])
+tile_rects = Array[Rect2i]([Rect2i(0,0,1536,1024)])
+overview_path = "res://assets/extras/pages/new_designs_church/church_fly_overview.png"
+
+[sub_resource type="Resource" id="extra_church_spider_front"]
+script = ExtResource("page")
+pixel_size = Vector2i(1284,2778)
+title = "Araña espectral · Vista frontal"
+tiles = Array[String](["res://assets/extras/pages/new_designs_church/church_spider_front_00_00.png", "res://assets/extras/pages/new_designs_church/church_spider_front_01_00.png"])
+tile_rects = Array[Rect2i]([Rect2i(0,0,1284,2048), Rect2i(0,2048,1284,730)])
+overview_path = "res://assets/extras/pages/new_designs_church/church_spider_front_overview.png"
+
+[sub_resource type="Resource" id="extra_church_spider_poses"]
+script = ExtResource("page")
+pixel_size = Vector2i(1254,1254)
+title = "Araña espectral · Poses"
+tiles = Array[String](["res://assets/extras/pages/new_designs_church/church_spider_poses.png"])
+tile_rects = Array[Rect2i]([Rect2i(0,0,1254,1254)])
+overview_path = "res://assets/extras/pages/new_designs_church/church_spider_poses_overview.png"
+
 [sub_resource type="Resource" id="designs_church"]
 script = ExtResource("document")
 document_id = &"designs_church"
+section = "La Iglesia"
 title = "Diseños · La Iglesia"
 thumbnail = ExtResource("thumb_designs_church")
-pages = Array[ExtResource("page")]([SubResource("designs_church_0"), SubResource("designs_church_1"), SubResource("designs_church_2"), SubResource("designs_church_3"), SubResource("designs_church_4"), SubResource("designs_church_5"), SubResource("designs_church_6"), SubResource("designs_church_7"), SubResource("designs_church_8")])
+pages = Array[ExtResource("page")]([SubResource("designs_church_0"), SubResource("designs_church_1"), SubResource("designs_church_2"), SubResource("designs_church_3"), SubResource("designs_church_4"), SubResource("designs_church_5"), SubResource("designs_church_6"), SubResource("designs_church_7"), SubResource("designs_church_8"), SubResource("extra_church_fly"), SubResource("extra_church_spider_front"), SubResource("extra_church_spider_poses")])
+
+[sub_resource type="Resource" id="extra_save_apple"]
+script = ExtResource("page")
+pixel_size = Vector2i(1128,1128)
+title = "Manzana de guardado"
+tiles = Array[String](["res://assets/extras/pages/new_identity/save_apple.png"])
+tile_rects = Array[Rect2i]([Rect2i(0,0,1128,1128)])
+overview_path = "res://assets/extras/pages/new_identity/save_apple_overview.png"
+
+[sub_resource type="Resource" id="extra_church_story"]
+script = ExtResource("page")
+pixel_size = Vector2i(740,1098)
+title = "Storyboard de las arañas"
+tiles = Array[String](["res://assets/extras/pages/new_church_storyboard/church_story.jpeg"])
+tile_rects = Array[Rect2i]([Rect2i(0,0,740,1098)])
+overview_path = "res://assets/extras/pages/new_church_storyboard/church_story_overview.png"
+
+[sub_resource type="Resource" id="extra_church_map"]
+script = ExtResource("page")
+pixel_size = Vector2i(9702,3251)
+title = "Croquis de La Iglesia"
+tiles = Array[String](["res://assets/extras/pages/new_church_map/church_map_00_00.png", "res://assets/extras/pages/new_church_map/church_map_00_01.png", "res://assets/extras/pages/new_church_map/church_map_00_02.png", "res://assets/extras/pages/new_church_map/church_map_00_03.png", "res://assets/extras/pages/new_church_map/church_map_00_04.png", "res://assets/extras/pages/new_church_map/church_map_01_00.png", "res://assets/extras/pages/new_church_map/church_map_01_01.png", "res://assets/extras/pages/new_church_map/church_map_01_02.png", "res://assets/extras/pages/new_church_map/church_map_01_03.png", "res://assets/extras/pages/new_church_map/church_map_01_04.png"])
+tile_rects = Array[Rect2i]([Rect2i(0,0,2048,2048), Rect2i(2048,0,2048,2048), Rect2i(4096,0,2048,2048), Rect2i(6144,0,2048,2048), Rect2i(8192,0,1510,2048), Rect2i(0,2048,2048,1203), Rect2i(2048,2048,2048,1203), Rect2i(4096,2048,2048,1203), Rect2i(6144,2048,2048,1203), Rect2i(8192,2048,1510,1203)])
+overview_path = "res://assets/extras/pages/new_church_map/church_map_overview.png"
+
+[sub_resource type="Resource" id="extra_eden_guardian"]
+script = ExtResource("page")
+pixel_size = Vector2i(1536,1024)
+title = "Guardián cornudo · Ficha"
+tiles = Array[String](["res://assets/extras/pages/new_designs_eden/eden_guardian.png"])
+tile_rects = Array[Rect2i]([Rect2i(0,0,1536,1024)])
+overview_path = "res://assets/extras/pages/new_designs_eden/eden_guardian_overview.png"
+
+[sub_resource type="Resource" id="extra_eden_plant"]
+script = ExtResource("page")
+pixel_size = Vector2i(1536,1024)
+title = "Planta carnívora"
+tiles = Array[String](["res://assets/extras/pages/new_designs_eden/eden_plant.png"])
+tile_rects = Array[Rect2i]([Rect2i(0,0,1536,1024)])
+overview_path = "res://assets/extras/pages/new_designs_eden/eden_plant_overview.png"
+
+[sub_resource type="Resource" id="extra_eden_mushroom"]
+script = ExtResource("page")
+pixel_size = Vector2i(1536,1024)
+title = "Hongo saltarín"
+tiles = Array[String](["res://assets/extras/pages/new_designs_eden/eden_mushroom.png"])
+tile_rects = Array[Rect2i]([Rect2i(0,0,1536,1024)])
+overview_path = "res://assets/extras/pages/new_designs_eden/eden_mushroom_overview.png"
+
+[sub_resource type="Resource" id="extra_eden_flower"]
+script = ExtResource("page")
+pixel_size = Vector2i(1536,1024)
+title = "Flor campana venenosa"
+tiles = Array[String](["res://assets/extras/pages/new_designs_eden/eden_flower.png"])
+tile_rects = Array[Rect2i]([Rect2i(0,0,1536,1024)])
+overview_path = "res://assets/extras/pages/new_designs_eden/eden_flower_overview.png"
+
+[sub_resource type="Resource" id="extra_eden_specters"]
+script = ExtResource("page")
+pixel_size = Vector2i(1536,1024)
+title = "Espectros corrompidos"
+tiles = Array[String](["res://assets/extras/pages/new_designs_eden/eden_specters.png"])
+tile_rects = Array[Rect2i]([Rect2i(0,0,1536,1024)])
+overview_path = "res://assets/extras/pages/new_designs_eden/eden_specters_overview.png"
+
+[sub_resource type="Resource" id="extra_eden_guardian_front"]
+script = ExtResource("page")
+pixel_size = Vector2i(1024,1536)
+title = "Guardián cornudo · Frontal"
+tiles = Array[String](["res://assets/extras/pages/new_designs_eden/eden_guardian_front.jpeg"])
+tile_rects = Array[Rect2i]([Rect2i(0,0,1024,1536)])
+overview_path = "res://assets/extras/pages/new_designs_eden/eden_guardian_front_overview.png"
+
+[sub_resource type="Resource" id="extra_eden_guardian_poses"]
+script = ExtResource("page")
+pixel_size = Vector2i(1536,1024)
+title = "Guardián cornudo · Poses"
+tiles = Array[String](["res://assets/extras/pages/new_designs_eden/eden_guardian_poses.jpeg"])
+tile_rects = Array[Rect2i]([Rect2i(0,0,1536,1024)])
+overview_path = "res://assets/extras/pages/new_designs_eden/eden_guardian_poses_overview.png"
+
+[sub_resource type="Resource" id="extra_eden_pdf_1"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,27269)
+title = "Página 1"
+tiles = Array[String](["res://assets/extras/pages/eden_document/eden_pdf_1_00_00.png", "res://assets/extras/pages/eden_document/eden_pdf_1_00_01.png", "res://assets/extras/pages/eden_document/eden_pdf_1_01_00.png", "res://assets/extras/pages/eden_document/eden_pdf_1_01_01.png", "res://assets/extras/pages/eden_document/eden_pdf_1_02_00.png", "res://assets/extras/pages/eden_document/eden_pdf_1_02_01.png", "res://assets/extras/pages/eden_document/eden_pdf_1_03_00.png", "res://assets/extras/pages/eden_document/eden_pdf_1_03_01.png", "res://assets/extras/pages/eden_document/eden_pdf_1_04_00.png", "res://assets/extras/pages/eden_document/eden_pdf_1_04_01.png", "res://assets/extras/pages/eden_document/eden_pdf_1_05_00.png", "res://assets/extras/pages/eden_document/eden_pdf_1_05_01.png", "res://assets/extras/pages/eden_document/eden_pdf_1_06_00.png", "res://assets/extras/pages/eden_document/eden_pdf_1_06_01.png", "res://assets/extras/pages/eden_document/eden_pdf_1_07_00.png", "res://assets/extras/pages/eden_document/eden_pdf_1_07_01.png", "res://assets/extras/pages/eden_document/eden_pdf_1_08_00.png", "res://assets/extras/pages/eden_document/eden_pdf_1_08_01.png", "res://assets/extras/pages/eden_document/eden_pdf_1_09_00.png", "res://assets/extras/pages/eden_document/eden_pdf_1_09_01.png", "res://assets/extras/pages/eden_document/eden_pdf_1_10_00.png", "res://assets/extras/pages/eden_document/eden_pdf_1_10_01.png", "res://assets/extras/pages/eden_document/eden_pdf_1_11_00.png", "res://assets/extras/pages/eden_document/eden_pdf_1_11_01.png", "res://assets/extras/pages/eden_document/eden_pdf_1_12_00.png", "res://assets/extras/pages/eden_document/eden_pdf_1_12_01.png", "res://assets/extras/pages/eden_document/eden_pdf_1_13_00.png", "res://assets/extras/pages/eden_document/eden_pdf_1_13_01.png"])
+tile_rects = Array[Rect2i]([Rect2i(0,0,2048,2048), Rect2i(2048,0,1024,2048), Rect2i(0,2048,2048,2048), Rect2i(2048,2048,1024,2048), Rect2i(0,4096,2048,2048), Rect2i(2048,4096,1024,2048), Rect2i(0,6144,2048,2048), Rect2i(2048,6144,1024,2048), Rect2i(0,8192,2048,2048), Rect2i(2048,8192,1024,2048), Rect2i(0,10240,2048,2048), Rect2i(2048,10240,1024,2048), Rect2i(0,12288,2048,2048), Rect2i(2048,12288,1024,2048), Rect2i(0,14336,2048,2048), Rect2i(2048,14336,1024,2048), Rect2i(0,16384,2048,2048), Rect2i(2048,16384,1024,2048), Rect2i(0,18432,2048,2048), Rect2i(2048,18432,1024,2048), Rect2i(0,20480,2048,2048), Rect2i(2048,20480,1024,2048), Rect2i(0,22528,2048,2048), Rect2i(2048,22528,1024,2048), Rect2i(0,24576,2048,2048), Rect2i(2048,24576,1024,2048), Rect2i(0,26624,2048,645), Rect2i(2048,26624,1024,645)])
+overview_path = "res://assets/extras/pages/eden_document/eden_pdf_1_overview.png"
+
+[sub_resource type="Resource" id="extra_eden_pdf_2"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,13635)
+title = "Página 2"
+tiles = Array[String](["res://assets/extras/pages/eden_document/eden_pdf_2_00_00.png", "res://assets/extras/pages/eden_document/eden_pdf_2_00_01.png", "res://assets/extras/pages/eden_document/eden_pdf_2_01_00.png", "res://assets/extras/pages/eden_document/eden_pdf_2_01_01.png", "res://assets/extras/pages/eden_document/eden_pdf_2_02_00.png", "res://assets/extras/pages/eden_document/eden_pdf_2_02_01.png", "res://assets/extras/pages/eden_document/eden_pdf_2_03_00.png", "res://assets/extras/pages/eden_document/eden_pdf_2_03_01.png", "res://assets/extras/pages/eden_document/eden_pdf_2_04_00.png", "res://assets/extras/pages/eden_document/eden_pdf_2_04_01.png", "res://assets/extras/pages/eden_document/eden_pdf_2_05_00.png", "res://assets/extras/pages/eden_document/eden_pdf_2_05_01.png", "res://assets/extras/pages/eden_document/eden_pdf_2_06_00.png", "res://assets/extras/pages/eden_document/eden_pdf_2_06_01.png"])
+tile_rects = Array[Rect2i]([Rect2i(0,0,2048,2048), Rect2i(2048,0,1024,2048), Rect2i(0,2048,2048,2048), Rect2i(2048,2048,1024,2048), Rect2i(0,4096,2048,2048), Rect2i(2048,4096,1024,2048), Rect2i(0,6144,2048,2048), Rect2i(2048,6144,1024,2048), Rect2i(0,8192,2048,2048), Rect2i(2048,8192,1024,2048), Rect2i(0,10240,2048,2048), Rect2i(2048,10240,1024,2048), Rect2i(0,12288,2048,1347), Rect2i(2048,12288,1024,1347)])
+overview_path = "res://assets/extras/pages/eden_document/eden_pdf_2_overview.png"
+
+[sub_resource type="Resource" id="extra_eden_pdf_3"]
+script = ExtResource("page")
+pixel_size = Vector2i(3072,29695)
+title = "Página 3"
+tiles = Array[String](["res://assets/extras/pages/eden_document/eden_pdf_3_00_00.png", "res://assets/extras/pages/eden_document/eden_pdf_3_00_01.png", "res://assets/extras/pages/eden_document/eden_pdf_3_01_00.png", "res://assets/extras/pages/eden_document/eden_pdf_3_01_01.png", "res://assets/extras/pages/eden_document/eden_pdf_3_02_00.png", "res://assets/extras/pages/eden_document/eden_pdf_3_02_01.png", "res://assets/extras/pages/eden_document/eden_pdf_3_03_00.png", "res://assets/extras/pages/eden_document/eden_pdf_3_03_01.png", "res://assets/extras/pages/eden_document/eden_pdf_3_04_00.png", "res://assets/extras/pages/eden_document/eden_pdf_3_04_01.png", "res://assets/extras/pages/eden_document/eden_pdf_3_05_00.png", "res://assets/extras/pages/eden_document/eden_pdf_3_05_01.png", "res://assets/extras/pages/eden_document/eden_pdf_3_06_00.png", "res://assets/extras/pages/eden_document/eden_pdf_3_06_01.png", "res://assets/extras/pages/eden_document/eden_pdf_3_07_00.png", "res://assets/extras/pages/eden_document/eden_pdf_3_07_01.png", "res://assets/extras/pages/eden_document/eden_pdf_3_08_00.png", "res://assets/extras/pages/eden_document/eden_pdf_3_08_01.png", "res://assets/extras/pages/eden_document/eden_pdf_3_09_00.png", "res://assets/extras/pages/eden_document/eden_pdf_3_09_01.png", "res://assets/extras/pages/eden_document/eden_pdf_3_10_00.png", "res://assets/extras/pages/eden_document/eden_pdf_3_10_01.png", "res://assets/extras/pages/eden_document/eden_pdf_3_11_00.png", "res://assets/extras/pages/eden_document/eden_pdf_3_11_01.png", "res://assets/extras/pages/eden_document/eden_pdf_3_12_00.png", "res://assets/extras/pages/eden_document/eden_pdf_3_12_01.png", "res://assets/extras/pages/eden_document/eden_pdf_3_13_00.png", "res://assets/extras/pages/eden_document/eden_pdf_3_13_01.png", "res://assets/extras/pages/eden_document/eden_pdf_3_14_00.png", "res://assets/extras/pages/eden_document/eden_pdf_3_14_01.png"])
+tile_rects = Array[Rect2i]([Rect2i(0,0,2048,2048), Rect2i(2048,0,1024,2048), Rect2i(0,2048,2048,2048), Rect2i(2048,2048,1024,2048), Rect2i(0,4096,2048,2048), Rect2i(2048,4096,1024,2048), Rect2i(0,6144,2048,2048), Rect2i(2048,6144,1024,2048), Rect2i(0,8192,2048,2048), Rect2i(2048,8192,1024,2048), Rect2i(0,10240,2048,2048), Rect2i(2048,10240,1024,2048), Rect2i(0,12288,2048,2048), Rect2i(2048,12288,1024,2048), Rect2i(0,14336,2048,2048), Rect2i(2048,14336,1024,2048), Rect2i(0,16384,2048,2048), Rect2i(2048,16384,1024,2048), Rect2i(0,18432,2048,2048), Rect2i(2048,18432,1024,2048), Rect2i(0,20480,2048,2048), Rect2i(2048,20480,1024,2048), Rect2i(0,22528,2048,2048), Rect2i(2048,22528,1024,2048), Rect2i(0,24576,2048,2048), Rect2i(2048,24576,1024,2048), Rect2i(0,26624,2048,2048), Rect2i(2048,26624,1024,2048), Rect2i(0,28672,2048,1023), Rect2i(2048,28672,1024,1023)])
+overview_path = "res://assets/extras/pages/eden_document/eden_pdf_3_overview.png"
+
+[sub_resource type="Resource" id="extra_doc_identity"]
+script = ExtResource("document")
+document_id = &"identity"
+title = "Icono de guardado"
+section = "Identidad visual"
+thumbnail = ExtResource("thumb_identity")
+pages = Array[ExtResource("page")]([SubResource("extra_save_apple")])
+
+[sub_resource type="Resource" id="extra_doc_church_storyboard"]
+script = ExtResource("document")
+document_id = &"church_storyboard"
+title = "Storyboard de La Iglesia"
+section = "La Iglesia"
+thumbnail = ExtResource("thumb_church_storyboard")
+pages = Array[ExtResource("page")]([SubResource("extra_church_story")])
+
+[sub_resource type="Resource" id="extra_doc_church_map"]
+script = ExtResource("document")
+document_id = &"church_map"
+title = "Croquis de La Iglesia"
+section = "La Iglesia"
+thumbnail = ExtResource("thumb_church_map")
+pages = Array[ExtResource("page")]([SubResource("extra_church_map")])
+
+[sub_resource type="Resource" id="extra_doc_designs_eden"]
+script = ExtResource("document")
+document_id = &"designs_eden"
+title = "Diseños · Edén"
+section = "Edén"
+thumbnail = ExtResource("thumb_designs_eden")
+pages = Array[ExtResource("page")]([SubResource("extra_eden_guardian"), SubResource("extra_eden_plant"), SubResource("extra_eden_mushroom"), SubResource("extra_eden_flower"), SubResource("extra_eden_specters"), SubResource("extra_eden_guardian_front"), SubResource("extra_eden_guardian_poses")])
+
+[sub_resource type="Resource" id="extra_doc_eden_document"]
+script = ExtResource("document")
+document_id = &"eden_document"
+title = "Nivel final · Edén"
+section = "Edén"
+thumbnail = ExtResource("thumb_eden_document")
+pages = Array[ExtResource("page")]([SubResource("extra_eden_pdf_1"), SubResource("extra_eden_pdf_2"), SubResource("extra_eden_pdf_3")])
+
+[sub_resource type="Resource" id="character_elizabeth"]
+script = ExtResource("character")
+character_id = &"elizabeth"
+title = "Elizabeth"
+thumbnail_path = "res://assets/extras/characters/elizabeth.png"
+texture_path = "res://assets/characters/elizabeth/idle/00.png"
+region = Rect2i(111,128,246,320)
+canvas_size = Vector2i(512, 512)
+
+
+[sub_resource type="Resource" id="character_rabbit"]
+script = ExtResource("character")
+character_id = &"rabbit"
+title = "Conejo oscuro"
+thumbnail_path = "res://assets/extras/characters/rabbit.png"
+texture_path = "res://assets/enemies/rabbit/redesign/idle/00.png"
+region = Rect2i(171,286,172,165)
+canvas_size = Vector2i(512, 512)
+
+
+[sub_resource type="Resource" id="character_mandrake"]
+script = ExtResource("character")
+character_id = &"mandrake"
+title = "Mandrágora tierna"
+thumbnail_path = "res://assets/extras/characters/mandrake.png"
+texture_path = "res://assets/enemies/mandrake/redesign/scream/00.png"
+region = Rect2i(177,208,159,240)
+canvas_size = Vector2i(512, 512)
+
+
+[sub_resource type="Resource" id="character_mandrake_aggressive"]
+script = ExtResource("character")
+character_id = &"mandrake_aggressive"
+title = "Mandrágora violenta"
+thumbnail_path = "res://assets/extras/characters/mandrake_aggressive.png"
+texture_path = "res://assets/enemies/mandrake_aggressive/redesign/scream/00.png"
+region = Rect2i(164,188,185,260)
+canvas_size = Vector2i(512, 512)
+
+
+[sub_resource type="Resource" id="character_pillbug"]
+script = ExtResource("character")
+character_id = &"pillbug"
+title = "Insecto bola"
+thumbnail_path = "res://assets/extras/characters/pillbug.png"
+texture_path = "res://assets/enemies/pillbug/redesign/idle/00.png"
+region = Rect2i(149,338,214,110)
+canvas_size = Vector2i(512, 512)
+
+
+[sub_resource type="Resource" id="character_statue"]
+script = ExtResource("character")
+character_id = &"statue"
+title = "Guardián de piedra"
+thumbnail_path = "res://assets/extras/characters/statue.png"
+texture_path = "res://assets/enemies/rabbit_statue/redesign/idle/00.png"
+region = Rect2i(136,46,241,404)
+canvas_size = Vector2i(512, 512)
+
+
+[sub_resource type="Resource" id="character_rabbit_npc"]
+script = ExtResource("character")
+character_id = &"rabbit_npc"
+title = "Conejo de la madriguera"
+thumbnail_path = "res://assets/extras/characters/rabbit_npc.png"
+texture_path = "res://assets/npcs/burrow_rabbit/balanced/idle.png"
+region = Rect2i(190,126,132,326)
+canvas_size = Vector2i(512, 512)
+
+
+[sub_resource type="Resource" id="character_mouse"]
+script = ExtResource("character")
+character_id = &"mouse"
+title = "Ratón cerrajero"
+thumbnail_path = "res://assets/extras/characters/mouse.png"
+texture_path = "res://assets/npcs/mouse/balanced/idle.png"
+region = Rect2i(204,197,139,255)
+canvas_size = Vector2i(512, 512)
+
+
+[sub_resource type="Resource" id="character_king"]
+script = ExtResource("character")
+character_id = &"king"
+title = "Rey Conejo Oscuro"
+thumbnail_path = "res://assets/extras/characters/king.png"
+texture_path = "res://assets/bosses/rabbit_king/full_frames/idle/00.png"
+region = Rect2i(341,95,853,860)
+canvas_size = Vector2i(1536, 1024)
+
+
+[sub_resource type="Resource" id="character_king_released"]
+script = ExtResource("character")
+character_id = &"king_released"
+title = "Rey Conejo liberado"
+thumbnail_path = "res://assets/extras/characters/king_released.png"
+texture_path = "res://assets/npcs/rabbit_king/balanced/idle/00.png"
+region = Rect2i(203,124,109,329)
+canvas_size = Vector2i(512, 512)
+
+
+[sub_resource type="Resource" id="character_blemio"]
+script = ExtResource("character")
+character_id = &"blemio"
+title = "Blemio básico"
+thumbnail_path = "res://assets/extras/characters/blemio.png"
+texture_path = "res://assets/enemies/blemio_basic/idle/00.png"
+region = Rect2i(67,47,372,401)
+canvas_size = Vector2i(512, 512)
+
+
+[sub_resource type="Resource" id="character_blemio_thrower"]
+script = ExtResource("character")
+character_id = &"blemio_thrower"
+title = "Blemio lanzador"
+thumbnail_path = "res://assets/extras/characters/blemio_thrower.png"
+texture_path = "res://assets/enemies/blemio_limb_thrower/idle/00.png"
+region = Rect2i(130,196,273,255)
+canvas_size = Vector2i(512, 512)
+
+
+[sub_resource type="Resource" id="character_blemio_warrior"]
+script = ExtResource("character")
+character_id = &"blemio_warrior"
+title = "Blemio guerrero"
+thumbnail_path = "res://assets/extras/characters/blemio_warrior.png"
+texture_path = "res://assets/enemies/blemio_warrior/redesign/idle/00.png"
+region = Rect2i(138,76,303,374)
+canvas_size = Vector2i(512, 512)
+
+
+[sub_resource type="Resource" id="character_mole"]
+script = ExtResource("character")
+character_id = &"mole"
+title = "Topo cantero"
+thumbnail_path = "res://assets/extras/characters/mole.png"
+texture_path = "res://assets/npcs/quarry_mole/natural/idle/00.png"
+region = Rect2i(189,197,155,254)
+canvas_size = Vector2i(512, 512)
+
+
+[sub_resource type="Resource" id="character_great_blemio"]
+script = ExtResource("character")
+character_id = &"great_blemio"
+title = "Gran Blemio"
+thumbnail_path = "res://assets/extras/characters/great_blemio.png"
+texture_path = "res://assets/bosses/great_blemio/animations/idle/00.png"
+region = Rect2i(308,109,1431,914)
+canvas_size = Vector2i(2048, 1024)
+
+
+[sub_resource type="Resource" id="character_devil_fly"]
+script = ExtResource("character")
+character_id = &"devil_fly"
+title = "Caballo del Diablo"
+thumbnail_path = "res://assets/extras/characters/devil_fly.png"
+texture_path = "res://assets/enemies/devil_fly/fly/00.png"
+region = Rect2i(61,97,341,315)
+canvas_size = Vector2i(512, 512)
+
+
+[sub_resource type="Resource" id="character_moth"]
+script = ExtResource("character")
+character_id = &"moth"
+title = "Polilla"
+thumbnail_path = "res://assets/extras/characters/moth.png"
+texture_path = "res://assets/enemies/orange_moth/fly/00.png"
+region = Rect2i(145,106,240,355)
+canvas_size = Vector2i(512, 512)
+
+
+[sub_resource type="Resource" id="character_spider_small"]
+script = ExtResource("character")
+character_id = &"spider_small"
+title = "Araña pequeña"
+thumbnail_path = "res://assets/extras/characters/spider_small.png"
+texture_path = "res://assets/enemies/arachnid_small/idle/00.png"
+region = Rect2i(157,315,198,133)
+canvas_size = Vector2i(512, 512)
+
+
+[sub_resource type="Resource" id="character_spider_medium"]
+script = ExtResource("character")
+character_id = &"spider_medium"
+title = "Araña mediana"
+thumbnail_path = "res://assets/extras/characters/spider_medium.png"
+texture_path = "res://assets/enemies/arachnid_medium/idle/00.png"
+region = Rect2i(106,252,300,196)
+canvas_size = Vector2i(512, 512)
+
+
+[sub_resource type="Resource" id="character_spider_large"]
+script = ExtResource("character")
+character_id = &"spider_large"
+title = "Araña grande"
+thumbnail_path = "res://assets/extras/characters/spider_large.png"
+texture_path = "res://assets/enemies/arachnid_large/idle/00.png"
+region = Rect2i(38,199,437,249)
+canvas_size = Vector2i(512, 512)
+
+
+[sub_resource type="Resource" id="character_ghost"]
+script = ExtResource("character")
+character_id = &"ghost"
+title = "Fantasma de la iglesia"
+thumbnail_path = "res://assets/extras/characters/ghost.png"
+texture_path = "res://assets/bosses/spectral_spider/ghost/idle/00.png"
+region = Rect2i(154,125,204,323)
+canvas_size = Vector2i(512, 512)
+
+
+[sub_resource type="Resource" id="character_spectral_spider"]
+script = ExtResource("character")
+character_id = &"spectral_spider"
+title = "Araña espectral"
+thumbnail_path = "res://assets/extras/characters/spectral_spider.png"
+texture_path = "res://assets/bosses/spectral_spider/animations/idle/00.png"
+region = Rect2i(238,308,1061,652)
+canvas_size = Vector2i(1536, 1024)
+
 
 [resource]
 
 script = ExtResource("catalog")
 
-documents = Array[ExtResource("document")]([SubResource("historia"), SubResource("personajes"), SubResource("madriguera"), SubResource("blemios"), SubResource("ratas"), SubResource("dragones"), SubResource("logo"), SubResource("designs_blemios"), SubResource("designs_burrow"), SubResource("designs_church")])
+documents = Array[ExtResource("document")]([SubResource("historia"), SubResource("personajes"), SubResource("madriguera"), SubResource("blemios"), SubResource("ratas"), SubResource("dragones"), SubResource("logo"), SubResource("designs_blemios"), SubResource("designs_burrow"), SubResource("designs_church"), SubResource("extra_doc_identity"), SubResource("extra_doc_church_storyboard"), SubResource("extra_doc_church_map"), SubResource("extra_doc_designs_eden"), SubResource("extra_doc_eden_document")])
+
+characters = Array[ExtResource("character")]([SubResource("character_elizabeth"), SubResource("character_rabbit"), SubResource("character_mandrake"), SubResource("character_mandrake_aggressive"), SubResource("character_pillbug"), SubResource("character_statue"), SubResource("character_rabbit_npc"), SubResource("character_mouse"), SubResource("character_king"), SubResource("character_king_released"), SubResource("character_blemio"), SubResource("character_blemio_thrower"), SubResource("character_blemio_warrior"), SubResource("character_mole"), SubResource("character_great_blemio"), SubResource("character_devil_fly"), SubResource("character_moth"), SubResource("character_spider_small"), SubResource("character_spider_medium"), SubResource("character_spider_large"), SubResource("character_ghost"), SubResource("character_spectral_spider")])

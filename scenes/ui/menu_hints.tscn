@@ -1,0 +1,6 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/ui/menu_hints.gd" id="script"]
+[node name="MenuHints" type="HFlowContainer"]
+custom_minimum_size = Vector2(0, 32)
+mouse_filter = 2
+script = ExtResource("script")

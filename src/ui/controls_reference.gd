@@ -30,6 +30,7 @@ func open(tutorials: bool = false) -> void:
 			button.custom_minimum_size = Vector2(220, 44)
 			button.add_theme_font_size_override("font_size", 16)
 			button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			button.toggle_mode = true
 			button.set_meta("lesson", id)
 			button.pressed.connect(_select.bind(id))
 			button.focus_entered.connect(_select.bind(id))
@@ -42,6 +43,7 @@ func focus_entry() -> Control:
 	return choices.get_child(0) if _tutorials and choices.get_child_count() > 0 else $List/Controls
 
 func _on_scroll_input(event: InputEvent) -> void:
+	ControlScheme.observe_input(event)
 	# Consume the direction before Godot moves focus out of an unfocusable
 	# binding table. The held action below provides smooth repeat/axis motion.
 	if event.is_action("ui_up") or event.is_action("ui_down"):
@@ -65,8 +67,7 @@ func _clear(container: Node) -> void:
 func _select(id: StringName) -> void:
 	_selected = id
 	for child: Button in choices.get_children():
-		if child.get_meta("lesson") == id: child.add_theme_stylebox_override("normal", child.get_theme_stylebox("pressed"))
-		else: child.remove_theme_stylebox_override("normal")
+		child.set_pressed_no_signal(child.get_meta("lesson") == id)
 	_refresh()
 
 func _refresh() -> void:
@@ -119,7 +120,7 @@ func _draw_table() -> void:
 		_draw_keys(mapping, id, 34)
 		# A neutral row has no modal/card border or shadow.
 		var style := StyleBoxFlat.new()
-		style.bg_color = Color(0.055, 0.065, 0.056, 0.9)
+		style.bg_color = Color(0.02, 0.025, 0.025, 0.24)
 		style.set_content_margin_all(10)
 		style.set_corner_radius_all(3)
 		panel.add_theme_stylebox_override("panel", style)

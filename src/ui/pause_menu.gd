@@ -3,7 +3,7 @@ extends CanvasLayer
 @export_file("*.tscn") var main_menu_path: String = "res://scenes/ui/main_menu.tscn"
 
 @onready var overlay: Control = $Overlay
-@onready var buttons: CenterContainer = $Overlay/Buttons
+@onready var buttons: Control = $Overlay/Buttons
 @onready var options: Control = $Overlay/Options
 
 var _resuming: bool = false
@@ -16,9 +16,11 @@ func _ready() -> void:
 	$Overlay/Buttons/List/MainMenu.pressed.connect(_leave_to_menu)
 	$Overlay/Buttons/List/Quit.pressed.connect(func() -> void: get_tree().quit())
 	options.back_requested.connect(_back_from_options)
+	buttons.visibility_changed.connect(func(): $Overlay/Hints.visible = buttons.visible)
 
 
 func _input(event: InputEvent) -> void:
+	ControlScheme.observe_input(event)
 	if SceneFlow.blocks_pause(): return
 	if get_tree().root.get_meta("player_guide_open", false): return
 	if get_tree().root.get_meta("lore_reader_open", false): return

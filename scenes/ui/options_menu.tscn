@@ -4,6 +4,11 @@
 [ext_resource type="FontFile" path="res://assets/fonts/UnifrakturCook-Bold.ttf" id="title"]
 [ext_resource type="PackedScene" path="res://scenes/ui/controls_reference.tscn" id="reference"]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/menu_hints.tscn" id="hints"]
+[ext_resource type="Theme" path="res://assets/ui/menu/main_navigation_theme.tres" id="navigation"]
+[ext_resource type="Script" path="res://src/ui/menu_button.gd" id="button"]
+[sub_resource type="StyleBoxEmpty" id="transparent"]
+
 [node name="Options" type="Control"]
 layout_mode = 1
 anchors_preset = 15
@@ -14,22 +19,28 @@ grow_vertical = 2
 theme = ExtResource("theme")
 script = ExtResource("script")
 
+[node name="Shade" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.005, 0.008, 0.01, 0.56)
+mouse_filter = 2
 [node name="Panel" type="PanelContainer" parent="."]
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -568.0
-offset_top = -332.0
-offset_right = 568.0
-offset_bottom = 332.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = 30.0
+offset_right = -64.0
+offset_bottom = -20.0
+theme_override_styles/panel = SubResource("transparent")
 
 [node name="Margin" type="MarginContainer" parent="Panel"]
 layout_mode = 2
-theme_override_constants/margin_left = 26
-theme_override_constants/margin_right = 26
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_bottom = 0
 
 [node name="List" type="VBoxContainer" parent="Panel/Margin"]
 layout_mode = 2
@@ -43,7 +54,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Opciones"
 theme_override_fonts/font = ExtResource("title")
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 44
 
 [node name="Device" type="Label" parent="Panel/Margin/List/Header"]
 layout_mode = 2
@@ -53,39 +64,44 @@ vertical_alignment = 1
 
 [node name="Divider" type="ColorRect" parent="Panel/Margin/List"]
 layout_mode = 2
-custom_minimum_size = Vector2(0, 2)
-color = Color(0.4, 0.08, 0.09, 1)
+custom_minimum_size = Vector2(0, 1)
+color = Color(0.65, 0.62, 0.56, 0.3)
 mouse_filter = 2
 
 [node name="Body" type="HBoxContainer" parent="Panel/Margin/List"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 26
+theme_override_constants/separation = 38
 
 [node name="Nav" type="VBoxContainer" parent="Panel/Margin/List/Body"]
 layout_mode = 2
+theme = ExtResource("navigation")
 custom_minimum_size = Vector2(204, 0)
 theme_override_constants/separation = 10
 
 [node name="Audio" type="Button" parent="Panel/Margin/List/Body/Nav"]
+script = ExtResource("button")
 layout_mode = 2
 custom_minimum_size = Vector2(204, 48)
 text = "Sonido"
 alignment = 0
 
 [node name="Video" type="Button" parent="Panel/Margin/List/Body/Nav"]
+script = ExtResource("button")
 layout_mode = 2
 custom_minimum_size = Vector2(204, 48)
 text = "Pantalla"
 alignment = 0
 
 [node name="Controls" type="Button" parent="Panel/Margin/List/Body/Nav"]
+script = ExtResource("button")
 layout_mode = 2
 custom_minimum_size = Vector2(204, 48)
 text = "Controles"
 alignment = 0
 
 [node name="Tutorials" type="Button" parent="Panel/Margin/List/Body/Nav"]
+script = ExtResource("button")
 layout_mode = 2
 custom_minimum_size = Vector2(204, 48)
 text = "Tutoriales"
@@ -97,6 +113,7 @@ size_flags_vertical = 3
 mouse_filter = 2
 
 [node name="Back" type="Button" parent="Panel/Margin/List/Body/Nav"]
+script = ExtResource("button")
 layout_mode = 2
 custom_minimum_size = Vector2(204, 48)
 text = "Volver"
@@ -105,7 +122,7 @@ alignment = 0
 [node name="Pages" type="Control" parent="Panel/Margin/List/Body"]
 layout_mode = 2
 size_flags_horizontal = 3
-custom_minimum_size = Vector2(800, 490)
+custom_minimum_size = Vector2(800, 440)
 
 [node name="Audio" type="VBoxContainer" parent="Panel/Margin/List/Body/Pages"]
 layout_mode = 1
@@ -251,7 +268,10 @@ theme_override_font_sizes/font_size = 16
 visible = false
 layout_mode = 1
 
-[node name="Footer" type="Label" parent="Panel/Margin/List"]
+[node name="SaveNote" type="Label" parent="Panel/Margin/List"]
 layout_mode = 2
-text = "Los ajustes se guardan automáticamente."
-theme_override_font_sizes/font_size = 15
+text = "Los ajustes se guardan automáticamente"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.65, 0.64, 0.6, 1)
+[node name="Footer" parent="Panel/Margin/List" instance=ExtResource("hints")]
+layout_mode = 2

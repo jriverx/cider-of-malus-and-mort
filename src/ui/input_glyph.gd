@@ -8,7 +8,10 @@ const DIRECTIONS: Dictionary = {&"move_left": Vector2.LEFT, &"move_right": Vecto
 	set(value):
 		input_action = value
 		if is_inside_tree(): _refresh()
-@export var caption: String = ""
+@export var caption: String = "":
+	set(value):
+		caption = value
+		if is_inside_tree(): _refresh()
 @export_range(24, 80, 1) var glyph_height: float = 42.0:
 	set(value):
 		glyph_height = value

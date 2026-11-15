@@ -16,7 +16,7 @@ var _changing_scene: bool = false
 var _extras: Control
 
 func _exit_tree() -> void:
-	$MenuMusic.stop()
+	$MenuAmbience.stop()
 
 
 func _ready() -> void:
@@ -32,6 +32,7 @@ func _ready() -> void:
 	levels.back_requested.connect(_back_from_levels)
 	levels.level_selected.connect(_start_level)
 	options.back_requested.connect(_back_from_options)
+	home.visibility_changed.connect(func(): $HomeHints.visible = home.visible)
 	_refresh_save_buttons()
 	_first_button().grab_focus()
 

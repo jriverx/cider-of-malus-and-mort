@@ -396,6 +396,7 @@ func _on_king_dialogue_completed() -> void:
 func _on_departure_started() -> void:
 	busy = true
 	_hud.suppressed = true
+	SaveManager.mark_level_completed(&"burrow")
 	SaveManager.prepare_level_transfer(SaveManager.BLEMIOS_LEVEL,_player)
 
 func stop_risks() -> void:

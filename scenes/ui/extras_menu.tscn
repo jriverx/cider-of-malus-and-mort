@@ -1,97 +1,163 @@
 [gd_scene format=3]
-
-[ext_resource type="Theme" path="res://assets/ui/menu/menu_theme.tres" id="theme"]
 [ext_resource type="Script" path="res://src/ui/extras_menu.gd" id="script"]
+[ext_resource type="Theme" path="res://assets/ui/menu/settings_theme.tres" id="theme"]
+[ext_resource type="Theme" path="res://assets/ui/menu/main_navigation_theme.tres" id="primary"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu_hints.tscn" id="hints"]
 [ext_resource type="Script" path="res://src/ui/menu_button.gd" id="button"]
+[ext_resource type="Theme" path="res://assets/ui/menu/extras_navigation_theme.tres" id="navigation"]
 [ext_resource type="Resource" path="res://assets/extras/catalog.tres" id="catalog"]
-[ext_resource type="PackedScene" path="res://scenes/ui/extras_card.tscn" id="card"]
-[ext_resource type="PackedScene" path="res://scenes/ui/document_viewer.tscn" id="viewer"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu_forest.tscn" id="background"]
 [ext_resource type="FontFile" path="res://assets/fonts/UnifrakturCook-Bold.ttf" id="font"]
-
-
+[ext_resource type="PackedScene" path="res://scenes/ui/document_viewer.tscn" id="viewer"]
+[ext_resource type="PackedScene" path="res://scenes/ui/character_gallery.tscn" id="characters"]
 
 [node name="ExtrasMenu" type="Control"]
-layout_mode = 1
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 theme = ExtResource("theme")
 script = ExtResource("script")
 catalog = ExtResource("catalog")
-card_scene = ExtResource("card")
-
+[node name="Background" parent="." instance=ExtResource("background")]
 [node name="Shade" type="ColorRect" parent="."]
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.012,0.009,0.012,0.89)
+color = Color(0.012,0.009,0.012,0.76)
 mouse_filter = 2
-
-[node name="Catalog" type="Control" parent="."]
-layout_mode = 1
+[node name="Layout" type="MarginContainer" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Margin" type="MarginContainer" parent="Catalog"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 80
-theme_override_constants/margin_right = 80
+theme_override_constants/margin_left = 48
 theme_override_constants/margin_top = 22
-theme_override_constants/margin_bottom = 22
-
-[node name="List" type="VBoxContainer" parent="Catalog/Margin"]
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 20
+[node name="List" type="VBoxContainer" parent="Layout"]
 layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="Title" type="Label" parent="Catalog/Margin/List"]
+theme_override_constants/separation = 18
+[node name="Header" type="HBoxContainer" parent="Layout/List"]
+layout_mode = 2
+theme_override_constants/separation = 30
+[node name="Title" type="Label" parent="Layout/List/Header"]
 layout_mode = 2
 text = "Extras"
-horizontal_alignment = 1
 theme_override_fonts/font = ExtResource("font")
-theme_override_font_sizes/font_size = 40
-
-[node name="Legend" type="Label" parent="Catalog/Margin/List"]
+theme_override_font_sizes/font_size = 44
+[node name="Breadcrumb" type="Label" parent="Layout/List/Header"]
 layout_mode = 2
-text = "Material original del desarrollo. Algunas ideas cambiaron durante la producción"
-horizontal_alignment = 1
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.73,0.69,0.61,1)
+[node name="Line" type="HSeparator" parent="Layout/List"]
+layout_mode = 2
+[node name="Legend" type="Label" parent="Layout/List"]
+layout_mode = 2
 autowrap_mode = 3
-theme_override_font_sizes/font_size = 18
-theme_override_colors/font_color = Color(0.72,0.69,0.64,1)
-
-[node name="Scroll" type="ScrollContainer" parent="Catalog/Margin/List"]
+text = "Material original del desarrollo. Algunas ideas cambiaron durante la producción."
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.66,0.65,0.61,1)
+[node name="Body" type="Control" parent="Layout/List"]
 layout_mode = 2
 size_flags_vertical = 3
-horizontal_scroll_mode = 0
-follow_focus = true
-
-[node name="Grid" type="GridContainer" parent="Catalog/Margin/List/Scroll"]
+[node name="Landing" type="HBoxContainer" parent="Layout/List/Body"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 72
+[node name="Choices" type="VBoxContainer" parent="Layout/List/Body/Landing"]
+layout_mode = 2
+custom_minimum_size = Vector2(360,0)
+theme = ExtResource("primary")
+alignment = 1
+theme_override_constants/separation = 22
+[node name="ConceptArt" type="Button" parent="Layout/List/Body/Landing/Choices"]
+layout_mode = 2
+custom_minimum_size = Vector2(360,64)
+script = ExtResource("button")
+alignment = 0
+text = "Arte conceptual"
+theme_override_font_sizes/font_size = 36
+[node name="Assets" type="Button" parent="Layout/List/Body/Landing/Choices"]
+layout_mode = 2
+custom_minimum_size = Vector2(360,64)
+script = ExtResource("button")
+alignment = 0
+text = "Ver assets"
+theme_override_font_sizes/font_size = 36
+[node name="Description" type="VBoxContainer" parent="Layout/List/Body/Landing"]
 layout_mode = 2
 size_flags_horizontal = 3
-columns = 2
-theme_override_constants/h_separation = 16
-theme_override_constants/v_separation = 12
-
-[node name="Back" type="Button" parent="Catalog/Margin/List"]
+alignment = 1
+theme_override_constants/separation = 24
+[node name="Title" type="Label" parent="Layout/List/Body/Landing/Description"]
+layout_mode = 2
+text = "Arte conceptual"
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 42
+[node name="Text" type="Label" parent="Layout/List/Body/Landing/Description"]
+layout_mode = 2
+text = "Descubre los dibujos, documentos y bocetos que dieron forma a Cider."
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 26
+[node name="Concepts" type="HBoxContainer" parent="Layout/List/Body"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 42
+[node name="Scroll" type="ScrollContainer" parent="Layout/List/Body/Concepts"]
+layout_mode = 2
+custom_minimum_size = Vector2(430,0)
+horizontal_scroll_mode = 0
+follow_focus = true
+[node name="List" type="VBoxContainer" parent="Layout/List/Body/Concepts/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("navigation")
+theme_override_constants/separation = 6
+[node name="Preview" type="VBoxContainer" parent="Layout/List/Body/Concepts"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
+[node name="Title" type="Label" parent="Layout/List/Body/Concepts/Preview"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+autowrap_mode = 3
+[node name="Image" type="TextureRect" parent="Layout/List/Body/Concepts/Preview"]
+layout_mode = 2
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+[node name="Details" type="Label" parent="Layout/List/Body/Concepts/Preview"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.73,0.69,0.61,1)
+[node name="Open" type="Button" parent="Layout/List/Body/Concepts/Preview"]
+theme = ExtResource("primary")
 script = ExtResource("button")
 layout_mode = 2
-custom_minimum_size = Vector2(336,64)
-text = "Volver"
-theme_override_font_sizes/font_size = 26
-size_flags_horizontal = 4
-
+custom_minimum_size = Vector2(270,60)
+size_flags_horizontal = 0
+text = "Ver colección"
+theme_override_font_sizes/font_size = 27
+[node name="Characters" parent="Layout/List/Body" instance=ExtResource("characters")]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+[node name="BottomLine" type="HSeparator" parent="Layout/List"]
+layout_mode = 2
+[node name="Footer" type="HBoxContainer" parent="Layout/List"]
+layout_mode = 2
+theme_override_constants/separation = 24
+[node name="Controls" parent="Layout/List/Footer" instance=ExtResource("hints")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+interactive = true
+manage_focus = false
+actions = Array[StringName]([&"navigate", &"back"])
 [node name="DocumentViewer" parent="." instance=ExtResource("viewer")]
 visible = false
-layout_mode = 1

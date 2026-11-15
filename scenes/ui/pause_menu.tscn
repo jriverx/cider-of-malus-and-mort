@@ -1,8 +1,10 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://src/ui/menu_button.gd" id="button"]
 [ext_resource type="Script" path="res://src/ui/pause_menu.gd" id="script"]
-[ext_resource type="Theme" path="res://assets/ui/menu/menu_theme.tres" id="theme"]
+[ext_resource type="Theme" path="res://assets/ui/menu/main_navigation_theme.tres" id="theme"]
 [ext_resource type="PackedScene" path="res://scenes/ui/options_menu.tscn" id="options"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu_hints.tscn" id="hints"]
+[ext_resource type="FontFile" path="res://assets/fonts/UnifrakturCook-Bold.ttf" id="font"]
 
 [node name="PauseMenu" type="CanvasLayer"]
 process_mode = 3
@@ -15,8 +17,6 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 theme = ExtResource("theme")
 
 [node name="Dim" type="ColorRect" parent="Overlay"]
@@ -24,53 +24,83 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.008, 0.006, 0.01, 0.84)
+color = Color(0.008, 0.012, 0.014, 0.8)
 
-[node name="Buttons" type="CenterContainer" parent="Overlay"]
+[node name="Buttons" type="MarginContainer" parent="Overlay"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 160
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 110
 
 [node name="List" type="VBoxContainer" parent="Overlay/Buttons"]
 layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
 theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Overlay/Buttons/List"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+theme_override_fonts/font = ExtResource("font")
+text = "Pausa"
 
 [node name="Resume" type="Button" parent="Overlay/Buttons/List"]
 script = ExtResource("button")
-custom_minimum_size = Vector2(336, 88)
+custom_minimum_size = Vector2(360, 52)
 layout_mode = 2
 text = "Continuar"
+alignment = 0
 focus_neighbor_top = NodePath("../Quit")
 focus_neighbor_bottom = NodePath("../Options")
+focus_previous = NodePath("../Quit")
+focus_next = NodePath("../Options")
 
 [node name="Options" type="Button" parent="Overlay/Buttons/List"]
 script = ExtResource("button")
-custom_minimum_size = Vector2(336, 88)
+custom_minimum_size = Vector2(360, 52)
 layout_mode = 2
 text = "Opciones"
+alignment = 0
 focus_neighbor_top = NodePath("../Resume")
 focus_neighbor_bottom = NodePath("../MainMenu")
+focus_previous = NodePath("../Resume")
+focus_next = NodePath("../MainMenu")
 
 [node name="MainMenu" type="Button" parent="Overlay/Buttons/List"]
 script = ExtResource("button")
-custom_minimum_size = Vector2(336, 88)
+custom_minimum_size = Vector2(360, 52)
 layout_mode = 2
 text = "Salir al menú"
+alignment = 0
 focus_neighbor_top = NodePath("../Options")
 focus_neighbor_bottom = NodePath("../Quit")
+focus_previous = NodePath("../Options")
+focus_next = NodePath("../Quit")
 
 [node name="Quit" type="Button" parent="Overlay/Buttons/List"]
 script = ExtResource("button")
-custom_minimum_size = Vector2(336, 88)
+custom_minimum_size = Vector2(360, 52)
 layout_mode = 2
 text = "Salir del juego"
+alignment = 0
 focus_neighbor_top = NodePath("../MainMenu")
 focus_neighbor_bottom = NodePath("../Resume")
+focus_previous = NodePath("../MainMenu")
+focus_next = NodePath("../Resume")
+
+[node name="Hints" parent="Overlay" instance=ExtResource("hints")]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = -60.0
+offset_right = -64.0
+offset_bottom = -20.0
 
 [node name="Options" parent="Overlay" instance=ExtResource("options")]
 visible = false

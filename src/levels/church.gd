@@ -503,6 +503,7 @@ func _on_boss_finished() -> void:
 
 func _on_departure() -> void:
 	progress["completed"] = true; _save(&"church_completed"); _busy = true
+	SaveManager.mark_level_completed(&"church")
 
 func _update_objective() -> void:
 	var text: String = "Explora la iglesia"

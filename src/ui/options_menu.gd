@@ -13,10 +13,14 @@ const PAGE_ROOT: String = "Panel/Margin/List/Body/Pages/"
 @onready var resolution: OptionButton = $Panel/Margin/List/Body/Pages/Video/Resolution/Choice
 @onready var reference: Control = $Panel/Margin/List/Body/Pages/Reference
 var _page: StringName = &"audio"
+var _page_ready: bool = false
 
 func _ready() -> void:
 	for index: int in PAGES.size():
-		get_node(NAV_ROOT + str(PAGES[index]).capitalize()).pressed.connect(_select_page.bind(PAGES[index]))
+		var button: Button = get_node(NAV_ROOT + str(PAGES[index]).capitalize())
+		button.toggle_mode = true
+		button.pressed.connect(_select_page.bind(PAGES[index]))
+		button.focus_entered.connect(_select_page.bind(PAGES[index]))
 	get_node(NAV_ROOT + "Back").pressed.connect(navigate_back)
 	music.value_changed.connect(func(value: float): GameSettings.set_music_volume(value / 100.0))
 	game.value_changed.connect(func(value: float): GameSettings.set_game_volume(value / 100.0))
@@ -35,6 +39,8 @@ func focus_first() -> void:
 
 func _select_page(page: StringName) -> void:
 	if page == &"video" and not allow_video_settings: return
+	if _page_ready and _page == page: return
+	_page_ready = true
 	_page = page
 	get_node(PAGE_ROOT + "Audio").visible = page == &"audio"
 	get_node(PAGE_ROOT + "Video").visible = page == &"video"
@@ -42,9 +48,9 @@ func _select_page(page: StringName) -> void:
 	if reference.visible: reference.open(page == &"tutorials")
 	for id: StringName in PAGES:
 		var button: Button = get_node(NAV_ROOT + str(id).capitalize())
-		if id == page: button.add_theme_stylebox_override("normal", button.get_theme_stylebox("pressed"))
-		else: button.remove_theme_stylebox_override("normal")
+		button.set_pressed_no_signal(id == page)
 	_refresh_navigation()
+	_refresh_device()
 
 func _show_controls() -> void:
 	_select_page(&"controls")
@@ -72,9 +78,7 @@ func _sync() -> void:
 func _refresh_device() -> void:
 	if not is_node_ready(): return
 	$Panel/Margin/List/Header/Device.text = ControlScheme.device_label()
-	$Panel/Margin/List/Footer.text = "Tab: cambiar de control  ·  %s: volver  ·  Los ajustes se guardan automáticamente" % ControlScheme.glyph(&"ui_back")
-	if ControlScheme.using_gamepad:
-		$Panel/Margin/List/Footer.text = "Cruceta: navegar  ·  Joystick derecho: desplazar  ·  %s: abrir  ·  %s: volver" % [ControlScheme.glyph(&"ui_accept"), ControlScheme.glyph(&"ui_back")]
+	$Panel/Margin/List/Footer.set_bindings([&"sections", &"navigate", &"adjust", &"back"] if _page in [&"audio", &"video"] else [&"sections", &"navigate", &"scroll", &"back"])
 
 func _refresh_navigation() -> void:
 	var buttons: Array[Button] = []
@@ -86,6 +90,17 @@ func _refresh_navigation() -> void:
 		buttons[index].focus_neighbor_top = buttons[index].get_path_to(buttons[(index - 1 + buttons.size()) % buttons.size()])
 		buttons[index].focus_neighbor_bottom = buttons[index].get_path_to(buttons[(index + 1) % buttons.size()])
 		if first != null: buttons[index].focus_neighbor_right = buttons[index].get_path_to(first)
+		buttons[index].focus_next = buttons[index].get_path_to(buttons[index + 1] if index + 1 < buttons.size() else first)
+		buttons[index].focus_previous = buttons[index].get_path_to(buttons[index - 1] if index > 0 else buttons[-1])
+	if _page in [&"audio", &"video"]:
+		var active: Button = get_node(NAV_ROOT + str(_page).capitalize())
+		var fields: Array[Control] = []
+		fields.assign([music, game] if _page == &"audio" else [mode, resolution])
+		for i: int in fields.size():
+			fields[i].focus_neighbor_top = fields[i].get_path_to(fields[i - 1] if i > 0 else fields[i])
+			fields[i].focus_neighbor_bottom = fields[i].get_path_to(fields[i + 1] if i + 1 < fields.size() and not (fields[i + 1] is BaseButton and fields[i + 1].disabled) else fields[i])
+			fields[i].focus_next = fields[i].get_path_to(fields[i + 1] if i + 1 < fields.size() and not (fields[i + 1] is BaseButton and fields[i + 1].disabled) else buttons[-1])
+			fields[i].focus_previous = fields[i].get_path_to(fields[i - 1] if i > 0 else active)
 	if _page in [&"controls", &"tutorials"]:
 		var active: Button = get_node(NAV_ROOT + str(_page).capitalize())
 		for path: String in ["List/Controls", "List/Tutorials/DetailScroll"]:
@@ -102,6 +117,24 @@ func _refresh_navigation() -> void:
 		for choice: Control in reference.choices.get_children():
 			choice.focus_neighbor_left = choice.get_path_to(active)
 			choice.focus_neighbor_right = choice.get_path_to(reference.get_node("List/Tutorials/DetailScroll"))
+
+func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree() or event.is_echo(): return
+	ControlScheme.observe_input(event)
+	var direction: int = 0
+	if event is InputEventJoypadButton and event.pressed:
+		if event.button_index == JOY_BUTTON_LEFT_SHOULDER: direction = -1
+		elif event.button_index == JOY_BUTTON_RIGHT_SHOULDER: direction = 1
+	elif event is InputEventKey and event.pressed and event.keycode == KEY_TAB and event.ctrl_pressed:
+		direction = -1 if event.shift_pressed else 1
+	if direction == 0: return
+	if mode.get_popup().visible or resolution.get_popup().visible: return
+	var available: Array[StringName] = PAGES.duplicate()
+	if not allow_video_settings: available.erase(&"video")
+	var page: StringName = available[posmod(available.find(_page) + direction, available.size())]
+	_select_page(page)
+	get_node(NAV_ROOT + str(page).capitalize()).grab_focus()
+	get_viewport().set_input_as_handled()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if is_visible_in_tree() and event.is_action_pressed("ui_cancel") and not event.is_echo():

@@ -34,6 +34,7 @@ func _process(_delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if not opened: return
+	ControlScheme.observe_input(event)
 	if event.is_action_pressed("ui_cancel") or (event.is_action_pressed("interact") and _armed):
 		get_viewport().set_input_as_handled()
 		if not event.is_echo(): close()

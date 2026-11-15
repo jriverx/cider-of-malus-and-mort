@@ -1,6 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="Theme" path="res://assets/ui/menu/menu_theme.tres" id="theme"]
+[ext_resource type="Theme" path="res://assets/ui/menu/main_navigation_theme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu_hints.tscn" id="hints"]
+[ext_resource type="FontFile" path="res://assets/fonts/UnifrakturCook-Bold.ttf" id="font"]
 [ext_resource type="Script" path="res://src/ui/menu_button.gd" id="button"]
 
 [node name="DefeatMenu" type="CanvasLayer"]
@@ -20,29 +22,37 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(0.02, 0.006, 0.012, 0.88)
 
-[node name="Center" type="CenterContainer" parent="Overlay"]
+[node name="Center" type="MarginContainer" parent="Overlay"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 160
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 110
 
 [node name="List" type="VBoxContainer" parent="Overlay/Center"]
 layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
 theme_override_constants/separation = 18
 
 [node name="Title" type="Label" parent="Overlay/Center/List"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.82, 0.75, 0.7, 1)
-theme_override_font_sizes/font_size = 60
+theme_override_font_sizes/font_size = 44
+theme_override_fonts/font = ExtResource("font")
 text = "Has perdido"
-horizontal_alignment = 1
+horizontal_alignment = 0
 
 [node name="Space" type="Control" parent="Overlay/Center/List"]
 custom_minimum_size = Vector2(0, 14)
 layout_mode = 2
 
 [node name="Retry" type="Button" parent="Overlay/Center/List"]
-custom_minimum_size = Vector2(640, 88)
+custom_minimum_size = Vector2(640, 52)
+alignment = 0
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Volver al último punto de control"
@@ -53,7 +63,8 @@ focus_previous = NodePath("../Quit")
 script = ExtResource("button")
 
 [node name="MainMenu" type="Button" parent="Overlay/Center/List"]
-custom_minimum_size = Vector2(640, 88)
+custom_minimum_size = Vector2(640, 52)
+alignment = 0
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Salir al menú"
@@ -64,7 +75,8 @@ focus_previous = NodePath("../Retry")
 script = ExtResource("button")
 
 [node name="Quit" type="Button" parent="Overlay/Center/List"]
-custom_minimum_size = Vector2(640, 88)
+custom_minimum_size = Vector2(640, 52)
+alignment = 0
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Salir del juego"
@@ -73,3 +85,14 @@ focus_neighbor_bottom = NodePath("../Retry")
 focus_next = NodePath("../Retry")
 focus_previous = NodePath("../MainMenu")
 script = ExtResource("button")
+
+[node name="Hints" parent="Overlay" instance=ExtResource("hints")]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = -60.0
+offset_right = -64.0
+offset_bottom = -20.0
+actions = Array[StringName]([&"navigate", &"confirm"])

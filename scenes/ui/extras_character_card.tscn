@@ -1,0 +1,31 @@
+[gd_scene format=3]
+[ext_resource type="Theme" path="res://assets/ui/menu/extras_navigation_theme.tres" id="theme"]
+[node name="CharacterCard" type="Button"]
+custom_minimum_size = Vector2(136,150)
+theme = ExtResource("theme")
+[node name="Margin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_bottom = 6
+[node name="List" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+mouse_filter = 2
+[node name="Art" type="TextureRect" parent="Margin/List"]
+layout_mode = 2
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+[node name="Name" type="Label" parent="Margin/List"]
+layout_mode = 2
+custom_minimum_size = Vector2(0,42)
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 16
+mouse_filter = 2
