@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://src/characters/elizabeth.gd" id="1_controller"]
 [ext_resource type="PackedScene" path="res://scenes/characters/elizabeth_audio.tscn" id="foley"]
@@ -11,6 +11,7 @@
 
 [ext_resource type="Script" path="res://src/characters/elizabeth_venom.gd" id="venom_script"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/elizabeth/venom/venom_frames.tres" id="venom_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/elizabeth/venom_unarmed/venom_frames.tres" id="venom_unarmed"]
 [ext_resource type="SpriteFrames" path="res://assets/effects/player_poison/poison_frames.tres" id="venom_effect"]
 [ext_resource type="Shader" path="res://assets/effects/player_poison/purple_poison.gdshader" id="purple_shader"]
 [sub_resource type="ShaderMaterial" id="purple_poison"]
@@ -155,6 +156,7 @@ offset = Vector2(-256,-448)
 [node name="Venom" type="Node2D" parent="."]
 script = ExtResource("venom_script")
 animation_frames = ExtResource("venom_frames")
+unarmed_animation_frames = ExtResource("venom_unarmed")
 [node name="Effect" type="AnimatedSprite2D" parent="Venom"]
 material = SubResource("purple_poison")
 top_level = true

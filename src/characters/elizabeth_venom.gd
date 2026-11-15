@@ -4,6 +4,7 @@ extends Node2D
 
 signal released
 @export var animation_frames: SpriteFrames
+@export var unarmed_animation_frames: SpriteFrames
 @export_range(32,600,1) var reach: float = 240.0
 @export_range(1,30,0.1) var cooldown: float = 6.0
 @export_range(0.1,1,0.01) var cast_duration: float = 0.25
@@ -19,19 +20,14 @@ var _released: bool = false
 func with_animations(base: SpriteFrames) -> SpriteFrames:
 	if base == null or animation_frames == null: return base
 	var combined := base.duplicate() as SpriteFrames
-	for clip: StringName in animation_frames.get_animation_names():
+	var casts: SpriteFrames = unarmed_animation_frames if not base.has_animation(&"attack") and unarmed_animation_frames != null else animation_frames
+	for clip: StringName in casts.get_animation_names():
 		if combined.has_animation(clip): combined.remove_animation(clip)
 		combined.add_animation(clip)
 		combined.set_animation_loop(clip,false)
-		combined.set_animation_speed(clip,animation_frames.get_animation_speed(clip))
-		# A stolen sword must not reappear in the armed casting drawings. Keep
-		# the unarmed body's idle/fall poses, retaining the four cast exposures
-		# and the same burst timing. Armed casts keep their existing drawings.
-		var unarmed_pose: StringName = &"fall" if clip == &"venom_air" else &"idle"
-		var use_unarmed_pose: bool = not base.has_animation(&"attack") and base.has_animation(unarmed_pose)
-		for index: int in animation_frames.get_frame_count(clip):
-			var texture: Texture2D = base.get_frame_texture(unarmed_pose, mini(index, base.get_frame_count(unarmed_pose) - 1)) if use_unarmed_pose else animation_frames.get_frame_texture(clip,index)
-			combined.add_frame(clip,texture,animation_frames.get_frame_duration(clip,index))
+		combined.set_animation_speed(clip,casts.get_animation_speed(clip))
+		for index: int in casts.get_frame_count(clip):
+			combined.add_frame(clip,casts.get_frame_texture(clip,index),casts.get_frame_duration(clip,index))
 	return combined
 
 func _physics_process(delta: float) -> void:
