@@ -3,6 +3,7 @@ extends SpectralSpiderArena
 
 func _ready() -> void:
 	$Terrain/LeftWall/Collision.disabled = true
+	$Exit.destination_scene_path = exit_destination
 
 func start(hero: Elizabeth) -> void:
 	player = hero

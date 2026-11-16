@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/eden_garden.gd" id="level"]
+[ext_resource type="PackedScene" path="res://scenes/characters/elizabeth.tscn" id="elizabeth"]
+[ext_resource type="PackedScene" path="res://scenes/ui/forest_hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pause"]
+[ext_resource type="Script" path="res://src/characters/elizabeth_room_light.gd" id="light"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/elizabeth/room_light/frames.tres" id="light_frames"]
+
+[sub_resource type="RectangleShape2D" id="floor"]
+size = Vector2(3968, 96)
+
+[sub_resource type="RectangleShape2D" id="boundary"]
+size = Vector2(64, 1536)
+
+[node name="EdenGarden" type="Node2D"]
+script = ExtResource("level")
+
+[node name="Background" type="Polygon2D" parent="."]
+z_index = -100
+polygon = PackedVector2Array(-128, -1024, 3968, -1024, 3968, 1024, -128, 1024)
+color = Color(0.94, 0.94, 0.92, 1)
+
+[node name="Terrain" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1920, 672)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Floor"]
+shape = SubResource("floor")
+
+[node name="Art" type="Polygon2D" parent="Terrain/Floor"]
+polygon = PackedVector2Array(-1984, -48, 1984, -48, 1984, 48, -1984, 48)
+color = Color(0.73, 0.75, 0.74, 1)
+
+[node name="LeftBoundary" type="StaticBody2D" parent="Terrain"]
+position = Vector2(-32, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/LeftBoundary"]
+shape = SubResource("boundary")
+
+[node name="RightBoundary" type="StaticBody2D" parent="Terrain"]
+position = Vector2(3872, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/RightBoundary"]
+shape = SubResource("boundary")
+
+[node name="Start" type="Marker2D" parent="."]
+position = Vector2(160, 624)
+
+[node name="Elizabeth" parent="." groups=["player"] instance=ExtResource("elizabeth")]
+position = Vector2(160, 624)
+initial_direction = 1
+maximum_hearts = 6
+initial_healing_charges = 2
+sword_damage = 3
+maximum_air_jumps = 1
+can_ground_pound = true
+can_poison = true
+
+[node name="RoomLightSpell" type="Node2D" parent="Elizabeth"]
+script = ExtResource("light")
+animation_frames = ExtResource("light_frames")
+enabled = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+limit_left = 0
+limit_right = 3840
+limit_top = 0
+limit_bottom = 720
+position_smoothing_enabled = true
+position_smoothing_speed = 12.0
+
+[node name="Interface" parent="." instance=ExtResource("hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("pause")]

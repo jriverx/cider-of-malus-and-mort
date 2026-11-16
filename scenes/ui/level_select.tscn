@@ -68,8 +68,19 @@ layout_mode = 2
 text = "La Iglesia"
 alignment = 0
 focus_neighbor_top = NodePath("../Blemios")
-focus_neighbor_bottom = NodePath("../Back")
+focus_neighbor_bottom = NodePath("../Eden")
 focus_previous = NodePath("../Blemios")
+focus_next = NodePath("../Eden")
+
+[node name="Eden" type="Button" parent="Center/Buttons"]
+script = ExtResource("button")
+custom_minimum_size = Vector2(570, 56)
+layout_mode = 2
+text = "El Jardín del Edén"
+alignment = 0
+focus_neighbor_top = NodePath("../Church")
+focus_neighbor_bottom = NodePath("../Back")
+focus_previous = NodePath("../Church")
 focus_next = NodePath("../Back")
 
 [node name="Back" type="Button" parent="Center/Buttons"]
@@ -79,9 +90,9 @@ layout_mode = 2
 text = "Volver"
 alignment = 0
 size_flags_horizontal = 0
-focus_neighbor_top = NodePath("../Church")
+focus_neighbor_top = NodePath("../Eden")
 focus_neighbor_bottom = NodePath("../Level")
-focus_previous = NodePath("../Church")
+focus_previous = NodePath("../Eden")
 focus_next = NodePath("../Level")
 
 [node name="Hints" parent="." instance=ExtResource("hints")]

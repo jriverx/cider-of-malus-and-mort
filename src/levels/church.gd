@@ -504,6 +504,8 @@ func _on_boss_finished() -> void:
 func _on_departure() -> void:
 	progress["completed"] = true; _save(&"church_completed"); _busy = true
 	SaveManager.mark_level_completed(&"church")
+	if arena.exit_destination == SaveManager.EDEN_LEVEL:
+		SaveManager.prepare_level_transfer(SaveManager.EDEN_LEVEL, elizabeth)
 
 func _update_objective() -> void:
 	var text: String = "Explora la iglesia"

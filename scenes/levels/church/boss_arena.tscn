@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/terrain/fill.png" id="floor"]
 [node name="ChurchBossArena" instance=ExtResource("base")]
 script = ExtResource("script")
+exit_destination = "res://scenes/levels/eden_garden.tscn"
 [node name="Background" parent="." index="0"]
 texture = ExtResource("bg")
 modulate = Color(1,1,1,1)

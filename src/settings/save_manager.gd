@@ -12,6 +12,7 @@ var _completed_levels: Array[StringName] = []
 const DEFAULT_LEVEL: String = "res://scenes/levels/rabbit_burrow.tscn"
 const SAVE_VERSION: int = 12
 const CHURCH_LEVEL: String = "res://scenes/levels/church.tscn"
+const EDEN_LEVEL: String = "res://scenes/levels/eden_garden.tscn"
 const CHURCH_CHECKPOINTS: Array[StringName] = [&"church_start", &"crypt_landing", &"sword_recovered", &"trial_cleared", &"house_arrival", &"final_door", &"spider_entry", &"spider_defeated", &"church_completed"]
 const BLEMIOS_LEVEL: String = "res://scenes/levels/blemios_kingdom.tscn"
 const BLEMIOS_CHECKPOINTS: Array[StringName] = [&"quarry_start", &"mole_refuge", &"impact_learned", &"ascent_clear", &"great_blemio_entry", &"great_blemio_defeated", &"quarry_completed"]
@@ -353,12 +354,15 @@ func update_church_progress(player: Elizabeth, progress: Dictionary) -> void:
 	if next != _record: _write(next)
 
 func prepare_level_transfer(level: String, player: Elizabeth) -> bool:
-	if level not in [BLEMIOS_LEVEL, CHURCH_LEVEL] or player.dead: return false
-	var checkpoint: String = "church_start" if level == CHURCH_LEVEL else "quarry_start"
+	if level not in [BLEMIOS_LEVEL, CHURCH_LEVEL, EDEN_LEVEL] or player.dead: return false
+	var checkpoint: String = "eden_start" if level == EDEN_LEVEL else ("church_start" if level == CHURCH_LEVEL else "quarry_start")
 	_pending_entry = {"version":SAVE_VERSION,"level":level,"checkpoint":checkpoint,
 		"hearts":player.current_hearts,"charges":player.current_healing_charges,
 		"progress":{},"defeated_rabbits":[],"defeated_enemies":[],"abilities":capture_abilities(player)}
 	notice_shown = true
+	# The empty Eden preview carries resources in memory and keeps the completed
+	# church checkpoint as Continue's destination until Eden has its own saves.
+	if level == EDEN_LEVEL: return true
 	return _write(_pending_entry)
 
 func take_pending_entry(level: String) -> Dictionary:
