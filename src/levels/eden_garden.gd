@@ -122,3 +122,13 @@ func _ending_finished() -> void:
 	SaveManager.mark_level_completed(&"eden")
 	arena.cancel()
 	SceneFlow.change_scene("res://scenes/ui/main_menu.tscn")
+
+func _exit_tree() -> void:
+	# Finish this scene's pending load before its dependencies are torn down.
+	# Closing F6 or leaving during the load must not abort a partially read boss.
+	if _opening:
+		var status: ResourceLoader.ThreadLoadStatus = ResourceLoader.load_threaded_get_status(arena_scene_path)
+		if status in [ResourceLoader.THREAD_LOAD_IN_PROGRESS, ResourceLoader.THREAD_LOAD_LOADED]:
+			ResourceLoader.load_threaded_get(arena_scene_path)
+		_opening = false
+	if is_instance_valid(arena): arena.cancel()

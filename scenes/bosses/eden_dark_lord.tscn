@@ -1,12 +1,19 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://src/bosses/eden_dark_lord.gd" id="script"]
-[ext_resource type="Script" path="res://src/bosses/eden_boss_part.gd" id="part"]
+[ext_resource type="Script" path="res://src/bosses/eden_dark_lord_part.gd" id="part"]
 [ext_resource type="Script" path="res://src/bosses/eden_attack_sweep.gd" id="sweep"]
 [ext_resource type="SpriteFrames" path="res://assets/bosses/dark_lord/frames.tres" id="frames"]
 [sub_resource type="RectangleShape2D" id="wound"]
-size = Vector2(150,120)
+size = Vector2(200,300)
 [sub_resource type="RectangleShape2D" id="weapon"]
 size = Vector2(74,42)
+
+[sub_resource type="RectangleShape2D" id="weak_point"]
+size = Vector2(56,64)
+[sub_resource type="RectangleShape2D" id="charge"]
+size = Vector2(140,104)
+[sub_resource type="RectangleShape2D" id="low_sweep"]
+size = Vector2(400,32)
 
 [sub_resource type="Animation" id="pose_claw"]
 resource_name = "claw"
@@ -15,7 +22,7 @@ tracks/0/type = "value"
 tracks/0/path = NodePath("Facing/Weapon:position")
 tracks/0/interp = 1
 tracks/0/enabled = true
-tracks/0/keys = {"times":PackedFloat32Array(0.0,0.25,0.5,0.75),"transitions":PackedFloat32Array(1,1,1,1),"update":1,"values":[Vector2(243.1,-192.33), Vector2(175.5,-8.16), Vector2(195.0,-106.43), Vector2(258.7,-76.85)]}
+tracks/0/keys = {"times":PackedFloat32Array(0.0,0.25,0.5,0.75),"transitions":PackedFloat32Array(1,1,1,1),"update":1,"values":[Vector2(105,-124), Vector2(145,-124), Vector2(195,-124), Vector2(220,-124)]}
 tracks/1/type = "value"
 tracks/1/path = NodePath("Facing/Mouth:position")
 tracks/1/interp = 1
@@ -96,43 +103,28 @@ tracks/1/keys = {"times":PackedFloat32Array(0.0),"transitions":PackedFloat32Arra
 resource_name = "spit"
 length = 1.0
 tracks/0/type = "value"
-tracks/0/path = NodePath("Facing/Weapon:position")
+tracks/0/path = NodePath("Facing/Mouth:position")
 tracks/0/interp = 1
 tracks/0/enabled = true
-tracks/0/keys = {"times":PackedFloat32Array(0.0),"transitions":PackedFloat32Array(1),"update":1,"values":[Vector2(95,-90)]}
-tracks/1/type = "value"
-tracks/1/path = NodePath("Facing/Mouth:position")
-tracks/1/interp = 1
-tracks/1/enabled = true
-tracks/1/keys = {"times":PackedFloat32Array(0.0,0.16667,0.33333,0.5,0.66667,0.83333),"transitions":PackedFloat32Array(1,1,1,1,1,1),"update":1,"values":[Vector2(45,-385), Vector2(46,-365), Vector2(79,-343), Vector2(88,-335), Vector2(94,-343), Vector2(48,-365)]}
+tracks/0/keys = {"times":PackedFloat32Array(0.0,0.166667,0.333333,0.5,0.666667,0.833333),"transitions":PackedFloat32Array(1,1,1,1,1,1),"update":1,"values":[Vector2(161.3,-305.99), Vector2(154.96,-290.23), Vector2(169.33,-277.06), Vector2(158.44,-267.05), Vector2(158.93,-270.07), Vector2(157.23,-302.31)]}
 
 [sub_resource type="Animation" id="pose_spit_prepare"]
 resource_name = "spit_prepare"
 length = 1.0
 tracks/0/type = "value"
-tracks/0/path = NodePath("Facing/Weapon:position")
+tracks/0/path = NodePath("Facing/Mouth:position")
 tracks/0/interp = 1
 tracks/0/enabled = true
-tracks/0/keys = {"times":PackedFloat32Array(0.0),"transitions":PackedFloat32Array(1),"update":1,"values":[Vector2(95,-90)]}
-tracks/1/type = "value"
-tracks/1/path = NodePath("Facing/Mouth:position")
-tracks/1/interp = 1
-tracks/1/enabled = true
-tracks/1/keys = {"times":PackedFloat32Array(0.0,0.25,0.5,0.75),"transitions":PackedFloat32Array(1,1,1,1),"update":1,"values":[Vector2(45,-385), Vector2(47,-365), Vector2(49,-365), Vector2(66,-355)]}
+tracks/0/keys = {"times":PackedFloat32Array(0.0,0.25,0.5,0.75),"transitions":PackedFloat32Array(1,1,1,1),"update":1,"values":[Vector2(62.2,-342.23), Vector2(97.76,-322.43), Vector2(102.96,-259.16), Vector2(114.76,-253.5)]}
 
 [sub_resource type="Animation" id="pose_spit_recover"]
 resource_name = "spit_recover"
 length = 1.0
 tracks/0/type = "value"
-tracks/0/path = NodePath("Facing/Weapon:position")
+tracks/0/path = NodePath("Facing/Mouth:position")
 tracks/0/interp = 1
 tracks/0/enabled = true
-tracks/0/keys = {"times":PackedFloat32Array(0.0),"transitions":PackedFloat32Array(1),"update":1,"values":[Vector2(95,-90)]}
-tracks/1/type = "value"
-tracks/1/path = NodePath("Facing/Mouth:position")
-tracks/1/interp = 1
-tracks/1/enabled = true
-tracks/1/keys = {"times":PackedFloat32Array(0.0,0.25,0.5,0.75),"transitions":PackedFloat32Array(1,1,1,1),"update":1,"values":[Vector2(45,-285), Vector2(43,-330), Vector2(46,-360), Vector2(45,-385)]}
+tracks/0/keys = {"times":PackedFloat32Array(0.0,0.25,0.5,0.75),"transitions":PackedFloat32Array(1,1,1,1),"update":1,"values":[Vector2(94.35,-249.63), Vector2(90.54,-289.22), Vector2(77.06,-316.39), Vector2(89.67,-328.93)]}
 
 [sub_resource type="Animation" id="pose_staff"]
 resource_name = "staff"
@@ -217,8 +209,88 @@ tracks/1/path = NodePath("Facing/Mouth:position")
 tracks/1/interp = 1
 tracks/1/enabled = true
 tracks/1/keys = {"times":PackedFloat32Array(0.0),"transitions":PackedFloat32Array(1),"update":1,"values":[Vector2(0,-350)]}
+[sub_resource type="Animation" id="pose_move"]
+resource_name = "move"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Facing/Mouth:position")
+tracks/0/interp = 1
+tracks/0/enabled = true
+tracks/0/keys = {"times":PackedFloat32Array(0.0),"transitions":PackedFloat32Array(1),"update":1,"values":[Vector2(0,-350)]}
+
+[sub_resource type="Animation" id="pose_charge_prepare"]
+resource_name = "charge_prepare"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Facing/Mouth:position")
+tracks/0/interp = 1
+tracks/0/keys = {"times":PackedFloat32Array(0.0),"transitions":PackedFloat32Array(1),"update":1,"values":[Vector2(0,-350)]}
+[sub_resource type="Animation" id="pose_charge"]
+resource_name = "charge"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Facing/Mouth:position")
+tracks/0/interp = 1
+tracks/0/keys = {"times":PackedFloat32Array(0.0),"transitions":PackedFloat32Array(1),"update":1,"values":[Vector2(0,-350)]}
+[sub_resource type="Animation" id="pose_charge_recover"]
+resource_name = "charge_recover"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Facing/Mouth:position")
+tracks/0/interp = 1
+tracks/0/keys = {"times":PackedFloat32Array(0.0),"transitions":PackedFloat32Array(1),"update":1,"values":[Vector2(0,-350)]}
+[sub_resource type="Animation" id="pose_sweep_prepare"]
+resource_name = "sweep_prepare"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Facing/Mouth:position")
+tracks/0/interp = 1
+tracks/0/keys = {"times":PackedFloat32Array(0.0),"transitions":PackedFloat32Array(1),"update":1,"values":[Vector2(0,-350)]}
+[sub_resource type="Animation" id="pose_sweep"]
+resource_name = "sweep"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Facing/Mouth:position")
+tracks/0/interp = 1
+tracks/0/keys = {"times":PackedFloat32Array(0.0),"transitions":PackedFloat32Array(1),"update":1,"values":[Vector2(0,-350)]}
+[sub_resource type="Animation" id="pose_sweep_recover"]
+resource_name = "sweep_recover"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Facing/Mouth:position")
+tracks/0/interp = 1
+tracks/0/keys = {"times":PackedFloat32Array(0.0),"transitions":PackedFloat32Array(1),"update":1,"values":[Vector2(0,-350)]}
+[sub_resource type="Animation" id="pose_weak_open"]
+resource_name = "weak_open"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Facing/Mouth:position")
+tracks/0/interp = 1
+tracks/0/keys = {"times":PackedFloat32Array(0.0),"transitions":PackedFloat32Array(1),"update":1,"values":[Vector2(0,-350)]}
+[sub_resource type="Animation" id="pose_collapse"]
+resource_name = "collapse"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Facing/Mouth:position")
+tracks/0/interp = 1
+tracks/0/keys = {"times":PackedFloat32Array(0.0),"transitions":PackedFloat32Array(1),"update":1,"values":[Vector2(0,-350)]}
+[sub_resource type="Animation" id="pose_downed"]
+resource_name = "downed"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Facing/Mouth:position")
+tracks/0/interp = 1
+tracks/0/keys = {"times":PackedFloat32Array(0.0),"transitions":PackedFloat32Array(1),"update":1,"values":[Vector2(0,-350)]}
+[sub_resource type="Animation" id="pose_stand"]
+resource_name = "stand"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Facing/Mouth:position")
+tracks/0/interp = 1
+tracks/0/keys = {"times":PackedFloat32Array(0.0),"transitions":PackedFloat32Array(1),"update":1,"values":[Vector2(0,-350)]}
+
 [sub_resource type="AnimationLibrary" id="lib"]
-_data = {&"claw":SubResource("pose_claw"),&"claw_prepare":SubResource("pose_claw_prepare"),&"claw_recover":SubResource("pose_claw_recover"),&"exhausted":SubResource("pose_exhausted"),&"idle":SubResource("pose_idle"),&"petrify":SubResource("pose_petrify"),&"spit":SubResource("pose_spit"),&"spit_prepare":SubResource("pose_spit_prepare"),&"spit_recover":SubResource("pose_spit_recover"),&"staff":SubResource("pose_staff"),&"staff_prepare":SubResource("pose_staff_prepare"),&"staff_recover":SubResource("pose_staff_recover"),&"summon":SubResource("pose_summon"),&"tree_final":SubResource("pose_tree_final"),&"tree_grow":SubResource("pose_tree_grow")}
+_data = {&"charge_prepare":SubResource("pose_charge_prepare"),&"charge":SubResource("pose_charge"),&"charge_recover":SubResource("pose_charge_recover"),&"sweep_prepare":SubResource("pose_sweep_prepare"),&"sweep":SubResource("pose_sweep"),&"sweep_recover":SubResource("pose_sweep_recover"),&"weak_open":SubResource("pose_weak_open"),&"collapse":SubResource("pose_collapse"),&"downed":SubResource("pose_downed"),&"stand":SubResource("pose_stand"),&"move":SubResource("pose_move"),&"claw":SubResource("pose_claw"),&"claw_prepare":SubResource("pose_claw_prepare"),&"claw_recover":SubResource("pose_claw_recover"),&"exhausted":SubResource("pose_exhausted"),&"idle":SubResource("pose_idle"),&"petrify":SubResource("pose_petrify"),&"spit":SubResource("pose_spit"),&"spit_prepare":SubResource("pose_spit_prepare"),&"spit_recover":SubResource("pose_spit_recover"),&"staff":SubResource("pose_staff"),&"staff_prepare":SubResource("pose_staff_prepare"),&"staff_recover":SubResource("pose_staff_recover"),&"summon":SubResource("pose_summon"),&"tree_final":SubResource("pose_tree_final"),&"tree_grow":SubResource("pose_tree_grow")}
 
 [node name="DarkLord" type="Node2D"]
 script = ExtResource("script")
@@ -230,7 +302,7 @@ animation = &"idle"
 centered = false
 offset = Vector2(-768,-960)
 [node name="Wound" type="Area2D" parent="Facing"]
-position = Vector2(0,-80)
+position = Vector2(0,-155)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
@@ -238,6 +310,32 @@ script = ExtResource("part")
 receiver_path = NodePath("../..")
 [node name="Collision" type="CollisionShape2D" parent="Facing/Wound"]
 shape = SubResource("wound")
+[node name="WeakPoint" type="Area2D" parent="Facing"]
+position = Vector2(-90,-68)
+z_index = 1
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+script = ExtResource("part")
+receiver_path = NodePath("../..")
+weak_point = true
+[node name="Collision" type="CollisionShape2D" parent="Facing/WeakPoint"]
+shape = SubResource("weak_point")
+[node name="Charge" type="Node2D" parent="Facing"]
+position = Vector2(70,-52)
+script = ExtResource("sweep")
+damage = 1
+[node name="Collision" type="CollisionShape2D" parent="Facing/Charge"]
+shape = SubResource("charge")
+disabled = true
+[node name="LowSweep" type="Node2D" parent="Facing"]
+position = Vector2(0,-16)
+script = ExtResource("sweep")
+damage = 1
+[node name="Collision" type="CollisionShape2D" parent="Facing/LowSweep"]
+shape = SubResource("low_sweep")
+disabled = true
+
 [node name="Weapon" type="Node2D" parent="Facing"]
 script = ExtResource("sweep")
 damage = 2

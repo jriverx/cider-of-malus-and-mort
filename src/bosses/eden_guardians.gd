@@ -6,15 +6,17 @@ signal combat_started
 signal rain_started
 signal rain_finished
 signal defeat_finished
-@export var hits_to_defeat: int = 120
-@export var rain_thresholds := PackedInt32Array([80, 40])
-@export var rain_duration: float = 4.0
+@export var hits_to_defeat: int = 90
+@export var rain_thresholds := PackedInt32Array([60, 30])
+@export var rain_duration: float = 3.0
 @export var intro_duration: float = 1.6
-@export var double_bite_delay: float = 0.60
+@export var double_bite_delay: float = 0.85
 @export var decision_pause: float = 0.35
+@export var seed_value: int = 41
+@export var minimum_separation: float = 220.0
 @onready var left: EdenSerpent = $Left
 @onready var right: EdenSerpent = $Right
-var remaining_hits: int = 120
+var remaining_hits: int = 90
 var dead: bool = false
 var suspended: bool = false
 var state: StringName = &"dormant"
@@ -27,10 +29,16 @@ var _second_bite: bool = false
 var _poison_elapsed: float = -1.0
 var _poison_tick: int = 1
 var _poison_origin := Vector2.ZERO
+var _last_pattern: int = -1
+var _primary: EdenSerpent
+var _secondary: EdenSerpent
+var _rng := RandomNumberGenerator.new()
+var _hit_targets: Dictionary = {}
 
 func _ready() -> void:
 	remaining_hits = hits_to_defeat
 	process_physics_priority = -10
+	_rng.seed = seed_value
 
 func begin(player: Elizabeth) -> void:
 	hero = player
@@ -66,21 +74,35 @@ func _physics_process(delta: float) -> void:
 				state = &"withdraw"
 				elapsed = 0
 			else:
-				state = &"biting"
+				var choices: Array[int] = [0, 1, 2]
+				choices.erase(_last_pattern)
+				_pattern = choices[_rng.randi_range(0, choices.size() - 1)]
+				_last_pattern = _pattern
+				_primary = right if _pattern == 1 else left
+				_secondary = left if _primary == right else right
+				state = &"positioning"
 				elapsed = 0
 				_second_bite = false
-				if _pattern == 1: right.begin_bite(hero)
-				else: left.begin_bite(hero)
+				var direction: float = signf(hero.global_position.x - _primary.global_position.x)
+				if direction == 0: direction = _primary.facing
+				var desired: float = hero.global_position.x - global_position.x - direction * 230
+				desired = clampf(desired, _primary.position.x - 150, _primary.position.x + 150)
+				_primary.reposition_to(limited_position(_primary, desired), hero)
+		&"positioning":
+			if _primary.state == &"ready":
+				_hit_targets = {}
+				_primary.begin_bite(hero, 2.4 if _pattern == 2 else 2.0, _hit_targets)
+				state = &"biting"
+				elapsed = 0
 		&"biting":
 			if _pattern == 2 and not _second_bite and elapsed >= double_bite_delay:
 				_second_bite = true
-				right.begin_bite(hero)
+				_secondary.begin_bite(hero, 2.4, _hit_targets)
 			if left.state == &"idle" and right.state == &"idle":
-				_pattern = (_pattern + 1) % 3
 				state = &"rest"
 				elapsed = 0
 		&"withdraw":
-			if elapsed >= 0.5:
+			if left.state == &"hidden" and right.state == &"hidden":
 				state = &"rain"
 				elapsed = 0
 				rain_started.emit()
@@ -92,9 +114,14 @@ func _physics_process(delta: float) -> void:
 				state = &"return"
 				elapsed = 0
 		&"return":
-			if elapsed >= 0.5:
+			if left.state == &"idle" and right.state == &"idle":
 				state = &"rest"
 				elapsed = 0
+
+func limited_position(snake: EdenSerpent, desired: float) -> float:
+	var minimum: float = 220.0 if snake == left else left.position.x + minimum_separation
+	var maximum: float = right.position.x - minimum_separation if snake == left else 1060.0
+	return clampf(desired, minimum, maximum)
 
 func vulnerable() -> bool:
 	return not dead and not suspended and (left.head.active or right.head.active)

@@ -1,16 +1,15 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://src/bosses/eden_final_arena.gd" id="script"]
-[ext_resource type="PackedScene" path="res://scenes/bosses/eden_guardians.tscn" id="guardians"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/eden_dark_lord.tscn" id="lord"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/eden_hazard.tscn" id="hazard"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/eden_specter.tscn" id="specter"]
 [ext_resource type="PackedScene" path="res://scenes/ui/eden_epilogue.tscn" id="ending"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_final/arena.png" id="background"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/terrain/fill.png" id="terrain"]
 [ext_resource type="Texture2D" path="res://assets/effects/eden_final/sacred_apple.png" id="apple"]
 [ext_resource type="FontFile" path="res://assets/fonts/UnifrakturCook-Bold.ttf" id="font"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/boss_loop.ogg" id="music"]
 [ext_resource type="Script" path="res://src/ui/input_glyph.gd" id="glyph"]
+
+[ext_resource type="PackedScene" path="res://scenes/bosses/eden_rot_stream.tscn" id="stream"]
 
 [sub_resource type="RectangleShape2D" id="floor"]
 size = Vector2(1408,192)
@@ -21,12 +20,12 @@ size = Vector2(64,2048)
 script = ExtResource("script")
 hazard_scene = ExtResource("hazard")
 specter_scene = ExtResource("specter")
+stream_scene = ExtResource("stream")
 
-[node name="Background" type="Sprite2D" parent="."]
+[node name="Background" type="Polygon2D" parent="."]
 z_index = -100
-texture = ExtResource("background")
-centered = false
-scale = Vector2(0.8,0.8)
+polygon = PackedVector2Array(-128, -1024, 1408, -1024, 1408, 1024, -128, 1024)
+color = Color(0.94, 0.94, 0.92, 1)
 
 [node name="Terrain" type="Node2D" parent="."]
 [node name="Floor" type="StaticBody2D" parent="Terrain"]
@@ -35,12 +34,9 @@ collision_layer = 1
 collision_mask = 0
 [node name="Collision" type="CollisionShape2D" parent="Terrain/Floor"]
 shape = SubResource("floor")
-[node name="Art" type="Sprite2D" parent="Terrain/Floor"]
-texture_repeat = 2
-texture = ExtResource("terrain")
-region_enabled = true
-region_rect = Rect2(0,0,1408,192)
-modulate = Color(0.56,0.58,0.58,1)
+[node name="Art" type="Polygon2D" parent="Terrain/Floor"]
+polygon = PackedVector2Array(-704, -96, 704, -96, 704, 96, -704, 96)
+color = Color(0.73, 0.75, 0.74, 1)
 [node name="LeftWall" type="StaticBody2D" parent="Terrain"]
 position = Vector2(-32,0)
 collision_layer = 1
@@ -56,8 +52,6 @@ shape = SubResource("wall")
 
 [node name="Arrival" type="Marker2D" parent="."]
 position = Vector2(160,624)
-[node name="Guardians" parent="." instance=ExtResource("guardians")]
-z_index = -2
 [node name="DarkLord" parent="." instance=ExtResource("lord")]
 position = Vector2(640,624)
 z_index = -3
@@ -90,9 +84,7 @@ offset_right = 1160.0
 offset_bottom = 245.0
 theme_override_fonts/font = ExtResource("font")
 theme_override_font_sizes/font_size = 48
-theme_override_colors/font_shadow_color = Color(0,0,0,1)
-theme_override_constants/shadow_offset_x = 3
-theme_override_constants/shadow_offset_y = 3
+theme_override_colors/font_color = Color(0.18,0.19,0.19,1)
 horizontal_alignment = 1
 [node name="ApplePrompt" type="HBoxContainer" parent="Interface"]
 offset_left = 535.0
@@ -104,5 +96,18 @@ script = ExtResource("glyph")
 input_action = &"interact"
 glyph_height = 32.0
 [node name="Text" type="Label" parent="Interface/ApplePrompt"]
+theme_override_colors/font_color = Color(0.18,0.19,0.19,1)
 text = "Recoger la Manzana Sagrada"
 [node name="Ending" parent="." instance=ExtResource("ending")]
+
+[node name="Thought" type="Label" parent="Interface"]
+visible = false
+offset_left = 180.0
+offset_top = 78.0
+offset_right = 1100.0
+offset_bottom = 140.0
+theme_override_colors/font_color = Color(0.19,0.18,0.17,1)
+theme_override_font_sizes/font_size = 23
+horizontal_alignment = 1
+autowrap_mode = 2
+mouse_filter = 2

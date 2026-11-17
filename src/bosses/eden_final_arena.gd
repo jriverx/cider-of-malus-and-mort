@@ -5,13 +5,11 @@ signal checkpoint_requested(id: StringName, progress: Dictionary)
 signal ending_requested
 @export var hazard_scene: PackedScene
 @export var specter_scene: PackedScene
-@export var rain_interval: float = 0.55
-@export var maximum_puddles: int = 3
-@export var minimum_clear_floor: float = 320.0
-@export var seed_value: int = 71
-@export var transition_duration: float = 2.5
+@export var stream_scene: PackedScene
+@export var maximum_puddles: int = 2
+@export var minimum_clear_floor: float = 400.0
 @export var rot_damage: int = 2
-@onready var guardians: EdenGuardians = $Guardians
+@export_multiline var blocked_poison_thought: String = "Así no le hace nada. Tendré que esperar a que baje la guardia."
 @onready var lord: EdenDarkLord = $DarkLord
 @onready var hazards: Node2D = $Hazards
 @onready var minions: Node2D = $Minions
@@ -25,9 +23,6 @@ var completed: bool = false
 var progress: Dictionary = {}
 var generation: int = 0
 var elapsed: float = 0.0
-var _rain_elapsed: float = 0.0
-var _rain: bool = false
-var _rng := RandomNumberGenerator.new()
 var _summons: Dictionary = {}
 var _interact_released: bool = false
 var camera_shake := Vector2.ZERO
@@ -35,13 +30,10 @@ var _shake_left: float = 0.0
 var _impact_seen: bool = false
 
 func _ready() -> void:
-	_rng.seed = seed_value
-	guardians.rain_started.connect(_begin_rain)
-	guardians.rain_finished.connect(_end_rain)
-	guardians.died.connect(_clear_hazards)
-	guardians.defeat_finished.connect(_guardians_defeated)
-	lord.spit_requested.connect(_spit)
+	lord.stream_requested.connect(_stream)
+	lord.stream_cancelled.connect(_stop_streams)
 	lord.summons_requested.connect(_summon)
+	lord.summons_dismissed.connect(_dismiss_summons)
 	lord.phase_changed.connect(func(value: int):
 		if value == 2: _clear_hazards())
 	lord.died.connect(_lord_defeated)
@@ -49,28 +41,22 @@ func _ready() -> void:
 	apple.hide()
 	prompt.hide()
 	title.text = ""
-	guardians.left.hit_presented.connect(_hit_fragments)
 	lord.hit_presented.connect(_hit_fragments)
+	lord.guarded.connect(_guard_reaction)
+	lord.poison_blocked.connect(_poison_thought)
 
 func begin(player: Elizabeth, saved_progress: Dictionary) -> void:
 	hero = player
 	progress = saved_progress.duplicate(true)
 	active = true
 	if progress.get("dark_lord_defeated", false):
-		guardians.stop()
-		guardians.hide()
 		lord.restore_tree()
 		_show_apple()
-	elif progress.get("guardians_defeated", false):
-		guardians.stop()
-		guardians.hide()
-		_start_lord()
 	else:
-		state = &"guardians"
-		_set_title("Serpientes del Edén")
-		guardians.begin(hero)
+		_start_lord()
+		# Preserve the existing arena-entry checkpoint ID for saved games.
 		checkpoint_requested.emit(&"eden_guardians_entry", progress)
-	if state in [&"guardians", &"dark"]: $Music.play()
+	if state == &"dark": $Music.play()
 
 func _physics_process(delta: float) -> void:
 	if not active or hero == null: return
@@ -87,13 +73,7 @@ func _physics_process(delta: float) -> void:
 	else: _impact_seen = false
 	if not Input.is_action_pressed(&"interact"): _interact_released = true
 	if elapsed > 2.0: title.modulate.a = move_toward(title.modulate.a, 0.0, delta * 2)
-	if _rain:
-		_rain_elapsed += delta
-		if _rain_elapsed >= rain_interval:
-			_rain_elapsed = 0
-			_rain_row.call_deferred(generation)
-	if state == &"transition" and elapsed >= transition_duration: _start_lord()
-	if state == &"dark" and lord.state == &"waiting": _check_summons()
+	if state == &"dark" and lord._summons_left > 0: _check_summons()
 	if state == &"tree":
 		var near: bool = hero.global_position.distance_to(apple.global_position + Vector2(0, 56)) <= 96
 		prompt.visible = near and not progress.get("apple_collected", false)
@@ -118,23 +98,7 @@ func _set_title(text: String) -> void:
 	title.modulate.a = 1
 
 func hazards_allowed(ticket: int) -> bool:
-	return active and ticket == generation and state in [&"guardians", &"dark"] and not hero.dead
-
-func _begin_rain() -> void:
-	_rain = true
-	_rain_elapsed = rain_interval
-
-func _end_rain() -> void:
-	_rain = false
-	_clear_hazards()
-
-func _rain_row(ticket: int) -> void:
-	if not hazards_allowed(ticket) or not _rain: return
-	var gap: float = clampf(hero.global_position.x - global_position.x + _rng.randf_range(-120, 120), 140, 1140)
-	for index: int in 5:
-		var x: float = 100 + index * 260 + _rng.randf_range(-24, 24)
-		if absf(x - gap) < 110: continue
-		_spawn_hazard(0, global_position + Vector2(x, -30), Vector2(0, 40), ticket)
+	return active and ticket == generation and state == &"dark" and not hero.dead
 
 func _spawn_hazard(kind: int, point: Vector2, velocity: Vector2, ticket: int) -> EdenHazard:
 	if not hazards_allowed(ticket): return null
@@ -150,19 +114,27 @@ func _spawn_hazard(kind: int, point: Vector2, velocity: Vector2, ticket: int) ->
 	node.global_position = point
 	return node
 
-func _spit(point: Vector2, target: Vector2, count: int) -> void:
+func _stream(destination: Vector2, duration: float) -> void:
 	if state != &"dark": return
-	_create_volley.call_deferred(point, target, count, generation)
+	_create_stream.call_deferred(destination, duration, generation)
 
-func _create_volley(point: Vector2, target: Vector2, count: int, ticket: int) -> void:
-	if not hazards_allowed(ticket): return
-	for index: int in count:
-		var destination := Vector2(clampf(target.x + (index - (count - 1) * 0.5) * 105, global_position.x + 60, global_position.x + 1220), global_position.y + 612)
-		var flight: float = 0.85
-		var impulse: Vector2 = (destination - point) / flight - Vector2(0, 900 * flight * 0.5)
-		_spawn_hazard(1, point, impulse, ticket)
+func _create_stream(destination: Vector2, duration: float, ticket: int) -> void:
+	if not hazards_allowed(ticket) or lord.dead or lord._stun_remaining > 0 or lord.state != &"attack": return
+	_stop_streams()
+	var stream := stream_scene.instantiate() as EdenRotStream
+	stream.source = self
+	stream.caster = lord
+	stream.generation = ticket
+	stream.destination = destination
+	stream.duration = duration
+	stream.damage = rot_damage
+	hazards.add_child(stream)
 
-func settle_rot(point: Vector2, ticket: int) -> void:
+func _stop_streams() -> void:
+	for node: Node in hazards.get_children():
+		if node is EdenRotStream: node.cancel()
+
+func settle_rot(point: Vector2, ticket: int, targets: Dictionary = {}) -> void:
 	if not hazards_allowed(ticket): return
 	var intervals: Array[Vector2] = []
 	for node: Node in hazards.get_children():
@@ -170,7 +142,7 @@ func settle_rot(point: Vector2, ticket: int) -> void:
 			intervals.append(Vector2(node.position.x - node.puddle_width * 0.5, node.position.x + node.puddle_width * 0.5))
 	if intervals.size() >= maximum_puddles: return
 	var local: Vector2 = to_local(point)
-	intervals.append(Vector2(local.x - 68, local.x + 68))
+	intervals.append(Vector2(local.x - 60, local.x + 60))
 	intervals.sort_custom(func(a: Vector2, b: Vector2): return a.x < b.x)
 	var cursor: float = 32
 	var largest: float = 0
@@ -180,22 +152,16 @@ func settle_rot(point: Vector2, ticket: int) -> void:
 	largest = maxf(largest, 1248 - cursor)
 	if largest < minimum_clear_floor: return
 	var puddle := _spawn_hazard(1, point, Vector2.ZERO, ticket)
-	if puddle != null: puddle.become_puddle(point)
+	if puddle != null:
+		puddle.damage = 1
+		puddle.puddle_width = 120
+		puddle.puddle_duration = 2.0
+		puddle.hit_targets = targets
+		puddle.become_puddle(point)
 
 func _clear_hazards() -> void:
 	generation += 1
 	for node: Node in hazards.get_children(): node.cancel()
-
-func _guardians_defeated() -> void:
-	if not active: return
-	_rain = false
-	_clear_hazards()
-	progress["guardians_defeated"] = true
-	checkpoint_requested.emit(&"eden_guardians_defeated", progress)
-	state = &"transition"
-	elapsed = 0
-	guardians.hide()
-	_set_title("El guardián queda expuesto")
 
 func _start_lord() -> void:
 	state = &"dark"
@@ -205,13 +171,13 @@ func _start_lord() -> void:
 func _summon() -> void:
 	if not active or lord.dead: return
 	_clear_hazards()
-	_summons.clear()
+	_clear_minions()
 	for index: int in 2:
-		_summons[index] = {"defeated": false, "node": null, "pending": true}
+		_summons[index] = {"defeated": false, "node": null, "pending": true, "generation": generation}
 		_create_minion.call_deferred(index, generation)
 
 func _create_minion(index: int, ticket: int) -> void:
-	if not active or ticket != generation or lord.dead or hero.dead: return
+	if not active or ticket != generation or lord.dead or hero.dead or lord._summons_left <= 0 or not _summons.has(index): return
 	var chosen: Vector2 = Vector2.ZERO
 	var found: bool = false
 	for marker: Node2D in $SummonPoints.get_children():
@@ -234,7 +200,7 @@ func _create_minion(index: int, ticket: int) -> void:
 	_summons[index].node = weakref(enemy)
 	_summons[index].pending = false
 	enemy.died.connect(func():
-		if _summons.has(index): _summons[index].defeated = true)
+		if _summons.has(index) and _summons[index].generation == ticket: _summons[index].defeated = true)
 	enemy.modulate.a = 0
 	var tween := create_tween()
 	tween.tween_property(enemy, "modulate:a", 1.0, 0.45)
@@ -255,6 +221,17 @@ func _check_summons() -> void:
 			record.pending = true
 			_create_minion.call_deferred(index, generation)
 	if defeated == 2: lord.summons_defeated()
+
+func _dismiss_summons() -> void:
+	for enemy: Node2D in minions.get_children():
+		if enemy.get("dead") == true: continue
+		enemy.set("_suspended", true)
+		enemy.collision_layer = 0
+		enemy.set_physics_process(false)
+		var fade := create_tween()
+		fade.tween_property(enemy, "modulate:a", 0.0, 0.4)
+		fade.tween_callback(enemy.queue_free)
+	_summons.clear()
 
 func _lord_defeated() -> void:
 	if not active: return
@@ -293,14 +270,36 @@ func _clear_minions() -> void:
 
 func cancel() -> void:
 	active = false
-	_rain = false
 	_clear_hazards()
 	_clear_minions()
-	guardians.stop()
 	lord.stop()
 	$Music.stop()
 	prompt.hide()
 	camera_shake = Vector2.ZERO
+	$Interface/Thought.hide()
+
+func _guard_reaction(_origin: Vector2) -> void:
+	if not is_instance_valid(hero) or not active: return
+	hero.recoil_from_guard(lord.global_position, lord.shield_recoil_duration)
+	var spark := Sprite2D.new()
+	spark.texture = preload("res://assets/effects/eden_final/fragments.png")
+	spark.modulate = Color(1.4, 1.4, 1.5)
+	spark.scale = Vector2.ONE * 0.22
+	add_child(spark)
+	spark.global_position = hero.global_position + Vector2(hero.facing * 55, -65 if hero.crouched else -100)
+	var fade := create_tween()
+	fade.tween_property(spark, "modulate:a", 0.0, 0.20)
+	fade.tween_callback(spark.queue_free)
+
+func _poison_thought() -> void:
+	if not active: return
+	$Interface/Thought.text = blocked_poison_thought
+	$Interface/Thought.modulate.a = 0
+	$Interface/Thought.show()
+	var fade := create_tween()
+	fade.tween_property($Interface/Thought, "modulate:a", 1.0, 0.20)
+	fade.tween_interval(4.6)
+	fade.tween_property($Interface/Thought, "modulate:a", 0.0, 0.35)
 
 func _hit_fragments() -> void:
 	var effect := Sprite2D.new()

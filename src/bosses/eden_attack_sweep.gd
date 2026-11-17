@@ -11,9 +11,9 @@ var _targets: Dictionary = {}
 func _ready() -> void:
 	_previous = collision.global_transform
 
-func begin(owner_node: Node2D, targets: Dictionary = {}) -> void:
+func begin(owner_node: Node2D, targets: Variant = null) -> void:
 	source = owner_node
-	_targets = targets
+	_targets = targets if targets is Dictionary else {}
 	_previous = collision.global_transform
 
 func reset_motion() -> void:
@@ -41,5 +41,6 @@ func sweep() -> void:
 
 func cancel() -> void:
 	active = false
-	_targets.clear()
+	# Detach without erasing the other serpent's shared action registry.
+	_targets = {}
 	reset_motion()

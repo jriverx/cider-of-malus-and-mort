@@ -167,6 +167,9 @@ var _jump_buffer: float = 0.0
 var _dash_left: float = 0.0
 var _dash_wait: float = 0.0
 var _attack_wait: float = 0.0
+var _guard_recoil_left: float = 0.0
+var _guard_recoil_frame: float = 0.0
+var _guard_recoil_duration: float = 0.18
 var _hurt_left: float = 0.0
 var _immune_left: float = 0.0
 var _blink_elapsed: float = 0.0
@@ -307,6 +310,18 @@ func _physics_process(delta: float) -> void:
 		_apply_gravity(delta)
 		_move(delta)
 		_show_static(&"crouch_idle" if crouched else &"idle")
+		return
+
+	if _guard_recoil_left > 0:
+		_guard_recoil_left = maxf(0, _guard_recoil_left - delta)
+		_jump_buffer = 0
+		velocity.x = move_toward(velocity.x, 0, braking * delta)
+		_apply_gravity(delta)
+		_move(delta)
+		art.set_frame_and_progress(int(_guard_recoil_frame * _guard_recoil_left / _guard_recoil_duration), 0)
+		if _guard_recoil_left <= 0:
+			_finish_action()
+			_choose_locomotion()
 		return
 
 	if room_light != null and room_light.active:
@@ -606,7 +621,10 @@ func _apply_sword_damage() -> void:
 	query.exclude = [get_rid()]
 	# Query the current editable shape during the drawn strike, rather than a
 	# cached Area2D overlap list from a previous transform/physics tick.
-	for result: Dictionary in get_world_2d().direct_space_state.intersect_shape(query, 64):
+	var hits: Array[Dictionary] = get_world_2d().direct_space_state.intersect_shape(query, 64)
+	hits.sort_custom(func(a: Dictionary, b: Dictionary):
+		return _hit_priority(a.collider) > _hit_priority(b.collider))
+	for result: Dictionary in hits:
 		var target: Node2D = result.collider
 		if target == self or not target.has_method("receive_hit"):
 			continue
@@ -619,6 +637,23 @@ func _apply_sword_damage() -> void:
 		_damaged_targets[identifier] = true
 		if target.call("receive_hit", global_position, sword_damage):
 			attack_hit.emit(receiver)
+		if _guard_recoil_left > 0: break
+
+func _hit_priority(target: Node) -> int:
+	return target.call("get_hit_priority") if target.has_method("get_hit_priority") else 0
+
+## A deflected sword reverses its current drawing briefly, without taking
+## health or granting immunity. Only a receiver that rejects a strike calls it.
+func recoil_from_guard(origin: Vector2, duration: float = 0.18) -> void:
+	if dead or not _is_attacking() or _guard_recoil_left > 0: return
+	_guard_recoil_left = maxf(0.01, duration)
+	_guard_recoil_duration = _guard_recoil_left
+	_guard_recoil_frame = float(art.frame)
+	_attack_wait = maxf(_attack_wait, duration + sword_recovery)
+	_damage_window = false
+	action = &"guard_recoil"
+	art.pause()
+	velocity.x = signf(global_position.x - origin.x) * 70.0
 
 
 func _available_ladder(vertical: float) -> Area2D:
@@ -769,6 +804,7 @@ func _on_animation_finished() -> void:
 func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 	if dead or _immune_left > 0:
 		return false
+	_guard_recoil_left = 0.0
 	ground_pound.cancel()
 	venom.cancel()
 	if room_light != null: room_light.cancel()
@@ -982,6 +1018,7 @@ func is_in_dialogue() -> bool:
 	return is_instance_valid(_dialogue_partner) and not _dialogue_partner.is_queued_for_deletion() and _dialogue_partner.is_inside_tree()
 
 func stop_for_presentation() -> void:
+	_guard_recoil_left = 0.0
 	_presentation_walk_speed = 0.0
 	ground_pound.cancel()
 	venom.cancel()
@@ -1010,6 +1047,7 @@ func reset_to_spawn() -> void:
 
 
 func respawn_at(spawn_position: Vector2, hearts: int, healing_charges: int) -> void:
+	_guard_recoil_left = 0.0
 	_presentation_walk_speed = 0.0
 	_dialogue_partner = null
 	_dialogue_release_frames = 0

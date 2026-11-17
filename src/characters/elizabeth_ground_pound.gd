@@ -127,7 +127,10 @@ func _apply_damage() -> void:
 	query.collide_with_areas = true
 	query.exclude = [hero.get_rid()]
 	var receivers: Dictionary = {}
-	for result: Dictionary in hero.get_world_2d().direct_space_state.intersect_shape(query,128):
+	var hits: Array[Dictionary] = hero.get_world_2d().direct_space_state.intersect_shape(query,128)
+	hits.sort_custom(func(a: Dictionary, b: Dictionary):
+		return hero._hit_priority(a.collider) > hero._hit_priority(b.collider))
+	for result: Dictionary in hits:
 		var target := result.collider as Node2D
 		if target == null or not target.has_method("receive_hit"): continue
 		var receiver: Node2D = target.call("get_hit_receiver") if target.has_method("get_hit_receiver") else target

@@ -17,6 +17,7 @@ var dead: bool = false
 var generation: int = 0
 var puddle: bool = false
 var elapsed: float = 0.0
+var hit_targets: Dictionary = {}
 var level_bounds := Rect2()
 var _shape := CircleShape2D.new()
 var _puddle_shape := RectangleShape2D.new()
@@ -54,7 +55,8 @@ func _physics_process(delta: float) -> void:
 		touch.collision_mask = 2
 		for hit: Dictionary in get_world_2d().direct_space_state.intersect_shape(touch, 4):
 			var hero := hit.collider as Elizabeth
-			if hero != null: hero.receive_hit(global_position, damage)
+			if hero != null and not hit_targets.has(hero.get_instance_id()):
+				if hero.receive_hit(global_position, damage): hit_targets[hero.get_instance_id()] = true
 		return
 	if elapsed >= maximum_lifetime or not level_bounds.has_point(global_position):
 		cancel()
@@ -88,6 +90,7 @@ func _physics_process(delta: float) -> void:
 
 func become_puddle(point: Vector2) -> void:
 	puddle = true
+	_puddle_shape.size = Vector2(puddle_width, 14)
 	global_position = point
 	velocity = Vector2.ZERO
 	elapsed = 0.0
