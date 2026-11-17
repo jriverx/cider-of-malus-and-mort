@@ -35,6 +35,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/extras/thumbnails/eden_final_art.png" id="thumb_eden_final_art"]
 [ext_resource type="Texture2D" path="res://assets/extras/thumbnails/eden_ending.png" id="thumb_eden_ending"]
+[ext_resource type="Texture2D" path="res://assets/endings/eden/ending_elizabeth_cider.png" id="thumb_elizabeth_ending"]
 [sub_resource type="Resource" id="historia_0"]
 
 script = ExtResource("page")
@@ -981,13 +982,28 @@ pixel_size = Vector2i(1536,1024)
 tiles = Array[String](["res://assets/bosses/dark_lord/tree_final/00.png"])
 tile_heights = Array[int]([1024])
 
+
+[sub_resource type="Resource" id="eden_motion_snake"]
+script = ExtResource("page")
+title = "Serpiente en movimiento"
+pixel_size = Vector2i(768,512)
+tiles = Array[String](["res://assets/bosses/eden_snakes/revision/crawl/02.png"])
+tile_heights = Array[int]([512])
+
+[sub_resource type="Resource" id="eden_motion_lord"]
+script = ExtResource("page")
+title = "Podredumbre negra"
+pixel_size = Vector2i(1536,1024)
+tiles = Array[String](["res://assets/bosses/dark_lord/revision/spit/03.png"])
+tile_heights = Array[int]([1024])
+
 [sub_resource type="Resource" id="eden_final_art"]
 script = ExtResource("document")
 document_id = &"eden_final_art"
 title = "Guardianes del Edén"
 section = "Arte del Jardín del Edén"
 thumbnail = ExtResource("thumb_eden_final_art")
-pages = Array[ExtResource("page")]([SubResource("eden_final_art_0"), SubResource("eden_final_art_1"), SubResource("eden_final_art_2"), SubResource("eden_final_art_3")])
+pages = Array[ExtResource("page")]([SubResource("eden_final_art_0"), SubResource("eden_final_art_1"), SubResource("eden_final_art_2"), SubResource("eden_final_art_3"), SubResource("eden_motion_snake"), SubResource("eden_motion_lord")])
 
 
 [sub_resource type="Resource" id="eden_ending_0"]
@@ -1035,15 +1051,65 @@ tile_heights = Array[int]([900])
 [sub_resource type="Resource" id="eden_ending"]
 script = ExtResource("document")
 document_id = &"eden_ending"
-title = "Desenlace de Elizabeth"
+title = "Desenlace descartado"
 section = "Arte del Jardín del Edén"
 thumbnail = ExtResource("thumb_eden_ending")
 pages = Array[ExtResource("page")]([SubResource("eden_ending_0"), SubResource("eden_ending_1"), SubResource("eden_ending_2"), SubResource("eden_ending_3"), SubResource("eden_ending_4"), SubResource("eden_ending_5")])
+
+[sub_resource type="Resource" id="elizabeth_cider_page"]
+script = ExtResource("page")
+title = "Elizabeth permanece en Cider"
+pixel_size = Vector2i(1672,941)
+tiles = Array[String](["res://assets/endings/eden/ending_elizabeth_cider.png"])
+tile_heights = Array[int]([941])
+
+[sub_resource type="Resource" id="elizabeth_throne_page"]
+script = ExtResource("page")
+title = "El trono y la inscripción"
+pixel_size = Vector2i(1672,941)
+tiles = Array[String](["res://assets/endings/eden/ending_throne_inscription.png"])
+tile_heights = Array[int]([941])
+
+[sub_resource type="Resource" id="elizabeth_apple_page"]
+script = ExtResource("page")
+title = "La Manzana Sagrada"
+pixel_size = Vector2i(1672,941)
+tiles = Array[String](["res://assets/endings/eden/ending_sacred_apple.png"])
+tile_heights = Array[int]([941])
+
+[sub_resource type="Resource" id="elizabeth_return_page"]
+script = ExtResource("page")
+title = "El regreso a Cider"
+pixel_size = Vector2i(1672,941)
+tiles = Array[String](["res://assets/endings/eden/ending_return_cider.png"])
+tile_heights = Array[int]([941])
+
+[sub_resource type="Resource" id="elizabeth_cure_page"]
+script = ExtResource("page")
+title = "La cura retenida"
+pixel_size = Vector2i(1672,941)
+tiles = Array[String](["res://assets/endings/eden/ending_cure_withheld.png"])
+tile_heights = Array[int]([941])
+
+[sub_resource type="Resource" id="elizabeth_cycle_page"]
+script = ExtResource("page")
+title = "El ciclo continúa"
+pixel_size = Vector2i(1672,941)
+tiles = Array[String](["res://assets/endings/eden/ending_cycle.png"])
+tile_heights = Array[int]([941])
+
+[sub_resource type="Resource" id="elizabeth_ending"]
+script = ExtResource("document")
+document_id = &"elizabeth_ending"
+title = "Final de Elizabeth"
+section = "Arte del Jardín del Edén"
+thumbnail = ExtResource("thumb_elizabeth_ending")
+pages = Array[ExtResource("page")]([SubResource("elizabeth_apple_page"), SubResource("elizabeth_throne_page"), SubResource("elizabeth_return_page"), SubResource("elizabeth_cure_page"), SubResource("elizabeth_cider_page"), SubResource("elizabeth_cycle_page")])
 
 [resource]
 
 script = ExtResource("catalog")
 
-documents = Array[ExtResource("document")]([SubResource("historia"), SubResource("personajes"), SubResource("madriguera"), SubResource("blemios"), SubResource("ratas"), SubResource("dragones"), SubResource("logo"), SubResource("designs_blemios"), SubResource("designs_burrow"), SubResource("designs_church"), SubResource("extra_doc_identity"), SubResource("extra_doc_church_storyboard"), SubResource("extra_doc_church_map"), SubResource("extra_doc_designs_eden"), SubResource("extra_doc_eden_document"), SubResource("eden_final_art"), SubResource("eden_ending")])
+documents = Array[ExtResource("document")]([SubResource("historia"), SubResource("personajes"), SubResource("madriguera"), SubResource("blemios"), SubResource("ratas"), SubResource("dragones"), SubResource("logo"), SubResource("designs_blemios"), SubResource("designs_burrow"), SubResource("designs_church"), SubResource("extra_doc_identity"), SubResource("extra_doc_church_storyboard"), SubResource("extra_doc_church_map"), SubResource("extra_doc_designs_eden"), SubResource("extra_doc_eden_document"), SubResource("eden_final_art"), SubResource("elizabeth_ending"), SubResource("eden_ending")])
 
 characters = Array[ExtResource("character")]([SubResource("character_elizabeth"), SubResource("character_rabbit"), SubResource("character_mandrake"), SubResource("character_mandrake_aggressive"), SubResource("character_pillbug"), SubResource("character_statue"), SubResource("character_rabbit_npc"), SubResource("character_mouse"), SubResource("character_king"), SubResource("character_king_released"), SubResource("character_blemio"), SubResource("character_blemio_thrower"), SubResource("character_blemio_warrior"), SubResource("character_mole"), SubResource("character_great_blemio"), SubResource("character_devil_fly"), SubResource("character_moth"), SubResource("character_spider_small"), SubResource("character_spider_medium"), SubResource("character_spider_large"), SubResource("character_ghost"), SubResource("character_spectral_spider"), SubResource("character_eden_carnivore"), SubResource("character_eden_mushroom"), SubResource("character_eden_bell"), SubResource("character_eden_specter"), SubResource("character_eden_serpent"), SubResource("character_dark_lord"), SubResource("character_eden_tree"), SubResource("character_sacred_apple")])

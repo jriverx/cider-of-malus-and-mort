@@ -2,18 +2,18 @@
 [ext_resource type="Script" path="res://src/ui/eden_epilogue.gd" id="script"]
 [ext_resource type="Theme" path="res://assets/ui/menu/main_navigation_theme.tres" id="theme"]
 [ext_resource type="Script" path="res://src/ui/input_glyph.gd" id="glyph"]
-[ext_resource type="Texture2D" path="res://assets/endings/eden/ending_01.png" id="one"]
-[ext_resource type="Texture2D" path="res://assets/endings/eden/ending_02.png" id="two"]
-[ext_resource type="Texture2D" path="res://assets/endings/eden/ending_03.png" id="three"]
-[ext_resource type="Texture2D" path="res://assets/endings/eden/ending_04.png" id="four"]
-[ext_resource type="Texture2D" path="res://assets/endings/eden/ending_05.png" id="five"]
-[ext_resource type="Texture2D" path="res://assets/endings/eden/ending_06.png" id="six"]
+[ext_resource type="Texture2D" path="res://assets/endings/eden/ending_sacred_apple.png" id="apple"]
+[ext_resource type="Texture2D" path="res://assets/endings/eden/ending_throne_inscription.png" id="inscription"]
+[ext_resource type="Texture2D" path="res://assets/endings/eden/ending_return_cider.png" id="return"]
+[ext_resource type="Texture2D" path="res://assets/endings/eden/ending_cure_withheld.png" id="cure"]
+[ext_resource type="Texture2D" path="res://assets/endings/eden/ending_elizabeth_cider.png" id="elizabeth"]
+[ext_resource type="Texture2D" path="res://assets/endings/eden/ending_cycle.png" id="cycle"]
 
 [node name="Epilogue" type="CanvasLayer"]
 layer = 12
 script = ExtResource("script")
-images = Array[Texture2D]([ExtResource("one"),ExtResource("two"),ExtResource("three"),ExtResource("four"),ExtResource("five"),ExtResource("six")])
-passages = Array[String](["Tras el manzano, Elizabeth encontró un trono vacío. Había alcanzado la manzana, pero aún quedaba una pregunta: ¿a quién protegía realmente aquel guardián?", "La piedra conservaba la memoria de quienes habían ocupado el trono. Otros habían llegado buscando una cura. Ninguno había conseguido romper el círculo.", "Elizabeth regresó a Cider con la Manzana Sagrada. A las puertas de las casas seguían esperando los enfermos. El viaje había terminado; la enfermedad, no.", "La cura quedó tras los muros de quienes ya tenían alimento y refugio. Los nobles y el clero decidieron quién podía recibirla. Para los demás, la espera continuó.", "Elizabeth volvió al jardín. Esta vez conocía el camino y lo que aguardaba al final. Frente al trono vacío, comprendió por qué nadie había salido de allí siendo el mismo.", "El jardín tuvo una nueva guardiana. Lejos de allí, alguien empezó a buscar una manzana capaz de curar la enfermedad. El camino volvía a abrirse."])
+images = Array[Texture2D]([ExtResource("apple"),ExtResource("inscription"),ExtResource("inscription"),ExtResource("return"),ExtResource("cure"),ExtResource("cure"),ExtResource("inscription"),ExtResource("elizabeth"),ExtResource("cycle")])
+passages = Array[String](["Después de una difícil batalla, Elizabeth venció a la bestia. Su cuerpo se convirtió en madera y dio origen a un manzano saludable con un único fruto dorado: la Manzana Sagrada. Los antiguos textos del clero hablaban de ella como la cura definitiva para las enfermedades del reino, capaz de purificar tanto la tierra como a quienes consumieran su zumo.", "Mientras contemplaba el árbol, Elizabeth descubrió detrás de él un antiguo trono de piedra, ahora vacío. Sobre su respaldo había una inscripción desgastada por el tiempo:", "«Cuando la noche devore al día, surgirá quien porte la antorcha.\nCuando la luz consuma a la noche, nacerá quien vista las sombras.\nNinguna corona puede brillar sin aquello que proyecta su sombra.\nGuardad el equilibrio, pues un mundo sin oscuridad olvidará el temor,\ny un mundo sin temor volverá su espada contra sí mismo.\nAsí gira la rueda, y así permanecerá mientras exista el hombre».", "Al regresar al reino, Elizabeth entregó la Manzana Sagrada a los reyes y a los altos miembros del clero con la esperanza de salvar a la población.", "Cuando el fruto fue transformado en el zumo capaz de curar la enfermedad, Elizabeth contempló con horror cómo la nobleza y los líderes religiosos se repartían la cura exclusivamente entre ellos. Ninguna gota llegó al pueblo que tanto había sufrido.", "Elizabeth intentó hacerlos entrar en razón. Les recordó el sacrificio realizado para obtener la cura y la responsabilidad que tenían hacia su gente. Sus palabras encontraron únicamente desconfianza, egoísmo y temor. Sin un enemigo común, resurgieron las ambiciones que habían permanecido ocultas bajo la unidad del reino.", "Entonces comprendió el significado de la inscripción. La oscuridad no existía únicamente para ser derrotada: también había mantenido al reino unido frente a una amenaza compartida. Sin ella, los hombres encontraban nuevos enemigos entre ellos mismos. La corrupción del jardín no era una anomalía, sino una pieza del equilibrio que sostenía el mundo.", "Elizabeth permaneció en Cider para gobernar lo que quedaba de su pueblo. Sabía que nadie creería jamás la verdad. Con el paso de las generaciones, la historia sería distorsionada, olvidada o convertida en leyenda. Su nombre desaparecería y sus actos se perderían en el tiempo.", "Y entonces, algún día, cuando las manzanas volvieran a ennegrecerse y la oscuridad regresara desde los bosques olvidados, surgirían nuevos héroes. Emprenderían el mismo viaje, derrotarían a la misma bestia y descubrirían las mismas verdades. Como la serpiente que se muerde la cola, el mundo gira eternamente sobre sí mismo. Y mientras existan la luz y la oscuridad, el ciclo continuará."])
 
 [node name="Root" type="Control" parent="."]
 layout_mode = 3
@@ -31,15 +31,15 @@ color = Color(0.006,0.008,0.009,1)
 offset_left = 80.0
 offset_top = 28.0
 offset_right = 1200.0
-offset_bottom = 520.0
+offset_bottom = 420.0
 expand_mode = 1
 stretch_mode = 5
 [node name="Text" type="Label" parent="Root"]
 offset_left = 144.0
-offset_top = 535.0
+offset_top = 435.0
 offset_right = 1136.0
 offset_bottom = 646.0
-theme_override_font_sizes/font_size = 23
+theme_override_font_sizes/font_size = 22
 autowrap_mode = 2
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -57,4 +57,4 @@ glyph_height = 30.0
 text = "Continuar"
 focus_mode = 0
 [node name="Pages" type="Label" parent="Root/Footer"]
-text = "1 / 6"
+text = "1 / 9"
