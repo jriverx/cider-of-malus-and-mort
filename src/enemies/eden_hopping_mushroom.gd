@@ -1,0 +1,57 @@
+extends EdenEnemy
+
+@export_group("Hops")
+@export var hop_interval: float = 1.0
+@export var anticipation_duration: float = 0.19
+@export var landing_duration: float = 0.16
+@export var hop_speed: float = 170.0
+@export var hop_impulse: float = 355.0
+@export var patrol_distance: float = 240.0
+@export var target_deadzone: float = 24.0
+var _cycle_left: float = 0.0
+
+func _tick_species(delta: float) -> void:
+	_cycle_left = maxf(0.0, _cycle_left - delta)
+	match state:
+		&"idle":
+			velocity.x = 0.0
+			if is_on_floor() and _cycle_left <= anticipation_duration:
+				# Choose each takeoff from the observed player position. Never steer
+				# or reverse a hop already in the air.
+				var chasing := _target()
+				if chasing:
+					var distance_x: float = _player.global_position.x - global_position.x
+					if absf(distance_x) > target_deadzone: _set_facing(int(signf(distance_x)))
+				elif absf(global_position.x - _origin.x) >= patrol_distance:
+					_set_facing(int(signf(_origin.x - global_position.x)))
+				var stride: float = hop_speed * 2.0 * hop_impulse / gravity
+				var outside_patrol := absf(global_position.x + float(facing) * stride - _origin.x) > patrol_distance
+				var moving_outward := (global_position.x - _origin.x) * float(facing) >= 0.0
+				if is_on_wall() or not _floor_ahead(stride) or (not chasing and outside_patrol and moving_outward):
+					_set_facing(-facing)
+				if not _floor_ahead(stride):
+					_cycle_left = hop_interval
+					return
+				_enter(&"compress")
+				_play(&"compress", anticipation_duration)
+		&"compress":
+			velocity.x = 0.0
+			if state_elapsed >= anticipation_duration:
+				_cycle_left = hop_interval
+				velocity = Vector2(float(facing) * hop_speed, -hop_impulse)
+				_enter(&"hop")
+				_play(&"launch", 0.125)
+		&"hop":
+			if is_on_wall(): velocity.x = 0.0
+			if is_on_floor() and state_elapsed > 0.08:
+				velocity.x = 0.0
+				_enter(&"land")
+				_play(&"land", landing_duration)
+			elif state_elapsed >= 0.125 and art.animation != &"air":
+				_play(&"air", maxf(0.15, 2.0 * hop_impulse / gravity - 0.125))
+		&"land":
+			velocity.x = 0.0
+			if state_elapsed >= landing_duration: _enter(&"idle")
+
+func _committed() -> bool:
+	return state == &"hop"

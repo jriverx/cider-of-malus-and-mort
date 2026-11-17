@@ -1,0 +1,96 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/enemies/eden_carnivore.gd" id="script"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/eden_carnivore/frames.tres" id="frames"]
+[ext_resource type="Script" path="res://src/enemies/enemy_contact.gd" id="contact"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_hit_response.tscn" id="response"]
+[ext_resource type="PackedScene" path="res://scenes/effects/enemy_poison_status.tscn" id="poison"]
+[ext_resource type="Script" path="res://src/enemies/eden_enemy_part.gd" id="part"]
+
+[ext_resource type="Script" path="res://src/enemies/healing_drop.gd" id="loot"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(38, 142)
+[sub_resource type="RectangleShape2D" id="touch"]
+size = Vector2(36, 110)
+[sub_resource type="RectangleShape2D" id="attack"]
+size = Vector2(54, 54)
+[sub_resource type="Animation" id="bite"]
+resource_name = "bite"
+length = 0.25
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/path = NodePath("Presentation/Facing/Attack:position")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0,0.0625,0.125,0.1875,0.25), "transitions": PackedFloat32Array(1,1,1,1,1), "update": 1, "values": [Vector2(55,-126),Vector2(100,-106),Vector2(112,-100),Vector2(112,-100),Vector2(112,-100)]}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:attack_enabled")
+tracks/1/keys = {"times": PackedFloat32Array(0,0.0625,0.25), "transitions": PackedFloat32Array(1,1,1), "update": 1, "values": [false,true,false]}
+
+[sub_resource type="Animation" id="retract"]
+resource_name = "retract"
+length = 0.5
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/path = NodePath("Presentation/Facing/Attack:position")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0,0.125,0.25,0.375,0.5), "transitions": PackedFloat32Array(1,1,1,1,1), "update": 1, "values": [Vector2(112,-100),Vector2(100,-106),Vector2(55,-126),Vector2(12,-128),Vector2(28,-125)]}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:attack_enabled")
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [false]}
+
+[sub_resource type="AnimationLibrary" id="poses"]
+_data = {&"bite": SubResource("bite"), &"retract": SubResource("retract")}
+
+[node name="PlantaCarnivora" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 8
+collision_mask = 1
+floor_snap_length = 8.0
+script = ExtResource("script")
+gravity = 1450.0
+
+[node name="Presentation" type="Node2D" parent="."]
+[node name="Facing" type="Node2D" parent="Presentation"]
+[node name="Visual" type="Node2D" parent="Presentation/Facing"]
+scale = Vector2(0.45, 0.45)
+[node name="Art" type="AnimatedSprite2D" parent="Presentation/Facing/Visual"]
+texture_filter = 2
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+centered = false
+offset = Vector2(-384, -704)
+[node name="Attack" type="Node2D" parent="Presentation/Facing"]
+position = Vector2(28, -125)
+[node name="Collision" type="CollisionShape2D" parent="Presentation/Facing/Attack"]
+shape = SubResource("attack")
+disabled = true
+[node name="HeadReceiver" type="Area2D" parent="Presentation/Facing/Attack"]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("part")
+receiver_path = NodePath("../../../..")
+[node name="Collision" type="CollisionShape2D" parent="Presentation/Facing/Attack/HeadReceiver"]
+shape = SubResource("attack")
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0, -71.0)
+shape = SubResource("body")
+[node name="Contact" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+script = ExtResource("contact")
+[node name="Collision" type="CollisionShape2D" parent="Contact"]
+position = Vector2(0, -55.0)
+shape = SubResource("touch")
+[node name="HitResponse" parent="." instance=ExtResource("response")]
+[node name="PoisonStatus" parent="." instance=ExtResource("poison")]
+position = Vector2(0, -71.0)
+scale = Vector2(0.65, 0.65)
+[node name="Poses" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("poses")}
+
+[node name="HealingDrop" type="Node" parent="."]
+script = ExtResource("loot")
+probability = 0.35

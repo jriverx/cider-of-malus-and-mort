@@ -1,0 +1,11 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/enemies/eden_bell_drop.gd" id="script"]
+[ext_resource type="SpriteFrames" path="res://assets/effects/eden_bell/frames.tres" id="frames"]
+[node name="BellDrop" type="Node2D"]
+script = ExtResource("script")
+[node name="Art" type="AnimatedSprite2D" parent="."]
+texture_filter = 2
+sprite_frames = ExtResource("frames")
+animation = &"drop"
+centered = false
+offset = Vector2(-48,-60)

@@ -7,11 +7,29 @@
 [ext_resource type="Script" path="res://src/characters/elizabeth_room_light.gd" id="light"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/elizabeth/room_light/frames.tres" id="light_frames"]
 
+[ext_resource type="Script" path="res://src/levels/eden_enemy_spawner.gd" id="eden_spawner"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/eden_carnivore.tscn" id="carnivore"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/eden_mushroom.tscn" id="mushroom"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/eden_bell_spawn.tscn" id="bell"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/eden_specter.tscn" id="specter"]
+
 [sub_resource type="RectangleShape2D" id="floor"]
 size = Vector2(3968, 96)
 
 [sub_resource type="RectangleShape2D" id="boundary"]
 size = Vector2(64, 1536)
+
+[sub_resource type="RectangleShape2D" id="spawn_carnivore"]
+size = Vector2(320, 200)
+
+[sub_resource type="RectangleShape2D" id="spawn_mushroom"]
+size = Vector2(160, 140)
+
+[sub_resource type="RectangleShape2D" id="spawn_bell"]
+size = Vector2(256, 352)
+
+[sub_resource type="RectangleShape2D" id="spawn_specter"]
+size = Vector2(180, 270)
 
 [node name="EdenGarden" type="Node2D"]
 script = ExtResource("level")
@@ -81,3 +99,36 @@ position_smoothing_speed = 12.0
 [node name="Interface" parent="." instance=ExtResource("hud")]
 
 [node name="PauseMenu" parent="." instance=ExtResource("pause")]
+
+[node name="Enemies" type="Node2D" parent="."]
+[node name="Pickups" type="Node2D" parent="."]
+[node name="Projectiles" type="Node2D" parent="."]
+[node name="EnemySpawns" type="Node2D" parent="."]
+script = ExtResource("eden_spawner")
+enemy_scenes = Array[PackedScene]([ExtResource("carnivore"),ExtResource("mushroom"),ExtResource("bell"),ExtResource("specter")])
+spawn_shapes = Array[Shape2D]([SubResource("spawn_carnivore"),SubResource("spawn_mushroom"),SubResource("spawn_bell"),SubResource("spawn_specter")])
+spawn_offsets = Array[Vector2]([Vector2(0,-101),Vector2(0,-71),Vector2(0,-177),Vector2(0,-136)])
+
+[node name="Point01" type="Marker2D" parent="EnemySpawns"]
+position = Vector2(480,624)
+
+[node name="Point02" type="Marker2D" parent="EnemySpawns"]
+position = Vector2(896,624)
+
+[node name="Point03" type="Marker2D" parent="EnemySpawns"]
+position = Vector2(1312,624)
+
+[node name="Point04" type="Marker2D" parent="EnemySpawns"]
+position = Vector2(1728,624)
+
+[node name="Point05" type="Marker2D" parent="EnemySpawns"]
+position = Vector2(2144,624)
+
+[node name="Point06" type="Marker2D" parent="EnemySpawns"]
+position = Vector2(2560,624)
+
+[node name="Point07" type="Marker2D" parent="EnemySpawns"]
+position = Vector2(2976,624)
+
+[node name="Point08" type="Marker2D" parent="EnemySpawns"]
+position = Vector2(3392,624)

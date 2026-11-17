@@ -1,0 +1,8 @@
+[gd_resource type="SpriteFrames" format=3]
+[ext_resource type="Texture2D" path="res://assets/effects/eden_bell/drop.png" id="drop"]
+[ext_resource type="Texture2D" path="res://assets/effects/eden_bell/splash.png" id="splash"]
+[ext_resource type="Texture2D" path="res://assets/effects/eden_bell/puddle.png" id="puddle"]
+[resource]
+animations = [{"frames":[{"duration":1.0,"texture":ExtResource("drop")}],"loop":true,"name":&"drop","speed":16.0},
+{"frames":[{"duration":1.0,"texture":ExtResource("splash")},{"duration":2.0,"texture":ExtResource("puddle")}],"loop":false,"name":&"splash","speed":16.0},
+{"frames":[{"duration":1.0,"texture":ExtResource("puddle")}],"loop":true,"name":&"puddle","speed":16.0}]
