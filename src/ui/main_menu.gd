@@ -126,7 +126,7 @@ func _refresh_save_buttons() -> void:
 func _show_new_game_confirmation() -> void:
 	home.hide()
 	confirmation.show()
-	$NewGameConfirmation/Center/Panel/List/Text.text = "Se borrará la partida guardada. ¿Quieres empezar una nueva?"
+	$NewGameConfirmation/Center/Panel/List/Text.text = "Se borrarán la partida y el progreso de los cuatro niveles. ¿Quieres empezar una nueva?"
 	$NewGameConfirmation/Center/Panel/List/Cancel.grab_focus()
 
 func _cancel_new_game() -> void:

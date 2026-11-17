@@ -299,15 +299,28 @@ func _write(data: Dictionary) -> bool:
 	return true
 
 func clear_game() -> bool:
-	if FileAccess.file_exists(storage_path):
-		var error: Error = DirAccess.remove_absolute(ProjectSettings.globalize_path(storage_path))
+	# Both records belong to this playthrough. Stage their removal together so
+	# a failure leaves the current save and its menu presentation available.
+	var staged: Array[String] = []
+	for path: String in [storage_path, completion_storage_path, storage_path + ".tmp", completion_storage_path + ".tmp"]:
+		if not FileAccess.file_exists(path): continue
+		var absolute: String = ProjectSettings.globalize_path(path)
+		var error: Error = ERR_ALREADY_EXISTS if FileAccess.file_exists(absolute + ".reset") else DirAccess.rename_absolute(absolute, absolute + ".reset")
 		if error != OK:
+			for previous: String in staged:
+				DirAccess.rename_absolute(previous + ".reset", previous)
 			return false
-	if FileAccess.file_exists(storage_path + ".tmp"):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(storage_path + ".tmp"))
+		staged.append(absolute)
+	for path: String in staged:
+		var error: Error = DirAccess.remove_absolute(path + ".reset")
+		if error != OK:
+			push_warning("No se pudo eliminar el respaldo de la partida anterior: " + error_string(error))
 	_record.clear()
 	_pending_entry.clear()
 	_tutorials_seen.clear()
+	_completed_levels.clear()
+	notice_shown = false
+	completion_changed.emit(false)
 	save_changed.emit()
 	return true
 func checkpoints_for(level: String) -> Array[StringName]:
