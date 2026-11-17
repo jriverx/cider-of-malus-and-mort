@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/church_side_door.tscn" id="door"]
 [ext_resource type="PackedScene" path="res://scenes/world/church_puzzle_control.tscn" id="control"]
 [ext_resource type="PackedScene" path="res://scenes/world/church_puzzle_slab.tscn" id="slab"]
-[ext_resource type="Script" path="res://src/world/quarry_ladder.gd" id="ladder_code"]
+[ext_resource type="Script" path="res://src/world/church_landing_ladder.gd" id="ladder_code"]
 [ext_resource type="Texture2D" path="res://assets/environments/church/props/ladder.png" id="ladder"]
 [ext_resource type="Texture2D" path="res://assets/environments/church/terrain/wood.png" id="wood"]
 [ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/terrain/fill.png" id="stone"]
@@ -590,6 +590,9 @@ region_rect = Rect2(0, 0, 170, 1511.11)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="RightStair"]
 libraries = {&"":SubResource("lib_deploy_RightStair")}
 
+[node name="TopLanding" type="Marker2D" parent="RightStair"]
+position = Vector2(-96, 0)
+
 [node name="BellStair" type="Area2D" parent="." groups=["ladders"]]
 position = Vector2(8064, -896)
 script = ExtResource("ladder_code")
@@ -616,6 +619,9 @@ region_rect = Rect2(0, 0, 170, 1511.11)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="BellStair"]
 libraries = {&"":SubResource("lib_deploy_BellStair")}
+
+[node name="TopLanding" type="Marker2D" parent="BellStair"]
+position = Vector2(96, 0)
 
 [node name="ArchiveDoor" type="Node2D" parent="." groups=["church_interactions"]]
 position = Vector2(10464, -256)
@@ -1080,6 +1086,9 @@ region_rect = Rect2(0, 0, 170, 1511.11)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="WestStair"]
 libraries = {&"":SubResource("lib_deploy_RightStair")}
+
+[node name="TopLanding" type="Marker2D" parent="WestStair"]
+position = Vector2(96, 0)
 
 [node name="WestEntry" type="Node2D" parent="." groups=["church_interactions"]]
 position = Vector2(8256, -256)

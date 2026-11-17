@@ -11,6 +11,11 @@
 [ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/catacomb.png" id="e9"]
 [ext_resource type="Script" path="res://src/world/church_trigger.gd" id="e10"]
 
+[ext_resource type="Texture2D" path="res://assets/environments/church/terrain/earth_rim.png" id="earth_rim"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/terrain/earth_cliff.png" id="earth_cliff"]
+[ext_resource type="Shader" path="res://assets/environments/church/terrain/earth_bank.gdshader" id="earth_bank_shader"]
+[ext_resource type="Shader" path="res://assets/environments/church/terrain/earth_overlay.gdshader" id="earth_overlay_shader"]
+
 [sub_resource type="RectangleShape2D" id="start"]
 size = Vector2(512, 960)
 
@@ -56,6 +61,27 @@ shader_parameter/ordinary_sand = ExtResource("e2")
 
 [sub_resource type="RectangleShape2D" id="fall_zone"]
 size = Vector2(128, 192)
+
+[sub_resource type="ShaderMaterial" id="earth_rim_material"]
+shader = ExtResource("earth_overlay_shader")
+[sub_resource type="ShaderMaterial" id="earth_cliff_material"]
+shader = ExtResource("earth_overlay_shader")
+shader_parameter/cliff_face = true
+[sub_resource type="ShaderMaterial" id="StartGround_edges"]
+shader = ExtResource("earth_bank_shader")
+shader_parameter/bank_width = 1024.0
+shader_parameter/erode_left = false
+shader_parameter/erode_right = true
+[sub_resource type="ShaderMaterial" id="MiddleGround_edges"]
+shader = ExtResource("earth_bank_shader")
+shader_parameter/bank_width = 768.0
+shader_parameter/erode_left = true
+shader_parameter/erode_right = true
+[sub_resource type="ShaderMaterial" id="ApproachGround_edges"]
+shader = ExtResource("earth_bank_shader")
+shader_parameter/bank_width = 640.0
+shader_parameter/erode_left = true
+shader_parameter/erode_right = false
 
 [node name="Exterior" type="Node2D"]
 [node name="Sky" type="Sprite2D" parent="."]
@@ -106,6 +132,8 @@ region_enabled = true
 region_rect = Rect2(0, 768, 1024, 1920)
 scale = Vector2(0.5, 0.5)
 
+material = SubResource("StartGround_edges")
+
 [node name="MiddleGround" type="StaticBody2D" parent="."]
 position = Vector2(640, 384)
 collision_layer = 1
@@ -122,6 +150,8 @@ region_enabled = true
 region_rect = Rect2(1280, 768, 768, 1920)
 scale = Vector2(0.5, 0.5)
 
+material = SubResource("MiddleGround_edges")
+
 [node name="ApproachGround" type="StaticBody2D" parent="."]
 position = Vector2(1152, 384)
 collision_layer = 1
@@ -137,6 +167,8 @@ texture_filter = 2
 region_enabled = true
 region_rect = Rect2(2304, 768, 640, 1920)
 scale = Vector2(0.5, 0.5)
+
+material = SubResource("ApproachGround_edges")
 
 [node name="LeftBoundary" type="StaticBody2D" parent="."]
 position = Vector2(-64, -512)
@@ -254,3 +286,102 @@ script = ExtResource("e10")
 trigger_id = &"exterior_fall_second"
 [node name="Collision" type="CollisionShape2D" parent="SecondFall"]
 shape = SubResource("fall_zone")
+
+[node name="SurfaceRim" type="Sprite2D" parent="StartGround"]
+position = Vector2(0, -68.5)
+texture = ExtResource("earth_rim")
+centered = false
+scale = Vector2(0.25, 0.25)
+z_index = 2
+texture_filter = 2
+material = SubResource("earth_rim_material")
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 2048, 724)
+modulate = Color(0.86, 0.85, 0.85, 1)
+
+[node name="SurfaceRim" type="Sprite2D" parent="MiddleGround"]
+position = Vector2(0, -68.5)
+texture = ExtResource("earth_rim")
+centered = false
+scale = Vector2(0.25, 0.25)
+z_index = 2
+texture_filter = 2
+material = SubResource("earth_rim_material")
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(2560, 0, 1536, 724)
+modulate = Color(0.86, 0.85, 0.85, 1)
+
+[node name="SurfaceRim" type="Sprite2D" parent="ApproachGround"]
+position = Vector2(0, -68.5)
+texture = ExtResource("earth_rim")
+centered = false
+scale = Vector2(0.25, 0.25)
+z_index = 2
+texture_filter = 2
+material = SubResource("earth_rim_material")
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(4608, 0, 1280, 724)
+modulate = Color(0.86, 0.85, 0.85, 1)
+
+[node name="SurfaceRim" type="Sprite2D" parent="BreakableSlab/Art" index="1"]
+position = Vector2(-64, -68.5)
+texture = ExtResource("earth_rim")
+centered = false
+scale = Vector2(0.25, 0.25)
+z_index = 2
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(5888, 0, 512, 724)
+material = SubResource("earth_rim_material")
+modulate = Color(0.86, 0.85, 0.85, 1)
+
+[node name="CliffEdgeRight" type="Sprite2D" parent="StartGround"]
+position = Vector2(434.5, -50)
+texture = ExtResource("earth_cliff")
+centered = false
+scale = Vector2(0.25, 0.25)
+z_index = 1
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(640, 0, 420, 1254)
+material = SubResource("earth_cliff_material")
+modulate = Color(0.86,0.85,0.85,1)
+
+[node name="CliffEdgeLeft" type="Sprite2D" parent="MiddleGround"]
+position = Vector2(77.5, -50)
+texture = ExtResource("earth_cliff")
+centered = false
+scale = Vector2(-0.25, 0.25)
+z_index = 1
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(640, 0, 420, 1254)
+material = SubResource("earth_cliff_material")
+modulate = Color(0.86,0.85,0.85,1)
+
+[node name="CliffEdgeRight" type="Sprite2D" parent="MiddleGround"]
+position = Vector2(306.5, -50)
+texture = ExtResource("earth_cliff")
+centered = false
+scale = Vector2(0.25, 0.25)
+z_index = 1
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(640, 0, 420, 1254)
+material = SubResource("earth_cliff_material")
+modulate = Color(0.86,0.85,0.85,1)
+
+[node name="CliffEdgeLeft" type="Sprite2D" parent="ApproachGround"]
+position = Vector2(77.5, -50)
+texture = ExtResource("earth_cliff")
+centered = false
+scale = Vector2(-0.25, 0.25)
+z_index = 1
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(640, 0, 420, 1254)
+material = SubResource("earth_cliff_material")
+modulate = Color(0.86,0.85,0.85,1)

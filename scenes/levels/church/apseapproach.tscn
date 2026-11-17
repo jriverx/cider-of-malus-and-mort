@@ -95,7 +95,7 @@ modulate = Color(1, 1, 1, 0)
 position = Vector2(0, 0)
 texture = ExtResource("e4")
 texture_filter = 2
-z_index = 91
+z_index = -4
 scale = Vector2(0.21875, 0.21875)
 modulate = Color(1, 1, 1, 1)
 [node name="Lamp1" type="Node2D" parent="Fixtures"]
@@ -111,7 +111,7 @@ modulate = Color(1, 1, 1, 0)
 position = Vector2(0, 0)
 texture = ExtResource("e4")
 texture_filter = 2
-z_index = 91
+z_index = -4
 scale = Vector2(0.21875, 0.21875)
 modulate = Color(1, 1, 1, 1)
 

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/terrain/fill.png" id="floor"]
 [node name="ChurchBossArena" instance=ExtResource("base")]
 script = ExtResource("script")
+exit_corridor_width = 768.0
 exit_destination = "res://scenes/levels/eden_garden.tscn"
 [node name="Background" parent="." index="0"]
 texture = ExtResource("bg")
@@ -12,6 +13,12 @@ modulate = Color(1,1,1,1)
 visible = false
 [node name="Art" parent="Terrain/Floor" index="1"]
 texture = ExtResource("floor")
+visible = false
 modulate = Color(1,1,1,1)
 [node name="Edge" parent="Terrain/Floor" index="2"]
 visible = false
+
+[node name="Collision" parent="Terrain/EndWall" index="0"]
+disabled = true
+[node name="Exit" parent="." index="9"]
+position = Vector2(2912, 624)

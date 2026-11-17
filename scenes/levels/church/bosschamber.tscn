@@ -6,13 +6,13 @@
 [ext_resource type="Texture2D" path="res://assets/environments/church/props/sconce_on.png" id="e4"]
 
 [sub_resource type="RectangleShape2D" id="s0"]
-size = Vector2(2816, 64)
+size = Vector2(2816, 96)
 
 [sub_resource type="RectangleShape2D" id="s1"]
 size = Vector2(2816, 64)
 
 [sub_resource type="RectangleShape2D" id="s2"]
-size = Vector2(32, 1344)
+size = Vector2(32, 1120)
 
 [sub_resource type="Shader" id="room_shadow"]
 code = "shader_type canvas_item; varying vec2 local_position; uniform vec2 bounds_start; uniform vec2 bounds_end; void vertex(){local_position=VERTEX;} void fragment(){vec2 a=local_position-bounds_start; vec2 b=bounds_end-local_position; float d=min(min(a.x,a.y),min(b.x,b.y)); COLOR.a*=smoothstep(0.0,28.0,d); }"
@@ -50,7 +50,7 @@ position = Vector2(0, 1344)
 collision_layer = 1
 collision_mask = 0
 [node name="Collision" type="CollisionShape2D" parent="Floor0"]
-position = Vector2(1408.0, 32.0)
+position = Vector2(1408.0, 48.0)
 shape = SubResource("s0")
 [node name="Art" type="Sprite2D" parent="Floor0"]
 position = Vector2(0, 0)
@@ -59,7 +59,7 @@ centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(26624, 768, 5632, 128)
+region_rect = Rect2(26624, 768, 5632, 192)
 scale = Vector2(0.5, 0.5)
 z_index = 0
 [node name="Roof0" type="StaticBody2D" parent="."]
@@ -84,7 +84,7 @@ position = Vector2(2816, 0)
 collision_layer = 1
 collision_mask = 0
 [node name="Collision" type="CollisionShape2D" parent="RightWall"]
-position = Vector2(16.0, 672.0)
+position = Vector2(16.0, 560.0)
 shape = SubResource("s2")
 [node name="Art" type="Sprite2D" parent="RightWall"]
 position = Vector2(0, 0)
@@ -93,9 +93,11 @@ centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(32256, -1920, 64, 2688)
+region_rect = Rect2(32256, -1920, 64, 2240)
 scale = Vector2(0.5, 0.5)
 z_index = 0
+visible = false
+
 [node name="Darkness" type="Polygon2D" parent="."]
 material = SubResource("room_shadow_material")
 z_index = 90
@@ -115,7 +117,7 @@ modulate = Color(1, 1, 1, 0)
 position = Vector2(0, 0)
 texture = ExtResource("e4")
 texture_filter = 2
-z_index = 91
+z_index = -4
 scale = Vector2(0.21875, 0.21875)
 modulate = Color(1, 1, 1, 1)
 [node name="Lamp1" type="Node2D" parent="Fixtures"]
@@ -131,7 +133,7 @@ modulate = Color(1, 1, 1, 0)
 position = Vector2(0, 0)
 texture = ExtResource("e4")
 texture_filter = 2
-z_index = 91
+z_index = -4
 scale = Vector2(0.21875, 0.21875)
 modulate = Color(1, 1, 1, 1)
 [node name="Lamp2" type="Node2D" parent="Fixtures"]
@@ -147,7 +149,7 @@ modulate = Color(1, 1, 1, 0)
 position = Vector2(0, 0)
 texture = ExtResource("e4")
 texture_filter = 2
-z_index = 91
+z_index = -4
 scale = Vector2(0.21875, 0.21875)
 modulate = Color(1, 1, 1, 1)
 

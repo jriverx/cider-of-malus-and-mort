@@ -7,12 +7,14 @@
 [ext_resource type="PackedScene" path="res://scenes/world/royal_door.tscn" id="gate"]
 [ext_resource type="PackedScene" path="res://scenes/world/level_exit.tscn" id="exit"]
 
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/exit_vault.png" id="exit_vault"]
+
 [sub_resource type="RectangleShape2D" id="FloorShape"]
 resource_local_to_scene = true
-size = Vector2(3072, 96)
+size = Vector2(3840, 96)
 [sub_resource type="RectangleShape2D" id="CeilingShape"]
 resource_local_to_scene = true
-size = Vector2(3072, 24)
+size = Vector2(3840, 24)
 [sub_resource type="RectangleShape2D" id="LeftFrameShape"]
 resource_local_to_scene = true
 size = Vector2(32, 964)
@@ -21,10 +23,13 @@ resource_local_to_scene = true
 size = Vector2(32, 964)
 [sub_resource type="RectangleShape2D" id="RightWallShape"]
 resource_local_to_scene = true
-size = Vector2(32, 1224)
+size = Vector2(32, 964)
+
+[sub_resource type="RectangleShape2D" id="SafetyBoundaryShape"]
+size = Vector2(32, 1344)
 
 [node name="RoyalArenaRoom" type="Node2D"]
-metadata/room_size = Vector2(3072, 1344)
+metadata/room_size = Vector2(3840, 1344)
 
 [node name="Background" type="Sprite2D" parent="."]
 position = Vector2(0, 0)
@@ -33,7 +38,7 @@ centered = false
 z_index = -15
 texture_repeat = 3
 region_enabled = true
-region_rect = Rect2(0, 0, 6144, 2688)
+region_rect = Rect2(0, 0, 7680, 2688)
 scale = Vector2(0.5, 0.5)
 
 [node name="Terrain" type="Node2D" parent="."]
@@ -44,21 +49,21 @@ position = Vector2(0, 1248)
 collision_mask = 10
 
 [node name="Collision" type="CollisionShape2D" parent="Terrain/Floor"]
-position = Vector2(1536, 48)
+position = Vector2(1920, 48)
 shape = SubResource("FloorShape")
 
 [node name="Fill" type="Polygon2D" parent="Terrain/Floor"]
-polygon = PackedVector2Array(0, 0, 3072, 0, 3072, 96, 0, 96)
+polygon = PackedVector2Array(0, 0, 3840, 0, 3840, 96, 0, 96)
 texture = ExtResource("fill")
 texture_repeat = 3
-uv = PackedVector2Array(0, 0, 6144, 0, 6144, 192, 0, 192)
+uv = PackedVector2Array(0, 0, 7680, 0, 7680, 192, 0, 192)
 z_index = -1
 
 [node name="Edge" type="Polygon2D" parent="Terrain/Floor"]
-polygon = PackedVector2Array(0, 0, 3072, 0, 3072, 20, 0, 20)
+polygon = PackedVector2Array(0, 0, 3840, 0, 3840, 20, 0, 20)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(0, 0, 6144, 0, 6144, 40, 0, 40)
+uv = PackedVector2Array(0, 0, 7680, 0, 7680, 40, 0, 40)
 z_index = 1
 
 [node name="Ceiling" type="StaticBody2D" parent="Terrain"]
@@ -66,21 +71,21 @@ position = Vector2(0, 0)
 collision_mask = 10
 
 [node name="Collision" type="CollisionShape2D" parent="Terrain/Ceiling"]
-position = Vector2(1536, 12)
+position = Vector2(1920, 12)
 shape = SubResource("CeilingShape")
 
 [node name="Fill" type="Polygon2D" parent="Terrain/Ceiling"]
-polygon = PackedVector2Array(0, 0, 3072, 0, 3072, 24, 0, 24)
+polygon = PackedVector2Array(0, 0, 3840, 0, 3840, 24, 0, 24)
 texture = ExtResource("fill")
 texture_repeat = 3
-uv = PackedVector2Array(0, 0, 6144, 0, 6144, 48, 0, 48)
+uv = PackedVector2Array(0, 0, 7680, 0, 7680, 48, 0, 48)
 z_index = -1
 
 [node name="Edge" type="Polygon2D" parent="Terrain/Ceiling"]
-polygon = PackedVector2Array(0, 0, 3072, 0, 3072, 20, 0, 20)
+polygon = PackedVector2Array(0, 0, 3840, 0, 3840, 20, 0, 20)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(0, 0, 6144, 0, 6144, 40, 0, 40)
+uv = PackedVector2Array(0, 0, 7680, 0, 7680, 40, 0, 40)
 z_index = 1
 
 [node name="LeftFrame" type="StaticBody2D" parent="Terrain"]
@@ -132,15 +137,17 @@ position = Vector2(3040, 24)
 collision_mask = 10
 
 [node name="Collision" type="CollisionShape2D" parent="Terrain/RightWall"]
-position = Vector2(16, 612)
+position = Vector2(16, 482)
 shape = SubResource("RightWallShape")
 
 [node name="Fill" type="Polygon2D" parent="Terrain/RightWall"]
-polygon = PackedVector2Array(0, 0, 32, 0, 32, 1224, 0, 1224)
+polygon = PackedVector2Array(0, 0, 32, 0, 32, 964, 0, 964)
 texture = ExtResource("fill")
 texture_repeat = 3
-uv = PackedVector2Array(0, 0, 64, 0, 64, 2448, 0, 2448)
+uv = PackedVector2Array(0, 0, 64, 0, 64, 1928, 0, 1928)
 z_index = -1
+
+visible = false
 
 [node name="Edge" type="Polygon2D" parent="Terrain/RightWall"]
 polygon = PackedVector2Array(0, 0, 32, 0, 32, 20, 0, 20)
@@ -148,6 +155,8 @@ texture = ExtResource("edge")
 texture_repeat = 3
 uv = PackedVector2Array(0, 0, 64, 0, 64, 40, 0, 40)
 z_index = 1
+
+visible = false
 
 [node name="Arena" parent="." instance=ExtResource("arena")]
 position = Vector2(1280, 1248)
@@ -184,7 +193,7 @@ position = Vector2(672, 1248)
 position = Vector2(1120, 1248)
 
 [node name="LevelExit" parent="." instance=ExtResource("exit")]
-position = Vector2(2992, 1248)
+position = Vector2(3248, 1248)
 
 [node name="KingPosition" type="Marker2D" parent="."]
 position = Vector2(1280, 1248)
@@ -193,3 +202,65 @@ position = Vector2(1280, 1248)
 
 [node name="EntryTrigger" type="Marker2D" parent="."]
 position = Vector2(640,1248)
+
+
+[node name="SafetyBoundary" type="StaticBody2D" parent="Terrain"]
+position = Vector2(3840, 0)
+collision_mask = 0
+[node name="Collision" type="CollisionShape2D" parent="Terrain/SafetyBoundary"]
+position = Vector2(16, 672)
+shape = SubResource("SafetyBoundaryShape")
+
+[node name="ExitDressing" type="Node2D" parent="."]
+
+[node name="TunnelDepth" type="Polygon2D" parent="ExitDressing"]
+z_index = -7
+polygon = PackedVector2Array(2860,270,3840,270,3840,1248,2860,1248)
+vertex_colors = PackedColorArray(0.055,0.035,0.025,0,0.055,0.035,0.025,0.9,0.055,0.035,0.025,0.9,0.055,0.035,0.025,0)
+
+[node name="Vault" type="Sprite2D" parent="ExitDressing"]
+position = Vector2(2930, 290)
+texture = ExtResource("exit_vault")
+centered = false
+scale = Vector2(0.65, 0.65)
+z_index = -3
+texture_filter = 2
+modulate = Color(0.8,0.78,0.72,1)
+
+[node name="VaultPier" type="Polygon2D" parent="ExitDressing"]
+z_index = -4
+polygon = PackedVector2Array(2943,854,2987,854,2987,1224,3007,1234,3007,1248,2923,1248,2923,1234,2943,1224)
+texture = ExtResource("fill")
+texture_repeat = 3
+uv = PackedVector2Array(40,0,128,0,128,740,168,760,168,788,0,788,0,760,40,740)
+color = Color(0.82,0.77,0.65,1)
+
+[node name="PierCapital" type="Polygon2D" parent="ExitDressing"]
+z_index = -3
+polygon = PackedVector2Array(2933,862,3004,862,3009,874,3004,887,2933,887,2928,874)
+texture = ExtResource("edge")
+uv = PackedVector2Array(0,0,142,0,152,24,142,50,0,50,-10,24)
+color = Color(0.88,0.79,0.60,1)
+
+[node name="WarmReflectedLight" type="Polygon2D" parent="ExitDressing"]
+z_index = -5
+polygon = PackedVector2Array(3000,1050,3460,1050,3460,1248,3000,1248)
+vertex_colors = PackedColorArray(0.5,0.3,0.12,0,0.5,0.3,0.12,0.08,0.5,0.3,0.12,0.12,0.5,0.3,0.12,0)
+
+[node name="PassageDust" type="CPUParticles2D" parent="ExitDressing"]
+position = Vector2(3220, 1090)
+z_index = -5
+amount = 12
+lifetime = 12.0
+preprocess = 12.0
+randomness = 0.7
+emission_shape = 3
+emission_rect_extents = Vector2(230, 130)
+gravity = Vector2(0, -1)
+direction = Vector2(1, -0.3)
+spread = 25.0
+initial_velocity_min = 2.0
+initial_velocity_max = 5.0
+scale_amount_min = 0.5
+scale_amount_max = 1.2
+color = Color(0.72, 0.58, 0.37, 0.18)

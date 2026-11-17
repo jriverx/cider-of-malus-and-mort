@@ -1,7 +1,7 @@
 class_name RoyalBurrow
 extends Node2D
 
-@export var world_bounds := Rect2(0, 1600, 10240, 2560)
+@export var world_bounds := Rect2(0, 1600, 11008, 2560)
 @export_range(1, 300, 1) var interaction_distance: float = 96.0
 @export var released_king_scene: PackedScene = preload("res://scenes/npcs/rabbit_king.tscn")
 @export_group("Ratón: presentación")
