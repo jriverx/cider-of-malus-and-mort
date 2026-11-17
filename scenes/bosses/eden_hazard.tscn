@@ -1,0 +1,20 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/bosses/eden_hazard.gd" id="script"]
+[ext_resource type="SpriteFrames" path="res://assets/effects/eden_final/frames.tres" id="frames"]
+[ext_resource type="Script" path="res://src/bosses/eden_boss_part.gd" id="part"]
+[sub_resource type="CircleShape2D" id="shape"]
+radius = 14.0
+[node name="Hazard" type="Node2D"]
+script = ExtResource("script")
+[node name="Art" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("frames")
+animation = &"apple"
+[node name="SwordTarget" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("part")
+receiver_path = NodePath("..")
+active = true
+[node name="Collision" type="CollisionShape2D" parent="SwordTarget"]
+shape = SubResource("shape")

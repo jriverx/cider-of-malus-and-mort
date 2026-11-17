@@ -1,0 +1,60 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/ui/eden_epilogue.gd" id="script"]
+[ext_resource type="Theme" path="res://assets/ui/menu/main_navigation_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://src/ui/input_glyph.gd" id="glyph"]
+[ext_resource type="Texture2D" path="res://assets/endings/eden/ending_01.png" id="one"]
+[ext_resource type="Texture2D" path="res://assets/endings/eden/ending_02.png" id="two"]
+[ext_resource type="Texture2D" path="res://assets/endings/eden/ending_03.png" id="three"]
+[ext_resource type="Texture2D" path="res://assets/endings/eden/ending_04.png" id="four"]
+[ext_resource type="Texture2D" path="res://assets/endings/eden/ending_05.png" id="five"]
+[ext_resource type="Texture2D" path="res://assets/endings/eden/ending_06.png" id="six"]
+
+[node name="Epilogue" type="CanvasLayer"]
+layer = 12
+script = ExtResource("script")
+images = Array[Texture2D]([ExtResource("one"),ExtResource("two"),ExtResource("three"),ExtResource("four"),ExtResource("five"),ExtResource("six")])
+passages = Array[String](["Tras el manzano, Elizabeth encontró un trono vacío. Había alcanzado la manzana, pero aún quedaba una pregunta: ¿a quién protegía realmente aquel guardián?", "La piedra conservaba la memoria de quienes habían ocupado el trono. Otros habían llegado buscando una cura. Ninguno había conseguido romper el círculo.", "Elizabeth regresó a Cider con la Manzana Sagrada. A las puertas de las casas seguían esperando los enfermos. El viaje había terminado; la enfermedad, no.", "La cura quedó tras los muros de quienes ya tenían alimento y refugio. Los nobles y el clero decidieron quién podía recibirla. Para los demás, la espera continuó.", "Elizabeth volvió al jardín. Esta vez conocía el camino y lo que aguardaba al final. Frente al trono vacío, comprendió por qué nadie había salido de allí siendo el mismo.", "El jardín tuvo una nueva guardiana. Lejos de allí, alguien empezó a buscar una manzana capaz de curar la enfermedad. El camino volvía a abrirse."])
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+[node name="Black" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.006,0.008,0.009,1)
+[node name="Picture" type="TextureRect" parent="Root"]
+offset_left = 80.0
+offset_top = 28.0
+offset_right = 1200.0
+offset_bottom = 520.0
+expand_mode = 1
+stretch_mode = 5
+[node name="Text" type="Label" parent="Root"]
+offset_left = 144.0
+offset_top = 535.0
+offset_right = 1136.0
+offset_bottom = 646.0
+theme_override_font_sizes/font_size = 23
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+[node name="Footer" type="HBoxContainer" parent="Root"]
+offset_left = 480.0
+offset_top = 660.0
+offset_right = 800.0
+offset_bottom = 706.0
+theme_override_constants/separation = 16
+[node name="Key" type="Control" parent="Root/Footer"]
+script = ExtResource("glyph")
+input_action = &"ui_accept"
+glyph_height = 30.0
+[node name="Continue" type="Button" parent="Root/Footer"]
+text = "Continuar"
+focus_mode = 0
+[node name="Pages" type="Label" parent="Root/Footer"]
+text = "1 / 6"

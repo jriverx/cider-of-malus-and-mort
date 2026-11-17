@@ -1,0 +1,108 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/bosses/eden_final_arena.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/eden_guardians.tscn" id="guardians"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/eden_dark_lord.tscn" id="lord"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/eden_hazard.tscn" id="hazard"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/eden_specter.tscn" id="specter"]
+[ext_resource type="PackedScene" path="res://scenes/ui/eden_epilogue.tscn" id="ending"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_final/arena.png" id="background"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/terrain/fill.png" id="terrain"]
+[ext_resource type="Texture2D" path="res://assets/effects/eden_final/sacred_apple.png" id="apple"]
+[ext_resource type="FontFile" path="res://assets/fonts/UnifrakturCook-Bold.ttf" id="font"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/boss_loop.ogg" id="music"]
+[ext_resource type="Script" path="res://src/ui/input_glyph.gd" id="glyph"]
+
+[sub_resource type="RectangleShape2D" id="floor"]
+size = Vector2(1408,192)
+[sub_resource type="RectangleShape2D" id="wall"]
+size = Vector2(64,2048)
+
+[node name="EdenFinalArena" type="Node2D"]
+script = ExtResource("script")
+hazard_scene = ExtResource("hazard")
+specter_scene = ExtResource("specter")
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -100
+texture = ExtResource("background")
+centered = false
+scale = Vector2(0.8,0.8)
+
+[node name="Terrain" type="Node2D" parent="."]
+[node name="Floor" type="StaticBody2D" parent="Terrain"]
+position = Vector2(640,720)
+collision_layer = 1
+collision_mask = 0
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Floor"]
+shape = SubResource("floor")
+[node name="Art" type="Sprite2D" parent="Terrain/Floor"]
+texture_repeat = 2
+texture = ExtResource("terrain")
+region_enabled = true
+region_rect = Rect2(0,0,1408,192)
+modulate = Color(0.56,0.58,0.58,1)
+[node name="LeftWall" type="StaticBody2D" parent="Terrain"]
+position = Vector2(-32,0)
+collision_layer = 1
+collision_mask = 0
+[node name="Collision" type="CollisionShape2D" parent="Terrain/LeftWall"]
+shape = SubResource("wall")
+[node name="RightWall" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1312,0)
+collision_layer = 1
+collision_mask = 0
+[node name="Collision" type="CollisionShape2D" parent="Terrain/RightWall"]
+shape = SubResource("wall")
+
+[node name="Arrival" type="Marker2D" parent="."]
+position = Vector2(160,624)
+[node name="Guardians" parent="." instance=ExtResource("guardians")]
+z_index = -2
+[node name="DarkLord" parent="." instance=ExtResource("lord")]
+position = Vector2(640,624)
+z_index = -3
+[node name="Hazards" type="Node2D" parent="."]
+[node name="Minions" type="Node2D" parent="."]
+[node name="Pickups" type="Node2D" parent="."]
+[node name="SummonPoints" type="Node2D" parent="."]
+[node name="Left" type="Marker2D" parent="SummonPoints"]
+position = Vector2(96,624)
+[node name="Right" type="Marker2D" parent="SummonPoints"]
+position = Vector2(1184,624)
+[node name="InnerLeft" type="Marker2D" parent="SummonPoints"]
+position = Vector2(360,624)
+[node name="InnerRight" type="Marker2D" parent="SummonPoints"]
+position = Vector2(920,624)
+[node name="SacredApple" type="Sprite2D" parent="."]
+position = Vector2(790,568)
+scale = Vector2(0.23,0.23)
+texture = ExtResource("apple")
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("music")
+bus = &"Music"
+volume_db = -13.0
+[node name="Interface" type="CanvasLayer" parent="."]
+layer = 5
+[node name="Title" type="Label" parent="Interface"]
+offset_left = 120.0
+offset_top = 180.0
+offset_right = 1160.0
+offset_bottom = 245.0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 48
+theme_override_colors/font_shadow_color = Color(0,0,0,1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+horizontal_alignment = 1
+[node name="ApplePrompt" type="HBoxContainer" parent="Interface"]
+offset_left = 535.0
+offset_top = 660.0
+offset_right = 800.0
+offset_bottom = 704.0
+[node name="Key" type="Control" parent="Interface/ApplePrompt"]
+script = ExtResource("glyph")
+input_action = &"interact"
+glyph_height = 32.0
+[node name="Text" type="Label" parent="Interface/ApplePrompt"]
+text = "Recoger la Manzana Sagrada"
+[node name="Ending" parent="." instance=ExtResource("ending")]

@@ -10,7 +10,9 @@ var completion_storage_path: String = "user://completion.cfg"
 var _completed_levels: Array[StringName] = []
 
 const DEFAULT_LEVEL: String = "res://scenes/levels/rabbit_burrow.tscn"
-const SAVE_VERSION: int = 12
+const SAVE_VERSION: int = 13
+const EDEN_CHECKPOINTS: Array[StringName] = [&"eden_start", &"eden_guardians_entry", &"eden_guardians_defeated", &"eden_dark_lord_defeated", &"eden_completed"]
+const EDEN_PROGRESS_KEYS: Array[StringName] = [&"guardians_defeated", &"dark_lord_defeated", &"apple_collected", &"ending_seen", &"completed"]
 const CHURCH_LEVEL: String = "res://scenes/levels/church.tscn"
 const EDEN_LEVEL: String = "res://scenes/levels/eden_garden.tscn"
 const CHURCH_CHECKPOINTS: Array[StringName] = [&"church_start", &"crypt_landing", &"sword_recovered", &"trial_cleared", &"house_arrival", &"final_door", &"spider_entry", &"spider_defeated", &"church_completed"]
@@ -86,6 +88,8 @@ func _recognize_completed_save() -> void:
 			if _record.progress.get("level_completed", false) or _record.checkpoint == "quarry_completed": mark_level_completed(&"blemios")
 		CHURCH_LEVEL:
 			if _record.progress.get("completed", false) or _record.checkpoint == "church_completed": mark_level_completed(&"church")
+		EDEN_LEVEL:
+			if _record.progress.get("completed", false) or _record.checkpoint == "eden_completed": mark_level_completed(&"eden")
 
 func has_save() -> bool:
 	return not _record.is_empty()
@@ -103,9 +107,9 @@ func load_game() -> void:
 	if config.load(storage_path) != OK:
 		return
 	var data: Variant = config.get_value("game", "snapshot", {})
-	if not data is Dictionary or data.get("version") not in [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, SAVE_VERSION]:
+	if not data is Dictionary or data.get("version") not in [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, SAVE_VERSION]:
 		return
-	if data.get("level") not in [DEFAULT_LEVEL, BLEMIOS_LEVEL, CHURCH_LEVEL] or not StringName(data.get("checkpoint", "")) in checkpoints_for(str(data.get("level"))):
+	if data.get("level") not in [DEFAULT_LEVEL, BLEMIOS_LEVEL, CHURCH_LEVEL, EDEN_LEVEL] or not StringName(data.get("checkpoint", "")) in checkpoints_for(str(data.get("level"))):
 		return
 	if not data.get("hearts") is int or data.hearts < 1 or not data.get("charges") is int or data.charges < 0:
 		return
@@ -307,10 +311,12 @@ func clear_game() -> bool:
 	save_changed.emit()
 	return true
 func checkpoints_for(level: String) -> Array[StringName]:
+	if level == EDEN_LEVEL: return EDEN_CHECKPOINTS
 	if level == CHURCH_LEVEL: return CHURCH_CHECKPOINTS
 	return BLEMIOS_CHECKPOINTS if level == BLEMIOS_LEVEL else CHECKPOINTS
 
 func progress_keys_for(level: String) -> Array[StringName]:
+	if level == EDEN_LEVEL: return EDEN_PROGRESS_KEYS
 	if level == CHURCH_LEVEL: return []
 	return BLEMIOS_PROGRESS_KEYS if level == BLEMIOS_LEVEL else PROGRESS_KEYS+ROYAL_PROGRESS_KEYS
 
@@ -360,9 +366,6 @@ func prepare_level_transfer(level: String, player: Elizabeth) -> bool:
 		"hearts":player.current_hearts,"charges":player.current_healing_charges,
 		"progress":{},"defeated_rabbits":[],"defeated_enemies":[],"abilities":capture_abilities(player)}
 	notice_shown = true
-	# The empty Eden preview carries resources in memory and keeps the completed
-	# church checkpoint as Continue's destination until Eden has its own saves.
-	if level == EDEN_LEVEL: return true
 	return _write(_pending_entry)
 
 func take_pending_entry(level: String) -> Dictionary:

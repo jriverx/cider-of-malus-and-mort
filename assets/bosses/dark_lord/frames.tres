@@ -1,0 +1,156 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/claw_prepare/03.png" id="f0"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/claw/01.png" id="f1"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/claw/02.png" id="f2"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/claw/03.png" id="f3"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/claw_prepare/00.png" id="f4"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/claw_prepare/01.png" id="f5"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/claw_prepare/02.png" id="f6"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/claw_prepare/03.png" id="f7"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/claw_recover/00.png" id="f8"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/claw_recover/01.png" id="f9"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/claw_recover/02.png" id="f10"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/claw_recover/03.png" id="f11"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/exhausted/00.png" id="f12"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/exhausted/01.png" id="f13"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/exhausted/02.png" id="f14"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/exhausted/03.png" id="f15"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/idle/00.png" id="f16"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/idle/01.png" id="f17"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/idle/02.png" id="f18"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/idle/03.png" id="f19"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/petrify/00.png" id="f20"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/petrify/01.png" id="f21"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/petrify/02.png" id="f22"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/petrify/03.png" id="f23"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/petrify/04.png" id="f24"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/petrify/05.png" id="f25"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/petrify/06.png" id="f26"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/petrify/07.png" id="f27"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/spit/00.png" id="f28"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/spit/01.png" id="f29"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/spit/02.png" id="f30"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/spit/03.png" id="f31"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/spit/04.png" id="f32"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/spit/05.png" id="f33"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/spit_prepare/00.png" id="f34"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/spit_prepare/01.png" id="f35"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/spit_prepare/02.png" id="f36"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/spit_prepare/03.png" id="f37"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/spit_recover/00.png" id="f38"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/spit_recover/01.png" id="f39"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/spit_recover/02.png" id="f40"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/spit_recover/03.png" id="f41"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/staff_prepare/03.png" id="f42"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/staff/02.png" id="f43"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/staff/03.png" id="f44"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/staff/04.png" id="f45"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/staff/05.png" id="f46"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/staff/05.png" id="f47"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/staff_prepare/00.png" id="f48"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/staff_prepare/01.png" id="f49"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/staff_prepare/02.png" id="f50"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/staff_prepare/03.png" id="f51"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/staff_recover/00.png" id="f52"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/staff_recover/01.png" id="f53"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/staff_recover/02.png" id="f54"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/staff_recover/03.png" id="f55"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/summon/00.png" id="f56"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/summon/01.png" id="f57"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/summon/02.png" id="f58"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/summon/03.png" id="f59"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/summon/04.png" id="f60"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/summon/05.png" id="f61"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/tree_final/00.png" id="f62"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/tree_grow/00.png" id="f63"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/tree_grow/01.png" id="f64"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/tree_grow/02.png" id="f65"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/tree_grow/03.png" id="f66"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/tree_grow/04.png" id="f67"]
+
+[ext_resource type="Texture2D" path="res://assets/bosses/dark_lord/tree_grow/05.png" id="f68"]
+
+[resource]
+animations = [{"frames":[{"duration":1.0,"texture":ExtResource("f0")},{"duration":1.0,"texture":ExtResource("f1")},{"duration":1.0,"texture":ExtResource("f2")},{"duration":1.0,"texture":ExtResource("f3")}],"loop":false,"name":&"claw","speed":16.0},
+{"frames":[{"duration":1.0,"texture":ExtResource("f4")},{"duration":1.0,"texture":ExtResource("f5")},{"duration":1.0,"texture":ExtResource("f6")},{"duration":1.0,"texture":ExtResource("f7")}],"loop":false,"name":&"claw_prepare","speed":16.0},
+{"frames":[{"duration":1.0,"texture":ExtResource("f8")},{"duration":1.0,"texture":ExtResource("f9")},{"duration":1.0,"texture":ExtResource("f10")},{"duration":1.0,"texture":ExtResource("f11")}],"loop":false,"name":&"claw_recover","speed":16.0},
+{"frames":[{"duration":1.0,"texture":ExtResource("f12")},{"duration":1.0,"texture":ExtResource("f13")},{"duration":1.0,"texture":ExtResource("f14")},{"duration":1.0,"texture":ExtResource("f15")}],"loop":true,"name":&"exhausted","speed":16.0},
+{"frames":[{"duration":1.0,"texture":ExtResource("f16")},{"duration":1.0,"texture":ExtResource("f17")},{"duration":1.0,"texture":ExtResource("f18")},{"duration":1.0,"texture":ExtResource("f19")}],"loop":true,"name":&"idle","speed":16.0},
+{"frames":[{"duration":1.0,"texture":ExtResource("f20")},{"duration":1.0,"texture":ExtResource("f21")},{"duration":1.0,"texture":ExtResource("f22")},{"duration":1.0,"texture":ExtResource("f23")},{"duration":1.0,"texture":ExtResource("f24")},{"duration":1.0,"texture":ExtResource("f25")},{"duration":1.0,"texture":ExtResource("f26")},{"duration":1.0,"texture":ExtResource("f27")}],"loop":false,"name":&"petrify","speed":16.0},
+{"frames":[{"duration":1.0,"texture":ExtResource("f28")},{"duration":1.0,"texture":ExtResource("f29")},{"duration":1.0,"texture":ExtResource("f30")},{"duration":1.0,"texture":ExtResource("f31")},{"duration":1.0,"texture":ExtResource("f32")},{"duration":1.0,"texture":ExtResource("f33")}],"loop":false,"name":&"spit","speed":16.0},
+{"frames":[{"duration":1.0,"texture":ExtResource("f34")},{"duration":1.0,"texture":ExtResource("f35")},{"duration":1.0,"texture":ExtResource("f36")},{"duration":1.0,"texture":ExtResource("f37")}],"loop":false,"name":&"spit_prepare","speed":16.0},
+{"frames":[{"duration":1.0,"texture":ExtResource("f38")},{"duration":1.0,"texture":ExtResource("f39")},{"duration":1.0,"texture":ExtResource("f40")},{"duration":1.0,"texture":ExtResource("f41")}],"loop":false,"name":&"spit_recover","speed":16.0},
+{"frames":[{"duration":1.0,"texture":ExtResource("f42")},{"duration":1.0,"texture":ExtResource("f43")},{"duration":1.0,"texture":ExtResource("f44")},{"duration":1.0,"texture":ExtResource("f45")},{"duration":1.0,"texture":ExtResource("f46")},{"duration":1.0,"texture":ExtResource("f47")}],"loop":false,"name":&"staff","speed":16.0},
+{"frames":[{"duration":1.0,"texture":ExtResource("f48")},{"duration":1.0,"texture":ExtResource("f49")},{"duration":1.0,"texture":ExtResource("f50")},{"duration":1.0,"texture":ExtResource("f51")}],"loop":false,"name":&"staff_prepare","speed":16.0},
+{"frames":[{"duration":1.0,"texture":ExtResource("f52")},{"duration":1.0,"texture":ExtResource("f53")},{"duration":1.0,"texture":ExtResource("f54")},{"duration":1.0,"texture":ExtResource("f55")}],"loop":false,"name":&"staff_recover","speed":16.0},
+{"frames":[{"duration":1.0,"texture":ExtResource("f56")},{"duration":1.0,"texture":ExtResource("f57")},{"duration":1.0,"texture":ExtResource("f58")},{"duration":1.0,"texture":ExtResource("f59")},{"duration":1.0,"texture":ExtResource("f60")},{"duration":1.0,"texture":ExtResource("f61")}],"loop":false,"name":&"summon","speed":16.0},
+{"frames":[{"duration":1.0,"texture":ExtResource("f62")}],"loop":false,"name":&"tree_final","speed":16.0},
+{"frames":[{"duration":1.0,"texture":ExtResource("f63")},{"duration":1.0,"texture":ExtResource("f64")},{"duration":1.0,"texture":ExtResource("f65")},{"duration":1.0,"texture":ExtResource("f66")},{"duration":1.0,"texture":ExtResource("f67")},{"duration":1.0,"texture":ExtResource("f68")}],"loop":false,"name":&"tree_grow","speed":16.0}]
