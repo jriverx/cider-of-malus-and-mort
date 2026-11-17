@@ -27,8 +27,11 @@ signal poison_blocked
 @export var movement_blend: float = 0.10
 @export_group("Vulnerability")
 @export var weak_point_duration: float = 1.5
+## Four strikes from the final sword (3 damage each), retained between openings.
+@export var weak_point_health: int = 12
 @export var collapse_duration: float = 0.35
 @export var exhausted_duration: float = 4.0
+@export var exhausted_breath_cycle: float = 2.8
 @export var stand_duration: float = 0.50
 @export var shield_recoil_duration: float = 0.18
 @export var poison_thought_interval: float = 12.0
@@ -55,7 +58,6 @@ signal poison_blocked
 @export var charge_combo_preparation: float = 0.55
 @export_group("Summoning and defeat")
 @export var summon_duration: float = 1.20
-@export var summon_lifetime: float = 9.0
 @export var summon_cooldown: float = 18.0
 @export var final_summon_cooldown: float = 12.0
 @export var attacks_between_summons: int = 2
@@ -67,7 +69,9 @@ signal poison_blocked
 @onready var charge_area: EdenAttackSweep = $Facing/Charge
 @onready var low_sweep: EdenAttackSweep = $Facing/LowSweep
 @onready var mouth: Marker2D = $Facing/Mouth
+@onready var poison_effect: AnimatedSprite2D = $Facing/PoisonEffect
 var remaining_hits: int = 300
+var weak_point_remaining: int = 12
 var dead: bool = false
 var suspended: bool = false
 var phase: int = 1
@@ -89,7 +93,7 @@ var _charge_origin: float = 640.0
 var _targets: Dictionary = {}
 var _summon_wait: float = 0.0
 var _patterns_since_summon: int = 0
-var _summons_left: float = 0.0
+var summons_active: bool = false
 var _rng := RandomNumberGenerator.new()
 var _poison_elapsed: float = -1.0
 var _poison_tick: int = 1
@@ -99,9 +103,12 @@ var _poison_hint_wait: float = 0.0
 func _ready() -> void:
 	super._ready()
 	remaining_hits = hits_to_defeat
+	weak_point_remaining = maxi(1, weak_point_health)
 	_rng.seed = seed_value
 	wound.active = false
 	weak_point.active = false
+	poison_effect.hide()
+	poison_effect.animation_finished.connect(poison_effect.hide)
 	hide()
 
 func begin(player: Elizabeth) -> void:
@@ -118,11 +125,7 @@ func _physics_process(delta: float) -> void:
 	_stream_wait = maxf(0.0, _stream_wait - delta)
 	_summon_wait = maxf(0.0, _summon_wait - delta)
 	_poison_hint_wait = maxf(0.0, _poison_hint_wait - delta)
-	# The invocation limit and exhaustion are separate clocks. Neither hits nor
-	# poison can prolong the four-second opening or leave summons behind.
-	if _summons_left > 0:
-		_summons_left = maxf(0.0, _summons_left - delta)
-		if _summons_left <= 0: summons_dismissed.emit()
+	# Exhaustion has its own clock; poison never extends its damage window.
 	if not dead: _tick_poison(delta)
 	_stun_remaining = maxf(0.0, _stun_remaining - delta)
 	advance_clip(delta)
@@ -150,7 +153,7 @@ func _physics_process(delta: float) -> void:
 		&"collapse":
 			if clip_elapsed >= collapse_duration:
 				state = &"exhausted"
-				play_clip(&"downed", 1.0)
+				play_clip(&"downed", exhausted_breath_cycle)
 				_exhausted_left = exhausted_duration
 		&"exhausted":
 			_exhausted_left = maxf(0.0, _exhausted_left - delta)
@@ -161,7 +164,7 @@ func _physics_process(delta: float) -> void:
 				_next_pattern()
 		&"summon":
 			if clip_elapsed >= summon_duration:
-				_summons_left = summon_lifetime
+				summons_active = true
 				_summon_wait = final_summon_cooldown if phase == 3 else summon_cooldown
 				summons_requested.emit()
 				_open_weak_point()
@@ -190,22 +193,25 @@ func _open_weak_point() -> void:
 	play_clip(&"weak_open", weak_point_duration)
 	weak_point_opened.emit()
 
-func receive_weak_hit(origin: Vector2, _damage: int = 1) -> bool:
+func receive_weak_hit(origin: Vector2, damage: int = 1) -> bool:
 	if dead or suspended or state != &"open" or not weak_point.active: return false
 	# Only the exposed rear flank, never a frontal hit through the body.
 	if not origin.is_finite() or (origin.x - global_position.x) * facing > -25: return false
+	weak_point_remaining = maxi(0, weak_point_remaining - maxi(1, damage))
+	flash()
+	GameAudio.enemy_damaged()
+	if weak_point_remaining > 0: return true
 	weak_point.active = false
 	_cancel_attack()
 	state = &"collapse"
 	play_clip(&"collapse", collapse_duration)
-	flash()
-	GameAudio.enemy_damaged()
 	knocked_down.emit()
 	return true
 
 func _enter_stand() -> void:
 	weak_point.active = false
 	var was_down: bool = state == &"exhausted"
+	if was_down: weak_point_remaining = maxi(1, weak_point_health)
 	state = &"stand"
 	play_clip(&"stand" if was_down else &"idle", stand_duration)
 
@@ -218,7 +224,7 @@ func _next_pattern() -> void:
 		if phase >= 2:
 			_summon_wait = 0.0
 			_patterns_since_summon = attacks_between_summons
-	if phase >= 2 and _summons_left <= 0 and _summon_wait <= 0 and _patterns_since_summon >= attacks_between_summons:
+	if phase >= 2 and not summons_active and _summon_wait <= 0 and _patterns_since_summon >= attacks_between_summons:
 		_patterns_since_summon = 0
 		_cancel_attack()
 		state = &"summon"
@@ -341,9 +347,7 @@ func _step_movement(delta: float) -> void:
 	else: position.x = clampf(position.x + step, horizontal_limits.x, horizontal_limits.y)
 
 func summons_defeated() -> void:
-	if _summons_left > 0:
-		_summons_left = 0
-		summons_dismissed.emit()
+	summons_active = false
 
 func receive_hit(origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 	if dead or suspended or not wound.active: return false
@@ -363,9 +367,11 @@ func _damage(damage: int, reaction: bool) -> void:
 		wound.active = false
 		weak_point.active = false
 		_cancel_attack()
-		_summons_left = 0
+		summons_active = false
 		summons_dismissed.emit()
 		_poison_elapsed = -1
+		poison_effect.stop()
+		poison_effect.hide()
 		state = &"petrify"
 		play_clip(&"petrify", petrification_duration)
 		died.emit()
@@ -381,14 +387,21 @@ func receive_poison(_origin: Vector2) -> bool:
 	_poison_elapsed = 0
 	_poison_tick = 1
 	_stun_remaining = 1.0
+	_pulse_poison()
 	return true
+
+func _pulse_poison() -> void:
+	poison_effect.show()
+	poison_effect.stop()
+	poison_effect.play(&"impact")
 
 func _tick_poison(delta: float) -> void:
 	if _poison_elapsed < 0: return
 	_poison_elapsed += delta
-	while _poison_tick <= 6 and _poison_elapsed >= _poison_tick and not dead:
+	while _poison_tick <= 6 and _poison_elapsed + 0.00001 >= _poison_tick and not dead:
 		_poison_tick += 1
 		_damage(1, false)
+		if not dead: _pulse_poison()
 	if _poison_elapsed >= 6: _poison_elapsed = -1
 
 func restore_tree() -> void:
@@ -405,6 +418,8 @@ func stop() -> void:
 	wound.active = false
 	weak_point.active = false
 	_cancel_attack()
-	_summons_left = 0
+	summons_active = false
 	summons_dismissed.emit()
 	_poison_elapsed = -1
+	poison_effect.stop()
+	poison_effect.hide()

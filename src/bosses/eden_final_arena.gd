@@ -8,6 +8,8 @@ signal ending_requested
 @export var stream_scene: PackedScene
 @export var maximum_puddles: int = 2
 @export var minimum_clear_floor: float = 400.0
+@export var stream_puddle_width: float = 360.0
+@export var stream_puddle_duration: float = 4.0
 @export var rot_damage: int = 2
 @export_multiline var blocked_poison_thought: String = "Así no le hace nada. Tendré que esperar a que baje la guardia."
 @onready var lord: EdenDarkLord = $DarkLord
@@ -33,7 +35,7 @@ func _ready() -> void:
 	lord.stream_requested.connect(_stream)
 	lord.stream_cancelled.connect(_stop_streams)
 	lord.summons_requested.connect(_summon)
-	lord.summons_dismissed.connect(_dismiss_summons)
+	lord.summons_dismissed.connect(_clear_minions)
 	lord.phase_changed.connect(func(value: int):
 		if value == 2: _clear_hazards())
 	lord.died.connect(_lord_defeated)
@@ -73,7 +75,7 @@ func _physics_process(delta: float) -> void:
 	else: _impact_seen = false
 	if not Input.is_action_pressed(&"interact"): _interact_released = true
 	if elapsed > 2.0: title.modulate.a = move_toward(title.modulate.a, 0.0, delta * 2)
-	if state == &"dark" and lord._summons_left > 0: _check_summons()
+	if state == &"dark" and lord.summons_active: _check_summons()
 	if state == &"tree":
 		var near: bool = hero.global_position.distance_to(apple.global_position + Vector2(0, 56)) <= 96
 		prompt.visible = near and not progress.get("apple_collected", false)
@@ -136,13 +138,15 @@ func _stop_streams() -> void:
 
 func settle_rot(point: Vector2, ticket: int, targets: Dictionary = {}) -> void:
 	if not hazards_allowed(ticket): return
+	var width: float = clampf(stream_puddle_width, 120.0, 800.0)
+	point.x = clampf(point.x, global_position.x + 32 + width * 0.5, global_position.x + 1248 - width * 0.5)
 	var intervals: Array[Vector2] = []
 	for node: Node in hazards.get_children():
 		if node is EdenHazard and node.puddle and not node.dead:
 			intervals.append(Vector2(node.position.x - node.puddle_width * 0.5, node.position.x + node.puddle_width * 0.5))
 	if intervals.size() >= maximum_puddles: return
 	var local: Vector2 = to_local(point)
-	intervals.append(Vector2(local.x - 60, local.x + 60))
+	intervals.append(Vector2(local.x - width * 0.5, local.x + width * 0.5))
 	intervals.sort_custom(func(a: Vector2, b: Vector2): return a.x < b.x)
 	var cursor: float = 32
 	var largest: float = 0
@@ -154,8 +158,8 @@ func settle_rot(point: Vector2, ticket: int, targets: Dictionary = {}) -> void:
 	var puddle := _spawn_hazard(1, point, Vector2.ZERO, ticket)
 	if puddle != null:
 		puddle.damage = 1
-		puddle.puddle_width = 120
-		puddle.puddle_duration = 2.0
+		puddle.puddle_width = width
+		puddle.puddle_duration = stream_puddle_duration
 		puddle.hit_targets = targets
 		puddle.become_puddle(point)
 
@@ -177,7 +181,7 @@ func _summon() -> void:
 		_create_minion.call_deferred(index, generation)
 
 func _create_minion(index: int, ticket: int) -> void:
-	if not active or ticket != generation or lord.dead or hero.dead or lord._summons_left <= 0 or not _summons.has(index): return
+	if not active or ticket != generation or lord.dead or hero.dead or not lord.summons_active or not _summons.has(index): return
 	var chosen: Vector2 = Vector2.ZERO
 	var found: bool = false
 	for marker: Node2D in $SummonPoints.get_children():
@@ -193,6 +197,7 @@ func _create_minion(index: int, ticket: int) -> void:
 		_summons[index].pending = false
 		return
 	var enemy := specter_scene.instantiate() as EdenEnemy
+	(enemy.get_node("HealingDrop") as HealingDrop).probability = 1.0
 	minions.add_child(enemy)
 	enemy.global_position = chosen
 	enemy.initialize_spawn()
@@ -221,17 +226,6 @@ func _check_summons() -> void:
 			record.pending = true
 			_create_minion.call_deferred(index, generation)
 	if defeated == 2: lord.summons_defeated()
-
-func _dismiss_summons() -> void:
-	for enemy: Node2D in minions.get_children():
-		if enemy.get("dead") == true: continue
-		enemy.set("_suspended", true)
-		enemy.collision_layer = 0
-		enemy.set_physics_process(false)
-		var fade := create_tween()
-		fade.tween_property(enemy, "modulate:a", 0.0, 0.4)
-		fade.tween_callback(enemy.queue_free)
-	_summons.clear()
 
 func _lord_defeated() -> void:
 	if not active: return

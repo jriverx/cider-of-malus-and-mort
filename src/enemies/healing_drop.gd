@@ -16,7 +16,7 @@ func _ready() -> void:
 	get_parent().connect("died", _on_defeated)
 
 func roll() -> bool:
-	return _rng.randf() < probability
+	return probability >= 1.0 or _rng.randf() < probability
 
 func _on_defeated() -> void:
 	if _spent: return

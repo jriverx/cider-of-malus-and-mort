@@ -31,3 +31,10 @@ func _draw() -> void:
 	var crack := PackedVector2Array([Vector2(-3,-24), Vector2(3,-10), Vector2(-4,0), Vector2(4,10), Vector2(0,24)])
 	draw_polyline(crack, Color(0.95,0.89,0.66,0.13 + sin(_pulse * 4) * 0.04), 14, true)
 	draw_polyline(crack, Color(1,0.95,0.80,0.95), 3, true)
+	var lord := get_hit_receiver() as EdenDarkLord
+	if lord == null: return
+	var damage_stage: int = clampi(ceili(4.0 * (1.0 - float(lord.weak_point_remaining) / maxi(1, lord.weak_point_health))), 0, 3)
+	for index: int in damage_stage:
+		var y: float = -13 + index * 13
+		var direction: float = -1.0 if index % 2 == 0 else 1.0
+		draw_polyline(PackedVector2Array([Vector2(0,y),Vector2(direction * 9,y - 4),Vector2(direction * 12,y + 3)]),Color(0.22,0.15,0.10),2.0,true)

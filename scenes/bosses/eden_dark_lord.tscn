@@ -3,6 +3,10 @@
 [ext_resource type="Script" path="res://src/bosses/eden_dark_lord_part.gd" id="part"]
 [ext_resource type="Script" path="res://src/bosses/eden_attack_sweep.gd" id="sweep"]
 [ext_resource type="SpriteFrames" path="res://assets/bosses/dark_lord/frames.tres" id="frames"]
+[ext_resource type="SpriteFrames" path="res://assets/effects/player_poison/poison_frames.tres" id="poison"]
+[ext_resource type="Shader" path="res://assets/effects/player_poison/purple_poison.gdshader" id="purple_shader"]
+[sub_resource type="ShaderMaterial" id="poison_material"]
+shader = ExtResource("purple_shader")
 [sub_resource type="RectangleShape2D" id="wound"]
 size = Vector2(200,300)
 [sub_resource type="RectangleShape2D" id="weapon"]
@@ -310,6 +314,14 @@ script = ExtResource("part")
 receiver_path = NodePath("../..")
 [node name="Collision" type="CollisionShape2D" parent="Facing/Wound"]
 shape = SubResource("wound")
+[node name="PoisonEffect" type="AnimatedSprite2D" parent="Facing"]
+visible = false
+position = Vector2(0,-135)
+scale = Vector2(0.38,0.38)
+z_index = 3
+material = SubResource("poison_material")
+sprite_frames = ExtResource("poison")
+animation = &"impact"
 [node name="WeakPoint" type="Area2D" parent="Facing"]
 position = Vector2(-90,-68)
 z_index = 1

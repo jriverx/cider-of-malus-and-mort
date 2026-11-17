@@ -77,7 +77,9 @@ func _update_drawing() -> void:
 func _settle() -> void:
 	if _settled or not is_instance_valid(source): return
 	_settled = true
-	source.call_deferred("settle_rot", destination, generation, hit_targets)
+	# The pool covers the whole strip swept by this stream, rather than only
+	# the last few drops at its final tip.
+	source.call_deferred("settle_rot", (_sweep_from + _sweep_to) * 0.5, generation, hit_targets)
 
 func cancel() -> void:
 	if dead: return

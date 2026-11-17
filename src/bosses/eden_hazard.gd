@@ -95,7 +95,25 @@ func become_puddle(point: Vector2) -> void:
 	velocity = Vector2.ZERO
 	elapsed = 0.0
 	art.rotation = 0.0
-	art.scale = Vector2(puddle_width / 256.0, 0.35)
+	# Trim transparent padding in a local resource. Scale the visible pool to
+	# its damaging footprint, and retain the same canvas while it dries.
+	var bounds := Rect2i()
+	for clip: StringName in [&"puddle", &"dry"]:
+		for index: int in art.sprite_frames.get_frame_count(clip):
+			var texture := art.sprite_frames.get_frame_texture(clip, index)
+			var used: Rect2i = texture.get_image().get_used_rect()
+			bounds = used if bounds.size == Vector2i.ZERO else bounds.merge(used)
+	var local_frames := art.sprite_frames.duplicate() as SpriteFrames
+	if bounds.size.x > 0 and bounds.size.y > 0:
+		for clip: StringName in [&"puddle", &"dry"]:
+			for index: int in local_frames.get_frame_count(clip):
+				var atlas := AtlasTexture.new()
+				atlas.atlas = local_frames.get_frame_texture(clip, index)
+				atlas.region = Rect2(bounds)
+				local_frames.set_frame(clip, index, atlas, local_frames.get_frame_duration(clip, index))
+		art.sprite_frames = local_frames
+		art.scale = Vector2(puddle_width / bounds.size.x, 20.0 / bounds.size.y)
+		art.position = Vector2(0, -10)
 	art.play(&"puddle")
 
 func receive_hit(_origin: Vector2 = Vector2.INF, _damage: int = 1) -> bool:
