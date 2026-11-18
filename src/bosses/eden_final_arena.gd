@@ -198,6 +198,7 @@ func _create_minion(index: int, ticket: int) -> void:
 		return
 	var enemy := specter_scene.instantiate() as EdenEnemy
 	(enemy.get_node("HealingDrop") as HealingDrop).probability = 1.0
+	enemy.initial_direction = 1 if hero.global_position.x > chosen.x else -1
 	minions.add_child(enemy)
 	enemy.global_position = chosen
 	enemy.initialize_spawn()
