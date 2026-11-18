@@ -183,6 +183,7 @@ var _water_lock: float = 0.0
 var _swim_transition: float = 0.0
 var _water_clock: float = 0.0
 var _dialogue_partner: Node
+var dialogue_pose: StringName = &"idle"
 var _dialogue_release_frames: int = 0
 
 
@@ -309,7 +310,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = 0.0
 		_apply_gravity(delta)
 		_move(delta)
-		_show_static(&"crouch_idle" if crouched else &"idle")
+		_show_static(dialogue_pose if is_in_dialogue() and art.sprite_frames.has_animation(dialogue_pose) else (&"crouch_idle" if crouched else &"idle"))
 		return
 
 	if _guard_recoil_left > 0:
@@ -993,10 +994,16 @@ func grant_ground_pound() -> void:
 
 ## Dialogue owns locomotion without changing presentation/transition locks.
 ## E remains available to the level's central interaction controller.
+func set_dialogue_pose(pose: StringName) -> void:
+	if not is_in_dialogue() or not art.sprite_frames.has_animation(pose): return
+	dialogue_pose = pose
+	_show_static(pose)
+
 func begin_dialogue(partner: Node) -> bool:
 	if not is_instance_valid(partner) or dead or not controls_enabled or is_stunned() or _is_hurt(): return false
 	if is_in_dialogue() and _dialogue_partner != partner: return false
 	_dialogue_partner = partner
+	dialogue_pose = &"idle"
 	_dialogue_release_frames = 0
 	ground_pound.cancel()
 	venom.cancel()
@@ -1012,6 +1019,7 @@ func begin_dialogue(partner: Node) -> bool:
 func end_dialogue(partner: Node) -> void:
 	if _dialogue_partner != partner: return
 	_dialogue_partner = null
+	dialogue_pose = &"idle"
 	_dialogue_release_frames = 1
 	_jump_buffer = 0.0
 

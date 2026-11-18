@@ -8,6 +8,7 @@
 [ext_resource type="FontFile" path="res://assets/fonts/UnifrakturCook-Bold.ttf" id="font"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/boss_loop.ogg" id="music"]
 [ext_resource type="Script" path="res://src/ui/input_glyph.gd" id="glyph"]
+[ext_resource type="PackedScene" path="res://scenes/ui/eden_audience.tscn" id="audience"]
 
 [ext_resource type="PackedScene" path="res://scenes/bosses/eden_rot_stream.tscn" id="stream"]
 
@@ -84,7 +85,7 @@ offset_right = 1160.0
 offset_bottom = 245.0
 theme_override_fonts/font = ExtResource("font")
 theme_override_font_sizes/font_size = 48
-theme_override_colors/font_color = Color(0.18,0.19,0.19,1)
+theme_override_colors/font_color = Color(0.94,0.91,0.82,1)
 horizontal_alignment = 1
 [node name="ApplePrompt" type="HBoxContainer" parent="Interface"]
 offset_left = 535.0
@@ -96,9 +97,10 @@ script = ExtResource("glyph")
 input_action = &"interact"
 glyph_height = 32.0
 [node name="Text" type="Label" parent="Interface/ApplePrompt"]
-theme_override_colors/font_color = Color(0.18,0.19,0.19,1)
+theme_override_colors/font_color = Color(0.94,0.91,0.82,1)
 text = "Recoger la Manzana Sagrada"
 [node name="Ending" parent="." instance=ExtResource("ending")]
+[node name="Audience" parent="." instance=ExtResource("audience")]
 
 [node name="Thought" type="Label" parent="Interface"]
 visible = false
@@ -106,7 +108,7 @@ offset_left = 180.0
 offset_top = 78.0
 offset_right = 1100.0
 offset_bottom = 140.0
-theme_override_colors/font_color = Color(0.19,0.18,0.17,1)
+theme_override_colors/font_color = Color(0.94,0.91,0.82,1)
 theme_override_font_sizes/font_size = 23
 horizontal_alignment = 1
 autowrap_mode = 2

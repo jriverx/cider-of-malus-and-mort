@@ -10,9 +10,9 @@ var completion_storage_path: String = "user://completion.cfg"
 var _completed_levels: Array[StringName] = []
 
 const DEFAULT_LEVEL: String = "res://scenes/levels/rabbit_burrow.tscn"
-const SAVE_VERSION: int = 13
-const EDEN_CHECKPOINTS: Array[StringName] = [&"eden_start", &"eden_guardians_entry", &"eden_guardians_defeated", &"eden_dark_lord_defeated", &"eden_completed"]
-const EDEN_PROGRESS_KEYS: Array[StringName] = [&"guardians_defeated", &"dark_lord_defeated", &"apple_collected", &"ending_seen", &"completed"]
+const SAVE_VERSION: int = 14
+const EDEN_CHECKPOINTS: Array[StringName] = [&"eden_start", &"eden_plate", &"eden_rope", &"eden_final_gate", &"eden_guardians_entry", &"eden_guardians_defeated", &"eden_dark_lord_defeated", &"eden_completed"]
+const EDEN_PROGRESS_KEYS: Array[StringName] = [&"guardians_defeated", &"dark_lord_defeated", &"apple_collected", &"ending_seen", &"completed", &"plate_pressed", &"support_cut", &"statue_left", &"statue_right", &"relic_awakened", &"arrival_seen", &"final_door_seen", &"relic_noticed", &"boss_intro_seen"]
 const CHURCH_LEVEL: String = "res://scenes/levels/church.tscn"
 const EDEN_LEVEL: String = "res://scenes/levels/eden_garden.tscn"
 const CHURCH_CHECKPOINTS: Array[StringName] = [&"church_start", &"crypt_landing", &"sword_recovered", &"trial_cleared", &"house_arrival", &"final_door", &"spider_entry", &"spider_defeated", &"church_completed"]
@@ -107,7 +107,7 @@ func load_game() -> void:
 	if config.load(storage_path) != OK:
 		return
 	var data: Variant = config.get_value("game", "snapshot", {})
-	if not data is Dictionary or data.get("version") not in [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, SAVE_VERSION]:
+	if not data is Dictionary or data.get("version") not in [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, SAVE_VERSION]:
 		return
 	if data.get("level") not in [DEFAULT_LEVEL, BLEMIOS_LEVEL, CHURCH_LEVEL, EDEN_LEVEL] or not StringName(data.get("checkpoint", "")) in checkpoints_for(str(data.get("level"))):
 		return
@@ -176,6 +176,11 @@ func load_game() -> void:
 		var lessons: Array = data.get("tutorials_seen", []).duplicate()
 		lessons.erase(&"room_light"); lessons.erase(&"church_relic")
 		data["tutorials_seen"] = lessons
+	if data.version < 14 and data.level == EDEN_LEVEL and data.checkpoint != "eden_start":
+		# Old arena/victory snapshots bypass the newly built approach and retain
+		# their exact checkpoint resources. No former boss must be fought again.
+		for key: String in ["plate_pressed", "support_cut", "statue_left", "statue_right", "relic_awakened", "arrival_seen", "final_door_seen", "relic_noticed", "boss_intro_seen"]:
+			data.progress[key] = true
 	data.version = SAVE_VERSION
 	# The mouse's delivery is mandatory now. Keep old files readable, but an
 	# abandoned optional route no longer hides the resident or the tools.

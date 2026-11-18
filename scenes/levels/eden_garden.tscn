@@ -1,79 +1,722 @@
 [gd_scene format=3]
-
 [ext_resource type="Script" path="res://src/levels/eden_garden.gd" id="level"]
 [ext_resource type="PackedScene" path="res://scenes/characters/elizabeth.tscn" id="elizabeth"]
 [ext_resource type="PackedScene" path="res://scenes/ui/forest_hud.tscn" id="hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pause"]
 [ext_resource type="Script" path="res://src/characters/elizabeth_room_light.gd" id="light"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/elizabeth/room_light/frames.tres" id="light_frames"]
-
-[ext_resource type="Script" path="res://src/levels/eden_enemy_spawner.gd" id="eden_spawner"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/eden_carnivore.tscn" id="carnivore"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/eden_final_arena.tscn" id="arena"]
+[ext_resource type="PackedScene" path="res://scenes/world/eden_stone_gate.tscn" id="gate"]
+[ext_resource type="PackedScene" path="res://scenes/world/eden_sinking_gate.tscn" id="sink_gate"]
+[ext_resource type="PackedScene" path="res://scenes/world/eden_pressure_plate.tscn" id="plate"]
+[ext_resource type="PackedScene" path="res://scenes/world/eden_cut_support.tscn" id="support"]
+[ext_resource type="PackedScene" path="res://scenes/world/eden_seal_statue.tscn" id="statue"]
+[ext_resource type="Script" path="res://src/world/eden_relic_zone.gd" id="relic"]
+[ext_resource type="Shader" path="res://assets/environments/eden_garden/garden_blend.gdshader" id="background_shader"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/garden_light.png" id="light_bg"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/garden_tainted.png" id="middle_bg"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/garden_dark.png" id="dark_bg"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/stone.png" id="stone"]
+[ext_resource type="Script" path="res://src/world/ladder_zone.gd" id="ladder"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/props/ladder.png" id="ladder_art"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/eden_mushroom.tscn" id="mushroom"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/eden_bell_spawn.tscn" id="bell"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/eden_carnivore.tscn" id="carnivore"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/eden_specter.tscn" id="specter"]
+[ext_resource type="Script" path="res://src/enemies/encounter_limit.gd" id="limit"]
 
-[sub_resource type="RectangleShape2D" id="floor"]
-size = Vector2(3968, 96)
+[ext_resource type="PackedScene" path="res://scenes/world/exterior_backdrop.tscn" id="fixed_backdrop"]
+[ext_resource type="Script" path="res://src/world/exterior_backdrop_zone.gd" id="backdrop_zone"]
 
-[sub_resource type="RectangleShape2D" id="boundary"]
-size = Vector2(64, 1536)
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/edge.png" id="trim_edge"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/platform.png" id="trim_platform"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/corner.png" id="trim_corner"]
+[sub_resource type="ShaderMaterial" id="background"]
+shader = ExtResource("background_shader")
+shader_parameter/light_garden = ExtResource("light_bg")
+shader_parameter/tainted_garden = ExtResource("middle_bg")
+shader_parameter/dark_garden = ExtResource("dark_bg")
+[sub_resource type="RectangleShape2D" id="ladder_shape"]
+size = Vector2(96,560)
 
-[sub_resource type="RectangleShape2D" id="spawn_carnivore"]
-size = Vector2(320, 200)
+[sub_resource type="RectangleShape2D" id="shape_StartBank"]
+size = Vector2(768,912)
+[sub_resource type="RectangleShape2D" id="shape_FirstLanding"]
+size = Vector2(496,912)
+[sub_resource type="RectangleShape2D" id="shape_UpperFirst"]
+size = Vector2(1072,48)
+[sub_resource type="RectangleShape2D" id="shape_LowerGarden"]
+size = Vector2(1248,528)
+[sub_resource type="RectangleShape2D" id="shape_LowerLeftWall"]
+size = Vector2(64,928)
+[sub_resource type="RectangleShape2D" id="shape_ThresholdFirst"]
+size = Vector2(112,528)
+[sub_resource type="RectangleShape2D" id="shape_MiddlePath"]
+size = Vector2(528,912)
+[sub_resource type="RectangleShape2D" id="shape_LowerPath"]
+size = Vector2(768,720)
+[sub_resource type="RectangleShape2D" id="shape_Step00"]
+size = Vector2(160.0,19.603603603603602)
+[sub_resource type="RectangleShape2D" id="shape_Step01"]
+size = Vector2(160.0,19.603603603603602)
+[sub_resource type="RectangleShape2D" id="shape_Step02"]
+size = Vector2(160.0,19.603603603603602)
+[sub_resource type="RectangleShape2D" id="shape_Step03"]
+size = Vector2(160.0,19.603603603603602)
+[sub_resource type="RectangleShape2D" id="shape_Step04"]
+size = Vector2(160.0,19.603603603603602)
+[sub_resource type="RectangleShape2D" id="shape_Step05"]
+size = Vector2(160.0,19.603603603603602)
+[sub_resource type="RectangleShape2D" id="shape_UpperWalk"]
+size = Vector2(544,32)
+[sub_resource type="RectangleShape2D" id="shape_Pillar00"]
+size = Vector2(160,848)
+[sub_resource type="RectangleShape2D" id="shape_Pillar01"]
+size = Vector2(160,784)
+[sub_resource type="RectangleShape2D" id="shape_Pillar02"]
+size = Vector2(160,848)
+[sub_resource type="RectangleShape2D" id="shape_Pillar03"]
+size = Vector2(192,912)
+[sub_resource type="RectangleShape2D" id="shape_Pillar04"]
+size = Vector2(240,912)
+[sub_resource type="RectangleShape2D" id="shape_ThresholdSecond"]
+size = Vector2(96,912)
+[sub_resource type="RectangleShape2D" id="shape_StatueWalk"]
+size = Vector2(2144,912)
+[sub_resource type="RectangleShape2D" id="shape_FinalThreshold"]
+size = Vector2(96,912)
+[sub_resource type="RectangleShape2D" id="shape_Transition"]
+size = Vector2(272,912)
+[sub_resource type="RectangleShape2D" id="shape_LeftBoundary"]
+size = Vector2(64,2048)
 
-[sub_resource type="RectangleShape2D" id="spawn_mushroom"]
-size = Vector2(160, 140)
-
-[sub_resource type="RectangleShape2D" id="spawn_bell"]
-size = Vector2(256, 352)
-
-[sub_resource type="RectangleShape2D" id="spawn_specter"]
-size = Vector2(180, 270)
-
+[sub_resource type="RectangleShape2D" id="shape_LowerAccess01"]
+size = Vector2(64,848)
+[sub_resource type="RectangleShape2D" id="shape_LowerAccess02"]
+size = Vector2(64,784)
+[sub_resource type="RectangleShape2D" id="shape_ReturnLanding"]
+size = Vector2(96.0,11.762162162162163)
+[sub_resource type="RectangleShape2D" id="return_ladder_shape"]
+size = Vector2(96,560)
 [node name="EdenGarden" type="Node2D"]
 script = ExtResource("level")
-
 [node name="Background" type="Polygon2D" parent="."]
 z_index = -100
-polygon = PackedVector2Array(-128, -1024, 3968, -1024, 3968, 1024, -128, 1024)
-color = Color(0.94, 0.94, 0.92, 1)
+material = SubResource("background")
+polygon = PackedVector2Array(-64,-896,9536,-896,9536,1664,-64,1664)
 
 [node name="Terrain" type="Node2D" parent="."]
 
-[node name="Floor" type="StaticBody2D" parent="Terrain"]
-position = Vector2(1920, 672)
+[node name="StartBank" type="StaticBody2D" parent="Terrain"]
+position = Vector2(320.0,1080.0)
 collision_layer = 1
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape2D" parent="Terrain/Floor"]
-shape = SubResource("floor")
+[node name="Collision" type="CollisionShape2D" parent="Terrain/StartBank"]
+shape = SubResource("shape_StartBank")
 
-[node name="Art" type="Polygon2D" parent="Terrain/Floor"]
-polygon = PackedVector2Array(-1984, -48, 1984, -48, 1984, 48, -1984, 48)
-color = Color(0.73, 0.75, 0.74, 1)
+[node name="Stone" type="Polygon2D" parent="Terrain/StartBank"]
+texture = ExtResource("stone")
+texture_repeat = 2
+texture_scale = Vector2(2.5,2.5)
+polygon = PackedVector2Array(-384.0,-456.0,384.0,-456.0,384.0,456.0,-384.0,456.0)
+
+[node name="Edge" type="Sprite2D" parent="Terrain/StartBank"]
+texture = ExtResource("trim_edge")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,1920.0,132)
+position = Vector2(-384.0,-457.6)
+scale = Vector2(0.4,0.4)
+
+[node name="FirstLanding" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1080.0,1080.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/FirstLanding"]
+shape = SubResource("shape_FirstLanding")
+
+[node name="Stone" type="Polygon2D" parent="Terrain/FirstLanding"]
+texture = ExtResource("stone")
+texture_repeat = 2
+texture_scale = Vector2(2.5,2.5)
+polygon = PackedVector2Array(-248.0,-456.0,248.0,-456.0,248.0,456.0,-248.0,456.0)
+
+[node name="Edge" type="Sprite2D" parent="Terrain/FirstLanding"]
+texture = ExtResource("trim_edge")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,1240.0,132)
+position = Vector2(-248.0,-457.6)
+scale = Vector2(0.4,0.4)
+
+[node name="UpperFirst" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1960,648)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/UpperFirst"]
+shape = SubResource("shape_UpperFirst")
+
+[node name="Stone" type="Polygon2D" parent="Terrain/UpperFirst"]
+texture = ExtResource("stone")
+texture_repeat = 2
+texture_scale = Vector2(2.5,2.5)
+polygon = PackedVector2Array(-536.0,-24.0,536.0,-24.0,536.0,24.0,-536.0,24.0)
+
+[node name="Edge" type="Sprite2D" parent="Terrain/UpperFirst"]
+texture = ExtResource("trim_edge")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,2680.0,132)
+position = Vector2(-536.0,-25.6)
+scale = Vector2(0.4,0.4)
+
+[node name="LowerGarden" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1872.0,1272.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/LowerGarden"]
+shape = SubResource("shape_LowerGarden")
+
+[node name="Stone" type="Polygon2D" parent="Terrain/LowerGarden"]
+texture = ExtResource("stone")
+texture_repeat = 2
+texture_scale = Vector2(2.5,2.5)
+polygon = PackedVector2Array(-624.0,-264.0,624.0,-264.0,624.0,264.0,-624.0,264.0)
+
+[node name="Edge" type="Sprite2D" parent="Terrain/LowerGarden"]
+texture = ExtResource("trim_edge")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,3120.0,132)
+position = Vector2(-624.0,-265.6)
+scale = Vector2(0.4,0.4)
+
+[node name="LowerLeftWall" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1216,1072)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/LowerLeftWall"]
+shape = SubResource("shape_LowerLeftWall")
+
+[node name="Stone" type="Polygon2D" parent="Terrain/LowerLeftWall"]
+texture = ExtResource("stone")
+texture_repeat = 2
+texture_scale = Vector2(2.5,2.5)
+polygon = PackedVector2Array(-32.0,-464.0,32.0,-464.0,32.0,464.0,-32.0,464.0)
+
+[node name="Edge" type="Line2D" parent="Terrain/LowerLeftWall"]
+points = PackedVector2Array(-32.0,-462.0,32.0,-462.0)
+width = 4.0
+default_color = Color(0.63,0.65,0.56,1)
+
+[node name="ThresholdFirst" type="StaticBody2D" parent="Terrain"]
+position = Vector2(2552.0,1272.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/ThresholdFirst"]
+shape = SubResource("shape_ThresholdFirst")
+
+[node name="Stone" type="Polygon2D" parent="Terrain/ThresholdFirst"]
+texture = ExtResource("stone")
+texture_repeat = 2
+texture_scale = Vector2(2.5,2.5)
+polygon = PackedVector2Array(-56.0,-264.0,56.0,-264.0,56.0,264.0,-56.0,264.0)
+
+[node name="Edge" type="Sprite2D" parent="Terrain/ThresholdFirst"]
+texture = ExtResource("trim_edge")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,280.0,132)
+position = Vector2(-56.0,-265.6)
+scale = Vector2(0.4,0.4)
+
+[node name="MiddlePath" type="StaticBody2D" parent="Terrain"]
+position = Vector2(2872,1080)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/MiddlePath"]
+shape = SubResource("shape_MiddlePath")
+
+[node name="Stone" type="Polygon2D" parent="Terrain/MiddlePath"]
+texture = ExtResource("stone")
+texture_repeat = 2
+texture_scale = Vector2(2.5,2.5)
+polygon = PackedVector2Array(-264,-456,264,-456,264,456,-264,456)
+
+[node name="Edge" type="Sprite2D" parent="Terrain/MiddlePath"]
+texture = ExtResource("trim_edge")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,1320.0,132)
+position = Vector2(-264.0,-457.6)
+scale = Vector2(0.4,0.4)
+
+[node name="LowerPath" type="StaticBody2D" parent="Terrain"]
+position = Vector2(3648.0,1176.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/LowerPath"]
+shape = SubResource("shape_LowerPath")
+[node name="Stone" type="Polygon2D" parent="Terrain/LowerPath"]
+texture = ExtResource("stone")
+texture_repeat = 2
+texture_scale = Vector2(2.5,2.5)
+polygon = PackedVector2Array(-384.0,-360.0,384.0,-360.0,384.0,360.0,-384.0,360.0)
+
+[node name="Edge" type="Sprite2D" parent="Terrain/LowerPath"]
+texture = ExtResource("trim_edge")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,1920.0,132)
+position = Vector2(-384.0,-361.6)
+scale = Vector2(0.4,0.4)
+
+[node name="Step00" type="StaticBody2D" parent="Terrain"]
+position = Vector2(3344.0,569.8018018018018)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Step00"]
+shape = SubResource("shape_Step00")
+
+[node name="Stone" type="Sprite2D" parent="Terrain/Step00"]
+texture = ExtResource("trim_platform")
+centered = false
+position = Vector2(-80.0,-9.801801801801801)
+scale = Vector2(0.14414414414414414,0.14414414414414414)
+
+[node name="Step01" type="StaticBody2D" parent="Terrain"]
+position = Vector2(3504,505.8018018018018)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Step01"]
+shape = SubResource("shape_Step01")
+
+[node name="Stone" type="Sprite2D" parent="Terrain/Step01"]
+texture = ExtResource("trim_platform")
+centered = false
+position = Vector2(-80.0,-9.801801801801801)
+scale = Vector2(0.14414414414414414,0.14414414414414414)
+
+[node name="Step02" type="StaticBody2D" parent="Terrain"]
+position = Vector2(3728,441.8018018018018)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Step02"]
+shape = SubResource("shape_Step02")
+
+[node name="Stone" type="Sprite2D" parent="Terrain/Step02"]
+texture = ExtResource("trim_platform")
+centered = false
+position = Vector2(-80.0,-9.801801801801801)
+scale = Vector2(0.14414414414414414,0.14414414414414414)
+
+[node name="Step03" type="StaticBody2D" parent="Terrain"]
+position = Vector2(3952,377.8018018018018)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Step03"]
+shape = SubResource("shape_Step03")
+
+[node name="Stone" type="Sprite2D" parent="Terrain/Step03"]
+texture = ExtResource("trim_platform")
+centered = false
+position = Vector2(-80.0,-9.801801801801801)
+scale = Vector2(0.14414414414414414,0.14414414414414414)
+
+[node name="Step04" type="StaticBody2D" parent="Terrain"]
+position = Vector2(4176,313.8018018018018)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Step04"]
+shape = SubResource("shape_Step04")
+
+[node name="Stone" type="Sprite2D" parent="Terrain/Step04"]
+texture = ExtResource("trim_platform")
+centered = false
+position = Vector2(-80.0,-9.801801801801801)
+scale = Vector2(0.14414414414414414,0.14414414414414414)
+
+[node name="Step05" type="StaticBody2D" parent="Terrain"]
+position = Vector2(4400,249.8018018018018)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Step05"]
+shape = SubResource("shape_Step05")
+
+[node name="Stone" type="Sprite2D" parent="Terrain/Step05"]
+texture = ExtResource("trim_platform")
+centered = false
+position = Vector2(-80.0,-9.801801801801801)
+scale = Vector2(0.14414414414414414,0.14414414414414414)
+
+[node name="UpperWalk" type="StaticBody2D" parent="Terrain"]
+position = Vector2(4816.0,256.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/UpperWalk"]
+shape = SubResource("shape_UpperWalk")
+
+[node name="Stone" type="Polygon2D" parent="Terrain/UpperWalk"]
+texture = ExtResource("stone")
+texture_repeat = 2
+texture_scale = Vector2(2.5,2.5)
+polygon = PackedVector2Array(-272.0,-16.0,272.0,-16.0,272.0,16.0,-272.0,16.0)
+
+[node name="Edge" type="Sprite2D" parent="Terrain/UpperWalk"]
+texture = ExtResource("trim_edge")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,1360.0,132)
+position = Vector2(-272.0,-17.6)
+scale = Vector2(0.4,0.4)
+
+[node name="Pillar00" type="StaticBody2D" parent="Terrain"]
+position = Vector2(4240.0,1112.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Pillar00"]
+shape = SubResource("shape_Pillar00")
+
+[node name="Stone" type="Polygon2D" parent="Terrain/Pillar00"]
+texture = ExtResource("stone")
+texture_repeat = 2
+texture_scale = Vector2(2.5,2.5)
+polygon = PackedVector2Array(-80.0,-424.0,80.0,-424.0,80.0,424.0,-80.0,424.0)
+
+[node name="Edge" type="Sprite2D" parent="Terrain/Pillar00"]
+texture = ExtResource("trim_edge")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,400.0,132)
+position = Vector2(-80.0,-425.6)
+scale = Vector2(0.4,0.4)
+
+[node name="Pillar01" type="StaticBody2D" parent="Terrain"]
+position = Vector2(4528.0,1144.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Pillar01"]
+shape = SubResource("shape_Pillar01")
+
+[node name="Stone" type="Polygon2D" parent="Terrain/Pillar01"]
+texture = ExtResource("stone")
+texture_repeat = 2
+texture_scale = Vector2(2.5,2.5)
+polygon = PackedVector2Array(-80.0,-392.0,80.0,-392.0,80.0,392.0,-80.0,392.0)
+
+[node name="Edge" type="Sprite2D" parent="Terrain/Pillar01"]
+texture = ExtResource("trim_edge")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,400.0,132)
+position = Vector2(-80.0,-393.6)
+scale = Vector2(0.4,0.4)
+
+[node name="Pillar02" type="StaticBody2D" parent="Terrain"]
+position = Vector2(4816.0,1112.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Pillar02"]
+shape = SubResource("shape_Pillar02")
+
+[node name="Stone" type="Polygon2D" parent="Terrain/Pillar02"]
+texture = ExtResource("stone")
+texture_repeat = 2
+texture_scale = Vector2(2.5,2.5)
+polygon = PackedVector2Array(-80.0,-424.0,80.0,-424.0,80.0,424.0,-80.0,424.0)
+
+[node name="Edge" type="Sprite2D" parent="Terrain/Pillar02"]
+texture = ExtResource("trim_edge")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,400.0,132)
+position = Vector2(-80.0,-425.6)
+scale = Vector2(0.4,0.4)
+
+[node name="Pillar03" type="StaticBody2D" parent="Terrain"]
+position = Vector2(5120.0,1080.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Pillar03"]
+shape = SubResource("shape_Pillar03")
+
+[node name="Stone" type="Polygon2D" parent="Terrain/Pillar03"]
+texture = ExtResource("stone")
+texture_repeat = 2
+texture_scale = Vector2(2.5,2.5)
+polygon = PackedVector2Array(-96.0,-456.0,96.0,-456.0,96.0,456.0,-96.0,456.0)
+
+[node name="Edge" type="Sprite2D" parent="Terrain/Pillar03"]
+texture = ExtResource("trim_edge")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,480.0,132)
+position = Vector2(-96.0,-457.6)
+scale = Vector2(0.4,0.4)
+
+[node name="Pillar04" type="StaticBody2D" parent="Terrain"]
+position = Vector2(5464.0,1080.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Pillar04"]
+shape = SubResource("shape_Pillar04")
+
+[node name="Stone" type="Polygon2D" parent="Terrain/Pillar04"]
+texture = ExtResource("stone")
+texture_repeat = 2
+texture_scale = Vector2(2.5,2.5)
+polygon = PackedVector2Array(-120.0,-456.0,120.0,-456.0,120.0,456.0,-120.0,456.0)
+
+[node name="Edge" type="Sprite2D" parent="Terrain/Pillar04"]
+texture = ExtResource("trim_edge")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,600.0,132)
+position = Vector2(-120.0,-457.6)
+scale = Vector2(0.4,0.4)
+
+[node name="ThresholdSecond" type="StaticBody2D" parent="Terrain"]
+position = Vector2(5632.0,1080.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/ThresholdSecond"]
+shape = SubResource("shape_ThresholdSecond")
+
+[node name="Stone" type="Polygon2D" parent="Terrain/ThresholdSecond"]
+texture = ExtResource("stone")
+texture_repeat = 2
+texture_scale = Vector2(2.5,2.5)
+polygon = PackedVector2Array(-48.0,-456.0,48.0,-456.0,48.0,456.0,-48.0,456.0)
+
+[node name="Edge" type="Sprite2D" parent="Terrain/ThresholdSecond"]
+texture = ExtResource("trim_edge")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,240.0,132)
+position = Vector2(-48.0,-457.6)
+scale = Vector2(0.4,0.4)
+
+[node name="StatueWalk" type="StaticBody2D" parent="Terrain"]
+position = Vector2(6752.0,1080.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/StatueWalk"]
+shape = SubResource("shape_StatueWalk")
+
+[node name="Stone" type="Polygon2D" parent="Terrain/StatueWalk"]
+texture = ExtResource("stone")
+texture_repeat = 2
+texture_scale = Vector2(2.5,2.5)
+polygon = PackedVector2Array(-1072.0,-456.0,1072.0,-456.0,1072.0,456.0,-1072.0,456.0)
+
+[node name="Edge" type="Sprite2D" parent="Terrain/StatueWalk"]
+texture = ExtResource("trim_edge")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,5360.0,132)
+position = Vector2(-1072.0,-457.6)
+scale = Vector2(0.4,0.4)
+
+[node name="FinalThreshold" type="StaticBody2D" parent="Terrain"]
+position = Vector2(7872.0,1080.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/FinalThreshold"]
+shape = SubResource("shape_FinalThreshold")
+
+[node name="Stone" type="Polygon2D" parent="Terrain/FinalThreshold"]
+texture = ExtResource("stone")
+texture_repeat = 2
+texture_scale = Vector2(2.5,2.5)
+polygon = PackedVector2Array(-48.0,-456.0,48.0,-456.0,48.0,456.0,-48.0,456.0)
+
+[node name="Edge" type="Sprite2D" parent="Terrain/FinalThreshold"]
+texture = ExtResource("trim_edge")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,240.0,132)
+position = Vector2(-48.0,-457.6)
+scale = Vector2(0.4,0.4)
+
+[node name="Transition" type="StaticBody2D" parent="Terrain"]
+position = Vector2(8056.0,1080.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Transition"]
+shape = SubResource("shape_Transition")
+
+[node name="Stone" type="Polygon2D" parent="Terrain/Transition"]
+texture = ExtResource("stone")
+texture_repeat = 2
+texture_scale = Vector2(2.5,2.5)
+polygon = PackedVector2Array(-136.0,-456.0,136.0,-456.0,136.0,456.0,-136.0,456.0)
+
+[node name="Edge" type="Sprite2D" parent="Terrain/Transition"]
+texture = ExtResource("trim_edge")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,680.0,132)
+position = Vector2(-136.0,-457.6)
+scale = Vector2(0.4,0.4)
 
 [node name="LeftBoundary" type="StaticBody2D" parent="Terrain"]
-position = Vector2(-32, 0)
+position = Vector2(-32,320)
 collision_layer = 1
 collision_mask = 0
 
 [node name="Collision" type="CollisionShape2D" parent="Terrain/LeftBoundary"]
-shape = SubResource("boundary")
+shape = SubResource("shape_LeftBoundary")
 
-[node name="RightBoundary" type="StaticBody2D" parent="Terrain"]
-position = Vector2(3872, 0)
-collision_layer = 1
-collision_mask = 0
+[node name="Stone" type="Polygon2D" parent="Terrain/LeftBoundary"]
+texture = ExtResource("stone")
+texture_repeat = 2
+texture_scale = Vector2(2.5,2.5)
+polygon = PackedVector2Array(-32.0,-1024.0,32.0,-1024.0,32.0,1024.0,-32.0,1024.0)
 
-[node name="Collision" type="CollisionShape2D" parent="Terrain/RightBoundary"]
-shape = SubResource("boundary")
+[node name="Edge" type="Line2D" parent="Terrain/LeftBoundary"]
+points = PackedVector2Array(-32.0,-1022.0,32.0,-1022.0)
+width = 4.0
+default_color = Color(0.63,0.65,0.56,1)
 
-[node name="Start" type="Marker2D" parent="."]
-position = Vector2(160, 624)
+[node name="LowerLadder" type="Area2D" parent="." groups=["ladders"]]
+position = Vector2(1376,624)
+script = ExtResource("ladder")
+collision_layer = 4
+collision_mask = 2
+requires_jump_exit = true
+top_platform_path = NodePath("")
 
-[node name="Elizabeth" parent="." groups=["player"] instance=ExtResource("elizabeth")]
-position = Vector2(160, 624)
+[node name="Collision" type="CollisionShape2D" parent="LowerLadder"]
+position = Vector2(0,104)
+shape = SubResource("ladder_shape")
+
+[node name="Rungs" type="Sprite2D" parent="LowerLadder"]
+position = Vector2(-40,-112)
+texture = ExtResource("ladder_art")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,128,800)
+scale = Vector2(0.625,0.625)
+z_index = -2
+
+[node name="Gates" type="Node2D" parent="."]
+
+[node name="First" parent="Gates" instance=ExtResource("gate")]
+position = Vector2(2560,1008)
+
+[node name="Second" parent="Gates" instance=ExtResource("gate")]
+position = Vector2(5632,1008)
+
+[node name="Final" parent="Gates" instance=ExtResource("sink_gate")]
+position = Vector2(7872,624)
+
+[node name="Arena" parent="Gates" instance=ExtResource("gate")]
+position = Vector2(8192,624)
+
+[node name="Mechanisms" type="Node2D" parent="."]
+
+[node name="PressurePlate" parent="Mechanisms" instance=ExtResource("plate")]
+position = Vector2(2304,1008)
+
+[node name="HangingSupport" parent="Mechanisms" instance=ExtResource("support")]
+position = Vector2(5008,240)
+
+[node name="PlainStatue" parent="Mechanisms" instance=ExtResource("statue")]
+position = Vector2(7168,624)
+
+[node name="VeiledStatue" parent="Mechanisms" instance=ExtResource("statue")]
+position = Vector2(7520,624)
+requires_relic = true
+progress_key = &"statue_right"
+
+[node name="RelicZone" type="Node2D" parent="."]
+position = Vector2(7240,240)
+script = ExtResource("relic")
+room_size = Vector2(560,480)
+starts_lit = false
+darkness_opacity = 0.0
+statue_path = NodePath("../Mechanisms/VeiledStatue")
+
+[node name="Darkness" type="Polygon2D" parent="RelicZone"]
+z_index = 20
+
+[node name="Checkpoints" type="Node2D" parent="."]
+
+[node name="Start" type="Marker2D" parent="Checkpoints"]
+position = Vector2(160,624)
+
+[node name="Plate" type="Marker2D" parent="Checkpoints"]
+position = Vector2(2752,624)
+
+[node name="Rope" type="Marker2D" parent="Checkpoints"]
+position = Vector2(5856,624)
+
+[node name="FinalDoor" type="Marker2D" parent="Checkpoints"]
+position = Vector2(8048,624)
+
+[node name="RecoveryPoints" type="Node2D" parent="."]
+
+[node name="Start" type="Marker2D" parent="RecoveryPoints"]
+position = Vector2(160,624)
+
+[node name="Landing" type="Marker2D" parent="RecoveryPoints"]
+position = Vector2(1088,624)
+
+[node name="Climb" type="Marker2D" parent="RecoveryPoints"]
+position = Vector2(2944,624)
+
+[node name="Upper" type="Marker2D" parent="RecoveryPoints"]
+position = Vector2(4704,240)
+
+[node name="Statues" type="Marker2D" parent="RecoveryPoints"]
+position = Vector2(5856,624)
+
+[node name="Final" type="Marker2D" parent="RecoveryPoints"]
+position = Vector2(8048,624)
+
+[node name="Elizabeth" parent="." instance=ExtResource("elizabeth") groups=["player"]]
+position = Vector2(160,624)
 initial_direction = 1
 maximum_hearts = 6
 initial_healing_charges = 2
@@ -86,49 +729,311 @@ can_poison = true
 script = ExtResource("light")
 animation_frames = ExtResource("light_frames")
 enabled = true
+rooms = Array[NodePath]([NodePath("../../RelicZone")])
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(640, 360)
+position = Vector2(640,360)
 limit_left = 0
-limit_right = 3840
-limit_top = 0
-limit_bottom = 720
+limit_right = 9472
+limit_top = -512
+limit_bottom = 1536
 position_smoothing_enabled = true
-position_smoothing_speed = 12.0
+position_smoothing_speed = 8.0
 
 [node name="Interface" parent="." instance=ExtResource("hud")]
 
 [node name="PauseMenu" parent="." instance=ExtResource("pause")]
 
 [node name="Enemies" type="Node2D" parent="."]
+
+[node name="LowerA" parent="Enemies" instance=ExtResource("mushroom")]
+position = Vector2(1728,1008)
+cleanup_y = 1600.0
+patrol_distance = 144.0
+
+[node name="GardenEncounter" type="Node" parent="Enemies/LowerA"]
+script = ExtResource("limit")
+bounds = Rect2(-240,-512,480,560)
+recover_offscreen = false
+
+[node name="LowerB" parent="Enemies" instance=ExtResource("mushroom")]
+position = Vector2(2016,1008)
+cleanup_y = 1600.0
+patrol_distance = 112.0
+
+[node name="GardenEncounter" type="Node" parent="Enemies/LowerB"]
+script = ExtResource("limit")
+bounds = Rect2(-240,-512,480,560)
+recover_offscreen = false
+
+[node name="UpperA" parent="Enemies" instance=ExtResource("mushroom")]
+position = Vector2(4624,240)
+cleanup_y = 1600.0
+patrol_distance = 96.0
+
+[node name="GardenEncounter" type="Node" parent="Enemies/UpperA"]
+script = ExtResource("limit")
+bounds = Rect2(-240,-512,480,560)
+recover_offscreen = false
+
+[node name="UpperB" parent="Enemies" instance=ExtResource("mushroom")]
+position = Vector2(4864,240)
+cleanup_y = 1600.0
+patrol_distance = 96.0
+
+[node name="GardenEncounter" type="Node" parent="Enemies/UpperB"]
+script = ExtResource("limit")
+bounds = Rect2(-240,-512,480,560)
+recover_offscreen = false
+
+[node name="UpperC" parent="Enemies" instance=ExtResource("mushroom")]
+position = Vector2(4960,240)
+cleanup_y = 1600.0
+patrol_distance = 72.0
+
+[node name="GardenEncounter" type="Node" parent="Enemies/UpperC"]
+script = ExtResource("limit")
+bounds = Rect2(-240,-512,480,560)
+recover_offscreen = false
+
+[node name="GardenPlant" parent="Enemies" instance=ExtResource("carnivore")]
+position = Vector2(6144,624)
+cleanup_y = 1600.0
+
+[node name="GardenEncounter" type="Node" parent="Enemies/GardenPlant"]
+script = ExtResource("limit")
+bounds = Rect2(-240,-512,480,560)
+recover_offscreen = false
+
+[node name="GardenSpecter" parent="Enemies" instance=ExtResource("specter")]
+position = Vector2(6560,624)
+cleanup_y = 1600.0
+wander_distance = 160.0
+
+[node name="GardenEncounter" type="Node" parent="Enemies/GardenSpecter"]
+script = ExtResource("limit")
+bounds = Rect2(-240,-512,480,560)
+recover_offscreen = false
+
 [node name="Pickups" type="Node2D" parent="."]
+
 [node name="Projectiles" type="Node2D" parent="."]
-[node name="EnemySpawns" type="Node2D" parent="."]
-script = ExtResource("eden_spawner")
-enemy_scenes = Array[PackedScene]([ExtResource("carnivore"),ExtResource("mushroom"),ExtResource("bell"),ExtResource("specter")])
-spawn_shapes = Array[Shape2D]([SubResource("spawn_carnivore"),SubResource("spawn_mushroom"),SubResource("spawn_bell"),SubResource("spawn_specter")])
-spawn_offsets = Array[Vector2]([Vector2(0,-101),Vector2(0,-71),Vector2(0,-177),Vector2(0,-136)])
 
-[node name="Point01" type="Marker2D" parent="EnemySpawns"]
-position = Vector2(480,624)
+[node name="FinalArena" parent="." instance=ExtResource("arena")]
+position = Vector2(8192,0)
 
-[node name="Point02" type="Marker2D" parent="EnemySpawns"]
-position = Vector2(896,624)
+[node name="Background" parent="FinalArena" index="0"]
+visible = false
 
-[node name="Point03" type="Marker2D" parent="EnemySpawns"]
-position = Vector2(1312,624)
+[node name="LeftWall" parent="FinalArena/Terrain" index="1"]
+collision_layer = 0
 
-[node name="Point04" type="Marker2D" parent="EnemySpawns"]
-position = Vector2(1728,624)
+[node name="Art" parent="FinalArena/Terrain/Floor" index="1"]
+polygon = PackedVector2Array(-704,-96,704,-96,704,96,-704,96)
+texture = ExtResource("stone")
+texture_repeat = 2
+texture_scale = Vector2(2.5,2.5)
+color = Color(1,1,1,1)
 
-[node name="Point05" type="Marker2D" parent="EnemySpawns"]
-position = Vector2(2144,624)
+[node name="ExteriorBackdrop" parent="." instance=ExtResource("fixed_backdrop")]
+actor_path = NodePath("../Elizabeth")
+original_backgrounds = Array[NodePath]([NodePath("../Background")])
 
-[node name="Point06" type="Marker2D" parent="EnemySpawns"]
-position = Vector2(2560,624)
+[node name="Arrival" type="Node2D" parent="ExteriorBackdrop/Rooms"]
+script = ExtResource("backdrop_zone")
+bounds = Rect2(0,-896,2608,2560)
+priority = 0
+landscape = ExtResource("light_bg")
 
-[node name="Point07" type="Marker2D" parent="EnemySpawns"]
-position = Vector2(2976,624)
+[node name="Ascent" type="Node2D" parent="ExteriorBackdrop/Rooms"]
+script = ExtResource("backdrop_zone")
+bounds = Rect2(2608,-896,3072,2560)
+priority = 0
+landscape = ExtResource("middle_bg")
 
-[node name="Point08" type="Marker2D" parent="EnemySpawns"]
-position = Vector2(3392,624)
+[node name="Relics" type="Node2D" parent="ExteriorBackdrop/Rooms"]
+script = ExtResource("backdrop_zone")
+bounds = Rect2(5680,-896,2512,2560)
+priority = 0
+landscape = ExtResource("dark_bg")
+
+[node name="FinalChamber" type="Node2D" parent="ExteriorBackdrop/Rooms"]
+script = ExtResource("backdrop_zone")
+bounds = Rect2(8192,-896,1344,2560)
+priority = 0
+landscape = ExtResource("dark_bg")
+
+[node name="LowerAccess01" type="StaticBody2D" parent="Terrain"]
+position = Vector2(3168.0,1112.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/LowerAccess01"]
+shape = SubResource("shape_LowerAccess01")
+
+[node name="Stone" type="Polygon2D" parent="Terrain/LowerAccess01"]
+texture = ExtResource("stone")
+texture_repeat = 2
+texture_scale = Vector2(2.5,2.5)
+polygon = PackedVector2Array(-32.0,-424.0,32.0,-424.0,32.0,424.0,-32.0,424.0)
+
+[node name="Edge" type="Sprite2D" parent="Terrain/LowerAccess01"]
+texture = ExtResource("trim_edge")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,160.0,132)
+position = Vector2(-32.0,-425.6)
+scale = Vector2(0.4,0.4)
+
+[node name="LowerAccess02" type="StaticBody2D" parent="Terrain"]
+position = Vector2(3232.0,1144.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/LowerAccess02"]
+shape = SubResource("shape_LowerAccess02")
+
+[node name="Stone" type="Polygon2D" parent="Terrain/LowerAccess02"]
+texture = ExtResource("stone")
+texture_repeat = 2
+texture_scale = Vector2(2.5,2.5)
+polygon = PackedVector2Array(-32.0,-392.0,32.0,-392.0,32.0,392.0,-32.0,392.0)
+
+[node name="Edge" type="Sprite2D" parent="Terrain/LowerAccess02"]
+texture = ExtResource("trim_edge")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,160.0,132)
+position = Vector2(-32.0,-393.6)
+scale = Vector2(0.4,0.4)
+
+[node name="ReturnLanding" type="StaticBody2D" parent="Terrain"]
+position = Vector2(5232.0,245.88108108108108)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/ReturnLanding"]
+shape = SubResource("shape_ReturnLanding")
+
+[node name="Stone" type="Sprite2D" parent="Terrain/ReturnLanding"]
+texture = ExtResource("trim_platform")
+centered = false
+position = Vector2(-48.0,-5.881081081081081)
+scale = Vector2(0.08648648648648649,0.08648648648648649)
+
+[node name="ReturnLadder" type="Area2D" parent="." groups=["ladders"]]
+position = Vector2(5136,624)
+script = ExtResource("ladder")
+collision_layer = 4
+collision_mask = 2
+requires_jump_exit = true
+top_platform_path = NodePath("")
+[node name="Collision" type="CollisionShape2D" parent="ReturnLadder"]
+position = Vector2(0,-280)
+shape = SubResource("return_ladder_shape")
+[node name="Rungs" type="Sprite2D" parent="ReturnLadder"]
+position = Vector2(-40,-560)
+texture = ExtResource("ladder_art")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,128,896)
+scale = Vector2(0.625,0.625)
+z_index = -2
+
+[node name="CornerLeft" type="Sprite2D" parent="Terrain/StartBank"]
+texture = ExtResource("trim_corner")
+centered = false
+position = Vector2(-384.0,-458.0)
+scale = Vector2(0.4,0.4)
+flip_h = false
+
+[node name="CornerRight" type="Sprite2D" parent="Terrain/StartBank"]
+texture = ExtResource("trim_corner")
+centered = false
+position = Vector2(-28.0,-458.0)
+scale = Vector2(0.4,0.4)
+flip_h = true
+
+[node name="CornerLeft" type="Sprite2D" parent="Terrain/FirstLanding"]
+texture = ExtResource("trim_corner")
+centered = false
+position = Vector2(-248.0,-458.0)
+scale = Vector2(0.4,0.4)
+flip_h = false
+
+[node name="CornerRight" type="Sprite2D" parent="Terrain/FirstLanding"]
+texture = ExtResource("trim_corner")
+centered = false
+position = Vector2(-164.0,-458.0)
+scale = Vector2(0.4,0.4)
+flip_h = true
+
+[node name="CornerLeft" type="Sprite2D" parent="Terrain/LowerGarden"]
+texture = ExtResource("trim_corner")
+centered = false
+position = Vector2(-624.0,-266.0)
+scale = Vector2(0.4,0.4)
+flip_h = false
+
+[node name="CornerRight" type="Sprite2D" parent="Terrain/LowerGarden"]
+texture = ExtResource("trim_corner")
+centered = false
+position = Vector2(212.0,-266.0)
+scale = Vector2(0.4,0.4)
+flip_h = true
+
+[node name="CornerLeft" type="Sprite2D" parent="Terrain/MiddlePath"]
+texture = ExtResource("trim_corner")
+centered = false
+position = Vector2(-264.0,-458.0)
+scale = Vector2(0.4,0.4)
+flip_h = false
+
+[node name="CornerRight" type="Sprite2D" parent="Terrain/MiddlePath"]
+texture = ExtResource("trim_corner")
+centered = false
+position = Vector2(-148.0,-458.0)
+scale = Vector2(0.4,0.4)
+flip_h = true
+
+[node name="CornerLeft" type="Sprite2D" parent="Terrain/LowerPath"]
+texture = ExtResource("trim_corner")
+centered = false
+position = Vector2(-384.0,-362.0)
+scale = Vector2(0.4,0.4)
+flip_h = false
+
+[node name="CornerRight" type="Sprite2D" parent="Terrain/LowerPath"]
+texture = ExtResource("trim_corner")
+centered = false
+position = Vector2(-28.0,-362.0)
+scale = Vector2(0.4,0.4)
+flip_h = true
+
+[node name="CornerLeft" type="Sprite2D" parent="Terrain/StatueWalk"]
+texture = ExtResource("trim_corner")
+centered = false
+position = Vector2(-1072.0,-458.0)
+scale = Vector2(0.4,0.4)
+flip_h = false
+
+[node name="CornerRight" type="Sprite2D" parent="Terrain/StatueWalk"]
+texture = ExtResource("trim_corner")
+centered = false
+position = Vector2(660.0,-458.0)
+scale = Vector2(0.4,0.4)
+flip_h = true
+
+[node name="Edge" type="Sprite2D" parent="FinalArena/Terrain/Floor"]
+texture = ExtResource("trim_edge")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,3520,132)
+position = Vector2(-704,-97.6)
+scale = Vector2(0.4,0.4)
+
+[editable path="FinalArena"]

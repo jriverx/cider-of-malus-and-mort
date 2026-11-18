@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=94 format=3]
+[gd_resource type="SpriteFrames" load_steps=95 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/characters/elizabeth/idle/00.png" id="idle_00"]
 [ext_resource type="Texture2D" path="res://assets/characters/elizabeth/run/00.png" id="run_00"]
@@ -93,6 +93,8 @@
 [ext_resource type="Texture2D" path="res://assets/characters/elizabeth/defeat/03.png" id="defeat_03"]
 [ext_resource type="Texture2D" path="res://assets/characters/elizabeth/defeat/04.png" id="defeat_04"]
 [ext_resource type="Texture2D" path="res://assets/characters/elizabeth/defeat/05.png" id="defeat_05"]
+
+[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/conversation/look_up.png" id="look_up"]
 
 [resource]
 resource_local_to_scene = true
@@ -329,5 +331,6 @@ animations = [
 "loop": false,
 "name": &"defeat",
 "speed": 12
-}
+},
+{"frames":[{"duration":1.0,"texture":ExtResource("look_up")}],"loop":false,"name":&"look_up","speed":16.0}
 ]

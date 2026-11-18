@@ -1,0 +1,41 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/ui/eden_audience.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_prompt.tscn" id="advance"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/button_normal.png" id="panel"]
+[sub_resource type="StyleBoxTexture" id="frame"]
+texture = ExtResource("panel")
+texture_margin_left = 100.0
+texture_margin_top = 16.0
+texture_margin_right = 100.0
+texture_margin_bottom = 16.0
+content_margin_left = 60.0
+content_margin_top = 22.0
+content_margin_right = 60.0
+content_margin_bottom = 22.0
+[node name="Audience" type="CanvasLayer"]
+layer = 18
+script = ExtResource("script")
+messages = Array[String](["Señor Oscuro: Así que tú eres quien derrotó a mi guardián...", "Elizabeth: ¿Tú eres el Señor Oscuro?", "Señor Oscuro: Veo que has oído hablar de mí. ¿Qué buscas en mis dominios?", "Elizabeth: La Manzana Sagrada. Sé que la tienes y la necesito para salvar a mi pueblo.", "Señor Oscuro: ¿Has llegado hasta aquí por una simple manzana?", "Elizabeth: No es una simple manzana. Es la única esperanza que le queda a mi reino.", "Señor Oscuro: Eso mismo dijeron quienes vinieron antes que tú.", "Elizabeth: ¿Otros han venido a buscarla?", "Señor Oscuro: Muchos. Todos convencidos de que acabarían con la Oscuridad si conseguían llevarse el fruto.", "Elizabeth: ¡Entonces sabes lo que está pasando en Cider! ¿Por qué no haces nada para detenerlo?", "Señor Oscuro: Porque no soy yo quien ha causado su desgracia, Elizabeth. La Oscuridad existía mucho antes de que llegaras a este jardín y seguirá existiendo después de que te marches.", "Elizabeth: No te creo. Tu guardián intentó matarme para impedir que llegara hasta aquí.", "Señor Oscuro: Su deber era proteger este lugar. Y el mío es impedir que la manzana vuelva a caer en las manos equivocadas.", "Elizabeth: ¡Mi pueblo está muriendo! Hay personas enfermas, familias sin comida... ¡No puedo regresar sin hacer nada!", "Señor Oscuro: ¿Y qué crees que sucederá cuando regreses con ella? ¿Quién decidirá cómo utilizarla?", "Elizabeth: La llevaré a Cider para que podamos curar a los enfermos.", "Señor Oscuro: Eso es lo que tú deseas. Pero quienes gobiernan tu reino pueden tener otros planes.", "Elizabeth: No puedes saber lo que harán.", "Señor Oscuro: He visto reinos enteros luchar por esta manzana. Todos prometían utilizarla para salvar a su pueblo. Al final, siempre terminaba en manos de unos pocos.", "Elizabeth: Puede que tengas razón... pero también puedes estar equivocado. No voy a abandonar a mi pueblo solo porque tú digas que no hay esperanza.", "Señor Oscuro: Entonces estás dispuesta a repetir los errores de quienes vinieron antes que tú.", "Elizabeth: Estoy dispuesta a luchar por ellos. ¡Entrégame la manzana!", "Señor Oscuro: Si quieres arrebatármela, tendrás que derrotarme.", "Elizabeth: ¡Entonces que así sea!"])
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 12
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -512.0
+offset_top = -172.0
+offset_right = 512.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("frame")
+[node name="Text" type="Label" parent="Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.82, 1)
+theme_override_font_sizes/font_size = 22
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="Advance" parent="." instance=ExtResource("advance")]

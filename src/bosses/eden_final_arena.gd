@@ -18,6 +18,7 @@ signal ending_requested
 @onready var apple: Sprite2D = $SacredApple
 @onready var title: Label = $Interface/Title
 @onready var prompt: Control = $Interface/ApplePrompt
+@onready var audience: EdenAudience = $Audience
 var hero: Elizabeth
 var state: StringName = &"dormant"
 var active: bool = false
@@ -32,6 +33,7 @@ var _shake_left: float = 0.0
 var _impact_seen: bool = false
 
 func _ready() -> void:
+	audience.finished.connect(_audience_finished)
 	lord.stream_requested.connect(_stream)
 	lord.stream_cancelled.connect(_stop_streams)
 	lord.summons_requested.connect(_summon)
@@ -55,16 +57,35 @@ func begin(player: Elizabeth, saved_progress: Dictionary) -> void:
 		lord.restore_tree()
 		_show_apple()
 	else:
-		_start_lord()
+		if progress.get("boss_intro_seen", false):
+			_start_lord()
+		else:
+			state = &"audience"
+			lord.show()
+			lord.hero = hero
+			hero.facing = 1 if lord.global_position.x > hero.global_position.x else -1
+			lord.facing = -hero.facing
+			lord.get_node("Facing").scale.x = float(lord.facing)
+			lord.state = &"audience"
+			lord.play_clip(&"idle", 1.8)
+			audience.begin(hero)
 		# Preserve the existing arena-entry checkpoint ID for saved games.
 		checkpoint_requested.emit(&"eden_guardians_entry", progress)
 	if state == &"dark": $Music.play()
+
+func _audience_finished() -> void:
+	if not active or hero.dead: return
+	progress["boss_intro_seen"] = true
+	checkpoint_requested.emit(&"eden_guardians_entry", progress)
+	_start_lord()
+	$Music.play()
 
 func _physics_process(delta: float) -> void:
 	if not active or hero == null: return
 	if hero.dead:
 		cancel()
 		return
+	if state == &"audience": return
 	elapsed += delta
 	_shake_left = maxf(0.0, _shake_left - delta)
 	camera_shake = Vector2(sin(_shake_left * 127), cos(_shake_left * 111)) * 3 if _shake_left > 0 else Vector2.ZERO
@@ -265,6 +286,7 @@ func _clear_minions() -> void:
 
 func cancel() -> void:
 	active = false
+	audience.cancel()
 	_clear_hazards()
 	_clear_minions()
 	lord.stop()
