@@ -57,9 +57,9 @@ func load_completion() -> void:
 		if id in levels: _completed_levels.append(id)
 
 func is_game_completed() -> bool:
-	for id: StringName in COMPLETION_LEVELS:
-		if id not in _completed_levels: return false
-	return true
+	# The Eden ending finishes this playthrough, even when entered directly
+	# from level selection without completion records for the earlier chapters.
+	return &"eden" in _completed_levels
 
 func mark_level_completed(id: StringName) -> bool:
 	if id not in COMPLETION_LEVELS: return false
