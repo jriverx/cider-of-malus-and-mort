@@ -624,6 +624,8 @@ func _apply_sword_damage() -> void:
 	var hits: Array[Dictionary] = get_world_2d().direct_space_state.intersect_shape(query, 64)
 	hits.sort_custom(func(a: Dictionary, b: Dictionary):
 		return _hit_priority(a.collider) > _hit_priority(b.collider))
+	# A guard stops subsequent attack frames, but every independent receiver
+	# already touched by this strike must be resolved, regardless of query order.
 	for result: Dictionary in hits:
 		var target: Node2D = result.collider
 		if target == self or not target.has_method("receive_hit"):
@@ -637,7 +639,6 @@ func _apply_sword_damage() -> void:
 		_damaged_targets[identifier] = true
 		if target.call("receive_hit", global_position, sword_damage):
 			attack_hit.emit(receiver)
-		if _guard_recoil_left > 0: break
 
 func _hit_priority(target: Node) -> int:
 	return target.call("get_hit_priority") if target.has_method("get_hit_priority") else 0
