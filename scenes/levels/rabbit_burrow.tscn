@@ -34,6 +34,9 @@
 
 [ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/cave/terrain/fill.png" id="bedrock"]
 
+[ext_resource type="PackedScene" path="res://scenes/world/exterior_backdrop.tscn" id="fixed_backdrop"]
+[ext_resource type="Script" path="res://src/world/exterior_backdrop_zone.gd" id="backdrop_zone"]
+
 [sub_resource type="RectangleShape2D" id="Block1"]
 resource_local_to_scene = true
 size = Vector2(11600, 24)
@@ -915,3 +918,43 @@ battle_music = ExtResource("boss_loop")
 exploration_trim_db = 0.7
 underground_trim_db = 0.3
 battle_trim_db = -1.1
+
+[node name="ExteriorBackdrop" parent="." instance=ExtResource("fixed_backdrop")]
+actor_path = NodePath("../Elizabeth")
+original_backgrounds = Array[NodePath]([NodePath("../Background")])
+
+[node name="Clearing" type="Node2D" parent="ExteriorBackdrop/Rooms"]
+script = ExtResource("backdrop_zone")
+bounds = Rect2(0,-1024,6000,2304)
+priority = 0
+landscape = ExtResource("forest")
+
+[node name="Roots" type="Node2D" parent="ExteriorBackdrop/Rooms"]
+script = ExtResource("backdrop_zone")
+bounds = Rect2(6000,-1024,4000,2304)
+priority = 0
+landscape = ExtResource("forest")
+
+[node name="Water" type="Node2D" parent="ExteriorBackdrop/Rooms"]
+script = ExtResource("backdrop_zone")
+bounds = Rect2(10000,-1024,7000,2304)
+priority = 0
+landscape = ExtResource("forest")
+
+[node name="Acorns" type="Node2D" parent="ExteriorBackdrop/Rooms"]
+script = ExtResource("backdrop_zone")
+bounds = Rect2(17000,-1024,7000,2304)
+priority = 0
+landscape = ExtResource("forest")
+
+[node name="DeepForest" type="Node2D" parent="ExteriorBackdrop/Rooms"]
+script = ExtResource("backdrop_zone")
+bounds = Rect2(24000,-1024,6500,2304)
+priority = 0
+landscape = ExtResource("forest")
+
+[node name="BurrowTree" type="Node2D" parent="ExteriorBackdrop/Rooms"]
+script = ExtResource("backdrop_zone")
+bounds = Rect2(30500,-1024,1564,2304)
+priority = 0
+landscape = ExtResource("forest")

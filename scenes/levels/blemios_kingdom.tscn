@@ -42,6 +42,9 @@
 
 [ext_resource type="Texture2D" path="res://assets/environments/blemios_kingdom/props/exit_overhang.png" id="exit_overhang"]
 
+[ext_resource type="PackedScene" path="res://scenes/world/exterior_backdrop.tscn" id="fixed_backdrop"]
+[ext_resource type="Script" path="res://src/world/exterior_backdrop_zone.gd" id="backdrop_zone"]
+
 [sub_resource type="Shader" id="mountain_blend"]
 code = "shader_type canvas_item; varying vec2 local_position; void vertex(){local_position=VERTEX;} void fragment(){COLOR.a*=smoothstep(0.0,180.0,local_position.y);}"
 [sub_resource type="ShaderMaterial" id="mountain_material"]
@@ -1923,3 +1926,47 @@ initial_velocity_max = 5.0
 scale_amount_min = 0.5
 scale_amount_max = 1.2
 color = Color(0.6, 0.67, 0.72, 0.14)
+
+[node name="ExteriorBackdrop" parent="." instance=ExtResource("fixed_backdrop")]
+actor_path = NodePath("../Elizabeth")
+original_backgrounds = Array[NodePath]([NodePath("../Backgrounds/Sky"),NodePath("../Backgrounds/Mountains")])
+
+[node name="Entrance" type="Node2D" parent="ExteriorBackdrop/Rooms"]
+script = ExtResource("backdrop_zone")
+bounds = Rect2(0,-1024,2048,1792)
+priority = 0
+landscape = ExtResource("mountains")
+sky = ExtResource("sky")
+
+[node name="Bridge" type="Node2D" parent="ExteriorBackdrop/Rooms"]
+script = ExtResource("backdrop_zone")
+bounds = Rect2(2048,-1024,3584,1600)
+priority = 0
+landscape = ExtResource("mountains")
+sky = ExtResource("sky")
+
+[node name="Ascent" type="Node2D" parent="ExteriorBackdrop/Rooms"]
+script = ExtResource("backdrop_zone")
+bounds = Rect2(5632,-1024,1664,1792)
+priority = 0
+landscape = ExtResource("mountains")
+sky = ExtResource("sky")
+
+[node name="Ridge" type="Node2D" parent="ExteriorBackdrop/Rooms"]
+script = ExtResource("backdrop_zone")
+bounds = Rect2(7296,-1536,1600,2304)
+priority = 0
+landscape = ExtResource("mountains")
+sky = ExtResource("sky")
+
+[node name="Approach" type="Node2D" parent="ExteriorBackdrop/Rooms"]
+script = ExtResource("backdrop_zone")
+bounds = Rect2(8896,-1024,1600,1792)
+priority = 0
+landscape = ExtResource("mountains")
+sky = ExtResource("sky")
+
+[node name="Cave" type="Node2D" parent="ExteriorBackdrop/Rooms"]
+script = ExtResource("backdrop_zone")
+bounds = Rect2(2816,576,2816,900)
+priority = 10
