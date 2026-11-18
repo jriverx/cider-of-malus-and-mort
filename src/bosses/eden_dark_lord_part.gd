@@ -33,7 +33,7 @@ func _draw() -> void:
 	draw_polyline(crack, Color(1,0.95,0.80,0.95), 3, true)
 	var lord := get_hit_receiver() as EdenDarkLord
 	if lord == null: return
-	var damage_stage: int = clampi(ceili(4.0 * (1.0 - float(lord.weak_point_remaining) / maxi(1, lord.weak_point_health))), 0, 3)
+	var damage_stage: int = clampi(ceili(3.0 * (1.0 - float(lord.weak_point_remaining) / maxi(1, lord.weak_point_health))), 0, 3)
 	for index: int in damage_stage:
 		var y: float = -13 + index * 13
 		var direction: float = -1.0 if index % 2 == 0 else 1.0

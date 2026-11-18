@@ -27,8 +27,8 @@ signal poison_blocked
 @export var movement_blend: float = 0.10
 @export_group("Vulnerability")
 @export var weak_point_duration: float = 1.5
-## Four strikes from the final sword (3 damage each), retained between openings.
-@export var weak_point_health: int = 12
+## Three strikes from the final sword (3 damage each), retained between openings.
+@export var weak_point_health: int = 9
 @export var collapse_duration: float = 0.35
 @export var exhausted_duration: float = 4.0
 @export var exhausted_breath_cycle: float = 2.8
@@ -71,7 +71,7 @@ signal poison_blocked
 @onready var mouth: Marker2D = $Facing/Mouth
 @onready var poison_effect: AnimatedSprite2D = $Facing/PoisonEffect
 var remaining_hits: int = 300
-var weak_point_remaining: int = 12
+var weak_point_remaining: int = 9
 var dead: bool = false
 var suspended: bool = false
 var phase: int = 1
