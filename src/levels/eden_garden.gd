@@ -86,6 +86,7 @@ func _start_play() -> void:
 	hud.suppressed = false
 	if _in_arena: _enter_arena()
 	else:
+		$ExplorationMusic.play()
 		$Enemies.process_mode = Node.PROCESS_MODE_INHERIT
 		_checkpoint(&"eden_start")
 		if not _flag(&"arrival_seen"): hud.queue_thought("NF-001", arrival_thought)
@@ -124,6 +125,7 @@ func _update_camera() -> void:
 
 func _enter_arena() -> void:
 	if arena.active: return
+	$ExplorationMusic.stop()
 	_in_arena = true
 	hud.clear_messages()
 	hud.set_objective("")
@@ -187,6 +189,7 @@ func _recover() -> void:
 	_recovering = false
 
 func _on_player_died() -> void:
+	$ExplorationMusic.stop()
 	if _in_arena: arena.cancel()
 	await elizabeth.art.animation_finished
 	var charges: int = elizabeth.current_healing_charges

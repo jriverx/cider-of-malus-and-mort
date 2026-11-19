@@ -32,6 +32,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/abilities/light_lit.png" id="light_lit"]
 [ext_resource type="Texture2D" path="res://assets/ui/abilities/light_unlit.png" id="light_unlit"]
 [ext_resource type="Texture2D" path="res://assets/ui/abilities/light_unavailable.png" id="light_unavailable"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/eden_pre_boss_loop.mp3" id="exploration_music"]
 [sub_resource type="ShaderMaterial" id="background"]
 shader = ExtResource("background_shader")
 shader_parameter/light_garden = ExtResource("light_bg")
@@ -724,6 +725,11 @@ position_smoothing_speed = 8.0
 [node name="Interface" parent="." instance=ExtResource("hud")]
 
 [node name="PauseMenu" parent="." instance=ExtResource("pause")]
+
+[node name="ExplorationMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("exploration_music")
+bus = &"Music"
+volume_db = -13.0
 
 [node name="Enemies" type="Node2D" parent="."]
 
