@@ -21,7 +21,7 @@
 [ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/props/ladder.png" id="ladder_art"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/eden_mushroom.tscn" id="mushroom"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/eden_carnivore.tscn" id="carnivore"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/eden_specter.tscn" id="specter"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/eden_bell_spawn.tscn" id="bell"]
 [ext_resource type="Script" path="res://src/enemies/encounter_limit.gd" id="limit"]
 
 
@@ -727,73 +727,72 @@ position_smoothing_speed = 8.0
 
 [node name="Enemies" type="Node2D" parent="."]
 
+[node name="EntryMushroom" parent="Enemies" instance=ExtResource("mushroom")]
+position = Vector2(1040,624)
+cleanup_y = 1600.0
+patrol_distance = 120.0
+
+[node name="EncounterLimit" type="Node" parent="Enemies/EntryMushroom"]
+script = ExtResource("limit")
+bounds = Rect2(-136,-256,296,288)
+recover_offscreen = false
+
 [node name="LowerA" parent="Enemies" instance=ExtResource("mushroom")]
-position = Vector2(1728,1008)
+position = Vector2(1664,1008)
 cleanup_y = 1600.0
 patrol_distance = 144.0
 
-[node name="GardenEncounter" type="Node" parent="Enemies/LowerA"]
+[node name="EncounterLimit" type="Node" parent="Enemies/LowerA"]
 script = ExtResource("limit")
-bounds = Rect2(-240,-512,480,560)
+bounds = Rect2(-160,-256,320,288)
 recover_offscreen = false
 
 [node name="LowerB" parent="Enemies" instance=ExtResource("mushroom")]
-position = Vector2(2016,1008)
+position = Vector2(1936,1008)
 cleanup_y = 1600.0
 patrol_distance = 112.0
 
-[node name="GardenEncounter" type="Node" parent="Enemies/LowerB"]
+[node name="EncounterLimit" type="Node" parent="Enemies/LowerB"]
 script = ExtResource("limit")
-bounds = Rect2(-240,-512,480,560)
+bounds = Rect2(-112,-256,208,288)
 recover_offscreen = false
 
-[node name="UpperA" parent="Enemies" instance=ExtResource("mushroom")]
-position = Vector2(4624,240)
+[node name="LowerBell" parent="Enemies" instance=ExtResource("bell")]
+position = Vector2(2128,1008)
+
+[node name="UpperPlant" parent="Enemies" instance=ExtResource("carnivore")]
+position = Vector2(1872,624)
 cleanup_y = 1600.0
-patrol_distance = 96.0
 
-[node name="GardenEncounter" type="Node" parent="Enemies/UpperA"]
-script = ExtResource("limit")
-bounds = Rect2(-240,-512,480,560)
-recover_offscreen = false
-
-[node name="UpperB" parent="Enemies" instance=ExtResource("mushroom")]
-position = Vector2(4864,240)
+[node name="LowerPlant" parent="Enemies" instance=ExtResource("carnivore")]
+position = Vector2(3696,816)
 cleanup_y = 1600.0
-patrol_distance = 96.0
 
-[node name="GardenEncounter" type="Node" parent="Enemies/UpperB"]
-script = ExtResource("limit")
-bounds = Rect2(-240,-512,480,560)
-recover_offscreen = false
-
-[node name="UpperC" parent="Enemies" instance=ExtResource("mushroom")]
-position = Vector2(4960,240)
+[node name="RopeMushroom" parent="Enemies" instance=ExtResource("mushroom")]
+position = Vector2(4752,240)
 cleanup_y = 1600.0
-patrol_distance = 72.0
+patrol_distance = 112.0
 
-[node name="GardenEncounter" type="Node" parent="Enemies/UpperC"]
+[node name="EncounterLimit" type="Node" parent="Enemies/RopeMushroom"]
 script = ExtResource("limit")
-bounds = Rect2(-240,-512,480,560)
+bounds = Rect2(-144,-256,272,288)
 recover_offscreen = false
 
 [node name="GardenPlant" parent="Enemies" instance=ExtResource("carnivore")]
 position = Vector2(6144,624)
 cleanup_y = 1600.0
 
-[node name="GardenEncounter" type="Node" parent="Enemies/GardenPlant"]
-script = ExtResource("limit")
-bounds = Rect2(-240,-512,480,560)
-recover_offscreen = false
-
-[node name="GardenSpecter" parent="Enemies" instance=ExtResource("specter")]
+[node name="GardenBell" parent="Enemies" instance=ExtResource("bell")]
 position = Vector2(6560,624)
-cleanup_y = 1600.0
-wander_distance = 160.0
 
-[node name="GardenEncounter" type="Node" parent="Enemies/GardenSpecter"]
+[node name="GardenMushroom" parent="Enemies" instance=ExtResource("mushroom")]
+position = Vector2(6800,624)
+cleanup_y = 1600.0
+patrol_distance = 112.0
+
+[node name="EncounterLimit" type="Node" parent="Enemies/GardenMushroom"]
 script = ExtResource("limit")
-bounds = Rect2(-240,-512,480,560)
+bounds = Rect2(-112,-256,240,288)
 recover_offscreen = false
 
 [node name="Pickups" type="Node2D" parent="."]

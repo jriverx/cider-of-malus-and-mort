@@ -96,6 +96,7 @@ room_light={
 2d_physics/layer_2="Elizabeth"
 2d_physics/layer_3="Escaleras"
 2d_physics/layer_4="Objetivos de espada"
+2d_physics/layer_5="Soportes de flores"
 
 [rendering]
 

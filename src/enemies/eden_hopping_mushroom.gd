@@ -9,6 +9,13 @@ extends EdenEnemy
 @export var patrol_distance: float = 240.0
 @export var target_deadzone: float = 24.0
 var _cycle_left: float = 0.0
+@onready var encounter_limit: EncounterLimit = get_node_or_null("EncounterLimit") as EncounterLimit
+
+func _safe_landing(distance: float) -> bool:
+	if not _floor_ahead(distance): return false
+	if encounter_limit == null or not encounter_limit.bounds.has_area(): return true
+	var destination := global_position + Vector2(float(facing) * distance, 0)
+	return Rect2(encounter_limit.home + encounter_limit.bounds.position, encounter_limit.bounds.size).has_point(destination)
 
 func _tick_species(delta: float) -> void:
 	_cycle_left = maxf(0.0, _cycle_left - delta)
@@ -27,9 +34,9 @@ func _tick_species(delta: float) -> void:
 				var stride: float = hop_speed * 2.0 * hop_impulse / gravity
 				var outside_patrol := absf(global_position.x + float(facing) * stride - _origin.x) > patrol_distance
 				var moving_outward := (global_position.x - _origin.x) * float(facing) >= 0.0
-				if is_on_wall() or not _floor_ahead(stride) or (not chasing and outside_patrol and moving_outward):
+				if is_on_wall() or not _safe_landing(stride) or (not chasing and outside_patrol and moving_outward):
 					_set_facing(-facing)
-				if not _floor_ahead(stride):
+				if not _safe_landing(stride):
 					_cycle_left = hop_interval
 					return
 				_enter(&"compress")
