@@ -11,6 +11,7 @@ signal ending_requested
 @export var stream_puddle_width: float = 360.0
 @export var stream_puddle_duration: float = 4.0
 @export var rot_damage: int = 2
+@export var recovery_bounds := Rect2(-64, -640, 1408, 1600)
 @export_multiline var blocked_poison_thought: String = "Así no le hace nada. Tendré que esperar a que baje la guardia."
 @onready var lord: EdenDarkLord = $DarkLord
 @onready var hazards: Node2D = $Hazards
@@ -107,8 +108,9 @@ func _physics_process(delta: float) -> void:
 			prompt.hide()
 			checkpoint_requested.emit(&"eden_dark_lord_defeated", progress)
 			_begin_ending()
-	# Emergency containment never counts as a defeat for an invoked specter.
-	if not Rect2(global_position + Vector2(40, -100), Vector2(1200, 850)).has_point(hero.global_position):
+	# The physical walls contain normal movement, including jumps at either end.
+	# Recover only beyond them, never from a strip inside the playable floor.
+	if not recovery_bounds.has_point(to_local(hero.global_position)):
 		hero.respawn_at($Arrival.global_position, hero.current_hearts, hero.current_healing_charges)
 		hero.controls_enabled = true
 

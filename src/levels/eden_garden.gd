@@ -5,6 +5,8 @@
 @export_multiline var arrival_thought: String = "Así que este es el Jardín del Edén... Tengo que encontrar al Señor Oscuro y recuperar la Manzana Sagrada."
 @export_multiline var final_door_thought: String = "He llegado hasta aquí... El Señor Oscuro debe estar al otro lado."
 @export_multiline var relic_thought: String = "El relicario está vibrando."
+@export_multiline var rope_thought: String = "Esa cuerda sostiene la puerta... Tal vez pueda romperla de alguna forma."
+@export var rope_hint_bounds := Rect2(4680, -64, 560, 368)
 @onready var elizabeth: Elizabeth = $Elizabeth
 @onready var camera: Camera2D = $Camera2D
 @onready var hud: ForestHUD = $Interface
@@ -99,6 +101,8 @@ func _physics_process(_delta: float) -> void:
 	if _in_arena:
 		hud.suppressed = arena.state == &"audience" or arena.state == &"ending"
 		return
+	if not _flag(&"rope_noticed") and not _flag(&"support_cut") and rope_hint_bounds.has_point(elizabeth.global_position):
+		hud.queue_thought("rope", rope_thought)
 	if elizabeth.global_position.x >= 7600 and not _flag(&"final_door_seen"):
 		hud.queue_thought("NF-002", final_door_thought)
 	if not _flag(&"relic_noticed") and not _flag(&"statue_right") and elizabeth.global_position.distance_to($Mechanisms/VeiledStatue.global_position) <= $RelicZone.activation_distance:
@@ -151,6 +155,7 @@ func _thought_shown(id: String) -> void:
 		"NF-001": _progress["arrival_seen"] = true
 		"NF-002": _progress["final_door_seen"] = true
 		"relic": _progress["relic_noticed"] = true
+		"rope": _progress["rope_noticed"] = true
 	_persist()
 
 func _persist() -> void: SaveManager.update_progress(_progress, SaveManager.EDEN_LEVEL)

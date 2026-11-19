@@ -39,10 +39,6 @@
 [ext_resource type="AudioStream" path="res://assets/audio/music/boss_loop.ogg" id="boss_music"]
 
 [ext_resource type="Script" path="res://src/levels/church_spider_population.gd" id="population"]
-[ext_resource type="PackedScene" path="res://scenes/world/exterior_backdrop.tscn" id="fixed_backdrop"]
-[ext_resource type="Script" path="res://src/world/exterior_backdrop_zone.gd" id="backdrop_zone"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/sky.png" id="exterior_sky"]
-
 [sub_resource type="RectangleShape2D" id="s0"]
 size = Vector2(96, 160)
 
@@ -62,10 +58,7 @@ recovery_frames = ExtResource("e3")
 item_names = {"bell_crank":"Manivela del Campanario"}
 metadata/svg_scale = 1.6
 metadata/svg_size = Vector2(9923.1055, 2594.5887)
-[node name="ExteriorUnderlay" type="CanvasLayer" parent="."]
-layer = -101
-
-[node name="Void" type="Polygon2D" parent="ExteriorUnderlay"]
+[node name="Void" type="Polygon2D" parent="."]
 z_index = -100
 color = Color(0.035, 0.032, 0.033, 1)
 polygon = PackedVector2Array(-1024,-4096,18432,-4096,18432,4096,-1024,4096)
@@ -269,19 +262,3 @@ battle_trim_db = -2.4
 [node name="CatacombAmbience" type="AudioStreamPlayer" parent="Soundscape"]
 stream = ExtResource("cave_ambience")
 bus = &"Game"
-
-[node name="ExteriorBackdrop" parent="." instance=ExtResource("fixed_backdrop")]
-actor_path = NodePath("../Elizabeth")
-original_backgrounds = Array[NodePath]([NodePath("../Geometry/Exterior/Sky"),NodePath("../Geometry/Exterior/SkyEntranceBlend")])
-
-[node name="Forecourt" type="Node2D" parent="ExteriorBackdrop/Rooms"]
-script = ExtResource("backdrop_zone")
-bounds = Rect2(0,-1024,832,1984)
-priority = 0
-landscape = ExtResource("exterior_sky")
-
-[node name="Entrance" type="Node2D" parent="ExteriorBackdrop/Rooms"]
-script = ExtResource("backdrop_zone")
-bounds = Rect2(832,-1024,768,1984)
-priority = 0
-landscape = ExtResource("exterior_sky")

@@ -24,12 +24,14 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/eden_specter.tscn" id="specter"]
 [ext_resource type="Script" path="res://src/enemies/encounter_limit.gd" id="limit"]
 
-[ext_resource type="PackedScene" path="res://scenes/world/exterior_backdrop.tscn" id="fixed_backdrop"]
-[ext_resource type="Script" path="res://src/world/exterior_backdrop_zone.gd" id="backdrop_zone"]
 
 [ext_resource type="Texture2D" path="res://assets/environments/eden_garden/edge.png" id="trim_edge"]
 [ext_resource type="Texture2D" path="res://assets/environments/eden_garden/platform.png" id="trim_platform"]
 [ext_resource type="Texture2D" path="res://assets/environments/eden_garden/corner.png" id="trim_corner"]
+[ext_resource type="Script" path="res://src/ui/room_light_status.gd" id="light_status"]
+[ext_resource type="Texture2D" path="res://assets/ui/abilities/light_lit.png" id="light_lit"]
+[ext_resource type="Texture2D" path="res://assets/ui/abilities/light_unlit.png" id="light_unlit"]
+[ext_resource type="Texture2D" path="res://assets/ui/abilities/light_unavailable.png" id="light_unavailable"]
 [sub_resource type="ShaderMaterial" id="background"]
 shader = ExtResource("background_shader")
 shader_parameter/light_garden = ExtResource("light_bg")
@@ -46,8 +48,6 @@ size = Vector2(496,912)
 size = Vector2(1072,48)
 [sub_resource type="RectangleShape2D" id="shape_LowerGarden"]
 size = Vector2(1248,528)
-[sub_resource type="RectangleShape2D" id="shape_LowerLeftWall"]
-size = Vector2(64,928)
 [sub_resource type="RectangleShape2D" id="shape_ThresholdFirst"]
 size = Vector2(112,528)
 [sub_resource type="RectangleShape2D" id="shape_MiddlePath"]
@@ -197,25 +197,6 @@ region_enabled = true
 region_rect = Rect2(0,0,3120.0,132)
 position = Vector2(-624.0,-265.6)
 scale = Vector2(0.4,0.4)
-
-[node name="LowerLeftWall" type="StaticBody2D" parent="Terrain"]
-position = Vector2(1216,1072)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Collision" type="CollisionShape2D" parent="Terrain/LowerLeftWall"]
-shape = SubResource("shape_LowerLeftWall")
-
-[node name="Stone" type="Polygon2D" parent="Terrain/LowerLeftWall"]
-texture = ExtResource("stone")
-texture_repeat = 2
-texture_scale = Vector2(2.5,2.5)
-polygon = PackedVector2Array(-32.0,-464.0,32.0,-464.0,32.0,464.0,-32.0,464.0)
-
-[node name="Edge" type="Line2D" parent="Terrain/LowerLeftWall"]
-points = PackedVector2Array(-32.0,-462.0,32.0,-462.0)
-width = 4.0
-default_color = Color(0.63,0.65,0.56,1)
 
 [node name="ThresholdFirst" type="StaticBody2D" parent="Terrain"]
 position = Vector2(2552.0,1272.0)
@@ -835,34 +816,6 @@ texture_repeat = 2
 texture_scale = Vector2(2.5,2.5)
 color = Color(1,1,1,1)
 
-[node name="ExteriorBackdrop" parent="." instance=ExtResource("fixed_backdrop")]
-actor_path = NodePath("../Elizabeth")
-original_backgrounds = Array[NodePath]([NodePath("../Background")])
-
-[node name="Arrival" type="Node2D" parent="ExteriorBackdrop/Rooms"]
-script = ExtResource("backdrop_zone")
-bounds = Rect2(0,-896,2608,2560)
-priority = 0
-landscape = ExtResource("light_bg")
-
-[node name="Ascent" type="Node2D" parent="ExteriorBackdrop/Rooms"]
-script = ExtResource("backdrop_zone")
-bounds = Rect2(2608,-896,3072,2560)
-priority = 0
-landscape = ExtResource("middle_bg")
-
-[node name="Relics" type="Node2D" parent="ExteriorBackdrop/Rooms"]
-script = ExtResource("backdrop_zone")
-bounds = Rect2(5680,-896,2512,2560)
-priority = 0
-landscape = ExtResource("dark_bg")
-
-[node name="FinalChamber" type="Node2D" parent="ExteriorBackdrop/Rooms"]
-script = ExtResource("backdrop_zone")
-bounds = Rect2(8192,-896,1344,2560)
-priority = 0
-landscape = ExtResource("dark_bg")
-
 [node name="LowerAccess01" type="StaticBody2D" parent="Terrain"]
 position = Vector2(3168.0,1112.0)
 collision_layer = 1
@@ -1037,3 +990,27 @@ position = Vector2(-704,-97.6)
 scale = Vector2(0.4,0.4)
 
 [editable path="FinalArena"]
+
+[node name="RoomLightStatus" type="Control" parent="Interface"]
+offset_left = 68.0
+offset_top = 68.0
+offset_right = 100.0
+offset_bottom = 100.0
+texture_filter = 4
+mouse_filter = 2
+script = ExtResource("light_status")
+lit_texture = ExtResource("light_lit")
+unlit_texture = ExtResource("light_unlit")
+unavailable_texture = ExtResource("light_unavailable")
+pulse_when_available = true
+show_unavailable_state = false
+
+[node name="Icon" type="TextureRect" parent="Interface/RoomLightStatus"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("light_unlit")

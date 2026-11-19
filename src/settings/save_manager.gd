@@ -12,7 +12,7 @@ var _completed_levels: Array[StringName] = []
 const DEFAULT_LEVEL: String = "res://scenes/levels/rabbit_burrow.tscn"
 const SAVE_VERSION: int = 14
 const EDEN_CHECKPOINTS: Array[StringName] = [&"eden_start", &"eden_plate", &"eden_rope", &"eden_final_gate", &"eden_guardians_entry", &"eden_guardians_defeated", &"eden_dark_lord_defeated", &"eden_completed"]
-const EDEN_PROGRESS_KEYS: Array[StringName] = [&"guardians_defeated", &"dark_lord_defeated", &"apple_collected", &"ending_seen", &"completed", &"plate_pressed", &"support_cut", &"statue_left", &"statue_right", &"relic_awakened", &"arrival_seen", &"final_door_seen", &"relic_noticed", &"boss_intro_seen"]
+const EDEN_PROGRESS_KEYS: Array[StringName] = [&"guardians_defeated", &"dark_lord_defeated", &"apple_collected", &"ending_seen", &"completed", &"plate_pressed", &"support_cut", &"statue_left", &"statue_right", &"relic_awakened", &"arrival_seen", &"final_door_seen", &"relic_noticed", &"boss_intro_seen", &"rope_noticed"]
 const CHURCH_LEVEL: String = "res://scenes/levels/church.tscn"
 const EDEN_LEVEL: String = "res://scenes/levels/eden_garden.tscn"
 const CHURCH_CHECKPOINTS: Array[StringName] = [&"church_start", &"crypt_landing", &"sword_recovered", &"trial_cleared", &"house_arrival", &"final_door", &"spider_entry", &"spider_defeated", &"church_completed"]
@@ -351,7 +351,9 @@ func restore_abilities(player: Elizabeth, data: Dictionary) -> void:
 	player.sword_damage = int(abilities.get("sword_damage",1))
 	player.can_ground_pound = abilities.get("ground_pound",false)
 	player.can_poison = abilities.get("poison",false)
-	player.attracts_healing = abilities.get("attracts_healing", false)
+	# Older church snapshots may record the pickup only in their progress flags.
+	# Promote that earned ability before transferring to the next level.
+	player.attracts_healing = abilities.get("attracts_healing", false) or (data.get("level", "") == CHURCH_LEVEL and data.get("progress", {}).get("attraction", false))
 	if player.room_light != null: player.room_light.enabled = abilities.get("room_light", false)
 
 func _legacy_abilities(data: Dictionary) -> Dictionary:
