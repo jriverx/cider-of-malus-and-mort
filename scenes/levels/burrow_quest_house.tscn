@@ -1,11 +1,11 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/house/interior.png" id="background"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/house/terrain/fill.png" id="fill"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/house/terrain/edge.png" id="edge"]
-[ext_resource type="PackedScene" path="res://scenes/world/burrow_door.tscn" id="door"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/npc_interior.png" id="background"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/soil_fill.png" id="fill"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/soil_edge.png" id="edge"]
+[ext_resource type="PackedScene" path="res://scenes/world/sheila_burrow_entrance.tscn" id="door"]
 [ext_resource type="PackedScene" path="res://scenes/npcs/burrow_rabbit.tscn" id="rabbit"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/quest/lever_pulley.png" id="lever"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/npc_lever.png" id="lever"]
 
 [sub_resource type="RectangleShape2D" id="FloorShape"]
 resource_local_to_scene = true
@@ -26,7 +26,7 @@ metadata/room_size = Vector2(1280, 720)
 [node name="Background" type="TextureRect" parent="."]
 z_index = -15
 offset_right = 1280.0
-offset_bottom = 720.0
+offset_bottom = 624.0
 texture = ExtResource("background")
 expand_mode = 1
 stretch_mode = 6
@@ -54,8 +54,8 @@ z_index = -1
 polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 20, 0, 20)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(0, 0, 2560, 0, 2560, 40, 0, 40)
-z_index = 1
+uv = PackedVector2Array(0, 0, 2560, 0, 2560, 120, 0, 120)
+z_index = -1
 
 [node name="Ceiling" type="StaticBody2D" parent="Terrain"]
 position = Vector2(0, 0)
@@ -76,8 +76,8 @@ z_index = -1
 polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 20, 0, 20)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(0, 0, 2560, 0, 2560, 40, 0, 40)
-z_index = 1
+uv = PackedVector2Array(0, 0, 2560, 0, 2560, 120, 0, 120)
+z_index = -1
 
 [node name="LeftWall" type="StaticBody2D" parent="Terrain"]
 position = Vector2(0, 24)
@@ -98,8 +98,8 @@ z_index = -1
 polygon = PackedVector2Array(0, 0, 24, 0, 24, 20, 0, 20)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(0, 0, 48, 0, 48, 40, 0, 40)
-z_index = 1
+uv = PackedVector2Array(0, 0, 48, 0, 48, 120, 0, 120)
+z_index = -1
 
 [node name="RightWall" type="StaticBody2D" parent="Terrain"]
 position = Vector2(1256, 24)
@@ -120,8 +120,8 @@ z_index = -1
 polygon = PackedVector2Array(0, 0, 24, 0, 24, 20, 0, 20)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(0, 0, 48, 0, 48, 40, 0, 40)
-z_index = 1
+uv = PackedVector2Array(0, 0, 48, 0, 48, 120, 0, 120)
+z_index = -1
 
 [node name="ExitDoor" parent="." instance=ExtResource("door")]
 position = Vector2(160, 624)
@@ -136,6 +136,6 @@ repeatable_conversations = true
 [node name="Lever" type="Sprite2D" parent="."]
 position = Vector2(1100, 560)
 texture = ExtResource("lever")
-scale = Vector2(0.48, 0.48)
+scale = Vector2(0.348958333, 0.348958333)
 centered = false
-offset = Vector2(-128, -504)
+offset = Vector2(-512, -1536)

@@ -12,15 +12,15 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pause"]
 [ext_resource type="PackedScene" path="res://scenes/world/level_checkpoint.tscn" id="checkpoint"]
 [ext_resource type="Script" path="res://src/world/forest_trigger.gd" id="trigger"]
-[ext_resource type="PackedScene" path="res://scenes/world/forest_water.tscn" id="water"]
-[ext_resource type="PackedScene" path="res://scenes/world/acorn_tree.tscn" id="oak"]
+[ext_resource type="PackedScene" path="res://scenes/world/sheila_forest_water.tscn" id="water"]
+[ext_resource type="PackedScene" path="res://scenes/world/sheila_acorn_tree.tscn" id="oak"]
 [ext_resource type="PackedScene" path="res://scenes/ui/interaction_hint.tscn" id="hint"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/background.png" id="forest"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/terrain/soil.png" id="soil"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/terrain/grass.png" id="grass"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/props/low_roots.png" id="roots"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/props/rock_platform.png" id="rock"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/props/entry_tree.png" id="tree"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/forest_background.png" id="forest"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/forest_soil.png" id="soil"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/grass.png" id="grass"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/low_roots.png" id="roots"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/rock_platform.png" id="rock"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/entry_tree.png" id="tree"]
 
 [ext_resource type="PackedScene" path="res://scenes/levels/burrow_galleries.tscn" id="galleries"]
 [ext_resource type="PackedScene" path="res://scenes/levels/burrow_quest_house.tscn" id="quest_house"]
@@ -32,7 +32,7 @@
 [ext_resource type="PackedScene" path="res://scenes/levels/royal_burrow.tscn" id="royal_controller"]
 [ext_resource type="PackedScene" path="res://scenes/ui/lore_reader.tscn" id="reader"]
 
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/cave/terrain/fill.png" id="bedrock"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/soil_fill.png" id="bedrock"]
 
 [sub_resource type="RectangleShape2D" id="Block1"]
 resource_local_to_scene = true
@@ -298,8 +298,8 @@ z_index = 2
 position = Vector2(360, -2)
 texture = ExtResource("roots")
 centered = false
-offset = Vector2(-512, -896)
-scale = Vector2(0.703125, 0.97)
+offset = Vector2(-627.000000000, -1097.250000000)
+scale = Vector2(0.574162679, 0.792089314)
 
 [node name="Passage2" type="Node2D" parent="Roots"]
 position = Vector2(8700, 624)
@@ -316,8 +316,8 @@ z_index = 2
 position = Vector2(270, -2)
 texture = ExtResource("roots")
 centered = false
-offset = Vector2(-512, -896)
-scale = Vector2(0.527344, 0.97)
+offset = Vector2(-627.000000000, -1097.250000000)
+scale = Vector2(0.430622214, 0.792089314)
 
 [node name="Passage3" type="Node2D" parent="Roots"]
 position = Vector2(25000, 624)
@@ -334,8 +334,8 @@ z_index = 2
 position = Vector2(300, -2)
 texture = ExtResource("roots")
 centered = false
-offset = Vector2(-512, -896)
-scale = Vector2(0.585938, 0.97)
+offset = Vector2(-627.000000000, -1097.250000000)
+scale = Vector2(0.478469308, 0.792089314)
 
 [node name="Ponds" type="Node2D" parent="."]
 
@@ -374,8 +374,8 @@ z_index = 2
 position = Vector2(168, -32)
 texture = ExtResource("rock")
 centered = false
-offset = Vector2(-256, -90)
-scale = Vector2(0.375, 0.625)
+offset = Vector2(-627.000000000, -220.429687500)
+scale = Vector2(0.153110048, 0.255183413)
 
 [node name="Rock2" type="StaticBody2D" parent="Ponds/Lake1/Platforms"]
 position = Vector2(408, 80)
@@ -389,8 +389,8 @@ z_index = 2
 position = Vector2(408, -48)
 texture = ExtResource("rock")
 centered = false
-offset = Vector2(-256, -90)
-scale = Vector2(0.375, 0.625)
+offset = Vector2(-627.000000000, -220.429687500)
+scale = Vector2(0.153110048, 0.255183413)
 
 [node name="Rock3" type="StaticBody2D" parent="Ponds/Lake1/Platforms"]
 position = Vector2(648, 88)
@@ -404,8 +404,8 @@ z_index = 2
 position = Vector2(648, -32)
 texture = ExtResource("rock")
 centered = false
-offset = Vector2(-256, -90)
-scale = Vector2(0.375, 0.625)
+offset = Vector2(-627.000000000, -220.429687500)
+scale = Vector2(0.153110048, 0.255183413)
 
 [node name="Rock4" type="StaticBody2D" parent="Ponds/Lake1/Platforms"]
 position = Vector2(888, 88)
@@ -419,8 +419,8 @@ z_index = 2
 position = Vector2(888, -32)
 texture = ExtResource("rock")
 centered = false
-offset = Vector2(-256, -90)
-scale = Vector2(0.375, 0.625)
+offset = Vector2(-627.000000000, -220.429687500)
+scale = Vector2(0.153110048, 0.255183413)
 
 [node name="Bed" type="StaticBody2D" parent="Ponds/Lake1"]
 position = Vector2(528, 228)
@@ -463,8 +463,8 @@ z_index = 2
 position = Vector2(168, -32)
 texture = ExtResource("rock")
 centered = false
-offset = Vector2(-256, -90)
-scale = Vector2(0.375, 0.625)
+offset = Vector2(-627.000000000, -220.429687500)
+scale = Vector2(0.153110048, 0.255183413)
 
 [node name="Rock2" type="StaticBody2D" parent="Ponds/Lake2/Platforms"]
 position = Vector2(408, 80)
@@ -478,8 +478,8 @@ z_index = 2
 position = Vector2(408, -48)
 texture = ExtResource("rock")
 centered = false
-offset = Vector2(-256, -90)
-scale = Vector2(0.375, 0.625)
+offset = Vector2(-627.000000000, -220.429687500)
+scale = Vector2(0.153110048, 0.255183413)
 
 [node name="Rock3" type="StaticBody2D" parent="Ponds/Lake2/Platforms"]
 position = Vector2(648, 88)
@@ -493,8 +493,8 @@ z_index = 2
 position = Vector2(648, -32)
 texture = ExtResource("rock")
 centered = false
-offset = Vector2(-256, -90)
-scale = Vector2(0.375, 0.625)
+offset = Vector2(-627.000000000, -220.429687500)
+scale = Vector2(0.153110048, 0.255183413)
 
 [node name="Rock4" type="StaticBody2D" parent="Ponds/Lake2/Platforms"]
 position = Vector2(888, 88)
@@ -508,8 +508,8 @@ z_index = 2
 position = Vector2(888, -32)
 texture = ExtResource("rock")
 centered = false
-offset = Vector2(-256, -90)
-scale = Vector2(0.375, 0.625)
+offset = Vector2(-627.000000000, -220.429687500)
+scale = Vector2(0.153110048, 0.255183413)
 
 [node name="Rock5" type="StaticBody2D" parent="Ponds/Lake2/Platforms"]
 position = Vector2(1128, 80)
@@ -523,8 +523,8 @@ z_index = 2
 position = Vector2(1128, -48)
 texture = ExtResource("rock")
 centered = false
-offset = Vector2(-256, -90)
-scale = Vector2(0.375, 0.625)
+offset = Vector2(-627.000000000, -220.429687500)
+scale = Vector2(0.153110048, 0.255183413)
 
 [node name="Bed" type="StaticBody2D" parent="Ponds/Lake2"]
 position = Vector2(648, 228)
@@ -567,8 +567,8 @@ z_index = 2
 position = Vector2(168, -32)
 texture = ExtResource("rock")
 centered = false
-offset = Vector2(-256, -90)
-scale = Vector2(0.375, 0.625)
+offset = Vector2(-627.000000000, -220.429687500)
+scale = Vector2(0.153110048, 0.255183413)
 
 [node name="Rock2" type="StaticBody2D" parent="Ponds/Lake3/Platforms"]
 position = Vector2(408, 80)
@@ -582,8 +582,8 @@ z_index = 2
 position = Vector2(408, -48)
 texture = ExtResource("rock")
 centered = false
-offset = Vector2(-256, -90)
-scale = Vector2(0.375, 0.625)
+offset = Vector2(-627.000000000, -220.429687500)
+scale = Vector2(0.153110048, 0.255183413)
 
 [node name="Rock3" type="StaticBody2D" parent="Ponds/Lake3/Platforms"]
 position = Vector2(648, 88)
@@ -597,8 +597,8 @@ z_index = 2
 position = Vector2(648, -32)
 texture = ExtResource("rock")
 centered = false
-offset = Vector2(-256, -90)
-scale = Vector2(0.375, 0.625)
+offset = Vector2(-627.000000000, -220.429687500)
+scale = Vector2(0.153110048, 0.255183413)
 
 [node name="Rock4" type="StaticBody2D" parent="Ponds/Lake3/Platforms"]
 position = Vector2(888, 88)
@@ -612,8 +612,8 @@ z_index = 2
 position = Vector2(888, -32)
 texture = ExtResource("rock")
 centered = false
-offset = Vector2(-256, -90)
-scale = Vector2(0.375, 0.625)
+offset = Vector2(-627.000000000, -220.429687500)
+scale = Vector2(0.153110048, 0.255183413)
 
 [node name="Bed" type="StaticBody2D" parent="Ponds/Lake3"]
 position = Vector2(528, 228)
@@ -656,8 +656,8 @@ position = Vector2(31300, 638)
 z_index = -2
 texture = ExtResource("tree")
 centered = false
-offset = Vector2(-512, -1020)
-scale = Vector2(0.6, 0.6)
+offset = Vector2(-627.000000000, -1249.101562500)
+scale = Vector2(0.489952153, 0.489952153)
 
 [node name="Interaction" type="Marker2D" parent="Ending"]
 position = Vector2(31300, 624)

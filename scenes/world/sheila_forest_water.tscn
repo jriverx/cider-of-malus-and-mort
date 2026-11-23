@@ -1,0 +1,11 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/world/forest_water.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/water_body.png" id="body"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/water_surface.png" id="surface"]
+[node name="ForestWater" instance=ExtResource("base")]
+[node name="Back" parent="." index="1"]
+texture = ExtResource("body")
+[node name="Surface" parent="." index="2"]
+texture = ExtResource("surface")
+[node name="Front" parent="." index="3"]
+texture = ExtResource("body")

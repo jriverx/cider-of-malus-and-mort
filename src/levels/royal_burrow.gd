@@ -54,6 +54,7 @@ extends Node2D
 @onready var mouse: BurrowRabbit = $"../MouseHouse/Mouse"
 @onready var note: LorePaper = $"../MouseHouse/Note"
 @onready var door: BurrowGate = $"../RoyalGallery/RoyalDoor"
+@onready var guardian_access: StaticBody2D = $"../RoyalGallery/GuardianAccess"
 @onready var exit_gate: BurrowGate = $"../RoyalArenaRoom/ExitGate"
 @onready var level_exit: LevelExit = $"../RoyalArenaRoom/LevelExit"
 @onready var reader: LoreReader = $"../LoreReader"
@@ -117,13 +118,14 @@ func restore(saved: Dictionary) -> void:
 		&"king_defeated", &"burrow_completed": marker = room.get_node("VictoryRespawn")
 	if marker != null:
 		# Older saves may precede the mandatory delivery for the royal door.
-		if id == &"king_entry" and route() != "helped": marker = galleries.get_node("GuardianRespawn")
+		if id in [&"guardian_entry", &"king_entry"] and not _guardian_access_open():
+			marker = galleries.get_node("BeforeGuardians")
 		_quest.set_sector(&"mouse_house" if id in [&"mouse_house", &"mouse_reward"] else &"royal")
 		_player.respawn_at(marker.global_position, saved.hearts, saved.charges)
 		_level.camera.reset_smoothing()
 		_level.camera.force_update_scroll()
 	var point_rank: int = SaveManager.CHECKPOINTS.find(id)
-	_guardian_checkpoint = point_rank >= SaveManager.CHECKPOINTS.find(&"guardian_entry")
+	_guardian_checkpoint = _guardian_access_open() and point_rank >= SaveManager.CHECKPOINTS.find(&"guardian_entry")
 	if _quest.sector in [&"royal", &"mouse_house"]: update_hud()
 
 func _flag(key: String) -> bool:
@@ -141,6 +143,14 @@ func guardians_defeated() -> int:
 func tools_collected() -> int:
 	return int(_flag("tool_crank")) + int(_flag("tool_stone"))
 
+func _guardian_access_open() -> bool:
+	return route() == "helped" or _flag("king_defeated") or _flag("level_completed")
+
+func _refresh_guardian_access() -> void:
+	var opened: bool = _guardian_access_open()
+	guardian_access.visible = not opened
+	guardian_access.get_node("Collision").set_deferred("disabled", opened)
+
 func _save(point: StringName) -> void:
 	_quest._save(point)
 
@@ -148,6 +158,7 @@ func _persist() -> void:
 	SaveManager.update_progress(_level.progress)
 
 func _refresh_tools_and_mouse() -> void:
+	_refresh_guardian_access()
 	for item: QuestTool in galleries.get_node("Tools").get_children():
 		item.set_taken(_flag(str(item.item_id)))
 	mouse.show()
@@ -283,6 +294,7 @@ func _on_mouse_dialogue_completed() -> void:
 	elif _dialogue_kind == &"delivery" and route() == "pending":
 		_level.progress["mouse_route"] = "helped"
 		_level.progress[&"sword_upgrade"] = true
+		_refresh_guardian_access()
 		_player.grant_sword_upgrade()
 		_save(&"mouse_reward")
 		# A later checkpoint must still retain the delivery, without replacing

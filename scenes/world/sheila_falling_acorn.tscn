@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/falling_acorn.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/acorn.png" id="art0"]
+
+[node name="falling_acorn" instance=ExtResource("base")]
+
+[node name="Art" parent="." index="0"]
+texture = ExtResource("art0")
+scale = Vector2(0.030622010, 0.030622010)
