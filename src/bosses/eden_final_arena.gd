@@ -3,6 +3,7 @@ extends Node2D
 
 signal checkpoint_requested(id: StringName, progress: Dictionary)
 signal ending_requested
+signal combat_started
 @export var hazard_scene: PackedScene
 @export var specter_scene: PackedScene
 @export var stream_scene: PackedScene
@@ -192,6 +193,7 @@ func _clear_hazards() -> void:
 
 func _start_lord() -> void:
 	state = &"dark"
+	combat_started.emit()
 	_set_title("Señor Oscuro")
 	lord.begin(hero)
 

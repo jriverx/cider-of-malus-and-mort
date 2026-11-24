@@ -1,7 +1,7 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://src/world/eden_mechanism.gd" id="script"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/stone.png" id="stone"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/relic_statue.png" id="statue"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/sheila/stone.png" id="stone"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/sheila/statue.png" id="statue"]
 [ext_resource type="Texture2D" path="res://assets/environments/church/puzzles/chain.png" id="chain"]
 [sub_resource type="RectangleShape2D" id="shape"]
 size = Vector2(104, 208)
@@ -26,7 +26,7 @@ shape = SubResource("shape")
 [node name="Statue" type="Sprite2D" parent="Art"]
 texture = ExtResource("statue")
 centered = false
-offset = Vector2(-627,-1199)
-scale = Vector2(0.20,0.20)
+offset = Vector2(-256,-1024)
+scale = Vector2(0.21,0.21)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {&"":SubResource("library")}

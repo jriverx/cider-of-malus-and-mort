@@ -1,7 +1,7 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://src/world/eden_mechanism.gd" id="script"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/plate_up.png" id="up"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/plate_down.png" id="down"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/sheila/plate.png" id="up"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/sheila/plate.png" id="down"]
 [sub_resource type="RectangleShape2D" id="shape"]
 size = Vector2(128,20)
 [sub_resource type="Animation" id="activate"]
@@ -27,7 +27,7 @@ shape = SubResource("shape")
 [node name="Plate" type="Sprite2D" parent="Art"]
 texture = ExtResource("up")
 centered = false
-offset = Vector2(-627,-707)
-scale = Vector2(0.14,0.14)
+offset = Vector2(-128,-48)
+scale = Vector2(0.5,0.5)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {&"":SubResource("library")}

@@ -13,21 +13,19 @@
 [ext_resource type="PackedScene" path="res://scenes/world/eden_seal_statue.tscn" id="statue"]
 [ext_resource type="Script" path="res://src/world/eden_relic_zone.gd" id="relic"]
 [ext_resource type="Shader" path="res://assets/environments/eden_garden/garden_blend.gdshader" id="background_shader"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/garden_light.png" id="light_bg"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/garden_tainted.png" id="middle_bg"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/garden_dark.png" id="dark_bg"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/stone.png" id="stone"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/sheila/light.png" id="light_bg"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/sheila/dark.jpeg" id="dark_bg"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/sheila/stone.png" id="stone"]
 [ext_resource type="Script" path="res://src/world/ladder_zone.gd" id="ladder"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/props/ladder.png" id="ladder_art"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/sheila/ladder.png" id="ladder_art"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/eden_mushroom.tscn" id="mushroom"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/eden_carnivore.tscn" id="carnivore"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/eden_bell_spawn.tscn" id="bell"]
 [ext_resource type="Script" path="res://src/enemies/encounter_limit.gd" id="limit"]
 
 
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/edge.png" id="trim_edge"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/platform.png" id="trim_platform"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/corner.png" id="trim_corner"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/sheila/edge.png" id="trim_edge"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/sheila/platform.png" id="trim_platform"]
 [ext_resource type="Script" path="res://src/ui/room_light_status.gd" id="light_status"]
 [ext_resource type="Texture2D" path="res://assets/ui/abilities/light_lit.png" id="light_lit"]
 [ext_resource type="Texture2D" path="res://assets/ui/abilities/light_unlit.png" id="light_unlit"]
@@ -36,7 +34,6 @@
 [sub_resource type="ShaderMaterial" id="background"]
 shader = ExtResource("background_shader")
 shader_parameter/light_garden = ExtResource("light_bg")
-shader_parameter/tainted_garden = ExtResource("middle_bg")
 shader_parameter/dark_garden = ExtResource("dark_bg")
 [sub_resource type="RectangleShape2D" id="ladder_shape"]
 size = Vector2(96,560)
@@ -900,90 +897,6 @@ region_enabled = true
 region_rect = Rect2(0,0,128,896)
 scale = Vector2(0.625,0.625)
 z_index = -2
-
-[node name="CornerLeft" type="Sprite2D" parent="Terrain/StartBank"]
-texture = ExtResource("trim_corner")
-centered = false
-position = Vector2(-384.0,-458.0)
-scale = Vector2(0.4,0.4)
-flip_h = false
-
-[node name="CornerRight" type="Sprite2D" parent="Terrain/StartBank"]
-texture = ExtResource("trim_corner")
-centered = false
-position = Vector2(-28.0,-458.0)
-scale = Vector2(0.4,0.4)
-flip_h = true
-
-[node name="CornerLeft" type="Sprite2D" parent="Terrain/FirstLanding"]
-texture = ExtResource("trim_corner")
-centered = false
-position = Vector2(-248.0,-458.0)
-scale = Vector2(0.4,0.4)
-flip_h = false
-
-[node name="CornerRight" type="Sprite2D" parent="Terrain/FirstLanding"]
-texture = ExtResource("trim_corner")
-centered = false
-position = Vector2(-164.0,-458.0)
-scale = Vector2(0.4,0.4)
-flip_h = true
-
-[node name="CornerLeft" type="Sprite2D" parent="Terrain/LowerGarden"]
-texture = ExtResource("trim_corner")
-centered = false
-position = Vector2(-624.0,-266.0)
-scale = Vector2(0.4,0.4)
-flip_h = false
-
-[node name="CornerRight" type="Sprite2D" parent="Terrain/LowerGarden"]
-texture = ExtResource("trim_corner")
-centered = false
-position = Vector2(212.0,-266.0)
-scale = Vector2(0.4,0.4)
-flip_h = true
-
-[node name="CornerLeft" type="Sprite2D" parent="Terrain/MiddlePath"]
-texture = ExtResource("trim_corner")
-centered = false
-position = Vector2(-264.0,-458.0)
-scale = Vector2(0.4,0.4)
-flip_h = false
-
-[node name="CornerRight" type="Sprite2D" parent="Terrain/MiddlePath"]
-texture = ExtResource("trim_corner")
-centered = false
-position = Vector2(-148.0,-458.0)
-scale = Vector2(0.4,0.4)
-flip_h = true
-
-[node name="CornerLeft" type="Sprite2D" parent="Terrain/LowerPath"]
-texture = ExtResource("trim_corner")
-centered = false
-position = Vector2(-384.0,-362.0)
-scale = Vector2(0.4,0.4)
-flip_h = false
-
-[node name="CornerRight" type="Sprite2D" parent="Terrain/LowerPath"]
-texture = ExtResource("trim_corner")
-centered = false
-position = Vector2(-28.0,-362.0)
-scale = Vector2(0.4,0.4)
-flip_h = true
-
-[node name="CornerLeft" type="Sprite2D" parent="Terrain/StatueWalk"]
-texture = ExtResource("trim_corner")
-centered = false
-position = Vector2(-1072.0,-458.0)
-scale = Vector2(0.4,0.4)
-flip_h = false
-
-[node name="CornerRight" type="Sprite2D" parent="Terrain/StatueWalk"]
-texture = ExtResource("trim_corner")
-centered = false
-position = Vector2(660.0,-458.0)
-scale = Vector2(0.4,0.4)
-flip_h = true
 
 [node name="Edge" type="Sprite2D" parent="FinalArena/Terrain/Floor"]
 texture = ExtResource("trim_edge")

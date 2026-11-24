@@ -38,6 +38,7 @@ func _ready() -> void:
 	$Gates/Final.opened.connect(func(): _checkpoint(&"eden_final_gate"))
 	$RelicZone.light_changed.connect(_on_relic)
 	arena.checkpoint_requested.connect(_arena_checkpoint)
+	arena.combat_started.connect($ExplorationMusic.stop)
 	arena.ending_requested.connect(func(): hud.hide())
 	arena.get_node("Ending").finished.connect(_ending_finished)
 	elizabeth.hearts_changed.connect(hud.get_node("HeartHUD").set_hearts)
@@ -125,7 +126,8 @@ func _update_camera() -> void:
 
 func _enter_arena() -> void:
 	if arena.active: return
-	$ExplorationMusic.stop()
+	if not _flag(&"dark_lord_defeated") and not $ExplorationMusic.playing:
+		$ExplorationMusic.play()
 	_in_arena = true
 	hud.clear_messages()
 	hud.set_objective("")

@@ -31,7 +31,7 @@
 [ext_resource type="Texture2D" path="res://assets/extras/thumbnails/church_map.png" id="thumb_church_map"]
 [ext_resource type="Texture2D" path="res://assets/extras/thumbnails/eden_guardian.png" id="thumb_designs_eden"]
 [ext_resource type="Texture2D" path="res://assets/extras/thumbnails/eden_pdf_1.png" id="thumb_eden_document"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/garden_light.png" id="thumb_eden_environment"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/sheila/light.png" id="thumb_eden_environment"]
 [ext_resource type="Script" path="res://src/ui/extra_character.gd" id="character"]
 
 [ext_resource type="Texture2D" path="res://assets/extras/thumbnails/eden_final_art.png" id="thumb_eden_final_art"]
@@ -1127,24 +1127,24 @@ tile_heights = Array[int]([1010])
 script = ExtResource("character")
 character_id = &"eden_asset_counterweight"
 title = "Contrapeso del Edén"
-thumbnail_path = "res://assets/environments/eden_garden/counterweight.png"
-texture_path = "res://assets/environments/eden_garden/counterweight.png"
-region = Rect2i(0,19,1236,1235)
-canvas_size = Vector2i(1254,1254)
+thumbnail_path = "res://assets/environments/eden_garden/sheila/weight.png"
+texture_path = "res://assets/environments/eden_garden/sheila/weight.png"
+region = Rect2i(0,0,256,384)
+canvas_size = Vector2i(256,384)
 
 [sub_resource type="Resource" id="eden_asset_counterweight_page"]
 script = ExtResource("page")
 title = "Contrapeso del Edén"
-pixel_size = Vector2i(1254,1254)
-tiles = Array[String](["res://assets/environments/eden_garden/counterweight.png"])
-tile_heights = Array[int]([1254])
+pixel_size = Vector2i(256,384)
+tiles = Array[String](["res://assets/environments/eden_garden/sheila/weight.png"])
+tile_heights = Array[int]([384])
 
 [sub_resource type="Resource" id="eden_asset_edge"]
 script = ExtResource("character")
 character_id = &"eden_asset_edge"
 title = "Borde de piedra"
-thumbnail_path = "res://assets/environments/eden_garden/edge.png"
-texture_path = "res://assets/environments/eden_garden/edge.png"
+thumbnail_path = "res://assets/environments/eden_garden/sheila/edge.png"
+texture_path = "res://assets/environments/eden_garden/sheila/edge.png"
 region = Rect2i(0,0,2172,132)
 canvas_size = Vector2i(2172,132)
 
@@ -1152,95 +1152,79 @@ canvas_size = Vector2i(2172,132)
 script = ExtResource("page")
 title = "Borde de piedra"
 pixel_size = Vector2i(2172,132)
-tiles = Array[String](["res://assets/environments/eden_garden/edge.png"])
+tiles = Array[String](["res://assets/environments/eden_garden/sheila/edge.png"])
 tile_heights = Array[int]([132])
 
 [sub_resource type="Resource" id="eden_asset_garden_dark"]
 script = ExtResource("character")
 character_id = &"eden_asset_garden_dark"
 title = "Jardín · oscuridad"
-thumbnail_path = "res://assets/environments/eden_garden/garden_dark.png"
-texture_path = "res://assets/environments/eden_garden/garden_dark.png"
-region = Rect2i(0,0,1536,1024)
-canvas_size = Vector2i(1536,1024)
+thumbnail_path = "res://assets/environments/eden_garden/sheila/dark.jpeg"
+texture_path = "res://assets/environments/eden_garden/sheila/dark.jpeg"
+region = Rect2i(0,0,1600,900)
+canvas_size = Vector2i(1600,900)
 
 [sub_resource type="Resource" id="eden_asset_garden_dark_page"]
 script = ExtResource("page")
 title = "Jardín · oscuridad"
-pixel_size = Vector2i(1536,1024)
-tiles = Array[String](["res://assets/environments/eden_garden/garden_dark.png"])
-tile_heights = Array[int]([1024])
+pixel_size = Vector2i(1600,900)
+tiles = Array[String](["res://assets/environments/eden_garden/sheila/dark.jpeg"])
+tile_heights = Array[int]([900])
 
 [sub_resource type="Resource" id="eden_asset_garden_light"]
 script = ExtResource("character")
 character_id = &"eden_asset_garden_light"
 title = "Jardín · luz"
-thumbnail_path = "res://assets/environments/eden_garden/garden_light.png"
-texture_path = "res://assets/environments/eden_garden/garden_light.png"
-region = Rect2i(0,0,1536,1024)
-canvas_size = Vector2i(1536,1024)
+thumbnail_path = "res://assets/environments/eden_garden/sheila/light.png"
+texture_path = "res://assets/environments/eden_garden/sheila/light.png"
+region = Rect2i(0,0,1672,941)
+canvas_size = Vector2i(1672,941)
 
 [sub_resource type="Resource" id="eden_asset_garden_light_page"]
 script = ExtResource("page")
 title = "Jardín · luz"
-pixel_size = Vector2i(1536,1024)
-tiles = Array[String](["res://assets/environments/eden_garden/garden_light.png"])
-tile_heights = Array[int]([1024])
-
-[sub_resource type="Resource" id="eden_asset_garden_tainted"]
-script = ExtResource("character")
-character_id = &"eden_asset_garden_tainted"
-title = "Jardín · corrupción"
-thumbnail_path = "res://assets/environments/eden_garden/garden_tainted.png"
-texture_path = "res://assets/environments/eden_garden/garden_tainted.png"
-region = Rect2i(0,0,1536,1024)
-canvas_size = Vector2i(1536,1024)
-
-[sub_resource type="Resource" id="eden_asset_garden_tainted_page"]
-script = ExtResource("page")
-title = "Jardín · corrupción"
-pixel_size = Vector2i(1536,1024)
-tiles = Array[String](["res://assets/environments/eden_garden/garden_tainted.png"])
-tile_heights = Array[int]([1024])
+pixel_size = Vector2i(1672,941)
+tiles = Array[String](["res://assets/environments/eden_garden/sheila/light.png"])
+tile_heights = Array[int]([941])
 
 [sub_resource type="Resource" id="eden_asset_plate_down"]
 script = ExtResource("character")
 character_id = &"eden_asset_plate_down"
 title = "Pulsador presionado"
-thumbnail_path = "res://assets/environments/eden_garden/plate_down.png"
-texture_path = "res://assets/environments/eden_garden/plate_down.png"
-region = Rect2i(0,23,1210,1205)
-canvas_size = Vector2i(1254,1254)
+thumbnail_path = "res://assets/environments/eden_garden/sheila/plate.png"
+texture_path = "res://assets/environments/eden_garden/sheila/plate.png"
+region = Rect2i(0,0,256,48)
+canvas_size = Vector2i(256,48)
 
 [sub_resource type="Resource" id="eden_asset_plate_down_page"]
 script = ExtResource("page")
 title = "Pulsador presionado"
-pixel_size = Vector2i(1254,1254)
-tiles = Array[String](["res://assets/environments/eden_garden/plate_down.png"])
-tile_heights = Array[int]([1254])
+pixel_size = Vector2i(256,48)
+tiles = Array[String](["res://assets/environments/eden_garden/sheila/plate.png"])
+tile_heights = Array[int]([48])
 
 [sub_resource type="Resource" id="eden_asset_plate_up"]
 script = ExtResource("character")
 character_id = &"eden_asset_plate_up"
 title = "Pulsador elevado"
-thumbnail_path = "res://assets/environments/eden_garden/plate_up.png"
-texture_path = "res://assets/environments/eden_garden/plate_up.png"
-region = Rect2i(7,31,1217,1187)
-canvas_size = Vector2i(1254,1254)
+thumbnail_path = "res://assets/environments/eden_garden/sheila/plate.png"
+texture_path = "res://assets/environments/eden_garden/sheila/plate.png"
+region = Rect2i(0,0,256,48)
+canvas_size = Vector2i(256,48)
 
 [sub_resource type="Resource" id="eden_asset_plate_up_page"]
 script = ExtResource("page")
 title = "Pulsador elevado"
-pixel_size = Vector2i(1254,1254)
-tiles = Array[String](["res://assets/environments/eden_garden/plate_up.png"])
-tile_heights = Array[int]([1254])
+pixel_size = Vector2i(256,48)
+tiles = Array[String](["res://assets/environments/eden_garden/sheila/plate.png"])
+tile_heights = Array[int]([48])
 
 [sub_resource type="Resource" id="eden_asset_platform"]
 script = ExtResource("character")
 character_id = &"eden_asset_platform"
 title = "Plataforma del Edén"
-thumbnail_path = "res://assets/environments/eden_garden/platform.png"
-texture_path = "res://assets/environments/eden_garden/platform.png"
+thumbnail_path = "res://assets/environments/eden_garden/sheila/platform.png"
+texture_path = "res://assets/environments/eden_garden/sheila/platform.png"
 region = Rect2i(0,0,1110,136)
 canvas_size = Vector2i(1110,136)
 
@@ -1248,72 +1232,72 @@ canvas_size = Vector2i(1110,136)
 script = ExtResource("page")
 title = "Plataforma del Edén"
 pixel_size = Vector2i(1110,136)
-tiles = Array[String](["res://assets/environments/eden_garden/platform.png"])
+tiles = Array[String](["res://assets/environments/eden_garden/sheila/platform.png"])
 tile_heights = Array[int]([136])
 
 [sub_resource type="Resource" id="eden_asset_pulley"]
 script = ExtResource("character")
 character_id = &"eden_asset_pulley"
 title = "Polea del Edén"
-thumbnail_path = "res://assets/environments/eden_garden/pulley.png"
-texture_path = "res://assets/environments/eden_garden/pulley.png"
-region = Rect2i(0,19,1251,1219)
-canvas_size = Vector2i(1254,1254)
+thumbnail_path = "res://assets/environments/eden_garden/sheila/pulley.png"
+texture_path = "res://assets/environments/eden_garden/sheila/pulley.png"
+region = Rect2i(0,0,512,768)
+canvas_size = Vector2i(512,768)
 
 [sub_resource type="Resource" id="eden_asset_pulley_page"]
 script = ExtResource("page")
 title = "Polea del Edén"
-pixel_size = Vector2i(1254,1254)
-tiles = Array[String](["res://assets/environments/eden_garden/pulley.png"])
-tile_heights = Array[int]([1254])
+pixel_size = Vector2i(512,768)
+tiles = Array[String](["res://assets/environments/eden_garden/sheila/pulley.png"])
+tile_heights = Array[int]([768])
 
 [sub_resource type="Resource" id="eden_asset_relic_statue"]
 script = ExtResource("character")
 character_id = &"eden_asset_relic_statue"
 title = "Estatua del relicario"
-thumbnail_path = "res://assets/environments/eden_garden/relic_statue.png"
-texture_path = "res://assets/environments/eden_garden/relic_statue.png"
-region = Rect2i(25,19,1203,1211)
-canvas_size = Vector2i(1254,1254)
+thumbnail_path = "res://assets/environments/eden_garden/sheila/statue.png"
+texture_path = "res://assets/environments/eden_garden/sheila/statue.png"
+region = Rect2i(0,0,512,1024)
+canvas_size = Vector2i(512,1024)
 
 [sub_resource type="Resource" id="eden_asset_relic_statue_page"]
 script = ExtResource("page")
 title = "Estatua del relicario"
-pixel_size = Vector2i(1254,1254)
-tiles = Array[String](["res://assets/environments/eden_garden/relic_statue.png"])
-tile_heights = Array[int]([1254])
+pixel_size = Vector2i(512,1024)
+tiles = Array[String](["res://assets/environments/eden_garden/sheila/statue.png"])
+tile_heights = Array[int]([1024])
 
 [sub_resource type="Resource" id="eden_asset_rope"]
 script = ExtResource("character")
 character_id = &"eden_asset_rope"
 title = "Cuerda del mecanismo"
-thumbnail_path = "res://assets/environments/eden_garden/rope.png"
-texture_path = "res://assets/environments/eden_garden/rope.png"
-region = Rect2i(57,39,1127,1191)
-canvas_size = Vector2i(1254,1254)
+thumbnail_path = "res://assets/environments/eden_garden/sheila/rope.png"
+texture_path = "res://assets/environments/eden_garden/sheila/rope.png"
+region = Rect2i(0,0,64,512)
+canvas_size = Vector2i(64,512)
 
 [sub_resource type="Resource" id="eden_asset_rope_page"]
 script = ExtResource("page")
 title = "Cuerda del mecanismo"
-pixel_size = Vector2i(1254,1254)
-tiles = Array[String](["res://assets/environments/eden_garden/rope.png"])
-tile_heights = Array[int]([1254])
+pixel_size = Vector2i(64,512)
+tiles = Array[String](["res://assets/environments/eden_garden/sheila/rope.png"])
+tile_heights = Array[int]([512])
 
 [sub_resource type="Resource" id="eden_asset_stone"]
 script = ExtResource("character")
 character_id = &"eden_asset_stone"
 title = "Piedra del Edén"
-thumbnail_path = "res://assets/environments/eden_garden/stone.png"
-texture_path = "res://assets/environments/eden_garden/stone.png"
-region = Rect2i(0,0,1254,1254)
-canvas_size = Vector2i(1254,1254)
+thumbnail_path = "res://assets/environments/eden_garden/sheila/stone.png"
+texture_path = "res://assets/environments/eden_garden/sheila/stone.png"
+region = Rect2i(0,0,1024,1024)
+canvas_size = Vector2i(1024,1024)
 
 [sub_resource type="Resource" id="eden_asset_stone_page"]
 script = ExtResource("page")
 title = "Piedra del Edén"
-pixel_size = Vector2i(1254,1254)
-tiles = Array[String](["res://assets/environments/eden_garden/stone.png"])
-tile_heights = Array[int]([1254])
+pixel_size = Vector2i(1024,1024)
+tiles = Array[String](["res://assets/environments/eden_garden/sheila/stone.png"])
+tile_heights = Array[int]([1024])
 
 [sub_resource type="Resource" id="eden_asset_look_up"]
 script = ExtResource("character")
@@ -1358,13 +1342,54 @@ texture_path = "res://assets/environments/church/items/attraction_charm.png"
 region = Rect2i(0,4,1228,1184)
 canvas_size = Vector2i(1232,1192)
 
+[sub_resource type="Resource" id="eden_asset_gate"]
+script = ExtResource("character")
+character_id = &"eden_asset_gate"
+title = "Portón del jardín"
+thumbnail_path = "res://assets/environments/eden_garden/sheila/gate.png"
+texture_path = "res://assets/environments/eden_garden/sheila/gate.png"
+region = Rect2i(0,0,192,880)
+canvas_size = Vector2i(192,880)
+
+[sub_resource type="Resource" id="eden_asset_gate_page"]
+script = ExtResource("page")
+title = "Portón del jardín"
+pixel_size = Vector2i(192,880)
+tiles = Array[String](["res://assets/environments/eden_garden/sheila/gate.png"])
+tile_heights = Array[int]([880])
+
+[sub_resource type="Resource" id="eden_asset_ladder"]
+script = ExtResource("character")
+character_id = &"eden_asset_ladder"
+title = "Escalera del jardín"
+thumbnail_path = "res://assets/environments/eden_garden/sheila/ladder.png"
+texture_path = "res://assets/environments/eden_garden/sheila/ladder.png"
+region = Rect2i(0,0,128,256)
+canvas_size = Vector2i(128,256)
+
+[sub_resource type="Resource" id="eden_asset_ladder_page"]
+script = ExtResource("page")
+title = "Escalera del jardín"
+pixel_size = Vector2i(128,256)
+tiles = Array[String](["res://assets/environments/eden_garden/sheila/ladder.png"])
+tile_heights = Array[int]([256])
+
 [sub_resource type="Resource" id="eden_environment_art"]
 script = ExtResource("document")
 document_id = &"eden_environment_art"
 title = "Escenarios y mecanismos del Edén"
 section = "Arte del Jardín del Edén"
 thumbnail = ExtResource("thumb_eden_environment")
-pages = Array[ExtResource("page")]([SubResource("eden_asset_corner_page"), SubResource("eden_asset_counterweight_page"), SubResource("eden_asset_edge_page"), SubResource("eden_asset_garden_dark_page"), SubResource("eden_asset_garden_light_page"), SubResource("eden_asset_garden_tainted_page"), SubResource("eden_asset_plate_down_page"), SubResource("eden_asset_plate_up_page"), SubResource("eden_asset_platform_page"), SubResource("eden_asset_pulley_page"), SubResource("eden_asset_relic_statue_page"), SubResource("eden_asset_rope_page"), SubResource("eden_asset_stone_page"), SubResource("eden_asset_look_up_page")])
+pages = Array[ExtResource("page")]([SubResource("eden_asset_corner_page"), SubResource("eden_asset_counterweight_page"), SubResource("eden_asset_edge_page"), SubResource("eden_asset_garden_dark_page"), SubResource("eden_asset_garden_light_page"), SubResource("eden_asset_plate_down_page"), SubResource("eden_asset_plate_up_page"), SubResource("eden_asset_platform_page"), SubResource("eden_asset_pulley_page"), SubResource("eden_asset_relic_statue_page"), SubResource("eden_asset_rope_page"), SubResource("eden_asset_stone_page"), SubResource("eden_asset_look_up_page"), SubResource("eden_asset_gate_page"), SubResource("eden_asset_ladder_page")])
+
+[sub_resource type="Resource" id="quarry_winch_asset"]
+script = ExtResource("character")
+character_id = &"quarry_winch"
+title = "Contrapeso de la cantera"
+thumbnail_path = "res://assets/environments/blemios_kingdom/sheila/mechanism_turn_00.png"
+texture_path = "res://assets/environments/blemios_kingdom/sheila/mechanism_turn_00.png"
+region = Rect2i(0,0,512,768)
+canvas_size = Vector2i(512,768)
 
 [resource]
 
@@ -1372,4 +1397,4 @@ script = ExtResource("catalog")
 
 documents = Array[ExtResource("document")]([SubResource("historia"), SubResource("personajes"), SubResource("madriguera"), SubResource("blemios"), SubResource("ratas"), SubResource("dragones"), SubResource("logo"), SubResource("designs_blemios"), SubResource("designs_burrow"), SubResource("designs_church"), SubResource("extra_doc_identity"), SubResource("extra_doc_church_storyboard"), SubResource("extra_doc_church_map"), SubResource("extra_doc_designs_eden"), SubResource("extra_doc_eden_document"), SubResource("eden_final_art"), SubResource("elizabeth_ending"), SubResource("eden_ending"), SubResource("eden_environment_art")])
 
-characters = Array[ExtResource("character")]([SubResource("character_elizabeth"), SubResource("character_rabbit"), SubResource("character_mandrake"), SubResource("character_mandrake_aggressive"), SubResource("character_pillbug"), SubResource("character_statue"), SubResource("character_rabbit_npc"), SubResource("character_mouse"), SubResource("character_king"), SubResource("character_king_released"), SubResource("character_blemio"), SubResource("character_blemio_thrower"), SubResource("character_blemio_warrior"), SubResource("character_mole"), SubResource("character_great_blemio"), SubResource("character_devil_fly"), SubResource("character_moth"), SubResource("character_spider_small"), SubResource("character_spider_medium"), SubResource("character_spider_large"), SubResource("character_ghost"), SubResource("character_spectral_spider"), SubResource("character_eden_carnivore"), SubResource("character_eden_mushroom"), SubResource("character_eden_bell"), SubResource("character_eden_specter"), SubResource("character_eden_serpent"), SubResource("character_dark_lord"), SubResource("character_eden_tree"), SubResource("character_sacred_apple"), SubResource("eden_asset_corner"), SubResource("eden_asset_counterweight"), SubResource("eden_asset_edge"), SubResource("eden_asset_garden_dark"), SubResource("eden_asset_garden_light"), SubResource("eden_asset_garden_tainted"), SubResource("eden_asset_plate_down"), SubResource("eden_asset_plate_up"), SubResource("eden_asset_platform"), SubResource("eden_asset_pulley"), SubResource("eden_asset_relic_statue"), SubResource("eden_asset_rope"), SubResource("eden_asset_stone"), SubResource("eden_asset_look_up"), SubResource("eden_asset_light_lit"), SubResource("eden_asset_light_unlit"), SubResource("eden_asset_attraction_charm")])
+characters = Array[ExtResource("character")]([SubResource("character_elizabeth"), SubResource("character_rabbit"), SubResource("character_mandrake"), SubResource("character_mandrake_aggressive"), SubResource("character_pillbug"), SubResource("character_statue"), SubResource("character_rabbit_npc"), SubResource("character_mouse"), SubResource("character_king"), SubResource("character_king_released"), SubResource("character_blemio"), SubResource("character_blemio_thrower"), SubResource("character_blemio_warrior"), SubResource("character_mole"), SubResource("quarry_winch_asset"), SubResource("character_great_blemio"), SubResource("character_devil_fly"), SubResource("character_moth"), SubResource("character_spider_small"), SubResource("character_spider_medium"), SubResource("character_spider_large"), SubResource("character_ghost"), SubResource("character_spectral_spider"), SubResource("character_eden_carnivore"), SubResource("character_eden_mushroom"), SubResource("character_eden_bell"), SubResource("character_eden_specter"), SubResource("character_eden_serpent"), SubResource("character_dark_lord"), SubResource("character_eden_tree"), SubResource("character_sacred_apple"), SubResource("eden_asset_corner"), SubResource("eden_asset_counterweight"), SubResource("eden_asset_edge"), SubResource("eden_asset_garden_dark"), SubResource("eden_asset_garden_light"), SubResource("eden_asset_plate_down"), SubResource("eden_asset_plate_up"), SubResource("eden_asset_platform"), SubResource("eden_asset_pulley"), SubResource("eden_asset_relic_statue"), SubResource("eden_asset_rope"), SubResource("eden_asset_stone"), SubResource("eden_asset_look_up"), SubResource("eden_asset_light_lit"), SubResource("eden_asset_light_unlit"), SubResource("eden_asset_gate"), SubResource("eden_asset_ladder"), SubResource("eden_asset_attraction_charm")])

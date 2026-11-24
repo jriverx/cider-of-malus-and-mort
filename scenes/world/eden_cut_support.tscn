@@ -1,8 +1,8 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://src/world/eden_mechanism.gd" id="script"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/pulley.png" id="pulley"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/rope.png" id="rope"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/counterweight.png" id="weight"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/sheila/pulley.png" id="pulley"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/sheila/rope.png" id="rope"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/sheila/weight.png" id="weight"]
 [sub_resource type="RectangleShape2D" id="shape"]
 size = Vector2(48,128)
 [sub_resource type="Animation" id="activate"]
@@ -30,28 +30,29 @@ position = Vector2(-8,-96)
 shape = SubResource("shape")
 [node name="Art" type="Node2D" parent="."]
 [node name="Mount" type="Sprite2D" parent="Art"]
+position = Vector2(30,0)
 z_index = -1
 texture = ExtResource("pulley")
 centered = false
-offset = Vector2(-916,-1022)
-scale = Vector2(0.45,0.45)
+offset = Vector2(-512,-768)
+scale = Vector2(0.32,0.32)
 [node name="Rope" type="Sprite2D" parent="Art"]
 position = Vector2(-8,-32)
 texture = ExtResource("rope")
 centered = false
-offset = Vector2(-627,-1159)
-scale = Vector2(0.13,0.13)
+offset = Vector2(-32,-512)
+scale = Vector2(0.24,0.24)
 [node name="Tether" type="Sprite2D" parent="Art"]
 position = Vector2(36,-140)
 texture = ExtResource("rope")
 centered = false
-offset = Vector2(-627,-1159)
-scale = Vector2(0.035,0.035)
+offset = Vector2(-32,-512)
+scale = Vector2(0.10,0.10)
 [node name="Counterweight" type="Sprite2D" parent="Art"]
 position = Vector2(36,-60)
 texture = ExtResource("weight")
 centered = false
-offset = Vector2(-627,-1101)
-scale = Vector2(0.08,0.08)
+offset = Vector2(-128,-384)
+scale = Vector2(0.20,0.20)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {&"":SubResource("library")}
