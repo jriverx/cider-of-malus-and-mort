@@ -1,0 +1,9 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/world/quarry_structure.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://assets/environments/blemios_kingdom/sheila/cracked.png" id="art"]
+[node name="QuarryStructure" instance=ExtResource("base")]
+
+[node name="Stone" parent="Art" index="0"]
+texture = ExtResource("art")
+position = Vector2(-48, -1.3)
+scale = Vector2(0.044198895, 0.044198895)

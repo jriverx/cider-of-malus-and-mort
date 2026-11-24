@@ -1,0 +1,9 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/world/burrow_ladder.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://assets/environments/blemios_kingdom/sheila/ladder.png" id="art"]
+[node name="BurrowLadder" instance=ExtResource("base")]
+
+[node name="Wood" parent="." index="1"]
+texture = ExtResource("art")
+scale = Vector2(0.099447514, 0.099447514)
+region_rect = Rect2(0, 0, 724, 9492.444319)
