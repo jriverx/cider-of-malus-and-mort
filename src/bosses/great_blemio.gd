@@ -11,9 +11,9 @@ signal ground_impact(point: Vector2)
 signal defeat_finished
 
 @export_group("Combate")
-@export_range(3, 1000, 1) var hits_to_defeat: int = 90
-@export var phase_two_hits: int = 60
-@export var phase_three_hits: int = 30
+@export_range(3, 1000, 1) var hits_to_defeat: int = 60
+@export var phase_two_hits: int = 40
+@export var phase_three_hits: int = 20
 @export var random_seed: int = 0
 @export var slam_preparation: float = 0.9
 @export var slam_duration: float = 0.25
@@ -26,6 +26,7 @@ signal defeat_finished
 @export var sweep_recovery: float = 1.6
 @export var roar_preparation: float = 0.85
 @export var roar_duration: float = 0.65
+## Maximum cover time after summoning; surviving minions remain in combat.
 @export_range(0.5, 20, 0.1) var summon_cover_duration: float = 6.0
 @export var decision_pause: float = 0.35
 @export var minimum_attacks_between_roars: int = 2
@@ -69,7 +70,7 @@ signal defeat_finished
 @onready var impact_audio: AudioStreamPlayer2D = $ImpactAudio
 
 var player: Elizabeth
-var remaining_hits: int = 90
+var remaining_hits: int = 60
 var dead: bool = false
 var phase: int = 1
 var state: StringName = &"staged"
@@ -136,9 +137,7 @@ func _physics_process(delta: float) -> void:
 		_elapsed += delta
 		_seek()
 		_apply_pose()
-		if _elapsed >= _duration:
-			_normals_since_roar = 0
-			_enter(&"recover", slam_recovery)
+		if _elapsed >= _duration: _finish_summon_cover()
 		return
 	var previous: float = _elapsed
 	var old_center: Vector2 = _damage_center()
@@ -336,9 +335,14 @@ func _sweep_can_reach_player() -> bool:
 	return Rect2(Vector2(minimum-sweep_size.x*0.5,-sweep_height-sweep_size.y*0.5), Vector2(maximum-minimum+sweep_size.x,sweep_size.y)).intersects(_player_rect())
 
 func minions_cleared() -> void:
-	# Clearing the adds allows a later summon; cover always has its own fixed duration.
+	if not minions_present: return
 	minions_present = false
+	if active and not dead and not _cancelled and state == &"waiting":
+		_finish_summon_cover()
 
+func _finish_summon_cover() -> void:
+	_normals_since_roar = 0
+	_enter(&"recover", slam_recovery)
 
 func _impact() -> void:
 	if not can_attack(): return

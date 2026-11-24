@@ -94,11 +94,6 @@ func _physics_process(delta: float) -> void:
 			elif not Rect2(global_position, Vector2(1280,900)).has_point(enemy.global_position):
 				enemy.global_position = record.spawn
 				enemy.velocity = Vector2.ZERO
-		if boss.state != &"waiting" and _records.size() < 2:
-			var living := false
-			for record: Dictionary in _records.values():
-				if not record.defeated: living = true
-			if not living: boss.minions_cleared()
 	_shake_left = maxf(0, _shake_left-delta)
 	_shake_time += delta
 	camera.offset = Vector2(sin(_shake_time*97),cos(_shake_time*73))*4*_shake_left/0.25 if _shake_left > 0 else Vector2.ZERO
@@ -147,22 +142,22 @@ func _spawn_free(point: Vector2) -> bool:
 	return get_world_2d().direct_space_state.intersect_shape(query,16).is_empty()
 
 func _create_adds(ticket: int) -> void:
-	if is_queued_for_deletion() or ticket != _generation or not active or boss.dead or player.dead or boss.state != &"waiting": return
+	if is_queued_for_deletion() or ticket != _generation or not active or boss.dead or player.dead or not boss.minions_present: return
 	var points: Array[Node] = $SpawnPoints.get_children()
 	points.sort_custom(func(a: Node2D,b: Node2D): return absf(a.global_position.x-player.global_position.x)>absf(b.global_position.x-player.global_position.x))
 	for marker: Marker2D in points:
 		if _records.size() == 2: break
 		if _spawn_free(marker.global_position): _add(_records.size(),marker.global_position,ticket)
-	# No waiting state is allowed to become stuck after an occupied spawn.
+	# Retry occupied spawn points even after the timed cover ends.
 	if _records.size() < 2: _retry_missing(ticket)
 
 func _retry_missing(ticket: int) -> void:
 	await get_tree().create_timer(0.2,false).timeout
-	if not is_queued_for_deletion() and ticket == _generation and active and not boss.dead and not player.dead and boss.state == &"waiting":
+	if not is_queued_for_deletion() and ticket == _generation and active and not boss.dead and not player.dead and boss.minions_present:
 		_fill_missing.call_deferred(ticket)
 
 func _fill_missing(ticket: int) -> void:
-	if is_queued_for_deletion() or ticket != _generation or not active or boss.dead or player.dead or boss.state != &"waiting": return
+	if is_queued_for_deletion() or ticket != _generation or not active or boss.dead or player.dead or not boss.minions_present: return
 	for marker: Marker2D in $SpawnPoints.get_children():
 		if _records.size() == 2: return
 		if _spawn_free(marker.global_position): _add(_records.size(),marker.global_position,ticket)
@@ -191,7 +186,7 @@ func _replace_add(id: int, ticket: int) -> void:
 func _add_died(id: int, ticket: int) -> void:
 	if ticket != _generation or not active or not _records.has(id): return
 	_records[id].defeated = true
-	if _records.size() < 2 and boss.state == &"waiting": return
+	if _records.size() != 2: return
 	for record: Dictionary in _records.values():
 		if not record.defeated: return
 	boss.minions_cleared()
