@@ -1,5 +1,5 @@
 [gd_scene format=3]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/terrain/fill.png" id="stone"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/terrain/stone.png" id="stone"]
 
 [sub_resource type="RectangleShape2D" id="shape_1"]
 size = Vector2(16512, 32)

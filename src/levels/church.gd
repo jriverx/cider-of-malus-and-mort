@@ -268,11 +268,11 @@ func _update_camera() -> void:
 	if elizabeth.global_position.x < $Geometry/Exterior/EntryRetainingWall.global_position.x:
 		next = Rect2(0, -512, 2816, 1984)
 	var size: float = INF
-	var surface: String = "sand"
+	var surface: String = "sand" if elizabeth.global_position.x < $Geometry/Exterior/EntryRetainingWall.global_position.x and elizabeth.global_position.y <= $Geometry/Exterior/ApproachGround.global_position.y + 8.0 else "stone"
 	for room: ChurchRoom in _rooms:
 		if Rect2(room.global_position, room.room_size - Vector2(0, 64)).has_point(elizabeth.global_position + Vector2(0, -64)) and room.room_size.x * room.room_size.y < size:
 			next = room.camera_bounds; size = room.room_size.x * room.room_size.y
-			surface = "wood" if room.theme == 3 else "stone"
+			surface = "stone"
 	elizabeth.get_node("Foley").surface_material = surface
 	if next == _camera_zone: return
 	_camera_zone = next

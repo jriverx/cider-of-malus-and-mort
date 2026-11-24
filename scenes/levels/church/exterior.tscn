@@ -1,20 +1,23 @@
 [gd_scene format=3]
-[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/sky.png" id="e0"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/terrain/fill.png" id="e1"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/terrain/sand.png" id="e2"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/backgrounds/exterior.png" id="e0"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/terrain/stone.png" id="e1"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/terrain/sand.png" id="e2"]
 [ext_resource type="Script" path="res://src/world/church_entrance_ladder.gd" id="e3"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/props/ladder.png" id="e4"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/props/ladder.png" id="e4"]
 [ext_resource type="Script" path="res://src/world/church_interactable.gd" id="e5"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/props/lectern.png" id="e6"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/props/lectern.png" id="e6"]
 [ext_resource type="PackedScene" path="res://scenes/world/quarry_structure.tscn" id="e7"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/terrain/sand_lid.png" id="e8"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/catacomb.png" id="e9"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/terrain/sand.png" id="e8"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/backgrounds/catacomb.png" id="e9"]
 [ext_resource type="Script" path="res://src/world/church_trigger.gd" id="e10"]
 
 [ext_resource type="Texture2D" path="res://assets/environments/church/terrain/earth_rim.png" id="earth_rim"]
 [ext_resource type="Texture2D" path="res://assets/environments/church/terrain/earth_cliff.png" id="earth_cliff"]
 [ext_resource type="Shader" path="res://assets/environments/church/terrain/earth_bank.gdshader" id="earth_bank_shader"]
 [ext_resource type="Shader" path="res://assets/environments/church/terrain/earth_overlay.gdshader" id="earth_overlay_shader"]
+
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/terrain/sand_cliff.png" id="cliff_cut"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/backgrounds/pit_depth.png" id="pit_depth"]
 
 [sub_resource type="RectangleShape2D" id="start"]
 size = Vector2(512, 960)
@@ -88,32 +91,32 @@ shader_parameter/erode_right = false
 position = Vector2(0, -512)
 texture = ExtResource("e0")
 centered = false
-texture_repeat = 2
+texture_repeat = 3
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(0, 0, 811.2068965517241, 941.0)
-scale = Vector2(1.9723698193411265, 1.9723698193411265)
+region_rect = Rect2(0, 0, 1333.33333333, 1546.66666667)
+scale = Vector2(1.2, 1.2)
 z_index = -30
 [node name="SkyEntranceBlend" type="Sprite2D" parent="."]
 position = Vector2(1600, -512)
 texture = ExtResource("e0")
 centered = false
-texture_repeat = 2
+texture_repeat = 3
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(811.2068965517241, 0, 97.3448275862069, 486.7241379310345)
-scale = Vector2(1.9723698193411265, 1.9723698193411265)
+region_rect = Rect2(1333.33333333, 0, 160, 800)
+scale = Vector2(1.2, 1.2)
 z_index = -30
 [node name="BuriedPassageBackground" type="Sprite2D" parent="."]
 position = Vector2(1472, 384)
-texture = ExtResource("e9")
+texture = ExtResource("e0")
 centered = false
-texture_repeat = 2
+texture_repeat = 3
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(1731.764705882353, -105.41176470588235, 150.58823529411765, 1129.4117647058824)
-scale = Vector2(0.85, 0.85)
-modulate = Color(0.69, 0.7, 0.73, 1)
+region_rect = Rect2(1226.66666667, 746.66666667, 106.66666667, 800)
+scale = Vector2(1.2, 1.2)
+modulate = Color(1, 1, 1, 1)
 z_index = -25
 
 [node name="StartGround" type="StaticBody2D" parent="."]
@@ -124,7 +127,7 @@ collision_mask = 0
 position = Vector2(256, 480)
 shape = SubResource("start")
 [node name="Art" type="Sprite2D" parent="StartGround"]
-texture = ExtResource("e2")
+texture = ExtResource("cliff_cut")
 centered = false
 texture_repeat = 2
 texture_filter = 2
@@ -142,7 +145,7 @@ collision_mask = 0
 position = Vector2(192, 480)
 shape = SubResource("middle")
 [node name="Art" type="Sprite2D" parent="MiddleGround"]
-texture = ExtResource("e2")
+texture = ExtResource("cliff_cut")
 centered = false
 texture_repeat = 2
 texture_filter = 2
@@ -160,7 +163,7 @@ collision_mask = 0
 position = Vector2(160, 480)
 shape = SubResource("approach")
 [node name="Art" type="Sprite2D" parent="ApproachGround"]
-texture = ExtResource("e2")
+texture = ExtResource("cliff_cut")
 centered = false
 texture_repeat = 2
 texture_filter = 2
@@ -251,8 +254,7 @@ progress_key = &"relic_slab"
 position = Vector2(0, 480)
 shape = SubResource("lid")
 [node name="Stone" parent="BreakableSlab/Art" index="0"]
-material = SubResource("packed_sand_material")
-texture = ExtResource("e8")
+texture = ExtResource("cliff_cut")
 position = Vector2(-64, 0)
 scale = Vector2(0.5, 0.5)
 texture_repeat = 2
@@ -299,7 +301,7 @@ texture_repeat = 2
 region_enabled = true
 region_rect = Rect2(0, 0, 2048, 724)
 modulate = Color(0.86, 0.85, 0.85, 1)
-
+visible = false
 [node name="SurfaceRim" type="Sprite2D" parent="MiddleGround"]
 position = Vector2(0, -68.5)
 texture = ExtResource("earth_rim")
@@ -312,7 +314,7 @@ texture_repeat = 2
 region_enabled = true
 region_rect = Rect2(2560, 0, 1536, 724)
 modulate = Color(0.86, 0.85, 0.85, 1)
-
+visible = false
 [node name="SurfaceRim" type="Sprite2D" parent="ApproachGround"]
 position = Vector2(0, -68.5)
 texture = ExtResource("earth_rim")
@@ -325,7 +327,7 @@ texture_repeat = 2
 region_enabled = true
 region_rect = Rect2(4608, 0, 1280, 724)
 modulate = Color(0.86, 0.85, 0.85, 1)
-
+visible = false
 [node name="SurfaceRim" type="Sprite2D" parent="BreakableSlab/Art" index="1"]
 position = Vector2(-64, -68.5)
 texture = ExtResource("earth_rim")
@@ -337,7 +339,7 @@ region_enabled = true
 region_rect = Rect2(5888, 0, 512, 724)
 material = SubResource("earth_rim_material")
 modulate = Color(0.86, 0.85, 0.85, 1)
-
+visible = false
 [node name="CliffEdgeRight" type="Sprite2D" parent="StartGround"]
 position = Vector2(434.5, -50)
 texture = ExtResource("earth_cliff")
@@ -349,7 +351,7 @@ region_enabled = true
 region_rect = Rect2(640, 0, 420, 1254)
 material = SubResource("earth_cliff_material")
 modulate = Color(0.86,0.85,0.85,1)
-
+visible = false
 [node name="CliffEdgeLeft" type="Sprite2D" parent="MiddleGround"]
 position = Vector2(77.5, -50)
 texture = ExtResource("earth_cliff")
@@ -361,7 +363,7 @@ region_enabled = true
 region_rect = Rect2(640, 0, 420, 1254)
 material = SubResource("earth_cliff_material")
 modulate = Color(0.86,0.85,0.85,1)
-
+visible = false
 [node name="CliffEdgeRight" type="Sprite2D" parent="MiddleGround"]
 position = Vector2(306.5, -50)
 texture = ExtResource("earth_cliff")
@@ -373,7 +375,7 @@ region_enabled = true
 region_rect = Rect2(640, 0, 420, 1254)
 material = SubResource("earth_cliff_material")
 modulate = Color(0.86,0.85,0.85,1)
-
+visible = false
 [node name="CliffEdgeLeft" type="Sprite2D" parent="ApproachGround"]
 position = Vector2(77.5, -50)
 texture = ExtResource("earth_cliff")
@@ -385,3 +387,61 @@ region_enabled = true
 region_rect = Rect2(640, 0, 420, 1254)
 material = SubResource("earth_cliff_material")
 modulate = Color(0.86,0.85,0.85,1)
+visible = false
+
+[node name="SurfaceCap" type="Sprite2D" parent="StartGround"]
+texture = ExtResource("e2")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(0, 768, 1024, 128)
+scale = Vector2(0.5, 0.5)
+
+material = SubResource("StartGround_edges")
+
+z_index = 1
+[node name="SurfaceCap" type="Sprite2D" parent="MiddleGround"]
+texture = ExtResource("e2")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(1280, 768, 768, 128)
+scale = Vector2(0.5, 0.5)
+
+material = SubResource("MiddleGround_edges")
+
+z_index = 1
+[node name="SurfaceCap" type="Sprite2D" parent="ApproachGround"]
+texture = ExtResource("e2")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(2304, 768, 640, 128)
+scale = Vector2(0.5, 0.5)
+
+material = SubResource("ApproachGround_edges")
+
+z_index = 1
+
+[node name="PitDepth" type="Sprite2D" parent="."]
+position = Vector2(0, 384)
+texture = ExtResource("pit_depth")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 1472, 960)
+z_index = -29
+[node name="SurfaceCap" type="Sprite2D" parent="BreakableSlab/Art"]
+texture = ExtResource("e8")
+position = Vector2(-64, 0)
+scale = Vector2(0.5, 0.5)
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(2944, 768, 256, 128)
+
+centered = false
+z_index = 1

@@ -1,9 +1,9 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://src/world/church_room.gd" id="room"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/house.png" id="bg"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/terrain/wood.png" id="wood"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/props/sconce_off.png" id="off"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/props/sconce_on.png" id="on"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/backgrounds/nave.png" id="bg"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/terrain/stone.png" id="wood"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/props/torch_off.png" id="off"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/props/torch_on.png" id="on"]
 
 
 [node name="Belfry" type="Node2D" groups=["church_rooms"]]
@@ -26,10 +26,10 @@ centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(9562.35, 271.059, 1920, 828.235)
-scale = Vector2(0.85, 0.85)
+region_rect = Rect2(10837.33333333, 66.66666667, 2176.00000000, 853.33333333)
+scale = Vector2(0.75, 0.75)
 z_index = -20
-modulate = Color(0.86, 0.82, 0.79, 1)
+modulate = Color(1, 1, 1, 1)
 
 [node name="Darkness" type="Polygon2D" parent="."]
 z_index = 90

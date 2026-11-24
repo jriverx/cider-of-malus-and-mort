@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/world/church_interactable.gd" id="interaction"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/items/light_charm.png" id="crystal"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/items/light_charm.png" id="crystal"]
 
 [node name="VigilCrystal" type="Node2D" groups=["church_interactions"]]
 script = ExtResource("interaction")

@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://src/world/church_latch.gd" id="latch"]
 [ext_resource type="Script" path="res://src/world/church_side_door_art.gd" id="art"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/props/door.png" id="leaf"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/terrain/wood.png" id="wood"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/props/door.png" id="leaf"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/terrain/stone.png" id="wood"]
 
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(32, 208)

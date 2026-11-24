@@ -1,9 +1,11 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://src/world/church_room.gd" id="e0"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/nave.png" id="e1"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/terrain/fill.png" id="e2"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/props/sconce_off.png" id="e3"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/props/sconce_on.png" id="e4"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/backgrounds/nave.png" id="e1"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/terrain/stone.png" id="e2"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/props/torch_off.png" id="e3"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/props/torch_on.png" id="e4"]
+
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/props/entrance_pier.png" id="entrance_pier"]
 
 [sub_resource type="RectangleShape2D" id="s0"]
 size = Vector2(1088, 64)
@@ -18,10 +20,6 @@ shader = SubResource("room_shadow")
 shader_parameter/bounds_start = Vector2(42,64)
 shader_parameter/bounds_end = Vector2(1174, 768)
 
-[sub_resource type="Shader" id="entrance_fade"]
-code = "shader_type canvas_item; varying float local_x; void vertex(){local_x=VERTEX.x;} void fragment(){COLOR.a*=smoothstep(0.0,180.0,local_x*0.85); }"
-[sub_resource type="ShaderMaterial" id="entrance_fade_material"]
-shader = SubResource("entrance_fade")
 
 [node name="EntryHall" type="Node2D" groups=["church_rooms"]]
 script = ExtResource("e0")
@@ -36,18 +34,16 @@ interior_inset = Vector4(42,64,42,64)
 enemies_path = NodePath("../../../Enemies")
 camera_bounds = Rect2(0, -512, 4736, 1008)
 [node name="Background" type="Sprite2D" parent="."]
-material = SubResource("entrance_fade_material")
 position = Vector2(0, 0)
 texture = ExtResource("e1")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(0, 0, 1430.5882352941178, 903.5294117647059)
-scale = Vector2(0.85, 0.85)
+scale = Vector2(0.75, 0.75)
 z_index = -20
-modulate = Color(0.84, 0.84, 0.86, 1)
-region_rect = Rect2(1731.764705882353, 120.47058823529414, 1430.5882352941178, 903.5294117647059)
+modulate = Color(1, 1, 1, 1)
+region_rect = Rect2(1962.66666667, -104.00000000, 1621.33333333, 1024.00000000)
 [node name="Floor128" type="StaticBody2D" parent="."]
 position = Vector2(128, 768)
 collision_layer = 1
@@ -122,3 +118,11 @@ scale_amount_max = 1.6
 color = Color(0.72,0.69,0.63,0.2)
 position = Vector2(608.0, 384.0)
 emission_rect_extents = Vector2(608.0, 384.0)
+
+[node name="EntrancePier" type="Sprite2D" parent="."]
+position = Vector2(-16, 768)
+texture = ExtResource("entrance_pier")
+offset = Vector2(0, -1072.5)
+scale = Vector2(0.358041958, 0.358041958)
+z_index = -15
+texture_filter = 2

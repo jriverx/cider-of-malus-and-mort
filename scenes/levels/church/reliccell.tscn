@@ -1,9 +1,9 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://src/world/church_room.gd" id="e0"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/catacomb.png" id="e1"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/terrain/fill.png" id="e2"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/props/sconce_off.png" id="e3"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/props/sconce_on.png" id="e4"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/backgrounds/catacomb.png" id="e1"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/terrain/stone.png" id="e2"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/props/torch_off.png" id="e3"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/props/torch_on.png" id="e4"]
 
 [sub_resource type="RectangleShape2D" id="s0"]
 size = Vector2(768, 64)
@@ -44,11 +44,10 @@ centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(0, 0, 903.5294117647059, 451.7647058823529)
-scale = Vector2(0.85, 0.85)
+scale = Vector2(0.80000000, 0.80000000)
 z_index = -20
-modulate = Color(0.69, 0.7, 0.73, 1)
-region_rect = Rect2(1731.764705882353, 572.2352941176471, 903.5294117647059, 451.7647058823529)
+modulate = Color(1, 1, 1, 1)
+region_rect = Rect2(1840.00000000, 544.00000000, 960.00000000, 480.00000000)
 [node name="Floor0" type="StaticBody2D" parent="."]
 position = Vector2(0, 384)
 collision_layer = 1
@@ -146,3 +145,14 @@ scale_amount_max = 1.6
 color = Color(0.72,0.69,0.63,0.2)
 position = Vector2(384.0, 192.0)
 emission_rect_extents = Vector2(384.0, 192.0)
+
+[node name="ShaftLining" type="Sprite2D" parent="."]
+position = Vector2(0, -576)
+texture = ExtResource("e1")
+centered = false
+texture_repeat = 2
+texture_filter = 2
+region_enabled = true
+region_rect = Rect2(1840, -176, 160, 720)
+scale = Vector2(0.8, 0.8)
+z_index = -19

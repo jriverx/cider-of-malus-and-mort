@@ -1,9 +1,9 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://src/world/church_room.gd" id="e0"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/nave.png" id="e1"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/terrain/fill.png" id="e2"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/props/sconce_off.png" id="e3"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/props/sconce_on.png" id="e4"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/backgrounds/nave.png" id="e1"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/terrain/stone.png" id="e2"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/props/torch_off.png" id="e3"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/props/torch_on.png" id="e4"]
 
 [sub_resource type="RectangleShape2D" id="s0"]
 size = Vector2(2816, 96)
@@ -40,11 +40,10 @@ centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(0, 0, 3312.9411764705883, 1581.1764705882354)
-scale = Vector2(0.85, 0.85)
+scale = Vector2(0.75, 0.75)
 z_index = -20
-modulate = Color(0.84, 0.84, 0.86, 1)
-region_rect = Rect2(15661.176470588236, -557.1764705882354, 3312.9411764705883, 1581.1764705882354)
+modulate = Color(1, 1, 1, 1)
+region_rect = Rect2(17749.33333333, -872.00000000, 3754.66666667, 1792.00000000)
 [node name="Floor0" type="StaticBody2D" parent="."]
 position = Vector2(0, 1344)
 collision_layer = 1
