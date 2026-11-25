@@ -1,9 +1,9 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://src/world/church_room.gd" id="e0"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/backgrounds/catacomb.png" id="e1"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/terrain/stone.png" id="e2"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/props/torch_off.png" id="e3"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/props/torch_on.png" id="e4"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/catacomb.png" id="e1"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/terrain/stone.png" id="e2"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/props/torch_off.png" id="e3"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/props/torch_on.png" id="e4"]
 
 [sub_resource type="RectangleShape2D" id="s0"]
 size = Vector2(1280, 64)

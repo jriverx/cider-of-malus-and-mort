@@ -1,9 +1,9 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://src/world/church_room.gd" id="room"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/backgrounds/nave.png" id="bg"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/terrain/stone.png" id="wood"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/props/torch_off.png" id="off"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/props/torch_on.png" id="on"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/nave.png" id="bg"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/terrain/stone.png" id="wood"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/props/torch_off.png" id="off"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/props/torch_on.png" id="on"]
 
 
 [node name="Mechanism" type="Node2D" groups=["church_rooms"]]

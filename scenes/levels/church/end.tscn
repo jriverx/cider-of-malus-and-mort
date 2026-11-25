@@ -1,15 +1,15 @@
 [gd_scene format=3]
 [ext_resource type="PackedScene" path="res://scenes/levels/church/apseapproach.tscn" id="approach"]
 [ext_resource type="PackedScene" path="res://scenes/levels/church/bosschamber.tscn" id="boss"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/terrain/stone.png" id="wood"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/terrain/stone.png" id="wood"]
 
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/backgrounds/nave.png" id="threshold_bg"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/nave.png" id="threshold_bg"]
 
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/backgrounds/nave.png" id="exit_background"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/terrain/stone.png" id="stone"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/nave.png" id="exit_background"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/terrain/stone.png" id="stone"]
 
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/props/exit_vault.png" id="exit_vault"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/backgrounds/exterior.png" id="garden_distance"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/props/exit_vault.png" id="exit_vault"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/exterior.png" id="garden_distance"]
 
 [sub_resource type="RectangleShape2D" id="passage_roof"]
 size = Vector2(768, 32)

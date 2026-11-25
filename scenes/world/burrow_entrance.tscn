@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/house/entrance.png" id="1_0rdrp"]
+
+[node name="BurrowDoor" type="Node2D" unique_id=1808223485]
+z_index = -2
+
+[node name="Door" type="Sprite2D" parent="." unique_id=1780492010]
+texture_filter = 2
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_0rdrp")
+centered = false
+offset = Vector2(-627, -1175)
+
+[node name="Facade" type="Sprite2D" parent="." unique_id=1402110622]
+visible = false
+texture_filter = 2
+scale = Vector2(0.28, 0.28)
+centered = false
+offset = Vector2(-627, -1153)
+
+[node name="HintAnchor" type="Marker2D" parent="." unique_id=1087760783]
+position = Vector2(0, -118)

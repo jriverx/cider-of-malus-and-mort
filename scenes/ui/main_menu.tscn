@@ -1,14 +1,12 @@
 [gd_scene format=3]
 
-[ext_resource type="AudioStream" path="res://assets/audio/menu/forest_storm_loop.ogg" id="storm"]
-[ext_resource type="AudioStream" path="res://assets/audio/menu/forest_day_loop.ogg" id="calm"]
-[ext_resource type="Script" path="res://src/audio/menu_ambience.gd" id="ambience"]
+[ext_resource type="AudioStream" path="res://assets/audio/menu/menu_loop.wav" id="menu_audio"]
 [ext_resource type="Script" path="res://src/ui/menu_button.gd" id="button"]
 [ext_resource type="Script" path="res://src/ui/main_menu.gd" id="script"]
 [ext_resource type="Theme" path="res://assets/ui/menu/menu_theme.tres" id="theme"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/logo_circle.png" id="logo"]
-[ext_resource type="PackedScene" path="res://scenes/ui/menu_forest.tscn" id="backdrop"]
-[ext_resource type="Theme" path="res://assets/ui/menu/main_navigation_theme.tres" id="navigation"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/home_artwork.png" id="logo"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu_background.tscn" id="backdrop"]
+[ext_resource type="Theme" path="res://assets/ui/menu/home_navigation_theme.tres" id="navigation"]
 [ext_resource type="PackedScene" path="res://scenes/ui/level_select.tscn" id="levels"]
 [ext_resource type="PackedScene" path="res://scenes/ui/options_menu.tscn" id="options"]
 [ext_resource type="PackedScene" path="res://scenes/ui/menu_hints.tscn" id="hints"]
@@ -16,16 +14,6 @@
 [ext_resource type="FontFile" path="res://assets/fonts/UnifrakturCook-Bold.ttf" id="font"]
 
 [sub_resource type="StyleBoxEmpty" id="transparent"]
-
-[sub_resource type="Gradient" id="shade_gradient"]
-offsets = PackedFloat32Array(0, 0.24, 0.48, 0.72, 1)
-colors = PackedColorArray(0.005, 0.007, 0.008, 0.82, 0.005, 0.007, 0.008, 0.64, 0.005, 0.007, 0.008, 0.2, 0, 0, 0, 0, 0, 0, 0, 0)
-[sub_resource type="GradientTexture2D" id="shade"]
-gradient = SubResource("shade_gradient")
-width = 1280
-height = 720
-fill_from = Vector2(0, 0)
-fill_to = Vector2(1, 0)
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -40,13 +28,14 @@ script = ExtResource("script")
 [node name="Background" parent="." instance=ExtResource("backdrop")]
 layout_mode = 1
 
-[node name="Readability" type="TextureRect" parent="."]
+[node name="HomeArtwork" type="TextureRect" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-texture = SubResource("shade")
+texture = ExtResource("logo")
 expand_mode = 1
+stretch_mode = 6
 
 [node name="OptionsShade" type="ColorRect" parent="."]
 visible = false
@@ -60,77 +49,67 @@ mouse_filter = 2
 color = Color(0.008, 0.006, 0.01, 0.38)
 
 [node name="Home" type="MarginContainer" parent="."]
-anchors_preset = 15
+anchors_preset = 0
+anchor_left = 0.727
+anchor_top = 0.43
 anchor_right = 1.0
-anchor_bottom = 1.0
-theme_override_constants/margin_left = 64
-theme_override_constants/margin_top = 40
-theme_override_constants/margin_right = 64
-theme_override_constants/margin_bottom = 40
+anchor_bottom = 0.94
+mouse_filter = 2
 
 [node name="Columns" type="VBoxContainer" parent="Home"]
 layout_mode = 2
 theme_override_constants/separation = 32
 
-[node name="Logo" type="TextureRect" parent="Home/Columns"]
-layout_mode = 2
-custom_minimum_size = Vector2(228, 228)
-size_flags_horizontal = 0
-mouse_filter = 2
-texture = ExtResource("logo")
-expand_mode = 1
-stretch_mode = 5
-
 [node name="Buttons" type="VBoxContainer" parent="Home/Columns"]
 layout_mode = 2
-custom_minimum_size = Vector2(310, 0)
-size_flags_horizontal = 0
+custom_minimum_size = Vector2(0, 0)
+size_flags_horizontal = 3
 theme = ExtResource("navigation")
 theme_override_constants/separation = 8
 
 [node name="Play" type="Button" parent="Home/Columns/Buttons"]
 script = ExtResource("button")
-custom_minimum_size = Vector2(310, 46)
+custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
-text = "Jugar"
-alignment = 0
+text = "Nueva partida"
+alignment = 2
 
 [node name="Continue" type="Button" parent="Home/Columns/Buttons"]
 visible = false
 script = ExtResource("button")
-custom_minimum_size = Vector2(310, 46)
+custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 text = "Continuar"
-alignment = 0
+alignment = 2
 
 [node name="NewGame" type="Button" parent="Home/Columns/Buttons"]
 visible = false
 script = ExtResource("button")
-custom_minimum_size = Vector2(310, 46)
+custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 text = "Nueva partida"
-alignment = 0
+alignment = 2
 
 [node name="Options" type="Button" parent="Home/Columns/Buttons"]
 script = ExtResource("button")
-custom_minimum_size = Vector2(310, 46)
+custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 text = "Opciones"
-alignment = 0
+alignment = 2
 
 [node name="Extras" type="Button" parent="Home/Columns/Buttons"]
 script = ExtResource("button")
-custom_minimum_size = Vector2(310, 46)
+custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 text = "Extras"
-alignment = 0
+alignment = 2
 
 [node name="Quit" type="Button" parent="Home/Columns/Buttons"]
 script = ExtResource("button")
-custom_minimum_size = Vector2(310, 46)
+custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 text = "Salir"
-alignment = 0
+alignment = 2
 
 [node name="LevelSelect" parent="." instance=ExtResource("levels")]
 visible = false
@@ -200,7 +179,7 @@ vertical_alignment = 1
 [node name="Cancel" type="Button" parent="NewGameConfirmation/Center/Panel/List"]
 script = ExtResource("button")
 custom_minimum_size = Vector2(336, 52)
-size_flags_horizontal = 0
+size_flags_horizontal = 3
 theme = ExtResource("navigation")
 alignment = 0
 layout_mode = 2
@@ -210,7 +189,7 @@ focus_neighbor_bottom = NodePath("../Confirm")
 [node name="Confirm" type="Button" parent="NewGameConfirmation/Center/Panel/List"]
 script = ExtResource("button")
 custom_minimum_size = Vector2(336, 52)
-size_flags_horizontal = 0
+size_flags_horizontal = 3
 theme = ExtResource("navigation")
 alignment = 0
 layout_mode = 2
@@ -229,9 +208,6 @@ offset_right = -64.0
 offset_bottom = -20.0
 
 [node name="MenuAmbience" type="AudioStreamPlayer" parent="."]
-script = ExtResource("ambience")
-storm_stream = ExtResource("storm")
-calm_stream = ExtResource("calm")
-storm_trim_db = 3.5
-calm_trim_db = 6.3
-bus = &"Game"
+stream = ExtResource("menu_audio")
+autoplay = true
+bus = &"Music"

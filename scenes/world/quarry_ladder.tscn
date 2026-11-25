@@ -1,41 +1,65 @@
 [gd_scene format=3]
-[ext_resource type="Script" path="res://src/world/quarry_ladder.gd" id="script"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/props/ladder.png" id="wood"]
+
+[ext_resource type="Script" path="res://src/world/quarry_ladder.gd" id="1_ybwy0"]
+[ext_resource type="Texture2D" path="res://assets/environments/blemios_kingdom/props/ladder.png" id="2_x37sa"]
+
 [sub_resource type="RectangleShape2D" id="s0"]
-size = Vector2(96,624)
+size = Vector2(96, 624)
+
 [sub_resource type="Animation" id="a1"]
-resource_name = &"deploy"
+resource_name = "deploy"
 length = 0.8
 step = 0.0625
 tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath("Wood:region_rect")
 tracks/0/interp = 1
-tracks/0/enabled = true
-tracks/0/keys = {"times":PackedFloat32Array(0,0.8),"transitions":PackedFloat32Array(1,1),"update":0,"values":[Rect2(0,0,128,113.7778),Rect2(0,0,128,1109.3333)]}
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Rect2(0, 0, 724, 643.55566), Rect2(0, 0, 724, 6274.6665)]
+}
 tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
 tracks/1/path = NodePath("Wood:position")
 tracks/1/interp = 1
-tracks/1/enabled = true
-tracks/1/keys = {"times":PackedFloat32Array(0,0.8),"transitions":PackedFloat32Array(1,1),"update":0,"values":[Vector2(-36,416),Vector2(-36,-144)]}
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-36, 416), Vector2(-36, -144)]
+}
+
 [sub_resource type="AnimationLibrary" id="lib2"]
-_data = {&"deploy":SubResource("a1")}
-[node name="QuarryLadder" type="Area2D" groups=["ladders"]]
-script = ExtResource("script")
+_data = {
+&"deploy": SubResource("a1")
+}
+
+[node name="QuarryLadder" type="Area2D" unique_id=634072671 groups=["ladders"]]
 collision_layer = 4
 collision_mask = 2
-requires_jump_exit = true
+script = ExtResource("1_ybwy0")
 top_platform_path = NodePath("")
-[node name="Collision" type="CollisionShape2D" parent="."]
-position = Vector2(0,168)
+requires_jump_exit = true
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1567129979]
+position = Vector2(0, 168)
 shape = SubResource("s0")
-[node name="Wood" type="Sprite2D" parent="."]
-position = Vector2(-36,-144)
-texture = ExtResource("wood")
-centered = false
+
+[node name="Wood" type="Sprite2D" parent="." unique_id=932247283]
 z_index = -1
 texture_repeat = 3
+position = Vector2(-36, -144)
+scale = Vector2(0.09944751, 0.09944751)
+texture = ExtResource("2_x37sa")
+centered = false
 region_enabled = true
-region_rect = Rect2(0,0,128,1109.3333)
-scale = Vector2(0.5625,0.5625)
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {"":SubResource("lib2")}
+region_rect = Rect2(0, 0, 724, 6274.6665)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=965780308]
+libraries/ = SubResource("lib2")

@@ -1,7 +1,7 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://src/world/eden_mechanism.gd" id="script"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/sheila/plate.png" id="up"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/sheila/plate.png" id="down"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/mechanisms/plate.png" id="up"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/mechanisms/plate.png" id="down"]
 [sub_resource type="RectangleShape2D" id="shape"]
 size = Vector2(128,20)
 [sub_resource type="Animation" id="activate"]

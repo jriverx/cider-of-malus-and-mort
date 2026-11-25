@@ -1,8 +1,8 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://src/world/eden_mechanism.gd" id="script"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/sheila/pulley.png" id="pulley"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/sheila/rope.png" id="rope"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/sheila/weight.png" id="weight"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/mechanisms/pulley.png" id="pulley"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/mechanisms/rope.png" id="rope"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/mechanisms/weight.png" id="weight"]
 [sub_resource type="RectangleShape2D" id="shape"]
 size = Vector2(48,128)
 [sub_resource type="Animation" id="activate"]

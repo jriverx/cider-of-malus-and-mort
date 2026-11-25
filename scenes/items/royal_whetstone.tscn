@@ -1,25 +1,25 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/world/quest_tool.gd" id="script"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/props/royal_whetstone.png" id="art"]
+[ext_resource type="Script" path="res://src/world/quest_tool.gd" id="1_yjtso"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/props/whetstone.png" id="2_8uanu"]
 
-[sub_resource type="RectangleShape2D" id="Pickup"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_efosc"]
 resource_local_to_scene = true
 size = Vector2(88, 72)
 
-[node name="QuestTool" type="Area2D"]
-script = ExtResource("script")
-item_id = &"tool_stone"
+[node name="royal_whetstone" type="Area2D" unique_id=1621802795]
 collision_layer = 0
 collision_mask = 2
 monitorable = false
+script = ExtResource("1_yjtso")
+item_id = &"tool_stone"
 
-[node name="Art" type="Sprite2D" parent="."]
-texture = ExtResource("art")
-scale = Vector2(0.3, 0.3)
+[node name="Art" type="Sprite2D" parent="." unique_id=72927998]
+scale = Vector2(0.075, 0.075)
+texture = ExtResource("2_8uanu")
 centered = false
-offset = Vector2(-128, -248)
+offset = Vector2(-627, -1157)
 
-[node name="Collision" type="CollisionShape2D" parent="."]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=542706946]
 position = Vector2(0, -36)
-shape = SubResource("Pickup")
+shape = SubResource("RectangleShape2D_efosc")

@@ -1,7 +1,7 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://src/world/church_puzzle_slab.gd" id="code"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/terrain/stone.png" id="stone"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/puzzles/crown.png" id="glyph"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/terrain/stone.png" id="stone"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/puzzles/crown.png" id="glyph"]
 
 [sub_resource type="RectangleShape2D" id="shape_1"]
 size = Vector2(192, 64)

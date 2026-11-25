@@ -32,9 +32,13 @@ func _ready() -> void:
 	levels.back_requested.connect(_back_from_levels)
 	levels.level_selected.connect(_start_level)
 	options.back_requested.connect(_back_from_options)
-	home.visibility_changed.connect(func(): $HomeHints.visible = home.visible)
+	home.visibility_changed.connect(func():
+		$HomeHints.visible = home.visible
+		$HomeArtwork.visible = home.visible)
 	_refresh_save_buttons()
-	_first_button().grab_focus()
+	# Mouse users start without a preselected item. Tab/arrows/gamepad
+	# choose a focus target when navigation actually begins.
+	get_viewport().gui_release_focus()
 
 
 func _show_levels() -> void:
@@ -105,16 +109,19 @@ func _start_level(scene_path: String) -> void:
 		push_error("No se pudo abrir el nivel: %s" % error_string(error))
 
 func _first_button() -> Button:
-	return continue_button if SaveManager.has_save() else play
+	return new_game_button if SaveManager.has_save() else play
 
 func _refresh_save_buttons() -> void:
 	var exists: bool = SaveManager.has_save()
 	play.visible = not exists
-	continue_button.visible = exists
+	continue_button.visible = true
+	continue_button.disabled = not exists
 	new_game_button.visible = exists
+	if exists:
+		new_game_button.get_parent().move_child(new_game_button, 0)
 	var buttons: Array[Button] = []
 	if exists:
-		buttons.assign([continue_button, new_game_button, settings, extras_button, $Home/Columns/Buttons/Quit])
+		buttons.assign([new_game_button, continue_button, settings, extras_button, $Home/Columns/Buttons/Quit])
 	else:
 		buttons.assign([play, settings, extras_button, $Home/Columns/Buttons/Quit])
 	for i: int in buttons.size():
@@ -143,6 +150,11 @@ func _confirm_new_game() -> void:
 	_show_levels()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if home.visible and get_viewport().gui_get_focus_owner() == null and not event.is_echo():
+		if event.is_action_pressed("ui_down") or event.is_action_pressed("ui_up"):
+			_first_button().grab_focus()
+			get_viewport().set_input_as_handled()
+			return
 	if confirmation.visible and event.is_action_pressed("ui_cancel") and not event.is_echo():
 		get_viewport().set_input_as_handled()
 		_cancel_new_game()

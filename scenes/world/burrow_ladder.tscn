@@ -1,29 +1,29 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/world/ladder_zone.gd" id="script"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/props/ladder.png" id="wood"]
+[ext_resource type="Script" path="res://src/world/ladder_zone.gd" id="1_hvakq"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/props/ladder.png" id="2_usq4h"]
 
-[sub_resource type="RectangleShape2D" id="ClimbingArea"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_shhx7"]
 resource_local_to_scene = true
 size = Vector2(96, 912)
 
-[node name="BurrowLadder" type="Area2D" groups=["ladders"]]
+[node name="BurrowLadder" type="Area2D" unique_id=538291000 groups=["ladders"]]
 collision_layer = 4
 collision_mask = 2
-script = ExtResource("script")
-requires_jump_exit = true
+script = ExtResource("1_hvakq")
 top_platform_path = NodePath("")
+requires_jump_exit = true
 
-[node name="Collision" type="CollisionShape2D" parent="."]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1389967934]
 position = Vector2(0, 312)
-shape = SubResource("ClimbingArea")
+shape = SubResource("RectangleShape2D_shhx7")
 
-[node name="Wood" type="Sprite2D" parent="."]
-position = Vector2(-36, -176)
+[node name="Wood" type="Sprite2D" parent="." unique_id=1831110340]
 z_index = -2
-texture = ExtResource("wood")
-texture_repeat = 2
+texture_repeat = 3
+position = Vector2(-36, -176)
+scale = Vector2(0.09944751, 0.09944751)
+texture = ExtResource("2_usq4h")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 0, 128, 1678.2222)
-scale = Vector2(0.5625, 0.5625)
+region_rect = Rect2(0, 0, 724, 9492.444)

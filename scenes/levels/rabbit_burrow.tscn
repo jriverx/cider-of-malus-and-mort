@@ -12,15 +12,15 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pause"]
 [ext_resource type="PackedScene" path="res://scenes/world/level_checkpoint.tscn" id="checkpoint"]
 [ext_resource type="Script" path="res://src/world/forest_trigger.gd" id="trigger"]
-[ext_resource type="PackedScene" path="res://scenes/world/sheila_forest_water.tscn" id="water"]
-[ext_resource type="PackedScene" path="res://scenes/world/sheila_acorn_tree.tscn" id="oak"]
+[ext_resource type="PackedScene" path="res://scenes/world/forest_water.tscn" id="water"]
+[ext_resource type="PackedScene" path="res://scenes/world/acorn_tree.tscn" id="oak"]
 [ext_resource type="PackedScene" path="res://scenes/ui/interaction_hint.tscn" id="hint"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/forest_background.png" id="forest"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/forest_soil.png" id="soil"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/grass.png" id="grass"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/low_roots.png" id="roots"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/rock_platform.png" id="rock"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/entry_tree.png" id="tree"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/background.png" id="forest"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/terrain/soil.png" id="soil"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/terrain/grass.png" id="grass"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/props/low_roots.png" id="roots"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/props/rock_platform.png" id="rock"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/props/entry_tree.png" id="tree"]
 
 [ext_resource type="PackedScene" path="res://scenes/levels/burrow_galleries.tscn" id="galleries"]
 [ext_resource type="PackedScene" path="res://scenes/levels/burrow_quest_house.tscn" id="quest_house"]
@@ -32,7 +32,7 @@
 [ext_resource type="PackedScene" path="res://scenes/levels/royal_burrow.tscn" id="royal_controller"]
 [ext_resource type="PackedScene" path="res://scenes/ui/lore_reader.tscn" id="reader"]
 
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/soil_fill.png" id="bedrock"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/cave/terrain/fill.png" id="bedrock"]
 
 [sub_resource type="RectangleShape2D" id="Block1"]
 resource_local_to_scene = true

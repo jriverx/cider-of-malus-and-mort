@@ -1,6 +1,6 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://src/world/burrow_gate.gd" id="gate"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/sheila/gate.png" id="stone"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/mechanisms/gate.png" id="stone"]
 [sub_resource type="RectangleShape2D" id="block"]
 size = Vector2(96,1408)
 [sub_resource type="Animation" id="open"]

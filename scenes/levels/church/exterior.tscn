@@ -1,14 +1,14 @@
 [gd_scene format=3]
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/backgrounds/exterior.png" id="e0"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/terrain/stone.png" id="e1"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/terrain/sand.png" id="e2"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/exterior.png" id="e0"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/terrain/stone.png" id="e1"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/terrain/sand.png" id="e2"]
 [ext_resource type="Script" path="res://src/world/church_entrance_ladder.gd" id="e3"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/props/ladder.png" id="e4"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/props/ladder.png" id="e4"]
 [ext_resource type="Script" path="res://src/world/church_interactable.gd" id="e5"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/props/lectern.png" id="e6"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/props/lectern.png" id="e6"]
 [ext_resource type="PackedScene" path="res://scenes/world/quarry_structure.tscn" id="e7"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/terrain/sand.png" id="e8"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/backgrounds/catacomb.png" id="e9"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/terrain/sand.png" id="e8"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/catacomb.png" id="e9"]
 [ext_resource type="Script" path="res://src/world/church_trigger.gd" id="e10"]
 
 [ext_resource type="Texture2D" path="res://assets/environments/church/terrain/earth_rim.png" id="earth_rim"]
@@ -16,8 +16,8 @@
 [ext_resource type="Shader" path="res://assets/environments/church/terrain/earth_bank.gdshader" id="earth_bank_shader"]
 [ext_resource type="Shader" path="res://assets/environments/church/terrain/earth_overlay.gdshader" id="earth_overlay_shader"]
 
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/terrain/sand_cliff.png" id="cliff_cut"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/backgrounds/pit_depth.png" id="pit_depth"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/terrain/sand_cliff.png" id="cliff_cut"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/pit_depth.png" id="pit_depth"]
 
 [sub_resource type="RectangleShape2D" id="start"]
 size = Vector2(512, 960)

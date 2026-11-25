@@ -1,19 +1,19 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/world/falling_acorn.gd" id="script"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/props/acorn.png" id="art"]
+[ext_resource type="Script" path="res://src/world/falling_acorn.gd" id="1_j233x"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/props/acorn.png" id="2_gadt2"]
 
 [sub_resource type="CircleShape2D" id="body"]
 radius = 12.0
 
-[node name="Acorn" type="Area2D"]
-script = ExtResource("script")
+[node name="falling_acorn" type="Area2D" unique_id=1973238671]
 collision_layer = 0
 collision_mask = 3
+script = ExtResource("1_j233x")
 
-[node name="Art" type="Sprite2D" parent="."]
-texture = ExtResource("art")
-scale = Vector2(0.075, 0.075)
+[node name="Art" type="Sprite2D" parent="." unique_id=414760754]
+scale = Vector2(0.03062201, 0.03062201)
+texture = ExtResource("2_gadt2")
 
-[node name="Collision" type="CollisionShape2D" parent="."]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1721520828]
 shape = SubResource("body")

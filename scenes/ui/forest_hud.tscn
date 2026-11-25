@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://src/ui/forest_hud.gd" id="script"]
 [ext_resource type="PackedScene" path="res://scenes/ui/heart_hud.tscn" id="hearts"]
 [ext_resource type="Theme" path="res://assets/ui/menu/menu_theme.tres" id="theme"]
-[ext_resource type="Texture2D" path="res://assets/ui/autosave/apple.png" id="icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/autosave/wax_seal.png" id="icon"]
 
 [ext_resource type="Texture2D" path="res://assets/ui/hearts/heart_full.png" id="heart"]
 
@@ -128,7 +128,7 @@ stretch_mode = 5
 [node name="Text" type="Label" parent="AutosaveNotice/Center/Panel/List"]
 layout_mode = 2
 custom_minimum_size = Vector2(650, 96)
-text = "Este juego guarda la partida automáticamente.\nLa manzana titila en la esquina inferior derecha\ncuando se guarda tu progreso."
+text = "Este juego guarda la partida automáticamente.\nEl sello titila en la esquina inferior derecha\ncuando se guarda tu progreso."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3

@@ -1,24 +1,24 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/world/quest_food.gd" id="script"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/quest/healthy_carrots.png" id="art"]
+[ext_resource type="Script" path="res://src/world/quest_food.gd" id="1_aqcs7"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/quest/carrots.png" id="2_o3r3d"]
 
-[sub_resource type="RectangleShape2D" id="Pickup"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_twalh"]
 resource_local_to_scene = true
 size = Vector2(100, 80)
 
-[node name="Carrots" type="Area2D"]
-script = ExtResource("script")
+[node name="quest_carrots" type="Area2D" unique_id=238984351]
 collision_layer = 0
 collision_mask = 2
 monitorable = false
+script = ExtResource("1_aqcs7")
 
-[node name="Art" type="Sprite2D" parent="."]
-texture = ExtResource("art")
-scale = Vector2(0.38, 0.38)
+[node name="Art" type="Sprite2D" parent="." unique_id=1173586302]
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("2_o3r3d")
 centered = false
-offset = Vector2(-128, -248)
+offset = Vector2(-627, -1097)
 
-[node name="Collision" type="CollisionShape2D" parent="."]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1036361390]
 position = Vector2(0, -40)
-shape = SubResource("Pickup")
+shape = SubResource("RectangleShape2D_twalh")

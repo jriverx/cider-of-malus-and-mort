@@ -13,19 +13,18 @@
 [ext_resource type="PackedScene" path="res://scenes/world/eden_seal_statue.tscn" id="statue"]
 [ext_resource type="Script" path="res://src/world/eden_relic_zone.gd" id="relic"]
 [ext_resource type="Shader" path="res://assets/environments/eden_garden/garden_blend.gdshader" id="background_shader"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/sheila/light.png" id="light_bg"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/sheila/dark.jpeg" id="dark_bg"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/sheila/stone.png" id="stone"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/backgrounds/eye_flowers.jpeg" id="dark_bg"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/terrain/stone.png" id="stone"]
 [ext_resource type="Script" path="res://src/world/ladder_zone.gd" id="ladder"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/sheila/ladder.png" id="ladder_art"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/props/ladder.png" id="ladder_art"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/eden_mushroom.tscn" id="mushroom"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/eden_carnivore.tscn" id="carnivore"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/eden_bell_spawn.tscn" id="bell"]
 [ext_resource type="Script" path="res://src/enemies/encounter_limit.gd" id="limit"]
 
 
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/sheila/edge.png" id="trim_edge"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/sheila/platform.png" id="trim_platform"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/terrain/edge.png" id="trim_edge"]
+[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/terrain/platform.png" id="trim_platform"]
 [ext_resource type="Script" path="res://src/ui/room_light_status.gd" id="light_status"]
 [ext_resource type="Texture2D" path="res://assets/ui/abilities/light_lit.png" id="light_lit"]
 [ext_resource type="Texture2D" path="res://assets/ui/abilities/light_unlit.png" id="light_unlit"]
@@ -33,7 +32,6 @@
 [ext_resource type="AudioStream" path="res://assets/audio/music/eden_pre_boss_loop.mp3" id="exploration_music"]
 [sub_resource type="ShaderMaterial" id="background"]
 shader = ExtResource("background_shader")
-shader_parameter/light_garden = ExtResource("light_bg")
 shader_parameter/dark_garden = ExtResource("dark_bg")
 [sub_resource type="RectangleShape2D" id="ladder_shape"]
 size = Vector2(96,560)

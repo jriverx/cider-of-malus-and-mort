@@ -1,8 +1,8 @@
 [gd_scene format=3]
 [ext_resource type="PackedScene" path="res://scenes/bosses/spectral_spider_arena.tscn" id="base"]
 [ext_resource type="Script" path="res://src/bosses/church_spider_arena.gd" id="script"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/backgrounds/nave.png" id="bg"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/sheila/terrain/stone.png" id="floor"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/nave.png" id="bg"]
+[ext_resource type="Texture2D" path="res://assets/environments/church/terrain/stone.png" id="floor"]
 [node name="ChurchBossArena" instance=ExtResource("base")]
 script = ExtResource("script")
 exit_corridor_width = 768.0

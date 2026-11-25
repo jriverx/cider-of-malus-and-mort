@@ -1,8 +1,0 @@
-[gd_scene format=3]
-[ext_resource type="PackedScene" path="res://scenes/world/royal_door.tscn" id="base"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/wooden_gate.png" id="art"]
-[node name="RoyalDoor" instance=ExtResource("base")]
-[node name="Leaf" parent="." index="1"]
-texture = ExtResource("art")
-scale = Vector2(0.204, 0.204)
-offset = Vector2(-512, -1405)

@@ -1,11 +1,11 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/npc_interior.png" id="background"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/soil_fill.png" id="fill"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/soil_edge.png" id="edge"]
-[ext_resource type="PackedScene" path="res://scenes/world/sheila_burrow_entrance.tscn" id="door"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/house/interior.png" id="background"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/cave/terrain/fill.png" id="fill"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/cave/terrain/edge.png" id="edge"]
+[ext_resource type="PackedScene" path="res://scenes/world/burrow_entrance.tscn" id="door"]
 [ext_resource type="PackedScene" path="res://scenes/npcs/burrow_rabbit.tscn" id="rabbit"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/npc_lever.png" id="lever"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/house/lever.png" id="lever"]
 
 [sub_resource type="RectangleShape2D" id="FloorShape"]
 resource_local_to_scene = true

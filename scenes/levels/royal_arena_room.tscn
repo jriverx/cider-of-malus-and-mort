@@ -1,15 +1,15 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/soil_fill.png" id="fill"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/soil_edge.png" id="edge"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/copper_wall.png" id="background"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/cave/terrain/fill.png" id="fill"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/cave/terrain/edge.png" id="edge"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/copper_background.png" id="background"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/rabbit_king_arena.tscn" id="arena"]
-[ext_resource type="PackedScene" path="res://scenes/world/sheila_exit_gate.tscn" id="gate"]
+[ext_resource type="PackedScene" path="res://scenes/world/exit_gate.tscn" id="gate"]
 [ext_resource type="PackedScene" path="res://scenes/world/level_exit.tscn" id="exit"]
 
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/exit_arch.png" id="exit_vault"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/exit_arch.png" id="exit_vault"]
 
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/sheila/antique_wall.png" id="antique"]
+[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/royal/antique_background.png" id="antique"]
 
 [sub_resource type="RectangleShape2D" id="FloorShape"]
 resource_local_to_scene = true

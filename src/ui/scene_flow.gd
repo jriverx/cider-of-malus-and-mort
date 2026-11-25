@@ -4,7 +4,7 @@ signal loading_started(path: String)
 signal loading_finished(path: String, success: bool)
 signal defeat_shown
 
-@export_range(0.0, 2.0, 0.05) var minimum_loading_time: float = 0.35
+@export_range(0.0, 2.0, 0.05) var minimum_loading_time: float = 0.85
 @export_file("*.tscn") var main_menu_path: String = "res://scenes/ui/main_menu.tscn"
 @onready var loading: CanvasLayer = $LoadingScreen
 @onready var defeat: CanvasLayer = $DefeatMenu
@@ -65,7 +65,7 @@ func change_scene(path: String) -> Error:
 	loading_active = true
 	defeat.hide()
 	loading.show()
-	$LoadingScreen/Overlay/Center/List/Progress.value = 0
+	loading.set_progress(0.0)
 	get_viewport().gui_release_focus()
 	get_tree().paused = true
 	loading_started.emit(path)
@@ -79,7 +79,7 @@ func change_scene(path: String) -> Error:
 		while true:
 			var progress: Array = []
 			var status: ResourceLoader.ThreadLoadStatus = ResourceLoader.load_threaded_get_status(path, progress)
-			if not progress.is_empty(): $LoadingScreen/Overlay/Center/List/Progress.value = float(progress[0]) * 100
+			if not progress.is_empty(): loading.set_progress(float(progress[0]) * 0.92)
 			if status == ResourceLoader.THREAD_LOAD_LOADED:
 				scene = ResourceLoader.load_threaded_get(path) as PackedScene
 				if scene == null: error = ERR_INVALID_DATA
@@ -102,7 +102,9 @@ func change_scene(path: String) -> Error:
 				if hero != null and hero.has_method("respawn_at"):
 					hero.respawn_at(hero.global_position, mini(3, hero.maximum_hearts), _retry_healing_charges)
 					_retry_healing_charges = -1
-			$LoadingScreen/Overlay/Center/List/Progress.value = 100
+			loading.set_progress(1.0)
+			while loading.displayed_progress < 1.0: await get_tree().process_frame
+			await get_tree().create_timer(0.15, true).timeout
 			await get_tree().process_frame
 			while _navigation_held(): await get_tree().process_frame
 			await get_tree().process_frame
