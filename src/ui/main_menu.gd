@@ -114,7 +114,7 @@ func _first_button() -> Button:
 func _refresh_save_buttons() -> void:
 	var exists: bool = SaveManager.has_save()
 	play.visible = not exists
-	continue_button.visible = true
+	continue_button.visible = exists
 	continue_button.disabled = not exists
 	new_game_button.visible = exists
 	if exists:
