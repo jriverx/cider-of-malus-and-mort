@@ -107,9 +107,7 @@ def load_sequence(directory):
     return frames, durations, records
 
 
-def normalized_frames(frames, height, baseline=448, canvas=512, preserve_canvas=False, width_limit=464, register_feet=False):
-    if preserve_canvas:
-        return [im.copy() if im.size == (canvas, canvas) else ImageOps.pad(im, (canvas, canvas)) for im in frames]
+def normalized_frames(frames, height, baseline=448, canvas=512, width_limit=464, register_feet=False, common_scale=None):
     # One affine transform per sequence, never independently recenter every pose.
     # Normalize differing source resolutions before measuring the sequence.
     normalized = []
@@ -126,7 +124,7 @@ def normalized_frames(frames, height, baseline=448, canvas=512, preserve_canvas=
     # Emerging plants deliberately start underground; size from their last pose.
     reference_height = max(b[3] - b[1] for b in bounds) if first[3] - first[1] < height * .4 else first[3] - first[1]
     union_width = max(b[2] for b in bounds) - min(b[0] for b in bounds)
-    scale = min(height / max(reference_height, 1), width_limit / max(union_width, 1))
+    scale = common_scale if common_scale is not None else min(height / max(reference_height, 1), width_limit / max(union_width, 1))
     center = (first[0] + first[2]) / 2
     floor = statistics.median(b[3] for b in bounds)
     result = []
@@ -210,8 +208,12 @@ def build(name, source_name, target_resource, height, mapping=None, aliases=None
             continue
         frames, durations, origins = load_sequence(directory)
         clip_height = overrides.get(label, height)
-        prepared = normalized_frames(frames, clip_height, baseline, canvas, False, canvas - 32,
-                                     name == "rabbit_statue" and label in {"attack", "jump_land"})
+        # The hare sheets share the same proportions as idle. Calibrating to
+        # each clip's silhouette makes folded ears and crouches scale up.
+        register_feet = (name == "rabbit_statue" and label in {"attack", "jump_land"}
+                         or name == "hare_king" and label in {"jump", "fall", "land"})
+        prepared = normalized_frames(frames, clip_height, baseline, canvas, canvas - 32,
+                                     register_feet, common_scale=1.2 if name == "hare_king" else None)
         if label == "attack" and name in PROJECTILES:
             frame, rectangle, masks = PROJECTILES[name]
             shot = prepared[frame].crop(rectangle)

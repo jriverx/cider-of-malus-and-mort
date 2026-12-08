@@ -22,7 +22,6 @@ camera_bounds = Rect2(7968, -1568, 3552, 2048)
 [node name="Background" type="Node2D" parent="."]
 scale = Vector2(0.75, 0.75)
 z_index = -20
-modulate = Color(1, 1, 1, 1)
 script = ExtResource("delivery_backdrop")
 theme = "church"
 bounds = Rect2(0, 0, 938.667, 853.333)

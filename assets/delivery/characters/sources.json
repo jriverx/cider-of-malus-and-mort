@@ -4752,6 +4752,16 @@
       "kind": "missing_png_from_gif",
       "file": "Assets correcciones FINALES\\NIVEL 1_ REINO CONEJO\\Rey Conejo\\HURT\\GIF DE REFERENCIA.gif",
       "gif_frame": 6
+    },
+    {
+      "kind": "missing_png_from_gif",
+      "file": "Assets correcciones FINALES\\NIVEL 1_ REINO CONEJO\\Rey Conejo\\FALL\\GIF DE REFERENCIA.gif",
+      "gif_frame": 0
+    },
+    {
+      "kind": "missing_png_from_gif",
+      "file": "Assets correcciones FINALES\\NIVEL 1_ REINO CONEJO\\Rey Conejo\\HURT\\GIF DE REFERENCIA.gif",
+      "gif_frame": 6
     }
   ]
 }

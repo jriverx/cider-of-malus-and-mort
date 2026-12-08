@@ -41,8 +41,8 @@ def build_tiles():
     crops = {
         "forest_floor": (0, 50, 1920, 274),
         "burrow_floor": (0, 0, 1536, 215),
-        "church_floor": (0, 138, 1536, 343),
-        "eden_floor": (0, 524, 1920, 789),
+        "church_floor": (0, 175, 1536, 343),
+        "eden_floor": (0, 565, 1920, 720),
     }
     for name, crop in crops.items():
         with Image.open(OUT / (name + ".png")) as im:
@@ -58,12 +58,14 @@ def build_tiles():
         ImageEnhance.Brightness(soil).enhance(0.33).save(OUT / "forest_soil.png")
     with Image.open(OUT / "burrow_platforms.png") as im:
         im.crop((2, 2, 370, 125)).resize((384, 128), Image.Resampling.LANCZOS).save(OUT / "burrow_platform_tile.png")
-    for name, source, crop in [
-        ("burrow_subsoil", "burrow_floor", (280, 155, 485, 209)),
-        ("eden_subsoil", "eden_floor", (32, 768, 800, 789)),
-    ]:
-        with Image.open(OUT / (source + ".png")) as im:
-            im.crop(crop).save(OUT / (name + ".png"))
+    with Image.open(OUT / "burrow_floor.png") as im:
+        im.crop((280, 155, 485, 209)).save(OUT / "burrow_subsoil.png")
+    with Image.open(OUT / "eden_background.png") as im:
+        # Take leaf litter from the bottom of the forest image. The dark
+        # fringe below the grass strip is too thin to texture tall banks.
+        w, h = im.size
+        soil = im.crop((int(w * .22), int(h * .90), int(w * .54), h)).convert("RGB")
+        ImageEnhance.Brightness(soil).enhance(1.18).resize((640, 224), Image.Resampling.LANCZOS).save(OUT / "eden_subsoil.png")
 
 
 def integrate_terrain(text, path):
@@ -83,11 +85,6 @@ def integrate_terrain(text, path):
                 rect, factor = numbers(region[1]), numbers(scale[1])
                 block = block.replace(scale[0], f'scale = Vector2({factor[0]:g}, {factor[1]*rect[3]/128:g})')
                 block = block.replace(region[0], f'region_rect = Rect2(0, 0, {rect[2]:g}, 128)')
-        elif resource.endswith("burrow_floor_tile.png") and 'type="Polygon2D"' in header:
-            polygon = re.search(r'polygon = PackedVector2Array\(([^)]+)\)', block)
-            if polygon:
-                xs = numbers(polygon[1])[::2]
-                if 120 <= max(xs)-min(xs) <= 1024: tile = "burrow_platform_tile"
         if tile:
             identifier = "delivery_" + tile
             additions[identifier] = tile

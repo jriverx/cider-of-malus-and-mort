@@ -39,9 +39,10 @@ texture = ExtResource("delivery_floor")
 texture_repeat = 2
 uv = PackedVector2Array(0, 0, 1408, 0, 1408, 128, 0, 128)
 [node name="Subsoil" type="Polygon2D" parent="Terrain/Floor"]
+texture_scale = Vector2(1, 1)
 polygon = PackedVector2Array(-704, -38, 704, -38, 704, 96, -704, 96)
 texture = ExtResource("subsoil")
-texture_repeat = 2
+texture_repeat = 3
 [node name="LeftWall" type="StaticBody2D" parent="Terrain"]
 position = Vector2(-32,0)
 collision_layer = 1

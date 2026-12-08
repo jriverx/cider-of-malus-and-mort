@@ -8,7 +8,6 @@ script = ExtResource("script")
 exit_corridor_width = 768.0
 exit_destination = "res://scenes/levels/eden_garden.tscn"
 [node name="Background" parent="." index="0"]
-modulate = Color(1,1,1,1)
 visible = false
 script = ExtResource("delivery_backdrop")
 theme = "church"

@@ -353,12 +353,9 @@ shape = SubResource("LakeShape0")
 polygon = PackedVector2Array(0, 0, 1056, 0, 1056, 208, 0, 208)
 uv = PackedVector2Array(0, 0, 1056, 0, 1056, 208, 0, 208)
 
-[node name="Front" parent="Ponds/Lake1" index="3"]
-polygon = PackedVector2Array(0, 8, 1056, 8, 1056, 208, 0, 208)
-uv = PackedVector2Array(0, 0, 1056, 0, 1056, 200, 0, 200)
-
-[node name="Surface" parent="Ponds/Lake1" index="2"]
-region_rect = Rect2(0, 0, 1056, 32)
+[node name="Front" parent="Ponds/Lake1" index="2"]
+polygon = PackedVector2Array(0, 0, 1056, 0, 1056, 208, 0, 208)
+uv = PackedVector2Array(0, 0, 1056, 0, 1056, 208, 0, 208)
 
 [node name="Platforms" type="Node2D" parent="Ponds/Lake1"]
 
@@ -442,12 +439,9 @@ shape = SubResource("LakeShape1")
 polygon = PackedVector2Array(0, 0, 1296, 0, 1296, 208, 0, 208)
 uv = PackedVector2Array(0, 0, 1296, 0, 1296, 208, 0, 208)
 
-[node name="Front" parent="Ponds/Lake2" index="3"]
-polygon = PackedVector2Array(0, 8, 1296, 8, 1296, 208, 0, 208)
-uv = PackedVector2Array(0, 0, 1296, 0, 1296, 200, 0, 200)
-
-[node name="Surface" parent="Ponds/Lake2" index="2"]
-region_rect = Rect2(0, 0, 1296, 32)
+[node name="Front" parent="Ponds/Lake2" index="2"]
+polygon = PackedVector2Array(0, 0, 1296, 0, 1296, 208, 0, 208)
+uv = PackedVector2Array(0, 0, 1296, 0, 1296, 208, 0, 208)
 
 [node name="Platforms" type="Node2D" parent="Ponds/Lake2"]
 
@@ -546,12 +540,9 @@ shape = SubResource("LakeShape2")
 polygon = PackedVector2Array(0, 0, 1056, 0, 1056, 208, 0, 208)
 uv = PackedVector2Array(0, 0, 1056, 0, 1056, 208, 0, 208)
 
-[node name="Front" parent="Ponds/Lake3" index="3"]
-polygon = PackedVector2Array(0, 8, 1056, 8, 1056, 208, 0, 208)
-uv = PackedVector2Array(0, 0, 1056, 0, 1056, 200, 0, 200)
-
-[node name="Surface" parent="Ponds/Lake3" index="2"]
-region_rect = Rect2(0, 0, 1056, 32)
+[node name="Front" parent="Ponds/Lake3" index="2"]
+polygon = PackedVector2Array(0, 0, 1056, 0, 1056, 208, 0, 208)
+uv = PackedVector2Array(0, 0, 1056, 0, 1056, 208, 0, 208)
 
 [node name="Platforms" type="Node2D" parent="Ponds/Lake3"]
 

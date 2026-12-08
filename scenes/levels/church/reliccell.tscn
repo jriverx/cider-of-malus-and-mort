@@ -61,8 +61,8 @@ centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(0, 0, 1280, 128)
-scale = Vector2(0.6, 0.49)
+region_rect = Rect2(2453.33, 0, 1280, 128)
+scale = Vector2(0.6, 0.75)
 z_index = 0
 modulate = Color(0.66, 0.68, 0.69, 1)
 [node name="Roof128" type="StaticBody2D" parent="."]

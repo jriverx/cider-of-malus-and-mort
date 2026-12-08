@@ -11,8 +11,8 @@ var _scroll: float = 0.0
 
 const LAYERS: Dictionary = {
 	"forest": ["forest_background", "forest_trees"],
-	"burrow": ["burrow_background", "burrow_branches"],
-	"royal": ["royal_background", "burrow_branches"],
+	"burrow": ["burrow_background"],
+	"royal": ["royal_background"],
 	"church": ["church_windows", "church_wall", "church_web"],
 	"church_exterior": ["church_exterior"],
 	"church_boss": ["church_boss", "church_web"],
@@ -53,10 +53,11 @@ func _draw() -> void:
 			_strip("forest_trees", bounds.size.y * 0.40, 0.025, Color.WHITE, false, 0, 780)
 		"burrow", "royal":
 			_strip("burrow_background" if theme == "burrow" else "royal_background", bounds.size.y, 0.02)
-			_strip("burrow_branches", bounds.size.y, 0.01, Color(1, 1, 1, 0.65))
 		"church":
-			_strip("church_windows", bounds.size.y, 0.06)
-			_strip("church_wall", bounds.size.y, 0)
+			# Adjacent rooms sample the same wall and landscape in world space.
+			var story_height: float = 832.0 / absf(global_scale.y)
+			_strip("church_windows", story_height, 0.06)
+			_strip("church_wall", story_height, 0)
 		"church_exterior": _strip("church_exterior", bounds.size.y, 0.015)
 		"church_boss": _strip("church_boss", bounds.size.y, 0.015)
 		"eden":
@@ -74,16 +75,49 @@ func _strip(id: String, height: float, parallax: float, tint: Color = Color.WHIT
 	if id == "church_boss": source_size.y = 923
 	var width: float = source_size.x * height / source_size.y
 	var step: float = maxf(width, spacing)
-	var offset: float = fposmod(_scroll * parallax, step)
+	var origin: float = bounds.position.x
+	var scroll: float = _scroll
+	if theme == "church" and id != "church_web":
+		origin = to_local(Vector2.ZERO).x
+		scroll -= origin
+	var offset: float = fposmod(scroll * parallax, step)
 	var y: float = bounds.position.y if top else bounds.end.y - height
 	if is_finite(baseline): y = baseline - height
 	var clip := bounds.intersection(Rect2(Vector2(maxf(bounds.position.x, horizontal_range.x), bounds.position.y),
 		Vector2(minf(bounds.end.x, horizontal_range.y) - maxf(bounds.position.x, horizontal_range.x), bounds.size.y)))
-	var x: float = bounds.position.x - offset + floorf((clip.position.x - bounds.position.x + offset) / step) * step
+	var x: float = origin - offset + floorf((clip.position.x - origin + offset) / step) * step
 	while x < clip.end.x:
 		var destination := Rect2(x, y, width, height)
 		var clipped := destination.intersection(clip)
 		if clipped.has_area():
 			var source := Rect2((clipped.position - destination.position) / destination.size * source_size, clipped.size / destination.size * source_size)
-			draw_texture_rect_region(texture, clipped, source, tint)
+			if id in ["eden_wall", "eden_plants"]:
+				_draw_garden_transition(texture, clipped, source, horizontal_range)
+			else:
+				draw_texture_rect_region(texture, clipped, source, tint)
 		x += step
+
+func _draw_garden_transition(texture: Texture2D, rect: Rect2, source: Rect2, area: Vector2) -> void:
+	# Fade only where the garden meets the open platform section.
+	const BLEND_WIDTH: float = 96.0
+	var near_start := area.x > bounds.position.x
+	var near_end := area.y < bounds.end.x
+	var left: float = rect.position.x
+	while left < rect.end.x:
+		var right: float = rect.end.x
+		if near_start and left < area.x + BLEND_WIDTH:
+			right = minf(right, minf(left + 8.0, area.x + BLEND_WIDTH))
+		elif near_end:
+			if left < area.y - BLEND_WIDTH:
+				right = minf(right, area.y - BLEND_WIDTH)
+			else:
+				right = minf(right, left + 8.0)
+		var middle: float = (left + right) * 0.5
+		var alpha: float = 1.0
+		if near_start: alpha *= smoothstep(area.x, area.x + BLEND_WIDTH, middle)
+		if near_end: alpha *= 1.0 - smoothstep(area.y - BLEND_WIDTH, area.y, middle)
+		var factor: float = source.size.x / rect.size.x
+		var strip := Rect2(left, rect.position.y, right - left, rect.size.y)
+		var uv := Rect2(source.position.x + (left - rect.position.x) * factor, source.position.y, strip.size.x * factor, source.size.y)
+		draw_texture_rect_region(texture, strip, uv, Color(1, 1, 1, alpha))
+		left = right

@@ -1,4 +1,5 @@
 [gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/delivery/environments/church_floor_tile.png" id="delivery_church_floor_tile"]
 [ext_resource type="Texture2D" path="res://assets/environments/church/terrain/stone.png" id="stone"]
 
 [sub_resource type="RectangleShape2D" id="shape_1"]
@@ -1094,15 +1095,14 @@ position = Vector2(384, 48)
 shape = SubResource("shape_41")
 
 [node name="Art" type="Sprite2D" parent="Solid40"]
-visible = false
 position = Vector2(0, 0)
-texture = ExtResource("stone")
+texture = ExtResource("delivery_church_floor_tile")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(32256, 768, 1536, 192)
-scale = Vector2(0.5, 0.5)
+region_rect = Rect2(26880, 0, 1280, 128)
+scale = Vector2(0.6, 0.75)
 z_index = 0
 
 [node name="Solid41" type="StaticBody2D" parent="."]
@@ -1823,13 +1823,13 @@ shape = SubResource("shape_77")
 
 [node name="Art" type="Sprite2D" parent="Solid76"]
 position = Vector2(0, 0)
-texture = ExtResource("stone")
+texture = ExtResource("delivery_church_floor_tile")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(-128, 2688, 7040, 960)
-scale = Vector2(0.5, 0.5)
+region_rect = Rect2(-106.667, 0, 5866.67, 128)
+scale = Vector2(0.6, 0.75)
 z_index = 0
 
 [node name="Solid77" type="StaticBody2D" parent="."]
@@ -1843,13 +1843,13 @@ shape = SubResource("shape_78")
 
 [node name="Art" type="Sprite2D" parent="Solid77"]
 position = Vector2(0, 0)
-texture = ExtResource("stone")
+texture = ExtResource("delivery_church_floor_tile")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(18688, 2688, 14208, 960)
-scale = Vector2(0.5, 0.5)
+region_rect = Rect2(15573.3, 0, 11840, 128)
+scale = Vector2(0.6, 0.75)
 z_index = 0
 
 [node name="Solid78" type="StaticBody2D" parent="."]
@@ -1863,13 +1863,13 @@ shape = SubResource("shape_79")
 
 [node name="Art" type="Sprite2D" parent="Solid78"]
 position = Vector2(0, 0)
-texture = ExtResource("stone")
+texture = ExtResource("delivery_church_floor_tile")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(-128, 3648, 33024, 960)
-scale = Vector2(0.5, 0.5)
+region_rect = Rect2(-106.667, 0, 27520, 128)
+scale = Vector2(0.6, 0.75)
 z_index = 0
 
 [node name="Solid79" type="StaticBody2D" parent="."]

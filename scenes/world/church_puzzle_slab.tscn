@@ -1,4 +1,5 @@
 [gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/delivery/environments/church_floor_tile.png" id="delivery_church_floor_tile"]
 [ext_resource type="Script" path="res://src/world/church_puzzle_slab.gd" id="code"]
 [ext_resource type="Texture2D" path="res://assets/environments/church/terrain/stone.png" id="stone"]
 [ext_resource type="Texture2D" path="res://assets/environments/church/puzzles/crown.png" id="glyph"]
@@ -20,15 +21,14 @@ shape = SubResource("shape_1")
 
 [node name="Stone" type="Sprite2D" parent="Art"]
 position = Vector2(-96, 0)
-texture = ExtResource("stone")
+texture = ExtResource("delivery_church_floor_tile")
 texture_filter = 2
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.6, 0.5)
 z_index = 0
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 0, 384, 128)
+region_rect = Rect2(-160, 0, 320, 128)
 texture_repeat = 2
-modulate = Color(0.82,0.8,0.72,1)
 
 [node name="Glyph" type="Sprite2D" parent="Art"]
 position = Vector2(0, 28)

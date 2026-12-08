@@ -103,7 +103,7 @@ z_index = -100
 script = ExtResource("delivery_backdrop")
 theme = "eden"
 bounds = Rect2(-64, -896, 9600, 2560)
-garden_layer_ranges = PackedVector2Array(-64, 1328, 5520, 9536)
+garden_layer_ranges = PackedVector2Array(-64, 1328, 5344, 9536)
 
 [node name="Terrain" type="Node2D" parent="."]
 
@@ -117,8 +117,8 @@ shape = SubResource("shape_StartBank")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/StartBank"]
 texture = ExtResource("eden_subsoil")
-texture_repeat = 2
-texture_scale = Vector2(2, 1)
+texture_repeat = 3
+texture_scale = Vector2(1, 1)
 polygon = PackedVector2Array(-384.0,-456.0,384.0,-456.0,384.0,456.0,-384.0,456.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/StartBank"]
@@ -140,8 +140,8 @@ shape = SubResource("shape_FirstLanding")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/FirstLanding"]
 texture = ExtResource("eden_subsoil")
-texture_repeat = 2
-texture_scale = Vector2(2, 1)
+texture_repeat = 3
+texture_scale = Vector2(1, 1)
 polygon = PackedVector2Array(-248.0,-456.0,248.0,-456.0,248.0,456.0,-248.0,456.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/FirstLanding"]
@@ -163,8 +163,8 @@ shape = SubResource("shape_UpperFirst")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/UpperFirst"]
 texture = ExtResource("eden_subsoil")
-texture_repeat = 2
-texture_scale = Vector2(2, 1)
+texture_repeat = 3
+texture_scale = Vector2(1, 1)
 polygon = PackedVector2Array(-536.0,-24.0,536.0,-24.0,536.0,24.0,-536.0,24.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/UpperFirst"]
@@ -186,8 +186,8 @@ shape = SubResource("shape_LowerGarden")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/LowerGarden"]
 texture = ExtResource("eden_subsoil")
-texture_repeat = 2
-texture_scale = Vector2(2, 1)
+texture_repeat = 3
+texture_scale = Vector2(1, 1)
 polygon = PackedVector2Array(-624.0,-264.0,624.0,-264.0,624.0,264.0,-624.0,264.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/LowerGarden"]
@@ -209,8 +209,8 @@ shape = SubResource("shape_ThresholdFirst")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/ThresholdFirst"]
 texture = ExtResource("eden_subsoil")
-texture_repeat = 2
-texture_scale = Vector2(2, 1)
+texture_repeat = 3
+texture_scale = Vector2(1, 1)
 polygon = PackedVector2Array(-56.0,-264.0,56.0,-264.0,56.0,264.0,-56.0,264.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/ThresholdFirst"]
@@ -232,8 +232,8 @@ shape = SubResource("shape_MiddlePath")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/MiddlePath"]
 texture = ExtResource("eden_subsoil")
-texture_repeat = 2
-texture_scale = Vector2(2, 1)
+texture_repeat = 3
+texture_scale = Vector2(1, 1)
 polygon = PackedVector2Array(-264,-456,264,-456,264,456,-264,456)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/MiddlePath"]
@@ -254,8 +254,8 @@ collision_mask = 0
 shape = SubResource("shape_LowerPath")
 [node name="Stone" type="Polygon2D" parent="Terrain/LowerPath"]
 texture = ExtResource("eden_subsoil")
-texture_repeat = 2
-texture_scale = Vector2(2, 1)
+texture_repeat = 3
+texture_scale = Vector2(1, 1)
 polygon = PackedVector2Array(-384.0,-360.0,384.0,-360.0,384.0,360.0,-384.0,360.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/LowerPath"]
@@ -361,8 +361,8 @@ shape = SubResource("shape_UpperWalk")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/UpperWalk"]
 texture = ExtResource("eden_subsoil")
-texture_repeat = 2
-texture_scale = Vector2(2, 1)
+texture_repeat = 3
+texture_scale = Vector2(1, 1)
 polygon = PackedVector2Array(-272.0,-16.0,272.0,-16.0,272.0,16.0,-272.0,16.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/UpperWalk"]
@@ -384,8 +384,8 @@ shape = SubResource("shape_Pillar00")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/Pillar00"]
 texture = ExtResource("eden_subsoil")
-texture_repeat = 2
-texture_scale = Vector2(2, 1)
+texture_repeat = 3
+texture_scale = Vector2(1, 1)
 polygon = PackedVector2Array(-80.0,-424.0,80.0,-424.0,80.0,424.0,-80.0,424.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/Pillar00"]
@@ -407,8 +407,8 @@ shape = SubResource("shape_Pillar01")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/Pillar01"]
 texture = ExtResource("eden_subsoil")
-texture_repeat = 2
-texture_scale = Vector2(2, 1)
+texture_repeat = 3
+texture_scale = Vector2(1, 1)
 polygon = PackedVector2Array(-80.0,-392.0,80.0,-392.0,80.0,392.0,-80.0,392.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/Pillar01"]
@@ -430,8 +430,8 @@ shape = SubResource("shape_Pillar02")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/Pillar02"]
 texture = ExtResource("eden_subsoil")
-texture_repeat = 2
-texture_scale = Vector2(2, 1)
+texture_repeat = 3
+texture_scale = Vector2(1, 1)
 polygon = PackedVector2Array(-80.0,-424.0,80.0,-424.0,80.0,424.0,-80.0,424.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/Pillar02"]
@@ -453,8 +453,8 @@ shape = SubResource("shape_Pillar03")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/Pillar03"]
 texture = ExtResource("eden_subsoil")
-texture_repeat = 2
-texture_scale = Vector2(2, 1)
+texture_repeat = 3
+texture_scale = Vector2(1, 1)
 polygon = PackedVector2Array(-96.0,-456.0,96.0,-456.0,96.0,456.0,-96.0,456.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/Pillar03"]
@@ -476,8 +476,8 @@ shape = SubResource("shape_Pillar04")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/Pillar04"]
 texture = ExtResource("eden_subsoil")
-texture_repeat = 2
-texture_scale = Vector2(2, 1)
+texture_repeat = 3
+texture_scale = Vector2(1, 1)
 polygon = PackedVector2Array(-120.0,-456.0,120.0,-456.0,120.0,456.0,-120.0,456.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/Pillar04"]
@@ -499,8 +499,8 @@ shape = SubResource("shape_ThresholdSecond")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/ThresholdSecond"]
 texture = ExtResource("eden_subsoil")
-texture_repeat = 2
-texture_scale = Vector2(2, 1)
+texture_repeat = 3
+texture_scale = Vector2(1, 1)
 polygon = PackedVector2Array(-48.0,-456.0,48.0,-456.0,48.0,456.0,-48.0,456.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/ThresholdSecond"]
@@ -522,8 +522,8 @@ shape = SubResource("shape_StatueWalk")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/StatueWalk"]
 texture = ExtResource("eden_subsoil")
-texture_repeat = 2
-texture_scale = Vector2(2, 1)
+texture_repeat = 3
+texture_scale = Vector2(1, 1)
 polygon = PackedVector2Array(-1072.0,-456.0,1072.0,-456.0,1072.0,456.0,-1072.0,456.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/StatueWalk"]
@@ -545,8 +545,8 @@ shape = SubResource("shape_FinalThreshold")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/FinalThreshold"]
 texture = ExtResource("eden_subsoil")
-texture_repeat = 2
-texture_scale = Vector2(2, 1)
+texture_repeat = 3
+texture_scale = Vector2(1, 1)
 polygon = PackedVector2Array(-48.0,-456.0,48.0,-456.0,48.0,456.0,-48.0,456.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/FinalThreshold"]
@@ -568,8 +568,8 @@ shape = SubResource("shape_Transition")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/Transition"]
 texture = ExtResource("eden_subsoil")
-texture_repeat = 2
-texture_scale = Vector2(2, 1)
+texture_repeat = 3
+texture_scale = Vector2(1, 1)
 polygon = PackedVector2Array(-136.0,-456.0,136.0,-456.0,136.0,456.0,-136.0,456.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/Transition"]
@@ -591,8 +591,8 @@ shape = SubResource("shape_LeftBoundary")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/LeftBoundary"]
 texture = ExtResource("eden_subsoil")
-texture_repeat = 2
-texture_scale = Vector2(2, 1)
+texture_repeat = 3
+texture_scale = Vector2(1, 1)
 polygon = PackedVector2Array(-32.0,-1024.0,32.0,-1024.0,32.0,1024.0,-32.0,1024.0)
 
 [node name="Edge" type="Line2D" parent="Terrain/LeftBoundary"]
@@ -825,8 +825,8 @@ shape = SubResource("shape_LowerAccess01")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/LowerAccess01"]
 texture = ExtResource("eden_subsoil")
-texture_repeat = 2
-texture_scale = Vector2(2, 1)
+texture_repeat = 3
+texture_scale = Vector2(1, 1)
 polygon = PackedVector2Array(-32.0,-424.0,32.0,-424.0,32.0,424.0,-32.0,424.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/LowerAccess01"]
@@ -848,8 +848,8 @@ shape = SubResource("shape_LowerAccess02")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/LowerAccess02"]
 texture = ExtResource("eden_subsoil")
-texture_repeat = 2
-texture_scale = Vector2(2, 1)
+texture_repeat = 3
+texture_scale = Vector2(1, 1)
 polygon = PackedVector2Array(-32.0,-392.0,32.0,-392.0,32.0,392.0,-32.0,392.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/LowerAccess02"]

@@ -5,12 +5,6 @@ extends Area2D
 @onready var splash_art: AnimatedSprite2D = $Splash
 @onready var ripple_art: AnimatedSprite2D = $Ripples
 var _player: Elizabeth
-var _surface_time: float = 0.0
-
-func _process(delta: float) -> void:
-	_surface_time += delta
-	var surface_material: ShaderMaterial = $Surface.material as ShaderMaterial
-	if surface_material != null: surface_material.set_shader_parameter("phase", _surface_time)
 
 func _ready() -> void:
 	body_entered.connect(func(body: Node2D):
