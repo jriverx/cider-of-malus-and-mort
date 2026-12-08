@@ -1,4 +1,5 @@
 [gd_scene format=3]
+[ext_resource type="SpriteFrames" path="res://assets/characters/elizabeth/room_light/unarmed_frames.tres" id="unarmed_light_frames"]
 [ext_resource type="Texture2D" path="res://assets/delivery/environments/eden_subsoil.png" id="eden_subsoil"]
 [ext_resource type="Script" path="res://src/world/grounded_camera.gd" id="grounded_camera"]
 [ext_resource type="Script" path="res://src/world/delivery_backdrop.gd" id="delivery_backdrop"]
@@ -710,6 +711,7 @@ can_poison = true
 [node name="RoomLightSpell" type="Node2D" parent="Elizabeth"]
 script = ExtResource("light")
 animation_frames = ExtResource("light_frames")
+unarmed_animation_frames = ExtResource("unarmed_light_frames")
 enabled = true
 rooms = Array[NodePath]([NodePath("../../RelicZone")])
 

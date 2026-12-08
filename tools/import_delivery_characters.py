@@ -138,6 +138,22 @@ def normalized_frames(frames, height, baseline=448, canvas=512, width_limit=464,
         result.append(image)
     return result
 
+def normalize_elizabeth(frames, clip):
+    # The smaller source sheets share a 315 px upright body and origin.
+    # Walk and run were delivered on larger artwork even after canvas padding.
+    factor = {"walk": .75, "run": .83}.get(clip, 1.0)
+    source_feet = 459 if clip in {"walk", "run"} else 452 if clip in {"attack", "attack_start", "attack_end"} else 444
+    result = []
+    for image in frames:
+        if image.size != (512, 512): image = ImageOps.pad(image, (512, 512), Image.Resampling.LANCZOS)
+        image = ImageOps.mirror(image)
+        size = round(512 * factor)
+        canvas = Image.new("RGBA", (512, 512))
+        canvas.alpha_composite(image.resize((size, size), Image.Resampling.LANCZOS),
+                               (round(256 - 256 * factor), round(448 - source_feet * factor)))
+        result.append(canvas)
+    return result
+
 
 def read_resource(path):
     if not path.exists():
@@ -170,6 +186,7 @@ LOOPS = {"idle", "walk", "run", "fly", "roll", "crouch_idle", "crawl", "climb", 
 
 # The detached drawings on the release exposures become moving sprites.
 PROJECTILES = {
+    "fish_man": (4, (12, 116, 84, 168), {4: (12, 116, 84, 168)}),
     "eye_flower": (4, (14, 250, 153, 331), {
         3: (0, 250, 130, 333), 4: (14, 250, 153, 331),
         5: (14, 250, 155, 333), 6: (14, 250, 83, 331),
@@ -210,10 +227,15 @@ def build(name, source_name, target_resource, height, mapping=None, aliases=None
         clip_height = overrides.get(label, height)
         # The hare sheets share the same proportions as idle. Calibrating to
         # each clip's silhouette makes folded ears and crouches scale up.
-        register_feet = (name == "rabbit_statue" and label in {"attack", "jump_land"}
+        register_feet = (name == "arachnid_medium"
+                         or name == "rabbit_statue" and label in {"attack", "jump_land"}
                          or name == "hare_king" and label in {"jump", "fall", "land"})
-        prepared = normalized_frames(frames, clip_height, baseline, canvas, canvas - 32,
-                                     register_feet, common_scale=1.2 if name == "hare_king" else None)
+        common_scale = {"hare_king": 1.2, "arachnid_medium": 0.80}.get(name)
+        if name == "elizabeth":
+            prepared = normalize_elizabeth(frames, label)
+        else:
+            prepared = normalized_frames(frames, clip_height, baseline, canvas, canvas - 32,
+                                         register_feet, common_scale=common_scale)
         if label == "attack" and name in PROJECTILES:
             frame, rectangle, masks = PROJECTILES[name]
             shot = prepared[frame].crop(rectangle)
@@ -259,6 +281,11 @@ def main():
         REPORT.update(json.loads((OUT / "sources.json").read_text(encoding="utf-8")))
     FINAL = SOURCE / "Assets correcciones FINALES"
     ORIGINALS = {key(str(p.relative_to(SOURCE / "Assets"))): p for p in (SOURCE / "Assets").rglob("*") if p.is_dir()}
+    build("elizabeth", "Elizabeth", "assets/characters/elizabeth/elizabeth_frames.tres", 315,
+          {"JUMP_LAND": "land"})
+    if not ONLY or "elizabeth" in ONLY:
+        from assemble_elizabeth_poses import assemble_resources
+        assemble_resources(read_resource, write_resource)
     build("pillbug", "Bicho bola", "assets/enemies/pillbug/pillbug_frames.tres", 110,
           {"CURL UP": "curl"}, {"idle": ("walk", [0]), "alert": ("curl", [0, 1]), "brake": ("roll", [6, 7]), "uncurl": ("curl", list(range(7, -1, -1))), "fall": ("roll", [0]), "hurt_air": "hurt", "defeat_air": "defeat", "defeat_land": ("defeat", [6, 7])})
     build("rabbit", "CONEJO MALO 1", "assets/enemies/rabbit/rabbit_frames.tres", 165,

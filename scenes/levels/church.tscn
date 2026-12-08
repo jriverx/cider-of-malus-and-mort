@@ -1,4 +1,5 @@
 [gd_scene format=3]
+[ext_resource type="SpriteFrames" path="res://assets/characters/elizabeth/room_light/unarmed_frames.tres" id="unarmed_light_frames"]
 [ext_resource type="Script" path="res://src/world/grounded_camera.gd" id="grounded_camera"]
 [ext_resource type="Script" path="res://src/levels/church.gd" id="e0"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/elizabeth/elizabeth_frames.tres" id="e1"]
@@ -194,6 +195,7 @@ can_poison = true
 [node name="RoomLightSpell" type="Node2D" parent="Elizabeth"]
 script = ExtResource("e21")
 animation_frames = ExtResource("e22")
+unarmed_animation_frames = ExtResource("unarmed_light_frames")
 enabled = false
 rooms = Array[NodePath]([NodePath("../../Geometry/House/NaveRear"),NodePath("../../Geometry/House/Antechamber"),NodePath("../../Geometry/House/Sacristy"),NodePath("../../Geometry/House/Archive"),NodePath("../../Geometry/House/Mechanism"),NodePath("../../Geometry/House/Belfry")])
 recovery = 0.0

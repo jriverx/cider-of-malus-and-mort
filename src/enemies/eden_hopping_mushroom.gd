@@ -7,9 +7,13 @@ extends EdenEnemy
 @export var hop_speed: float = 170.0
 @export var hop_impulse: float = 355.0
 @export var patrol_distance: float = 240.0
-@export var target_deadzone: float = 24.0
 var _cycle_left: float = 0.0
 @onready var encounter_limit: EncounterLimit = get_node_or_null("EncounterLimit") as EncounterLimit
+
+func _set_facing(direction: int) -> void:
+	super._set_facing(direction)
+	# The delivered head and teeth point to the left.
+	art.flip_h = true
 
 func _safe_landing(distance: float) -> bool:
 	if not _floor_ahead(distance): return false
@@ -28,13 +32,13 @@ func _tick_species(delta: float) -> void:
 				var chasing := _target()
 				if chasing:
 					var distance_x: float = _player.global_position.x - global_position.x
-					if absf(distance_x) > target_deadzone: _set_facing(int(signf(distance_x)))
+					if absf(distance_x) > 1.0: _set_facing(int(signf(distance_x)))
 				elif absf(global_position.x - _origin.x) >= patrol_distance:
 					_set_facing(int(signf(_origin.x - global_position.x)))
 				var stride: float = hop_speed * 2.0 * hop_impulse / gravity
 				var outside_patrol := absf(global_position.x + float(facing) * stride - _origin.x) > patrol_distance
 				var moving_outward := (global_position.x - _origin.x) * float(facing) >= 0.0
-				if is_on_wall() or not _safe_landing(stride) or (not chasing and outside_patrol and moving_outward):
+				if not chasing and (is_on_wall() or not _safe_landing(stride) or (outside_patrol and moving_outward)):
 					_set_facing(-facing)
 				if not _safe_landing(stride):
 					_cycle_left = hop_interval
@@ -45,6 +49,12 @@ func _tick_species(delta: float) -> void:
 			velocity.x = 0.0
 			if state_elapsed >= anticipation_duration:
 				_cycle_left = hop_interval
+				if _target():
+					var difference: float = _player.global_position.x - global_position.x
+					if absf(difference) > 1.0: _set_facing(int(signf(difference)))
+				if not _safe_landing(hop_speed * 2.0 * hop_impulse / gravity):
+					_enter(&"idle")
+					return
 				velocity = Vector2(float(facing) * hop_speed, -hop_impulse)
 				_enter(&"hop")
 				_play(&"launch", 0.125)

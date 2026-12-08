@@ -393,6 +393,7 @@ func _physics_process(delta: float) -> void:
 			_set_facing(facing)
 			global_position.x = nearby.global_position.x
 			velocity = Vector2.ZERO
+			_play_action(&"climb_start", 0.17)
 			_move_on_ladder(vertical, delta)
 			return
 
@@ -589,12 +590,15 @@ func _start_attack() -> void:
 	_attack_wait = attack_cooldown
 	_damaged_targets.clear()
 	var clip: StringName = &"attack_crouch" if crouched else (&"attack_air" if not is_on_floor() or velocity.y < -0.1 else &"attack")
-	_play_action(clip)
-	sword_swung.emit()
+	if clip == &"attack":
+		_play_action(&"attack_start", 0.09)
+	else:
+		_play_action(clip, attack_cooldown)
+		sword_swung.emit()
 
 
 func _is_attacking() -> bool:
-	return action in [&"attack", &"attack_air", &"attack_crouch"]
+	return action in [&"attack_start", &"attack", &"attack_end", &"attack_air", &"attack_crouch"]
 
 
 func _is_hurt() -> bool:
@@ -608,7 +612,7 @@ func _hurt_animation() -> StringName:
 
 
 func _on_frame_changed() -> void:
-	_damage_window = _is_attacking() and art.animation == action and art.frame >= first_damage_frame and art.frame <= last_damage_frame
+	_damage_window = action in [&"attack", &"attack_air", &"attack_crouch"] and art.animation == action and art.frame >= first_damage_frame and art.frame <= last_damage_frame
 
 
 func _apply_sword_damage() -> void:
@@ -683,6 +687,7 @@ func _available_ladder(vertical: float) -> Area2D:
 
 
 func _move_on_ladder(vertical: float, delta: float) -> void:
+	if action == &"climb_start": return
 	var limits: Vector2 = active_ladder.call("climbing_limits", standing_collision.get_rect().size.y)
 	var next_y: float = clampf(global_position.y + vertical * climb_speed * delta, limits.x, limits.y)
 	velocity = Vector2(0, (next_y - global_position.y) / delta)
@@ -690,11 +695,11 @@ func _move_on_ladder(vertical: float, delta: float) -> void:
 	var jump_exit: bool = active_ladder.get("requires_jump_exit") == true
 	if (global_position.y >= limits.y - 0.5 and vertical > 0) or (not jump_exit and global_position.y <= limits.x + 0.5 and vertical < 0):
 		_leave_ladder()
-		_show_static(&"idle")
+		_play_action(&"climb_exit", 0.22)
 	elif absf(actual_motion.y) > movement_threshold:
 		_show_cycle(&"climb", -1.0 if actual_motion.y > 0 else 1.0)
 	else:
-		_show_static(&"climb_idle")
+		_show_cycle(&"climb_idle", 1.0)
 
 
 func _leave_ladder() -> void:
@@ -717,9 +722,12 @@ func _choose_locomotion() -> void:
 		if absf(actual_motion.x) > movement_threshold:
 			_show_cycle(&"crawl", absf(actual_motion.x) / maxf(crawl_speed, 1))
 		else:
-			_show_static(&"crouch_idle")
+			_show_cycle(&"crouch_idle", 1.0)
 	elif absf(actual_motion.x) > movement_threshold:
-		_show_cycle(&"run", absf(actual_motion.x) / maxf(run_speed, 1))
+		if controls_enabled:
+			_show_cycle(&"run", absf(actual_motion.x) / maxf(run_speed, 1))
+		else:
+			_show_cycle(&"walk", absf(actual_motion.x) / 100.0)
 	else:
 		_show_static(&"idle")
 
@@ -734,9 +742,7 @@ func _set_facing(direction: int) -> void:
 func _select_clip(clip: StringName) -> bool:
 	if art.sprite_frames == null or not art.sprite_frames.has_animation(clip):
 		return false
-	# Rear-view drawings retain their braid and sword side on the ladder.
-	# Logical facing remains available for the next lateral action.
-	art.flip_h = facing > 0 and clip not in [&"climb", &"climb_idle"]
+	art.flip_h = facing > 0 and clip not in [&"climb", &"climb_idle", &"climb_start", &"climb_exit"]
 	if _last_pose != clip:
 		_last_pose = clip
 		state_changed.emit(clip)
@@ -776,9 +782,11 @@ func _play_action(clip: StringName, duration: float = 0.0) -> void:
 	art.stop()
 	art.speed_scale = 1.0
 	if duration > 0:
-		var frames: int = art.sprite_frames.get_frame_count(clip)
+		var exposures: float = 0.0
+		for index: int in art.sprite_frames.get_frame_count(clip):
+			exposures += art.sprite_frames.get_frame_duration(clip, index)
 		var fps: float = maxf(art.sprite_frames.get_animation_speed(clip), 0.01)
-		art.speed_scale = frames / fps / duration
+		art.speed_scale = exposures / fps / duration
 	art.play(clip)
 	_on_frame_changed()
 
@@ -797,10 +805,13 @@ func _on_animation_finished() -> void:
 		return
 	if _is_hurt():
 		return
-	if action == &"dash":
-		_end_dash()
-	else:
-		_finish_action()
+	match action:
+		&"attack_start":
+			_play_action(&"attack", attack_cooldown)
+			sword_swung.emit()
+		&"attack": _play_action(&"attack_end", 0.10)
+		&"dash": _end_dash()
+		_: _finish_action()
 
 
 func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:

@@ -22,13 +22,14 @@ func _physics_process(delta: float) -> void:
 
 func _tick_species(delta: float) -> void:
 	_cooldown = maxf(0, _cooldown - delta)
+	_shots = _shots.filter(func(shot: WeakRef) -> bool: return is_instance_valid(shot.get_ref()))
 	match state:
 		&"idle", &"walk":
 			var target: bool = _target()
 			if target:
 				var difference := _player.global_position - global_position
 				if absf(difference.x) > 12: _set_facing(int(signf(difference.x)))
-				if _cooldown <= 0 and absf(difference.x) <= attack_distance and absf(difference.y) < 220:
+				if _cooldown <= 0 and (species != "fish" or _shots.is_empty()) and absf(difference.x) <= attack_distance and absf(difference.y) < 220:
 					_aim = _player.global_position + Vector2(0,-64)
 					velocity.x = 0
 					_enter(&"prepare")
@@ -57,9 +58,12 @@ func _tick_species(delta: float) -> void:
 				_enter(&"release")
 				_play(&"release", 0.32)
 		&"release":
-			if not _released and state_elapsed >= 0.10:
+			# Keep the drawn fish in the hand until the last release exposure.
+			var release_now: bool = art.frame >= 2 if species == "fish" else state_elapsed >= 0.10
+			if not _released and release_now:
 				_released = true
 				_release.call_deferred()
+				return
 			if state_elapsed >= 0.32:
 				_enter(&"recover")
 				_play(&"recover", 0.5)
@@ -84,7 +88,8 @@ func _release() -> void:
 	var projectile := DeliveryProjectile.new()
 	projectile.appearance = species
 	projectile.acceleration_y = 90.0 if species == "fish" else 0.0
-	var origin := global_position + Vector2(facing * (32 if species == "fish" else 61), -104 if species == "fish" else -67)
+	var reach := minf(77.0, absf(_aim.x - global_position.x) * 0.8) if species == "fish" else 61.0
+	var origin := global_position + Vector2(facing * reach, -138 if species == "fish" else -67)
 	projectile.configure(self, _player, origin, _aim, projectile_speed)
 	var container: Node = get_node_or_null(projectiles_path) if not projectiles_path.is_empty() else null
 	if container == null: container = get_tree().current_scene

@@ -1,12 +1,10 @@
 [gd_resource type="SpriteFrames" format=3]
-[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/room_light/00.png" id="0"]
-[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/room_light/01.png" id="1"]
-[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/room_light/02.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/room_light/03.png" id="3"]
+
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/elizabeth/poses/idle.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/elizabeth/poses/light.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/elizabeth/poses/light_prepare.png" id="t2"]
+
 [resource]
-animations = [{
-"frames": [{"duration": 1.0, "texture": ExtResource("0")},{"duration": 1.0, "texture": ExtResource("1")},{"duration": 1.0, "texture": ExtResource("2")},{"duration": 1.0, "texture": ExtResource("3")}],
-"loop": false,
-"name": &"room_light",
-"speed": 16.0
-}]
+animations = [
+{"name": &"room_light", "loop": false, "speed": 10.0, "frames": [{"duration": 1.0, "texture": ExtResource("t0")}, {"duration": 1.0, "texture": ExtResource("t2")}, {"duration": 1.0, "texture": ExtResource("t1")}, {"duration": 1.0, "texture": ExtResource("t0")}]}
+]

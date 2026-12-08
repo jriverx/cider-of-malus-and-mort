@@ -5,6 +5,7 @@ extends Node2D
 signal cast_started
 signal light_switched(room: RoomLightZone)
 @export var animation_frames: SpriteFrames
+@export var unarmed_animation_frames: SpriteFrames
 @export var enabled: bool = true
 @export var cast_action: StringName = &"room_light"
 @export_range(0.25, 2, 0.05) var cast_duration: float = 0.65
@@ -24,13 +25,16 @@ var _pulse: float = 0
 func with_animations(base: SpriteFrames) -> SpriteFrames:
 	if animation_frames == null or base == null: return base
 	var combined := base.duplicate() as SpriteFrames
-	for clip: StringName in animation_frames.get_animation_names():
+	var casts := animation_frames
+	if not base.has_animation(&"attack") and unarmed_animation_frames != null:
+		casts = unarmed_animation_frames
+	for clip: StringName in casts.get_animation_names():
 		if combined.has_animation(clip): combined.remove_animation(clip)
 		combined.add_animation(clip)
 		combined.set_animation_loop(clip, false)
-		combined.set_animation_speed(clip, animation_frames.get_animation_speed(clip))
-		for i: int in animation_frames.get_frame_count(clip):
-			combined.add_frame(clip, animation_frames.get_frame_texture(clip, i), animation_frames.get_frame_duration(clip, i))
+		combined.set_animation_speed(clip, casts.get_animation_speed(clip))
+		for i: int in casts.get_frame_count(clip):
+			combined.add_frame(clip, casts.get_frame_texture(clip, i), casts.get_frame_duration(clip, i))
 	return combined
 
 func _physics_process(delta: float) -> void:

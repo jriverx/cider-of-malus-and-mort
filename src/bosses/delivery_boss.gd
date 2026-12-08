@@ -11,6 +11,7 @@ signal guarded(origin: Vector2)
 signal poison_blocked
 signal tree_ready
 
+const HEART_PICKUP := preload("res://scenes/items/healing_pickup.tscn")
 @export_enum("hare", "blemio", "spider", "dark") var species: String = "hare"
 @export var hits_to_defeat: int = 60
 @export var phase_thresholds: PackedInt32Array = PackedInt32Array([30])
@@ -26,6 +27,7 @@ signal tree_ready
 @export var source_faces_right: bool = false
 @export var external_npc_interaction: bool = false
 @export var shield_recoil_duration: float = 0.18
+@export_range(1.0, 60.0) var heart_interval: float = 16.0
 
 @onready var art: AnimatedSprite2D = $Facing/Art
 @onready var body: CollisionShape2D = $Body
@@ -56,6 +58,8 @@ var _flash_left: float = 0.0
 var _stun_remaining: float = 0.0
 var _poison_elapsed: float = -1.0
 var _poison_tick: int = 1
+var _heart_wait: float = 0.0
+var _arena_heart: HealingPickup
 
 func _ready() -> void:
 	remaining_hits = hits_to_defeat
@@ -68,6 +72,7 @@ func begin(target: Elizabeth) -> void:
 	player = target
 	active = true
 	suspended = false
+	_heart_wait = heart_interval * 0.7
 	show()
 	_face_player()
 	_enter(&"intro", &"idle", intro_duration)
@@ -93,6 +98,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_tick_poison(delta)
 	if dead: return
+	if state != &"intro": _tick_heart(delta)
 	if _stun_remaining > 0:
 		_stun_remaining = maxf(0, _stun_remaining - delta)
 		velocity.x = 0
@@ -270,6 +276,7 @@ func receive_hit(origin: Vector2 = Vector2.INF, damage: int = 1, with_reaction: 
 		collision_layer = 0
 		velocity = Vector2.ZERO
 		_cancel_projectiles()
+		_remove_heart()
 		_enter(&"defeat", &"defeat", maxf(1.2, _clip_duration(&"defeat")))
 		died.emit()
 	elif with_reaction and state == &"walk":
@@ -294,6 +301,7 @@ func _tick_poison(delta: float) -> void:
 	if _poison_elapsed >= 6: _poison_elapsed = -1
 
 func restore_tree() -> void:
+	_remove_heart()
 	dead = true
 	active = false
 	remaining_hits = 0
@@ -309,12 +317,43 @@ func _cancel_projectiles() -> void:
 		if is_instance_valid(projectile): projectile.cancel()
 	_shots.clear()
 
+func _tick_heart(delta: float) -> void:
+	if is_instance_valid(_arena_heart): return
+	_heart_wait -= delta
+	if _heart_wait > 0 or not player.is_on_floor(): return
+	# Drop on a walkable surface to either side of Elizabeth. Prefer the
+	# side away from the boss so that the pickup can be reached safely.
+	var away := 1.0 if player.global_position.x > global_position.x else -1.0
+	var feet := player.global_position
+	var space := get_world_2d().direct_space_state
+	for offset: float in [128.0 * away, -128.0 * away, 68.0 * away, -68.0 * away]:
+		var top := feet + Vector2(offset, -48)
+		if not space.intersect_ray(PhysicsRayQueryParameters2D.create(feet - Vector2(0, 48), top, 1)).is_empty(): continue
+		var floor_hit := space.intersect_ray(PhysicsRayQueryParameters2D.create(top, top + Vector2(0, 100), 1))
+		if floor_hit.is_empty() or floor_hit.normal.y > -0.7: continue
+		var floor_point: Vector2 = floor_hit.position
+		_arena_heart = HEART_PICKUP.instantiate() as HealingPickup
+		_arena_heart.hearts = 1
+		_arena_heart.initial_pop = 0
+		_arena_heart.cleanup_y = floor_point.y + 256.0
+		_arena_heart.z_as_relative = false
+		_arena_heart.z_index = 3
+		_arena_heart.spawn_in.call_deferred(get_parent(), floor_point - Vector2(0, 1))
+		_heart_wait = heart_interval
+		return
+	_heart_wait = 1.0
+
+func _remove_heart() -> void:
+	if is_instance_valid(_arena_heart): _arena_heart.queue_free()
+	_arena_heart = null
+
 func cancel_attacks() -> void:
 	suspended = true
 	active = false
 	strike_active = false
 	velocity = Vector2.ZERO
 	_cancel_projectiles()
+	_remove_heart()
 	if is_instance_valid(art): art.pause()
 
 func stop() -> void:
@@ -322,3 +361,4 @@ func stop() -> void:
 
 func _exit_tree() -> void:
 	_cancel_projectiles()
+	_remove_heart()

@@ -78,6 +78,26 @@ func _run() -> void:
 		if kind in ["hare","spider"]: check(seen.has(&"jump"),kind+": jumps")
 		if kind == "dark": check(shot_directions.has(-1) and shot_directions.has(1), "Dark lord: casts to both sides")
 		check(hero.current_hearts < hero.maximum_hearts,kind+": attack damages player")
+		# Movement earlier in the test can already collect the first drop.
+		for tick: int in 1200:
+			if is_instance_valid(boss._arena_heart) and boss._arena_heart.is_on_floor(): break
+			await frames(1)
+		var heart := boss._arena_heart
+		check(is_instance_valid(heart) and heart.is_on_floor(), kind+": heart appears on the arena floor")
+		if is_instance_valid(heart):
+			hero.current_hearts = hero.maximum_hearts - 2
+			hero._immune_left = 4.0
+			var charges_before := hero.current_healing_charges
+			hero.global_position = heart.global_position
+			hero.velocity = Vector2.ZERO
+			await frames(30)
+			check(not is_instance_valid(heart), kind+": heart can be picked up")
+			check(hero.current_hearts == hero.maximum_hearts - 1, kind+": heart restores life")
+			check(hero.current_healing_charges == charges_before, kind+": heart does not spend a charge")
+			for tick: int in 1140:
+				if is_instance_valid(boss._arena_heart): break
+				await frames(1)
+			check(is_instance_valid(boss._arena_heart), kind+": another heart appears after the interval")
 		# Wait for the dark lord's documented vulnerability window.
 		for tick: int in 300:
 			if boss.vulnerable(): break
@@ -99,7 +119,16 @@ func _run() -> void:
 		if kind == "dark":
 			check(arena.apple.visible and boss.tree.visible,"dark: tree and apple")
 			check(arena.progress.get("dark_lord_defeated",false),"dark: checkpoint progress")
+			arena._begin_ending()
+			var epilogue: EdenEpilogue = arena.get_node("Ending")
+			var picture: TextureRect = epilogue.get_node("Root/Picture")
+			for illustration: String in ["sacred_apple", "return_cider", "cure_withheld", "return_cider"]:
+				await frames(38)
+				epilogue._advance()
+				check(picture.texture != null and picture.texture.resource_path.ends_with("ending_" + illustration + "_elizabeth_v2.png"),
+					"Epilogue page %d: updated Elizabeth illustration" % epilogue.page)
 		check(boss._shots.is_empty(),kind+": projectiles cleaned")
+		check(not is_instance_valid(boss._arena_heart),kind+": hearts cleaned")
 		world.queue_free()
 		await frames(5)
 	await exercise_enemies()
@@ -125,7 +154,7 @@ func exercise_enemies() -> void:
 	hero.maximum_hearts = 1000
 	hero.add_to_group("player")
 	world.add_child(hero)
-	for kind: String in ["fish_man","eye_flower","rabbit","arachnid_medium","orange_moth","devil_fly","blemio_limb_thrower","pillbug","mandrake","mandrake_aggressive","rabbit_statue"]:
+	for kind: String in ["fish_man","eye_flower","rabbit","arachnid_medium","orange_moth","devil_fly","blemio_limb_thrower","pillbug","mandrake","mandrake_aggressive","rabbit_statue","eden_mushroom"]:
 		print("ENEMY ",kind)
 		hero.position = Vector2(500,624)
 		hero.velocity = Vector2.ZERO
@@ -135,16 +164,32 @@ func exercise_enemies() -> void:
 		var seen: Dictionary = {}
 		var emitted: bool = false
 		var faced_target: bool = false
+		var mushroom_directions: Dictionary = {}
 		for tick: int in 540:
 			await get_tree().physics_frame
 			if not is_instance_valid(enemy): break
 			seen[enemy.get("state")] = true
-			if enemy is DeliveryShooter and not enemy._shots.is_empty(): emitted = true
+			if enemy is DeliveryShooter and not enemy._shots.is_empty():
+				emitted = true
+				if kind == "fish_man": check(enemy._shots.size() <= 1, "Fish: one live projectile")
+			if kind == "arachnid_medium" and tick == 180:
+				hero.position.x = enemy.position.x - 130.0
+				hero.velocity = Vector2.ZERO
 			if enemy is BlemioLimbThrower and enemy.state == &"throw":
 				faced_target = faced_target or (enemy.art.flip_h == (hero.global_position.x > enemy.global_position.x))
+			if kind == "eden_mushroom" and tick % 120 == 0:
+				hero.position.x = enemy.position.x + (120.0 if tick % 240 == 0 else -120.0)
+				hero.velocity = Vector2.ZERO
+			if kind == "eden_mushroom" and enemy.state == &"hop" and enemy.state_elapsed < 0.016:
+				mushroom_directions[enemy.facing] = true
+				check(enemy.art.flip_h and enemy.velocity.x * enemy.facing > 0, "Mushroom: faces its takeoff direction")
 		if kind in ["rabbit","arachnid_medium","orange_moth"]: check(seen.has(&"attack"),kind+": delivered attack used")
 		if kind == "rabbit_statue":
 			check(seen.has(&"big_jump") and seen.has(&"recover"), "Statue: attack lands and recovers")
+		if kind == "arachnid_medium":
+			check(seen.has(&"jump") and seen.has(&"land"), "Medium spider: jumps and lands")
+		if kind == "eden_mushroom":
+			check(mushroom_directions.has(-1) and mushroom_directions.has(1), "Mushroom: attacks toward both sides")
 		if kind == "blemio_limb_thrower":
 			check(faced_target, "Mini blemio: throw animation faces Elizabeth")
 			check(enemy.hits_to_defeat == 6, "Mini blemio: two fewer upgraded sword hits")
@@ -155,15 +200,21 @@ func exercise_enemies() -> void:
 			if kind == "fish_man": check(enemy.hits_to_defeat == 6, "Fish: two fewer upgraded sword hits")
 		if is_instance_valid(enemy): enemy.queue_free()
 		await frames(5)
-	# Check the restored player attack and a real jump with the gameplay camera.
+	# Check the new sword sequence and a real jump with the gameplay camera.
 	hero.position = Vector2(500,624)
 	hero.controls_enabled = true
 	hero.can_attack = true
 	hero._immune_left = 0
 	await frames(90)
 	hero._start_attack()
-	check(hero.action == &"attack", "Elizabeth: restored sword attack")
-	await frames(90)
+	check(hero.action == &"attack_start", "Elizabeth: draws the sword before striking")
+	var attack_states: Dictionary = {}
+	for tick: int in 90:
+		attack_states[hero.action] = true
+		if hero.action in [&"attack_start", &"attack_end"]:
+			check(not hero._damage_window, "Elizabeth: damage is confined to the swing")
+		await frames(1)
+	check(attack_states.has(&"attack") and attack_states.has(&"attack_end"), "Elizabeth: sword sequence plays through")
 	check(hero.action == &"","Elizabeth: attack returns to locomotion")
 	var camera := preload("res://src/world/grounded_camera.gd").new() as Camera2D
 	hero.add_child(camera)

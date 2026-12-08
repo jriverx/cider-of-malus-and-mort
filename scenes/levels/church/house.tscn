@@ -509,7 +509,7 @@ texture_filter = 2
 region_enabled = true
 region_rect = Rect2(20896, -1792, 64, 864)
 scale = Vector2(0.5, 0.5)
-z_index = 0
+z_index = -1
 
 [node name="SacristyLintel" type="StaticBody2D" parent="."]
 position = Vector2(9360, -896)
@@ -529,7 +529,7 @@ texture_filter = 2
 region_enabled = true
 region_rect = Rect2(18720, -1792, 64, 864)
 scale = Vector2(0.5, 0.5)
-z_index = 0
+z_index = -1
 
 [node name="LeftStairBackground" type="Node2D" parent="."]
 position = Vector2(8000, -896)
@@ -1125,7 +1125,7 @@ texture_filter = 2
 region_enabled = true
 region_rect = Rect2(18720, -1792, 64, 864)
 scale = Vector2(0.5, 0.5)
-z_index = 0
+z_index = -1
 
 [node name="EastEntry" type="Node2D" parent="." groups=["church_interactions"]]
 position = Vector2(11216, -256)
@@ -1168,7 +1168,7 @@ texture_filter = 2
 region_enabled = true
 region_rect = Rect2(18720, -1792, 64, 864)
 scale = Vector2(0.5, 0.5)
-z_index = 0
+z_index = -1
 
 [node name="SlabMarks" parent="." instance=ExtResource("control")]
 position = Vector2(10624, -256)

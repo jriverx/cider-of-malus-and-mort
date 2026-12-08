@@ -10,7 +10,7 @@ var _elapsed: float = 0.0
 var _source: WeakRef
 var _target: WeakRef
 var _spawn := Vector2.ZERO
-const FISH_FRAME: Texture2D = preload("res://assets/delivery/characters/fish_man/attack/04.png")
+const FISH: Texture2D = preload("res://assets/delivery/characters/fish_man/projectile.png")
 const EYE_BOLT: Texture2D = preload("res://assets/delivery/characters/eye_flower/projectile.png")
 const DARK_BOLT: Texture2D = preload("res://assets/delivery/characters/dark_lord/projectile.png")
 
@@ -74,8 +74,8 @@ func cancel() -> void:
 
 func _draw() -> void:
 	if appearance == "fish":
-		# The detached fish is an isolated region of the supplied release pose.
-		draw_texture_rect_region(FISH_FRAME, Rect2(-18,-13,36,26), Rect2(12,116,72,52))
+		var size := FISH.get_size() * 0.45
+		draw_texture_rect(FISH, Rect2(-size * 0.5, size), false)
 	else:
 		var art := EYE_BOLT if appearance == "eye" else DARK_BOLT
 		var size := art.get_size() * (0.42 if appearance == "eye" else 0.54)

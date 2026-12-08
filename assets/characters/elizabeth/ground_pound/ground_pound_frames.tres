@@ -1,22 +1,15 @@
 [gd_resource type="SpriteFrames" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/ground_pound/prepare/00.png" id="prepare_0"]
-[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/ground_pound/prepare/01.png" id="prepare_1"]
-[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/ground_pound/prepare/02.png" id="prepare_2"]
-[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/ground_pound/prepare/03.png" id="prepare_3"]
-[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/ground_pound/fall/00.png" id="fall_0"]
-[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/ground_pound/fall/01.png" id="fall_1"]
-[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/ground_pound/impact/01.png" id="impact_1"]
-[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/ground_pound/impact/02.png" id="impact_2"]
-[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/ground_pound/impact/03.png" id="impact_3"]
-[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/ground_pound/recover/01.png" id="recover_1"]
-[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/ground_pound/recover/02.png" id="recover_2"]
-[ext_resource type="Texture2D" path="res://assets/characters/elizabeth/idle/00.png" id="recover_3"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/elizabeth/poses/idle.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/elizabeth/poses/pound_fall.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/elizabeth/poses/pound_impact.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/elizabeth/poses/pound_prepare.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/elizabeth/poses/pound_rise.png" id="t4"]
 
 [resource]
 animations = [
-{"frames": [{"duration": 1.0, "texture": ExtResource("prepare_0")},{"duration": 1.0, "texture": ExtResource("prepare_1")},{"duration": 1.0, "texture": ExtResource("prepare_2")},{"duration": 1.0, "texture": ExtResource("prepare_3")}], "loop": false, "name": &"pound_prepare", "speed": 16.0},
-{"frames": [{"duration": 1.0, "texture": ExtResource("fall_0")},{"duration": 1.0, "texture": ExtResource("fall_1")}], "loop": true, "name": &"pound_fall", "speed": 16.0},
-{"frames": [{"duration": 1.0, "texture": ExtResource("fall_1")},{"duration": 1.0, "texture": ExtResource("impact_1")},{"duration": 1.0, "texture": ExtResource("impact_2")},{"duration": 1.0, "texture": ExtResource("impact_3")}], "loop": false, "name": &"pound_impact", "speed": 16.0},
-{"frames": [{"duration": 1.0, "texture": ExtResource("impact_3")},{"duration": 1.0, "texture": ExtResource("recover_1")},{"duration": 1.0, "texture": ExtResource("recover_2")},{"duration": 1.0, "texture": ExtResource("recover_3")}], "loop": false, "name": &"pound_recover", "speed": 16.0}
+{"name": &"pound_prepare", "loop": false, "speed": 10.0, "frames": [{"duration": 1.0, "texture": ExtResource("t3")}, {"duration": 1.0, "texture": ExtResource("t3")}, {"duration": 1.0, "texture": ExtResource("t1")}]},
+{"name": &"pound_fall", "loop": false, "speed": 10.0, "frames": [{"duration": 1.0, "texture": ExtResource("t1")}, {"duration": 1.0, "texture": ExtResource("t3")}]},
+{"name": &"pound_impact", "loop": false, "speed": 10.0, "frames": [{"duration": 1.0, "texture": ExtResource("t2")}, {"duration": 1.0, "texture": ExtResource("t2")}, {"duration": 1.0, "texture": ExtResource("t2")}]},
+{"name": &"pound_recover", "loop": false, "speed": 10.0, "frames": [{"duration": 1.0, "texture": ExtResource("t2")}, {"duration": 1.0, "texture": ExtResource("t4")}, {"duration": 1.0, "texture": ExtResource("t0")}, {"duration": 1.0, "texture": ExtResource("t0")}]}
 ]

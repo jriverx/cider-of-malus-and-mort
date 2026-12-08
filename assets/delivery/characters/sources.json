@@ -4762,6 +4762,71 @@
       "kind": "missing_png_from_gif",
       "file": "Assets correcciones FINALES\\NIVEL 1_ REINO CONEJO\\Rey Conejo\\HURT\\GIF DE REFERENCIA.gif",
       "gif_frame": 6
+    },
+    {
+      "kind": "missing_png_from_gif",
+      "file": "Assets correcciones FINALES\\NIVEL 3_ BLEMIOS\\HOMBRE PEZ\\HURT\\GIF DE REFERENCIA.gif",
+      "gif_frame": 6
+    },
+    {
+      "kind": "missing_png_from_gif",
+      "file": "Assets correcciones FINALES\\NIVEL 3_ BLEMIOS\\HOMBRE PEZ\\WALK\\Hombre_Pez_WALK.gif",
+      "gif_frame": 7
+    },
+    {
+      "kind": "duplicate_frame",
+      "selected": "Assets correcciones FINALES\\Elizabeth\\CROUCH (3)\\CROUCH_ENTER\\crouch-enter-06.png",
+      "alternate": "Assets correcciones FINALES\\Elizabeth\\CROUCH (3)\\CROUCH_ENTER\\crouch-enter-06(1).png"
+    },
+    {
+      "kind": "duplicate_frame",
+      "selected": "Assets correcciones FINALES\\Elizabeth\\CROUCH (3)\\CROUCH_ENTER\\crouch-enter-07.png",
+      "alternate": "Assets correcciones FINALES\\Elizabeth\\CROUCH (3)\\CROUCH_ENTER\\crouch-enter-07(1).png"
+    },
+    {
+      "kind": "duplicate_frame",
+      "selected": "Assets correcciones FINALES\\Elizabeth\\CROUCH (3)\\CROUCH_ENTER\\crouch-enter-08.png",
+      "alternate": "Assets correcciones FINALES\\Elizabeth\\CROUCH (3)\\CROUCH_ENTER\\crouch-enter-08(1).png"
+    },
+    {
+      "kind": "duplicate_frame",
+      "selected": "Assets correcciones FINALES\\Elizabeth\\CROUCH (3)\\CROUCH_EXIT\\crouch-exit-01.png",
+      "alternate": "Assets correcciones FINALES\\Elizabeth\\CROUCH (3)\\CROUCH_EXIT\\crouch-exit-01(1).png"
+    },
+    {
+      "kind": "duplicate_frame",
+      "selected": "Assets correcciones FINALES\\Elizabeth\\CROUCH (3)\\CROUCH_EXIT\\crouch-exit-04.png",
+      "alternate": "Assets correcciones FINALES\\Elizabeth\\CROUCH (3)\\CROUCH_EXIT\\crouch-exit-04(1).png"
+    },
+    {
+      "kind": "duplicate_frame",
+      "selected": "Assets correcciones FINALES\\Elizabeth\\DASH\\dama-iberica-dash-02.png",
+      "alternate": "Assets correcciones FINALES\\Elizabeth\\DASH\\dama-iberica-dash-02(1).png"
+    },
+    {
+      "kind": "duplicate_frame",
+      "selected": "Assets correcciones FINALES\\Elizabeth\\DEFEAT\\dama-iberica-defeat-01.png",
+      "alternate": "Assets correcciones FINALES\\Elizabeth\\DEFEAT\\dama-iberica-defeat-01(1).png"
+    },
+    {
+      "kind": "duplicate_frame",
+      "selected": "Assets correcciones FINALES\\Elizabeth\\DEFEAT\\dama-iberica-defeat-03.png",
+      "alternate": "Assets correcciones FINALES\\Elizabeth\\DEFEAT\\dama-iberica-defeat-03(1).png"
+    },
+    {
+      "kind": "duplicate_frame",
+      "selected": "Assets correcciones FINALES\\Elizabeth\\RUN\\dama-iberica-run-01.png",
+      "alternate": "Assets correcciones FINALES\\Elizabeth\\RUN\\dama-iberica-run-01(1).png"
+    },
+    {
+      "kind": "missing_png_from_gif",
+      "file": "Assets correcciones FINALES\\Elizabeth\\RUN\\dama-iberica-run.gif",
+      "gif_frame": 8
+    },
+    {
+      "kind": "missing_png_from_gif",
+      "file": "Assets correcciones FINALES\\Elizabeth\\WALK\\dama-iberica-loop.gif",
+      "gif_frame": 8
     }
   ]
 }

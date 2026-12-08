@@ -6,9 +6,10 @@ con la carpeta «Assets». Los archivos originales de Downloads no se modifican.
 characters/sources.json registra procedencia, hashes y excepciones por recurso.
 
 PERSONAJES
-- Elizabeth vuelve a usar su diseño, animaciones y controlador anteriores a la
-  entrega. La cámara conserva la altura durante los saltos normales y acompaña
-  los cambios de altura del recorrido.
+- Elizabeth usa los sprites corregidos con las poses generadas de reposo,
+  natación, golpe al suelo, hechizos y recuperación en la iglesia. Las
+  secuencias con y sin espada comparten escala y anclaje. Las ilustraciones
+  del epílogo también usan el diseño corregido.
 - Se actualizan las secuencias del bicho bola, conejo, estatua, las dos variantes
   de mandrágora, conejo de la tienda, araña mediana, caballo del diablo, polilla,
   blemio lanzador, espíritu y hongo, conservando sus sistemas de encuentros.
@@ -17,9 +18,13 @@ PERSONAJES
 - Hombre Pez sustituye las instancias del blemio básico; dispara el pez de su
   secuencia entregada. Flor con un Ojo sustituye las flores campana y dispara
   tras una preparación visible. Se conservan las demás especies sin entrega.
-- Los recursos de habilidades de Elizabeth sin sustituto se conservan.
+- El Hombre Pez cambia del dibujo en mano a un único proyectil cuando lo
+  suelta. La araña mediana usa la misma escala al caminar y saltar. El hongo
+  orienta su despegue hacia Elizabeth cuando la persigue.
 
 BOSSES NUEVOS
+Cada combate genera un corazón en el suelo periódicamente. Recogerlo
+restaura un corazón de vida. Solo se mantiene uno disponible por arena.
 Escenas independientes: hare_king, tall_blemio, spider_queen, dark_lord_reborn.
 Comparten un controlador nuevo, sin heredar los controladores de bosses antiguos.
 - Rey Conejo: embestida, arañazo y salto; segunda fase con combinación de golpes.
@@ -58,8 +63,9 @@ Después abrir el proyecto en Godot 4.7 para importar los recursos.
 VALIDACIÓN
   godot --headless --path . --fixed-fps 60 tests/delivery_smoke.tscn
   godot --headless --path . --fixed-fps 60 tests/delivery_combat.tscn
-Smoke: carga de las cuatro zonas, seis pistas en bucle y escenas nuevas.
-Combat: ataques y fases de los cuatro bosses, daño real, derrota aérea,
-recompensas/salidas, limpieza de proyectiles, once enemigos, salto con cámara
-estable y ataque de Elizabeth. Las pruebas redirigen el guardado a .artifacts.
+Smoke verifica la carga de las cuatro zonas, las seis pistas en bucle y
+los sprites de Elizabeth, incluida la variante sin espada en la iglesia.
+Combat prueba ataques y fases de los cuatro jefes, corazones, recompensas,
+salidas, proyectiles, enemigos y las ilustraciones activas del epílogo.
+Las pruebas redirigen el guardado a .artifacts.
 La opción -- --capture, sin --headless, guarda capturas para revisión visual.

@@ -1,0 +1,10 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/elizabeth/poses/cast_prepare.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/elizabeth/poses/cast_unarmed.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/elizabeth/poses/idle_unarmed.png" id="t2"]
+
+[resource]
+animations = [
+{"name": &"room_light", "loop": false, "speed": 10.0, "frames": [{"duration": 1.0, "texture": ExtResource("t2")}, {"duration": 1.0, "texture": ExtResource("t0")}, {"duration": 1.0, "texture": ExtResource("t1")}, {"duration": 1.0, "texture": ExtResource("t2")}]}
+]
