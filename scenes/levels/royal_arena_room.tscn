@@ -34,12 +34,24 @@ size = Vector2(32, 1344)
 metadata/room_size = Vector2(3840, 1344)
 
 [node name="Background" type="Node2D" parent="."]
-position = Vector2(0, 0)
+position = Vector2(192, 0)
 z_index = -15
 scale = Vector2(0.5, 0.5)
 script = ExtResource("delivery_backdrop")
 theme = "royal"
-bounds = Rect2(0, 0, 7680, 2496)
+bounds = Rect2(0, 0, 7296, 2496)
+
+[node name="EntranceWall" type="Polygon2D" parent="."]
+z_index = -14
+polygon = PackedVector2Array(0, 0, 192, 0, 192, 1248, 0, 1248)
+texture = ExtResource("fill")
+texture_repeat = 3
+uv = PackedVector2Array(0, 0, 384, 0, 384, 2496, 0, 2496)
+
+[node name="EntranceShadow" type="Polygon2D" parent="."]
+z_index = -13
+polygon = PackedVector2Array(192, 0, 416, 0, 416, 1248, 192, 1248)
+vertex_colors = PackedColorArray(0.052, 0.039, 0.031, 0.96, 0.052, 0.039, 0.031, 0, 0.052, 0.039, 0.031, 0, 0.052, 0.039, 0.031, 0.96)
 
 [node name="RoyalFurnishings" type="Sprite2D" parent="."]
 visible = false

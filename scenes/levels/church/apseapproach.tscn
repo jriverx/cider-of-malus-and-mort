@@ -3,9 +3,6 @@
 [ext_resource type="Script" path="res://src/world/delivery_backdrop.gd" id="delivery_backdrop"]
 [ext_resource type="Script" path="res://src/world/church_room.gd" id="e0"]
 [ext_resource type="Texture2D" path="res://assets/environments/church/terrain/stone.png" id="e2"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/props/torch_off.png" id="e3"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/props/torch_on.png" id="e4"]
-
 [sub_resource type="RectangleShape2D" id="s0"]
 size = Vector2(1792, 64)
 
@@ -78,40 +75,6 @@ material = SubResource("room_shadow_material")
 z_index = 90
 color = Color(0.025, 0.035, 0.075, 0)
 polygon = PackedVector2Array(0,0,1792,0,1792,896,0,896)
-[node name="Fixtures" type="Node2D" parent="."]
-[node name="Lamp0" type="Node2D" parent="Fixtures"]
-position = Vector2(597.3333333333334, 532)
-[node name="Unlit" type="Sprite2D" parent="Fixtures/Lamp0"]
-position = Vector2(0, 0)
-texture = ExtResource("e3")
-texture_filter = 2
-z_index = -4
-scale = Vector2(0.21875, 0.21875)
-modulate = Color(1, 1, 1, 0)
-[node name="Lit" type="Sprite2D" parent="Fixtures/Lamp0"]
-position = Vector2(0, 0)
-texture = ExtResource("e4")
-texture_filter = 2
-z_index = -4
-scale = Vector2(0.21875, 0.21875)
-modulate = Color(1, 1, 1, 1)
-[node name="Lamp1" type="Node2D" parent="Fixtures"]
-position = Vector2(1194.6666666666667, 532)
-[node name="Unlit" type="Sprite2D" parent="Fixtures/Lamp1"]
-position = Vector2(0, 0)
-texture = ExtResource("e3")
-texture_filter = 2
-z_index = -4
-scale = Vector2(0.21875, 0.21875)
-modulate = Color(1, 1, 1, 0)
-[node name="Lit" type="Sprite2D" parent="Fixtures/Lamp1"]
-position = Vector2(0, 0)
-texture = ExtResource("e4")
-texture_filter = 2
-z_index = -4
-scale = Vector2(0.21875, 0.21875)
-modulate = Color(1, 1, 1, 1)
-
 [node name="Dust" type="CPUParticles2D" parent="."]
 z_index = -5
 amount = 8

@@ -1,7 +1,7 @@
 @tool
 class_name ChurchRoom
 extends RoomLightZone
-## Authored rooms share the lighting circuit; their candles are painted sprites.
+## Authored rooms share the lighting circuit. The backdrop supplies the sconces.
 @export var room_title: String = ""
 @export_enum("Exterior", "Nave", "Catacumba", "Casa", "Abside") var theme: int = 1
 @export var camera_bounds := Rect2()
@@ -49,10 +49,6 @@ func _physics_process(delta: float) -> void:
 	if not lit and manual_light_enabled and enabled:
 		darkness_remaining = maxf(0, darkness_remaining - delta)
 		if darkness_remaining <= 0: toggle()
-	for fixture: Node2D in $Fixtures.get_children():
-		fixture.get_node("Unlit").modulate.a = 1.0 - _brightness
-		fixture.get_node("Lit").modulate.a = _brightness * (0.96 + 0.04 * sin(_clock * 3.7 + fixture.position.x))
 
 func _draw() -> void:
-	# The level uses generated wall sconces, with no diagrammatic preview lamps.
 	pass

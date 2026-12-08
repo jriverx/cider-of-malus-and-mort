@@ -196,8 +196,8 @@ texture = ExtResource("trim_edge")
 texture_repeat = 2
 centered = false
 region_enabled = true
-region_rect = Rect2(0,0,3120.0, 128)
-position = Vector2(-624.0,-265.6)
+region_rect = Rect2(200,0,2920.0, 128)
+position = Vector2(-544.0,-265.6)
 scale = Vector2(0.4, 0.46)
 
 [node name="ThresholdFirst" type="StaticBody2D" parent="Terrain"]

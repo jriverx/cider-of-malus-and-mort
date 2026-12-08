@@ -48,6 +48,19 @@ def clear_matte(image):
     return image
 
 
+def clear_rabbit_cutouts(image):
+    # These red sheets also have pale matte trapped between legs, where the
+    # exterior flood can't reach. The eyes and red ear highlights are chromatic.
+    red, green, blue = image.convert("RGB").split()
+    low = ImageChops.darker(ImageChops.darker(red, green), blue)
+    high = ImageChops.lighter(ImageChops.lighter(red, green), blue)
+    bright = low.point(lambda p: max(0, min(255, round((p - 110) * 255 / 60))))
+    neutral = ImageChops.subtract(high, low).point(lambda p: max(0, min(255, round((70 - p) * 255 / 38))))
+    matte = ImageChops.multiply(bright, neutral)
+    image.putalpha(ImageChops.multiply(image.getchannel("A"), ImageChops.invert(matte)))
+    return image
+
+
 def frame_number(path):
     numbers = re.findall(r"\d+", path.stem)
     return int(numbers[0]) if numbers else None
@@ -227,10 +240,14 @@ def build(name, source_name, target_resource, height, mapping=None, aliases=None
         clip_height = overrides.get(label, height)
         # The hare sheets share the same proportions as idle. Calibrating to
         # each clip's silhouette makes folded ears and crouches scale up.
-        register_feet = (name == "arachnid_medium"
-                         or name == "rabbit_statue" and label in {"attack", "jump_land"}
-                         or name == "hare_king" and label in {"jump", "fall", "land"})
+        register_feet = (name in {"arachnid_medium", "hare_king"}
+                         or name == "rabbit_statue" and label in {"attack", "jump_land"})
         common_scale = {"hare_king": 1.2, "arachnid_medium": 0.80}.get(name)
+        if name == "arachnid_medium":
+            # The abdomen was drawn larger in the damage and defeat sheets.
+            common_scale = {"hurt": 0.73, "defeat": 0.72}.get(label, common_scale)
+        if name in {"rabbit", "rabbit_statue"}:
+            frames = [clear_rabbit_cutouts(frame) for frame in frames]
         if name == "elizabeth":
             prepared = normalize_elizabeth(frames, label)
         else:

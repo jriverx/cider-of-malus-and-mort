@@ -333,7 +333,6 @@ func _tick_heart(delta: float) -> void:
 		if floor_hit.is_empty() or floor_hit.normal.y > -0.7: continue
 		var floor_point: Vector2 = floor_hit.position
 		_arena_heart = HEART_PICKUP.instantiate() as HealingPickup
-		_arena_heart.hearts = 1
 		_arena_heart.initial_pop = 0
 		_arena_heart.cleanup_y = floor_point.y + 256.0
 		_arena_heart.z_as_relative = false

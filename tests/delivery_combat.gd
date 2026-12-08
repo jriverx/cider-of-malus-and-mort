@@ -86,14 +86,31 @@ func _run() -> void:
 		check(is_instance_valid(heart) and heart.is_on_floor(), kind+": heart appears on the arena floor")
 		if is_instance_valid(heart):
 			hero.current_hearts = hero.maximum_hearts - 2
-			hero._immune_left = 4.0
-			var charges_before := hero.current_healing_charges
+			hero._immune_left = 6.0
+			hero.current_healing_charges = hero.maximum_healing_charges
 			hero.global_position = heart.global_position
 			hero.velocity = Vector2.ZERO
 			await frames(30)
+			check(is_instance_valid(heart), kind+": heart stays on the floor when the reserve is full")
+			var sounds: Array[StringName] = []
+			hero.get_node("Foley").sound_played.connect(func(event: StringName, _stream: AudioStream): sounds.append(event))
+			hero.current_healing_charges -= 1
+			await frames(6)
 			check(not is_instance_valid(heart), kind+": heart can be picked up")
-			check(hero.current_hearts == hero.maximum_hearts - 1, kind+": heart restores life")
-			check(hero.current_healing_charges == charges_before, kind+": heart does not spend a charge")
+			check(hero.current_hearts == hero.maximum_hearts - 2, kind+": pickup leaves current life unchanged")
+			check(hero.current_healing_charges == hero.maximum_healing_charges, kind+": heart fills the reserve")
+			check(&"heart" in sounds, kind+": pickup plays the heart sound")
+			var heal_key := InputEventAction.new()
+			heal_key.action = &"heal"
+			heal_key.pressed = true
+			Input.parse_input_event(heal_key)
+			await frames(3)
+			heal_key.pressed = false
+			Input.parse_input_event(heal_key)
+			await frames(ceili(hero.healing_duration * 60))
+			check(hero.current_hearts == hero.maximum_hearts - 1, kind+": heal input restores one heart")
+			check(hero.current_healing_charges == hero.maximum_healing_charges - 1, kind+": heal input spends one charge")
+			check(&"healing" in sounds, kind+": heal input plays the healing sound")
 			for tick: int in 1140:
 				if is_instance_valid(boss._arena_heart): break
 				await frames(1)

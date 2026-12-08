@@ -19,6 +19,7 @@ script = ExtResource("flower")
 foliage_frames = ExtResource("variants")
 
 [node name="Pivot" type="Node2D" parent="."]
+position = Vector2(0, 8)
 
 
 [node name="Leaves" type="Sprite2D" parent="Pivot"]

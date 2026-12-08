@@ -18,6 +18,7 @@ attack_distance = 180.0
 source_faces_right = true
 [node name="Facing" type="Node2D" parent="."]
 [node name="Art" type="AnimatedSprite2D" parent="Facing"]
+position = Vector2(0, 3)
 texture_filter = 2
 sprite_frames = ExtResource("frames")
 animation = &"idle"

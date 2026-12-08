@@ -64,6 +64,7 @@ shape = SubResource("ContactShape")
 scale = Vector2(0.45, 0.45)
 
 [node name="Art" type="AnimatedSprite2D" parent="Lift/Visual"]
+position = Vector2(0, 18)
 z_index = -1
 texture_filter = 2
 sprite_frames = ExtResource("2_frames")

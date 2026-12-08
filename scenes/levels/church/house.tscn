@@ -307,8 +307,8 @@ centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(0, 0, 1173.33, 128)
-scale = Vector2(0.6, 0.5)
+region_rect = Rect2(17920, 0, 1173.33, 128)
+scale = Vector2(0.6, 0.75)
 z_index = 0
 
 [node name="Floor" type="StaticBody2D" parent="Sacristy"]

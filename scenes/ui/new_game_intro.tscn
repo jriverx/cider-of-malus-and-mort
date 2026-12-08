@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/new_game_intro.gd" id="intro"]
+[ext_resource type="VideoStream" path="res://assets/video/intro_cider.ogv" id="video"]
+[ext_resource type="Script" path="res://src/ui/input_glyph.gd" id="glyph"]
+
+[sub_resource type="StyleBoxFlat" id="shade"]
+bg_color = Color(0.04, 0.035, 0.034, 0.93)
+content_margin_left = 18.0
+content_margin_right = 18.0
+content_margin_top = 10.0
+content_margin_bottom = 12.0
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[node name="NewGameIntro" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("intro")
+
+[node name="Black" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Screen" type="AspectRatioContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+ratio = 1.7777778
+
+[node name="Video" type="VideoStreamPlayer" parent="Screen"]
+layout_mode = 2
+mouse_filter = 2
+stream = ExtResource("video")
+expand = true
+bus = &"Music"
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -264.0
+offset_top = -100.0
+offset_right = -26.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("shade")
+
+[node name="Skip" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Hint" type="HBoxContainer" parent="Panel/Skip"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Glyph" type="Control" parent="Panel/Skip/Hint"]
+layout_mode = 2
+script = ExtResource("glyph")
+input_action = &"jump"
+glyph_height = 30.0
+
+[node name="Label" type="Label" parent="Panel/Skip/Hint"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
+theme_override_font_sizes/font_size = 17
+text = "Mantén para saltar"
+
+[node name="Progress" type="ProgressBar" parent="Panel/Skip"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+mouse_filter = 2
+max_value = 1.0
+step = 0.0
+show_percentage = false

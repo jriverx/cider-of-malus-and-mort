@@ -52,17 +52,37 @@ func _run() -> void:
 			camera.process_mode = Node.PROCESS_MODE_ALWAYS
 			level.add_child(camera)
 			var points: Array[Vector2] = [Vector2(640,360)]
-			if name == "rabbit_burrow": points = [Vector2(640,360),Vector2(640,1960),Vector2(8448,3752),Vector2(12128,451),Vector2(5952,3752),Vector2(5824,2464)]
-			if name == "church": points = [Vector2(640,120),Vector2(3060,120),Vector2(4200,120),Vector2(14592,120),Vector2(9400,120),Vector2(9040,-1160),Vector2(8160,-370),Vector2(11920,120),Vector2(8620,-1160),Vector2(9250,-1160)]
-			if name == "eden_garden": points = [Vector2(640,360),Vector2(3700,520),Vector2(5100,1000),Vector2(8704,360),Vector2(5500,360),Vector2(5140,640)]
+			if name == "rabbit_burrow": points = [Vector2(640,360),Vector2(640,1960),Vector2(8448,3752),Vector2(12128,451),Vector2(5952,3752),Vector2(5824,2464),Vector2(7060,360),Vector2(7168,3752),Vector2(15248,451),Vector2(27828,451)]
+			if name == "church": points = [Vector2(640,120),Vector2(3060,120),Vector2(4200,120),Vector2(14592,120),Vector2(9400,120),Vector2(9040,-1160),Vector2(8160,-370),Vector2(11920,120),Vector2(8620,-1160),Vector2(9250,-1160),Vector2(8560,120),Vector2(11112,120)]
+			if name == "eden_garden": points = [Vector2(640,360),Vector2(3700,520),Vector2(5100,1000),Vector2(8704,360),Vector2(5500,360),Vector2(5140,640),Vector2(1376,782)]
+			var hero_origin := hero.global_position
 			for index: int in points.size():
+				var show_crawl := name == "rabbit_burrow" and index == 6
 				if name == "rabbit_burrow":
-					level.get_node("Quest").set_sector(&"forest" if index in [0, 3] else &"royal")
+					level.get_node("Quest").set_sector(&"forest" if index in [0, 3, 6, 8, 9] else &"royal")
+				if show_crawl:
+					hero.global_position = Vector2(7060, 624)
+					hero.art.animation = &"crawl"
+					hero.art.frame = 2
 				camera.global_position = points[index]
 				camera.make_current()
 				camera.force_update_scroll()
 				await RenderingServer.frame_post_draw
 				get_viewport().get_texture().get_image().save_png("res://.artifacts/level-"+name+"-"+str(index)+".png")
+				if show_crawl:
+					hero.global_position = hero_origin
+					hero.art.animation = &"idle"
+		elif name == "blemios_kingdom":
+			var patrol: Node2D = level.get_node("Enemies/13_basic")
+			var thrower: Node2D = level.get_node("Enemies/14_limb_thrower")
+			var throw_audio: AudioStreamPlayer2D = thrower.get_node("AttackAudio/Action")
+			throw_audio.play()
+			hero.global_position = Vector2(10720, 480)
+			level._begin_boss()
+			await get_tree().physics_frame
+			check(not patrol.visible and not patrol.can_process(), "Blemio arena hides the approach patrol")
+			check(not thrower.visible and not thrower.can_process(), "Blemio arena hides the approach thrower")
+			check(throw_audio.stream_paused or not throw_audio.playing, "Blemio arena silences the approach thrower")
 		level.queue_free()
 		get_tree().current_scene = null
 		for i: int in 3: await get_tree().process_frame

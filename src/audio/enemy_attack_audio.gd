@@ -17,6 +17,7 @@ func _ready() -> void:
 	if action_stream != null: action.stream = action_stream
 	action.volume_db = action_gain_db
 	actor.died.connect(_stop_all)
+	actor.visibility_changed.connect(_stop_if_hidden)
 	if release_signal != &"": actor.connect(release_signal, _on_release)
 	if actor.has_signal("ground_slammed"): actor.connect("ground_slammed", _on_ground_impact)
 
@@ -42,7 +43,7 @@ func _physics_process(_delta: float) -> void:
 	if active: _play_action()
 
 func _on_release(_projectile: Node) -> void:
-	if not actor.dead and actor.get("_suspended") != true and not _fired: _play_action()
+	if actor.is_visible_in_tree() and not actor.dead and actor.get("_suspended") != true and not _fired: _play_action()
 
 func _play_action() -> void:
 	_fired = true
@@ -63,3 +64,6 @@ func _play(voice: AudioStreamPlayer2D, duration: float, cue: StringName) -> void
 
 func _stop_all() -> void:
 	for voice: AudioStreamPlayer2D in [windup, action, impact]: voice.stop()
+
+func _stop_if_hidden() -> void:
+	if not actor.is_visible_in_tree(): _stop_all()

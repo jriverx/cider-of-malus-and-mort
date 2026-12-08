@@ -763,6 +763,12 @@ bounds = Rect2(-224,-320,448,368)
 [node name="RoyalDoor" parent="." instance=ExtResource("gate")]
 position = Vector2(3072, 2416)
 
+[node name="LeftColumn" parent="RoyalDoor" index="4"]
+visible = false
+
+[node name="RightColumn" parent="RoyalDoor" index="5"]
+visible = false
+
 [node name="Scenery" type="Node2D" parent="."]
 
 

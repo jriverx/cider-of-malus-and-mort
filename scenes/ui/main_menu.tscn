@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/menu_background.tscn" id="backdrop"]
 [ext_resource type="Theme" path="res://assets/ui/menu/home_navigation_theme.tres" id="navigation"]
 [ext_resource type="PackedScene" path="res://scenes/ui/level_select.tscn" id="levels"]
+[ext_resource type="PackedScene" path="res://scenes/ui/new_game_intro.tscn" id="intro"]
 [ext_resource type="PackedScene" path="res://scenes/ui/options_menu.tscn" id="options"]
 [ext_resource type="PackedScene" path="res://scenes/ui/menu_hints.tscn" id="hints"]
 [ext_resource type="Theme" path="res://assets/ui/menu/settings_theme.tres" id="readable"]
@@ -24,6 +25,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("theme")
 script = ExtResource("script")
+intro_scene = ExtResource("intro")
 
 [node name="Background" parent="." instance=ExtResource("backdrop")]
 layout_mode = 1

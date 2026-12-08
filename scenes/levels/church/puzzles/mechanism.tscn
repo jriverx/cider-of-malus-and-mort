@@ -1,10 +1,6 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://src/world/delivery_backdrop.gd" id="delivery_backdrop"]
 [ext_resource type="Script" path="res://src/world/church_room.gd" id="room"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/props/torch_off.png" id="off"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/props/torch_on.png" id="on"]
-
-
 [node name="Mechanism" type="Node2D" groups=["church_rooms"]]
 script = ExtResource("room")
 position = Vector2(10464, -896)
@@ -30,26 +26,6 @@ bounds = Rect2(0, 0, 1322.67, 853.333)
 z_index = 90
 color = Color(0.025, 0.03, 0.055, 0)
 polygon = PackedVector2Array(0, 64, 992, 64, 992, 640, 0, 640)
-
-[node name="Fixtures" type="Node2D" parent="."]
-
-
-[node name="Lamp0" type="Node2D" parent="Fixtures"]
-position = Vector2(112, 280)
-
-[node name="Unlit" type="Sprite2D" parent="Fixtures/Lamp0"]
-position = Vector2(0, 0)
-texture = ExtResource("off")
-texture_filter = 2
-scale = Vector2(0.18, 0.18)
-z_index = -4
-
-[node name="Lit" type="Sprite2D" parent="Fixtures/Lamp0"]
-position = Vector2(0, 0)
-texture = ExtResource("on")
-texture_filter = 2
-scale = Vector2(0.18, 0.18)
-z_index = -4
 
 [node name="Dust" type="CPUParticles2D" parent="."]
 position = Vector2(496, 300)

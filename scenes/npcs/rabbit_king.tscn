@@ -17,6 +17,7 @@ content_margin_bottom = 22.0
 [node name="LiberatedRabbitKing" type="Node2D"]
 script = ExtResource("controller")
 [node name="Art" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, 3)
 scale = Vector2(0.45, 0.45)
 texture_filter = 2
 sprite_frames = ExtResource("frames")

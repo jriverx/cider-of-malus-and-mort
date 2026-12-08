@@ -167,6 +167,7 @@ func _restore() -> void:
 		if elizabeth.global_position.x >= arena.global_position.x and elizabeth.global_position.x < arena.global_position.x+1280:
 			arena.focus_completed(elizabeth)
 			_arena_camera = true
+			_set_arena_approach_visible(false)
 	camera.reset_smoothing()
 	camera.force_update_scroll()
 
@@ -203,6 +204,7 @@ func _physics_process(delta: float) -> void:
 		camera.make_current()
 		camera.reset_smoothing()
 		_arena_camera = false
+		_set_arena_approach_visible(true)
 	_target = _closest_interaction()
 	hint.visible = _target != null and not reader.opened
 	if _target != null: hint.global_position = _target.global_position+Vector2(0,-160)
@@ -345,6 +347,7 @@ func _on_trigger(trigger: QuarryTrigger, _player: Elizabeth) -> void:
 			if _flag(&"boss_defeated"):
 				arena.focus_completed(elizabeth)
 				_arena_camera = true
+				_set_arena_approach_visible(false)
 			elif not arena.active: _begin_boss.call_deferred()
 
 func _begin_boss() -> void:
@@ -353,8 +356,18 @@ func _begin_boss() -> void:
 	mole.cancel_dialogue()
 	camera.enabled = false
 	_arena_camera = true
+	_set_arena_approach_visible(false)
 	arena.start(elizabeth)
 	_update_objective()
+
+func _set_arena_approach_visible(value: bool) -> void:
+	for path: NodePath in [^"Enemies/13_basic", ^"Enemies/14_limb_thrower"]:
+		var enemy := get_node_or_null(path) as Node2D
+		if enemy == null or enemy.is_queued_for_deletion(): continue
+		if not value and enemy.has_method(&"cancel_projectiles"):
+			enemy.call(&"cancel_projectiles")
+		enemy.visible = value
+		enemy.process_mode = Node.PROCESS_MODE_INHERIT if value else Node.PROCESS_MODE_DISABLED
 
 func _on_boss_finished() -> void:
 	if elizabeth.dead or _flag(&"boss_defeated"): return

@@ -6,6 +6,7 @@ extends Node2D
 @export var bounds := Rect2(0, 0, 1280, 720)
 @export var foreground_only: bool = false
 @export var garden_layer_ranges: PackedVector2Array = PackedVector2Array([Vector2(-128, 1408)])
+@export var forest_bank_ranges: PackedVector2Array
 var _textures: Dictionary = {}
 var _scroll: float = 0.0
 
@@ -50,7 +51,8 @@ func _draw() -> void:
 	match theme:
 		"forest":
 			_strip("forest_background", bounds.size.y, 0.06)
-			_strip("forest_trees", bounds.size.y * 0.40, 0.025, Color.WHITE, false, 0, 780)
+			for bank: Vector2 in forest_bank_ranges:
+				_strip("forest_trees", bounds.size.y * 0.40, 0.025, Color.WHITE, false, 0, 780, bank)
 		"burrow", "royal":
 			_strip("burrow_background" if theme == "burrow" else "royal_background", bounds.size.y, 0.02)
 		"church":
@@ -74,7 +76,9 @@ func _strip(id: String, height: float, parallax: float, tint: Color = Color.WHIT
 	if id == "church_wall": source_size.y = 417
 	if id == "church_boss": source_size.y = 923
 	var width: float = source_size.x * height / source_size.y
-	var step: float = maxf(width, spacing)
+	# Blend adjacent cave panels where their painted roots and rocks meet.
+	var overlap: float = height * 0.28 if id in ["burrow_background", "royal_background"] else 0.0
+	var step: float = maxf(width - overlap, spacing)
 	var origin: float = bounds.position.x
 	var scroll: float = _scroll
 	if theme == "church" and id != "church_web":
@@ -85,37 +89,39 @@ func _strip(id: String, height: float, parallax: float, tint: Color = Color.WHIT
 	if is_finite(baseline): y = baseline - height
 	var clip := bounds.intersection(Rect2(Vector2(maxf(bounds.position.x, horizontal_range.x), bounds.position.y),
 		Vector2(minf(bounds.end.x, horizontal_range.y) - maxf(bounds.position.x, horizontal_range.x), bounds.size.y)))
-	var x: float = origin - offset + floorf((clip.position.x - origin + offset) / step) * step
+	var x: float = origin - offset + floorf((clip.position.x - origin + offset - overlap) / step) * step
 	while x < clip.end.x:
 		var destination := Rect2(x, y, width, height)
 		var clipped := destination.intersection(clip)
 		if clipped.has_area():
 			var source := Rect2((clipped.position - destination.position) / destination.size * source_size, clipped.size / destination.size * source_size)
-			if id in ["eden_wall", "eden_plants"]:
-				_draw_garden_transition(texture, clipped, source, horizontal_range)
+			if id in ["eden_wall", "eden_plants", "forest_trees"]:
+				var fade := Vector2(horizontal_range.x if horizontal_range.x > bounds.position.x else -INF,
+					horizontal_range.y if horizontal_range.y < bounds.end.x else INF)
+				_draw_range_transition(texture, clipped, source, fade, 96.0)
+			elif clipped.position.x < x + overlap:
+				_draw_range_transition(texture, clipped, source, Vector2(x, INF), overlap)
 			else:
 				draw_texture_rect_region(texture, clipped, source, tint)
 		x += step
 
-func _draw_garden_transition(texture: Texture2D, rect: Rect2, source: Rect2, area: Vector2) -> void:
-	# Fade only where the garden meets the open platform section.
-	const BLEND_WIDTH: float = 96.0
-	var near_start := area.x > bounds.position.x
-	var near_end := area.y < bounds.end.x
+func _draw_range_transition(texture: Texture2D, rect: Rect2, source: Rect2, area: Vector2, blend_width: float) -> void:
+	var near_start := is_finite(area.x)
+	var near_end := is_finite(area.y)
 	var left: float = rect.position.x
 	while left < rect.end.x:
 		var right: float = rect.end.x
-		if near_start and left < area.x + BLEND_WIDTH:
-			right = minf(right, minf(left + 8.0, area.x + BLEND_WIDTH))
+		if near_start and left < area.x + blend_width:
+			right = minf(right, minf(left + 8.0, area.x + blend_width))
 		elif near_end:
-			if left < area.y - BLEND_WIDTH:
-				right = minf(right, area.y - BLEND_WIDTH)
+			if left < area.y - blend_width:
+				right = minf(right, area.y - blend_width)
 			else:
 				right = minf(right, left + 8.0)
 		var middle: float = (left + right) * 0.5
 		var alpha: float = 1.0
-		if near_start: alpha *= smoothstep(area.x, area.x + BLEND_WIDTH, middle)
-		if near_end: alpha *= 1.0 - smoothstep(area.y - BLEND_WIDTH, area.y, middle)
+		if near_start: alpha *= smoothstep(area.x, area.x + blend_width, middle)
+		if near_end: alpha *= 1.0 - smoothstep(area.y - blend_width, area.y, middle)
 		var factor: float = source.size.x / rect.size.x
 		var strip := Rect2(left, rect.position.y, right - left, rect.size.y)
 		var uv := Rect2(source.position.x + (left - rect.position.x) * factor, source.position.y, strip.size.x * factor, source.size.y)

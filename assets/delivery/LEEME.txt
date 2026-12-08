@@ -24,7 +24,8 @@ PERSONAJES
 
 BOSSES NUEVOS
 Cada combate genera un corazón en el suelo periódicamente. Recogerlo
-restaura un corazón de vida. Solo se mantiene uno disponible por arena.
+añade una carga a la reserva. Para recuperar vida hay que usar el control
+de curación. Solo se mantiene uno disponible por arena.
 Escenas independientes: hare_king, tall_blemio, spider_queen, dark_lord_reborn.
 Comparten un controlador nuevo, sin heredar los controladores de bosses antiguos.
 - Rey Conejo: embestida, arañazo y salto; segunda fase con combinación de golpes.
@@ -53,6 +54,11 @@ la iglesia incluye la prueba de las catacumbas. Se mantiene el orden de campaña
 Conejos → Blemios → Arañas → Edén, aunque la entrega enumera Arañas antes.
 La interfaz existente se conserva.
 
+INTRODUCCIÓN
+Nueva partida reproduce assets/video/intro_cider.ogv antes del selector.
+El vídeo tiene el audio de la entrega. Mantener pulsado el control de salto
+permite avanzar al selector.
+
 REIMPORTACIÓN
 Requiere Python y Pillow. Ejecutar desde el proyecto, pasando la carpeta VIDEOJUEGO:
   python tools/import_delivery_characters.py "RUTA/VIDEOJUEGO"
@@ -63,6 +69,7 @@ Después abrir el proyecto en Godot 4.7 para importar los recursos.
 VALIDACIÓN
   godot --headless --path . --fixed-fps 60 tests/delivery_smoke.tscn
   godot --headless --path . --fixed-fps 60 tests/delivery_combat.tscn
+  godot --headless --path . --fixed-fps 60 tests/new_game_intro.tscn
 Smoke verifica la carga de las cuatro zonas, las seis pistas en bucle y
 los sprites de Elizabeth, incluida la variante sin espada en la iglesia.
 Combat prueba ataques y fases de los cuatro jefes, corazones, recompensas,

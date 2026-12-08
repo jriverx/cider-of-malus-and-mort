@@ -1,6 +1,7 @@
 extends Control
 
 @export_file("*.tscn") var extras_scene_path: String = "res://scenes/ui/extras_menu.tscn"
+@export var intro_scene: PackedScene
 
 @onready var home: MarginContainer = $Home
 @onready var levels: Control = $LevelSelect
@@ -21,7 +22,7 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	get_tree().paused = false
-	play.pressed.connect(_show_levels)
+	play.pressed.connect(_start_new_game)
 	continue_button.pressed.connect(func(): _start_level(SaveManager.level_path()))
 	new_game_button.pressed.connect(_show_new_game_confirmation)
 	$NewGameConfirmation/Center/Panel/List/Cancel.pressed.connect(_cancel_new_game)
@@ -41,8 +42,17 @@ func _ready() -> void:
 	get_viewport().gui_release_focus()
 
 
-func _show_levels() -> void:
+func _start_new_game() -> void:
 	home.hide()
+	get_viewport().gui_release_focus()
+	$MenuAmbience.stop()
+	var intro := intro_scene.instantiate()
+	intro.connect(&"completed", _show_levels, CONNECT_ONE_SHOT)
+	add_child(intro)
+
+
+func _show_levels() -> void:
+	$MenuAmbience.play()
 	levels.show()
 	levels.focus_first()
 
@@ -147,7 +157,7 @@ func _confirm_new_game() -> void:
 		return
 	confirmation.hide()
 	_refresh_save_buttons()
-	_show_levels()
+	_start_new_game()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if home.visible and get_viewport().gui_get_focus_owner() == null and not event.is_echo():

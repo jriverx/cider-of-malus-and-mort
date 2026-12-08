@@ -5,7 +5,6 @@ signal collected(charges_added: int)
 signal appeared(pickup: HealingPickup)
 
 @export_range(1, 20, 1) var charges: int = 1
-@export_range(0, 20, 1) var hearts: int = 0
 @export_range(1, 5000, 1) var gravity: float = 1450.0
 @export_range(0, 500, 1) var initial_pop: float = 240.0
 @export_range(0, 2, 0.05) var pickup_delay: float = 0.35
@@ -44,10 +43,7 @@ func _physics_process(delta: float) -> void:
 	if _pickup_wait <= 0:
 		for candidate: Node2D in detector.get_overlapping_bodies():
 			if candidate is not Elizabeth or not _can_collect(candidate): continue
-			if hearts > 0:
-				candidate.restore_hearts(hearts)
-				collected.emit(0)
-			elif candidate.restore_healing_charges(charges):
+			if candidate.restore_healing_charges(charges):
 				collected.emit(charges)
 				for hud: Node in get_tree().get_nodes_in_group("healing_feedback"):
 					hud.call("show_healing_pickup", charges)
@@ -59,6 +55,4 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 
 func _can_collect(hero: Elizabeth) -> bool:
-	if hero.dead: return false
-	if hearts > 0: return hero.current_hearts < hero.maximum_hearts
-	return hero.current_healing_charges < hero.maximum_healing_charges
+	return not hero.dead and hero.current_healing_charges < hero.maximum_healing_charges

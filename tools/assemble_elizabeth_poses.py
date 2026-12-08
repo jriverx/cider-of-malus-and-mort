@@ -1,7 +1,9 @@
 """Register the supplemental sprite sheets and assemble every Elizabeth skin."""
 
 import argparse
+from math import hypot
 from pathlib import Path
+from struct import iter_unpack
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
@@ -29,12 +31,93 @@ MORE_POSES = [
     ("pound_prepare", 1277, 766, 450),
 ]
 
+# Blade base and tip on the normalized poses, after mirroring and registration.
+BLADE_GUIDES = {
+    "idle": ((229, 313), (143, 419)),
+    "look_up": ((231, 312), (147, 426)),
+    "light": ((227, 320), (150, 433)),
+    "cast": ((259, 323), (191, 442)),
+    "cast_air": ((293, 292), (226, 392)),
+    "light_prepare": ((240, 311), (126, 444)),
+    "pound_prepare": ((209, 263), (209, 442)),
+    "pound_fall": ((218, 268), (218, 420)),
+    "pound_impact": ((197, 334), (197, 453)),
+    "pound_rise": ((262, 332), (189, 444)),
+}
+
+
+def match_costume_colors(sprite):
+    # The delivered attack and walk sheets have the same red values as the
+    # poses, with less green and blue in the woven red fabric.
+    pixels = []
+    for red, green, blue, alpha in iter_unpack("4B", sprite.tobytes()):
+        strength = max(0, min(1, (red - green - 14) / 44, (red - blue - 25) / 43))
+        green = max(0, round(green - strength * (4 + green * .15)))
+        blue = max(0, round(blue - strength * (3 + blue * .19)))
+        pixels.append((red, green, blue, alpha))
+    sprite.putdata(pixels)
+
+
+def blade_basis(base, tip):
+    dx, dy = tip[0] - base[0], tip[1] - base[1]
+    length = hypot(dx, dy)
+    return dx / length, dy / length, length
+
+
+ORIGINAL_BLADE_BASE = (231, 264)
+ORIGINAL_BLADE_TIP = (71, 285)
+
+
+def original_blade():
+    reference = Image.open(SPRITES / "attack/03.png").convert("RGBA")
+    mask = Image.new("L", reference.size)
+    ImageDraw.Draw(mask).polygon([(66, 281), (232, 258), (232, 271), (69, 290)], fill=255)
+    reference.putalpha(ImageChops.multiply(reference.getchannel("A"), mask))
+    return reference
+
+
+def register_original_blade(sprite, reference, base, tip):
+    # Lift the blade from the supplied horizontal attack exposure. Keep the
+    # generated hand and its grip occlusion, then align the original steel.
+    source_x, source_y = ORIGINAL_BLADE_BASE
+    sx, sy, source_length = blade_basis(ORIGINAL_BLADE_BASE, ORIGINAL_BLADE_TIP)
+    dx, dy, length = blade_basis(base, tip)
+    samples = sprite.copy().load()
+    pixels = sprite.load()
+    left, right = sorted((base[0], tip[0]))
+    for y in range(base[1], min(512, tip[1] + 6)):
+        for x in range(left - 14, right + 15):
+            along = (x - base[0]) * dx + (y - base[1]) * dy
+            across = (y - base[1]) * dx - (x - base[0]) * dy
+            red, _, blue, alpha = samples[x, y]
+            if not (0 <= along <= length + 6 and abs(across) < 12 and alpha and red - blue < 65):
+                continue
+            # Recover the folded fabric under the old blade from each side.
+            a = samples[round(x + dy * (across - 14)), round(y - dx * (across - 14))]
+            b = samples[round(x + dy * (across + 14)), round(y - dx * (across + 14))]
+            weight = (across + 14) / 28
+            opacity = a[3] * (1 - weight) + b[3] * weight
+            if opacity == 0:
+                pixels[x, y] = (0, 0, 0, 0)
+            else:
+                rgb = tuple(round((a[i] * a[3] * (1 - weight) + b[i] * b[3] * weight) / opacity) for i in range(3))
+                pixels[x, y] = (*rgb, round(opacity))
+    ratio = source_length / length
+    xx, xy = sx * dx * ratio + sy * dy, sx * dy * ratio - sy * dx
+    yx, yy = sy * dx * ratio - sx * dy, sy * dy * ratio + sx * dx
+    blade = reference.transform(sprite.size, Image.Transform.AFFINE,
+                                (xx, xy, source_x - xx * base[0] - xy * base[1],
+                                 yx, yy, source_y - yx * base[0] - yy * base[1]),
+                                Image.Resampling.BICUBIC)
+    sprite.alpha_composite(blade)
+
 
 def extract_poses(path, poses, scale):
     sheet = Image.open(path).convert("RGBA")
     alpha = sheet.getchannel("A")
     directory = SPRITES / "poses"
     directory.mkdir(parents=True, exist_ok=True)
+    reference = original_blade()
     for name, x, y, baseline in poses:
         island = alpha.point(lambda value: 255 if value > 128 else 0)
         if island.getpixel((x, y)) != 255:
@@ -55,6 +138,9 @@ def extract_poses(path, poses, scale):
         # Keep the stance centrally aligned and allow weapons some reach.
         shift = 23 if name in {"cast", "light", "look_up", "idle", "light_prepare"} else 0
         canvas.alpha_composite(sprite, (256 - sprite.width // 2 - shift, baseline - sprite.height))
+        match_costume_colors(canvas)
+        if name in BLADE_GUIDES:
+            register_original_blade(canvas, reference, *BLADE_GUIDES[name])
         canvas.save(directory / f"{name}.png")
 
 
