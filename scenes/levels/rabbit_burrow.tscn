@@ -1,4 +1,7 @@
 [gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/delivery/environments/forest_soil.png" id="forest_soil"]
+[ext_resource type="Texture2D" path="res://assets/delivery/environments/forest_pond_rock.png" id="forest_pond_rock"]
+[ext_resource type="Script" path="res://src/world/grounded_camera.gd" id="grounded_camera"]
 [ext_resource type="Script" path="res://src/world/delivery_backdrop.gd" id="delivery_backdrop"]
 [ext_resource type="PackedScene" path="res://scenes/audio/level_soundscape.tscn" id="soundscape"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/delivery/burrow.mp3" id="burrow_loop"]
@@ -177,15 +180,15 @@ shape = SubResource("Block1")
 
 [node name="Grass" type="Polygon2D" parent="Terrain/Ground1"]
 z_index = 2
-polygon = PackedVector2Array(-5800, -12, 5800, -12, 5800, 12, -5800, 12)
+polygon = PackedVector2Array(-5800, -12, 5800, -12, 5800, 76, -5800, 76)
 texture = ExtResource("grass")
 texture_repeat = 3
-uv = PackedVector2Array(0, 0, 123733, 0, 123733, 128, 0, 128)
+uv = PackedVector2Array(0, 0, 14500, 0, 14500, 128, 0, 128)
 
 [node name="Earth" type="Sprite2D" parent="Terrain/Ground1"]
-position = Vector2(-5800, 12)
+position = Vector2(-5800, 74)
 z_index = 2
-texture = ExtResource("soil")
+texture = ExtResource("forest_soil")
 texture_repeat = 3
 centered = false
 region_enabled = true
@@ -201,15 +204,15 @@ shape = SubResource("Block2")
 
 [node name="Grass" type="Polygon2D" parent="Terrain/Ground2"]
 z_index = 2
-polygon = PackedVector2Array(-972, -12, 972, -12, 972, 12, -972, 12)
+polygon = PackedVector2Array(-972, -12, 972, -12, 972, 76, -972, 76)
 texture = ExtResource("grass")
 texture_repeat = 3
-uv = PackedVector2Array(134997, 0, 155733, 0, 155733, 128, 134997, 128)
+uv = PackedVector2Array(0, 0, 2430, 0, 2430, 128, 0, 128)
 
 [node name="Earth" type="Sprite2D" parent="Terrain/Ground2"]
-position = Vector2(-972, 12)
+position = Vector2(-972, 74)
 z_index = 2
-texture = ExtResource("soil")
+texture = ExtResource("forest_soil")
 texture_repeat = 3
 centered = false
 region_enabled = true
@@ -225,15 +228,15 @@ shape = SubResource("Block3")
 
 [node name="Grass" type="Polygon2D" parent="Terrain/Ground3"]
 z_index = 2
-polygon = PackedVector2Array(-5702, -12, 5702, -12, 5702, 12, -5702, 12)
+polygon = PackedVector2Array(-5702, -12, 5702, -12, 5702, 76, -5702, 76)
 texture = ExtResource("grass")
 texture_repeat = 3
-uv = PackedVector2Array(169557, 0, 291200, 0, 291200, 128, 169557, 128)
+uv = PackedVector2Array(0, 0, 14255, 0, 14255, 128, 0, 128)
 
 [node name="Earth" type="Sprite2D" parent="Terrain/Ground3"]
-position = Vector2(-5702, 12)
+position = Vector2(-5702, 74)
 z_index = 2
-texture = ExtResource("soil")
+texture = ExtResource("forest_soil")
 texture_repeat = 3
 centered = false
 region_enabled = true
@@ -249,15 +252,15 @@ shape = SubResource("Block4")
 
 [node name="Grass" type="Polygon2D" parent="Terrain/Ground4"]
 z_index = 2
-polygon = PackedVector2Array(-1822, -12, 1822, -12, 1822, 12, -1822, 12)
+polygon = PackedVector2Array(-1822, -12, 1822, -12, 1822, 76, -1822, 76)
 texture = ExtResource("grass")
 texture_repeat = 3
-uv = PackedVector2Array(302464, 0, 341333, 0, 341333, 128, 302464, 128)
+uv = PackedVector2Array(0, 0, 4555, 0, 4555, 128, 0, 128)
 
 [node name="Earth" type="Sprite2D" parent="Terrain/Ground4"]
-position = Vector2(-1822, 12)
+position = Vector2(-1822, 74)
 z_index = 2
-texture = ExtResource("soil")
+texture = ExtResource("forest_soil")
 texture_repeat = 3
 centered = false
 region_enabled = true
@@ -370,10 +373,10 @@ shape = SubResource("Block10")
 [node name="RockArt1" type="Sprite2D" parent="Ponds/Lake1/Platforms"]
 z_index = 2
 position = Vector2(168, -32)
-texture = ExtResource("rock")
+texture = ExtResource("forest_pond_rock")
 centered = false
-offset = Vector2(-627.000000000, -220.429687500)
-scale = Vector2(0.153110048, 0.255183413)
+offset = Vector2(-160, 0)
+scale = Vector2(0.54, 0.55)
 
 [node name="Rock2" type="StaticBody2D" parent="Ponds/Lake1/Platforms"]
 position = Vector2(408, 80)
@@ -385,10 +388,10 @@ shape = SubResource("Block11")
 [node name="RockArt2" type="Sprite2D" parent="Ponds/Lake1/Platforms"]
 z_index = 2
 position = Vector2(408, -48)
-texture = ExtResource("rock")
+texture = ExtResource("forest_pond_rock")
 centered = false
-offset = Vector2(-627.000000000, -220.429687500)
-scale = Vector2(0.153110048, 0.255183413)
+offset = Vector2(-160, 0)
+scale = Vector2(0.54, 0.55)
 
 [node name="Rock3" type="StaticBody2D" parent="Ponds/Lake1/Platforms"]
 position = Vector2(648, 88)
@@ -400,10 +403,10 @@ shape = SubResource("Block12")
 [node name="RockArt3" type="Sprite2D" parent="Ponds/Lake1/Platforms"]
 z_index = 2
 position = Vector2(648, -32)
-texture = ExtResource("rock")
+texture = ExtResource("forest_pond_rock")
 centered = false
-offset = Vector2(-627.000000000, -220.429687500)
-scale = Vector2(0.153110048, 0.255183413)
+offset = Vector2(-160, 0)
+scale = Vector2(0.54, 0.55)
 
 [node name="Rock4" type="StaticBody2D" parent="Ponds/Lake1/Platforms"]
 position = Vector2(888, 88)
@@ -415,10 +418,10 @@ shape = SubResource("Block13")
 [node name="RockArt4" type="Sprite2D" parent="Ponds/Lake1/Platforms"]
 z_index = 2
 position = Vector2(888, -32)
-texture = ExtResource("rock")
+texture = ExtResource("forest_pond_rock")
 centered = false
-offset = Vector2(-627.000000000, -220.429687500)
-scale = Vector2(0.153110048, 0.255183413)
+offset = Vector2(-160, 0)
+scale = Vector2(0.54, 0.55)
 
 [node name="Bed" type="StaticBody2D" parent="Ponds/Lake1"]
 position = Vector2(528, 228)
@@ -459,10 +462,10 @@ shape = SubResource("Block15")
 [node name="RockArt1" type="Sprite2D" parent="Ponds/Lake2/Platforms"]
 z_index = 2
 position = Vector2(168, -32)
-texture = ExtResource("rock")
+texture = ExtResource("forest_pond_rock")
 centered = false
-offset = Vector2(-627.000000000, -220.429687500)
-scale = Vector2(0.153110048, 0.255183413)
+offset = Vector2(-160, 0)
+scale = Vector2(0.54, 0.55)
 
 [node name="Rock2" type="StaticBody2D" parent="Ponds/Lake2/Platforms"]
 position = Vector2(408, 80)
@@ -474,10 +477,10 @@ shape = SubResource("Block16")
 [node name="RockArt2" type="Sprite2D" parent="Ponds/Lake2/Platforms"]
 z_index = 2
 position = Vector2(408, -48)
-texture = ExtResource("rock")
+texture = ExtResource("forest_pond_rock")
 centered = false
-offset = Vector2(-627.000000000, -220.429687500)
-scale = Vector2(0.153110048, 0.255183413)
+offset = Vector2(-160, 0)
+scale = Vector2(0.54, 0.55)
 
 [node name="Rock3" type="StaticBody2D" parent="Ponds/Lake2/Platforms"]
 position = Vector2(648, 88)
@@ -489,10 +492,10 @@ shape = SubResource("Block17")
 [node name="RockArt3" type="Sprite2D" parent="Ponds/Lake2/Platforms"]
 z_index = 2
 position = Vector2(648, -32)
-texture = ExtResource("rock")
+texture = ExtResource("forest_pond_rock")
 centered = false
-offset = Vector2(-627.000000000, -220.429687500)
-scale = Vector2(0.153110048, 0.255183413)
+offset = Vector2(-160, 0)
+scale = Vector2(0.54, 0.55)
 
 [node name="Rock4" type="StaticBody2D" parent="Ponds/Lake2/Platforms"]
 position = Vector2(888, 88)
@@ -504,10 +507,10 @@ shape = SubResource("Block18")
 [node name="RockArt4" type="Sprite2D" parent="Ponds/Lake2/Platforms"]
 z_index = 2
 position = Vector2(888, -32)
-texture = ExtResource("rock")
+texture = ExtResource("forest_pond_rock")
 centered = false
-offset = Vector2(-627.000000000, -220.429687500)
-scale = Vector2(0.153110048, 0.255183413)
+offset = Vector2(-160, 0)
+scale = Vector2(0.54, 0.55)
 
 [node name="Rock5" type="StaticBody2D" parent="Ponds/Lake2/Platforms"]
 position = Vector2(1128, 80)
@@ -519,10 +522,10 @@ shape = SubResource("Block19")
 [node name="RockArt5" type="Sprite2D" parent="Ponds/Lake2/Platforms"]
 z_index = 2
 position = Vector2(1128, -48)
-texture = ExtResource("rock")
+texture = ExtResource("forest_pond_rock")
 centered = false
-offset = Vector2(-627.000000000, -220.429687500)
-scale = Vector2(0.153110048, 0.255183413)
+offset = Vector2(-160, 0)
+scale = Vector2(0.54, 0.55)
 
 [node name="Bed" type="StaticBody2D" parent="Ponds/Lake2"]
 position = Vector2(648, 228)
@@ -563,10 +566,10 @@ shape = SubResource("Block21")
 [node name="RockArt1" type="Sprite2D" parent="Ponds/Lake3/Platforms"]
 z_index = 2
 position = Vector2(168, -32)
-texture = ExtResource("rock")
+texture = ExtResource("forest_pond_rock")
 centered = false
-offset = Vector2(-627.000000000, -220.429687500)
-scale = Vector2(0.153110048, 0.255183413)
+offset = Vector2(-160, 0)
+scale = Vector2(0.54, 0.55)
 
 [node name="Rock2" type="StaticBody2D" parent="Ponds/Lake3/Platforms"]
 position = Vector2(408, 80)
@@ -578,10 +581,10 @@ shape = SubResource("Block22")
 [node name="RockArt2" type="Sprite2D" parent="Ponds/Lake3/Platforms"]
 z_index = 2
 position = Vector2(408, -48)
-texture = ExtResource("rock")
+texture = ExtResource("forest_pond_rock")
 centered = false
-offset = Vector2(-627.000000000, -220.429687500)
-scale = Vector2(0.153110048, 0.255183413)
+offset = Vector2(-160, 0)
+scale = Vector2(0.54, 0.55)
 
 [node name="Rock3" type="StaticBody2D" parent="Ponds/Lake3/Platforms"]
 position = Vector2(648, 88)
@@ -593,10 +596,10 @@ shape = SubResource("Block23")
 [node name="RockArt3" type="Sprite2D" parent="Ponds/Lake3/Platforms"]
 z_index = 2
 position = Vector2(648, -32)
-texture = ExtResource("rock")
+texture = ExtResource("forest_pond_rock")
 centered = false
-offset = Vector2(-627.000000000, -220.429687500)
-scale = Vector2(0.153110048, 0.255183413)
+offset = Vector2(-160, 0)
+scale = Vector2(0.54, 0.55)
 
 [node name="Rock4" type="StaticBody2D" parent="Ponds/Lake3/Platforms"]
 position = Vector2(888, 88)
@@ -608,10 +611,10 @@ shape = SubResource("Block24")
 [node name="RockArt4" type="Sprite2D" parent="Ponds/Lake3/Platforms"]
 z_index = 2
 position = Vector2(888, -32)
-texture = ExtResource("rock")
+texture = ExtResource("forest_pond_rock")
 centered = false
-offset = Vector2(-627.000000000, -220.429687500)
-scale = Vector2(0.153110048, 0.255183413)
+offset = Vector2(-160, 0)
+scale = Vector2(0.54, 0.55)
 
 [node name="Bed" type="StaticBody2D" parent="Ponds/Lake3"]
 position = Vector2(528, 228)
@@ -845,6 +848,7 @@ shape = SubResource("HintShape5")
 position = Vector2(160, 624)
 
 [node name="Camera2D" type="Camera2D" parent="Elizabeth"]
+script = ExtResource("grounded_camera")
 position = Vector2(0, -264)
 limit_left = 0
 limit_top = 0

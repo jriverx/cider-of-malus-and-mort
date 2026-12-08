@@ -11,6 +11,8 @@ var _source: WeakRef
 var _target: WeakRef
 var _spawn := Vector2.ZERO
 const FISH_FRAME: Texture2D = preload("res://assets/delivery/characters/fish_man/attack/04.png")
+const EYE_BOLT: Texture2D = preload("res://assets/delivery/characters/eye_flower/projectile.png")
+const DARK_BOLT: Texture2D = preload("res://assets/delivery/characters/dark_lord/projectile.png")
 
 func configure(source: Node2D, target: Elizabeth, origin: Vector2, aim: Vector2, speed: float) -> void:
 	_source = weakref(source)
@@ -52,10 +54,8 @@ func _physics_process(delta: float) -> void:
 		cancel()
 		return
 	velocity.y += acceleration_y * delta
-	rotation = velocity.angle()
-	if appearance == "fish":
-		rotation = atan2(velocity.y, velocity.x) if velocity.x >= 0 else atan2(-velocity.y, -velocity.x)
-		scale.x = -1.0 if velocity.x >= 0 else 1.0
+	rotation = atan2(velocity.y, velocity.x) if velocity.x >= 0 else atan2(-velocity.y, -velocity.x)
+	scale.x = -1.0 if velocity.x >= 0 else 1.0
 	var collision := move_and_collide(movement)
 	if collision != null:
 		var receiver := collision.get_collider() as Elizabeth
@@ -77,8 +77,6 @@ func _draw() -> void:
 		# The detached fish is an isolated region of the supplied release pose.
 		draw_texture_rect_region(FISH_FRAME, Rect2(-18,-13,36,26), Rect2(12,116,72,52))
 	else:
-		var color := Color("c3c7ac") if appearance == "eye" else Color("e3e5dd")
-		draw_circle(Vector2.ZERO, 13, Color(color, 0.12))
-		draw_circle(Vector2.ZERO, 9, Color(color, 0.3))
-		draw_circle(Vector2.ZERO, 6, color)
-		draw_circle(Vector2(2,-2), 2, Color.WHITE)
+		var art := EYE_BOLT if appearance == "eye" else DARK_BOLT
+		var size := art.get_size() * (0.42 if appearance == "eye" else 0.54)
+		draw_texture_rect(art, Rect2(Vector2(-size.x * 0.3, -size.y * 0.5), size), false)

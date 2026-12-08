@@ -8,7 +8,7 @@
 @export_multiline var rope_thought: String = "Esa cuerda sostiene la puerta... Tal vez pueda romperla de alguna forma."
 @export var rope_hint_bounds := Rect2(4680, -64, 560, 368)
 @onready var elizabeth: Elizabeth = $Elizabeth
-@onready var camera: Camera2D = $Camera2D
+@onready var camera: GroundedCamera = $Camera2D
 @onready var hud: ForestHUD = $Interface
 @onready var arena: EdenFinalArena = $FinalArena
 var _progress: Dictionary = {}
@@ -121,7 +121,7 @@ func _update_camera() -> void:
 		camera.limit_bottom = 720
 		camera.position_smoothing_enabled = false
 	else:
-		camera.position = elizabeth.global_position - Vector2(0, 264)
+		camera.follow(elizabeth)
 		camera.offset = Vector2.ZERO
 
 func _enter_arena() -> void:

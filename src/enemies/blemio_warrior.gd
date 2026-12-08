@@ -6,7 +6,7 @@ signal died
 signal ground_slammed(wave: BlemioWarriorWave)
 
 @export_group("Resistencia")
-@export_range(1, 1000, 1) var hits_to_defeat: int = 16
+@export_range(1, 1000, 1) var hits_to_defeat: int = 12
 @export_range(0.05, 2, 0.01) var hurt_recovery: float = 0.25
 @export_range(0, 600, 1) var hurt_push: float = 80.0
 @export_range(1, 5000, 1) var hurt_braking: float = 650.0

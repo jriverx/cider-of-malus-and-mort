@@ -6,7 +6,7 @@ signal died
 signal arm_thrown(arm: BlemioArm)
 
 @export_group("Resistencia")
-@export_range(1, 1000, 1) var hits_to_defeat: int = 10
+@export_range(1, 1000, 1) var hits_to_defeat: int = 6
 @export_range(0.05, 2, 0.01) var hurt_recovery: float = 0.25
 @export_range(0, 600, 1) var hurt_push: float = 120.0
 @export_range(1, 5000, 1) var hurt_braking: float = 650.0
@@ -263,7 +263,7 @@ func _move(delta: float) -> void:
 
 func _set_facing(direction: int) -> void:
 	facing = -1 if direction < 0 else 1
-	if art != null: art.flip_h = facing < 0
+	if art != null: art.flip_h = facing > 0
 	$ArmFacing.scale.x = float(facing)
 
 func _play(clip: StringName, duration: float = 0) -> void:

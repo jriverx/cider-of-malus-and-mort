@@ -49,7 +49,6 @@ var _turn: int = 0
 var _combo_remaining: int = 0
 var _emitted: bool = false
 var _finished: bool = false
-var _aim := Vector2.ZERO
 var _jump_direction: float = 0.0
 var _targets: Dictionary = {}
 var _shots: Array[WeakRef] = []
@@ -116,7 +115,11 @@ func _physics_process(delta: float) -> void:
 			var distance: float = absf(player.global_position.x - global_position.x)
 			velocity.x = facing * movement_speed
 			if species == "dark" and distance < 210: velocity.x *= -1
-			if distance <= attack_distance or _elapsed >= _duration or is_on_wall(): _start_attack()
+			if distance <= attack_distance:
+				_start_attack()
+			elif _elapsed >= _duration or is_on_wall():
+				if species == "blemio": _enter(&"recover", &"idle", 0.3)
+				else: _start_attack()
 		&"attack": _step_attack(delta)
 		&"jump_prepare":
 			velocity.x = 0
@@ -153,7 +156,6 @@ func _choose_action() -> void:
 
 func _start_attack() -> void:
 	_face_player()
-	_aim = player.global_position + Vector2(0, -64)
 	_targets.clear()
 	_emitted = false
 	velocity.x = 0
@@ -163,6 +165,10 @@ func _start_attack() -> void:
 func _step_attack(_delta: float) -> void:
 	var progress: float = _elapsed / _duration
 	strike_active = progress >= 0.34 and progress <= 0.68
+	if species == "blemio": strike_active = art.frame in [4, 5, 6]
+	if species == "dark":
+		if not _emitted: _face_player()
+		strike_active = art.frame >= 4
 	velocity.x = facing * 340.0 if species == "hare" and _action == &"attack" and strike_active else 0.0
 	if strike_active:
 		if species == "dark":
@@ -172,6 +178,9 @@ func _step_attack(_delta: float) -> void:
 		else:
 			var center := Vector2(facing * (105 if species != "spider" else 145), -90)
 			var size := Vector2(130, 120) if species != "spider" else Vector2(140, 150)
+			if species == "blemio":
+				center = Vector2(facing * 59, -129)
+				size = Vector2(64, 54)
 			_damage_area(center, size)
 	if _elapsed >= _duration:
 		_combo_remaining -= 1
@@ -198,8 +207,11 @@ func _cast() -> void:
 	var projectile := DeliveryProjectile.new()
 	projectile.appearance = "energy"
 	projectile.damage = attack_damage
-	var origin := global_position + Vector2(facing * 105, -190)
-	projectile.configure(self, player, origin, _aim, 280 + phase * 25)
+	var aim := player.body.global_position
+	var reach: float = minf(108.0, absf(aim.x - global_position.x) * 0.75)
+	var origin := global_position + Vector2(facing * reach, -244)
+	if is_equal_approx(aim.x, origin.x): aim.x += facing * 2.0
+	projectile.configure(self, player, origin, aim, 280 + phase * 25)
 	_shots.append(weakref(projectile))
 	projectile.spawn_in(get_parent())
 

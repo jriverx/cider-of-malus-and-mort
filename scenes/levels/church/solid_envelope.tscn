@@ -1094,6 +1094,7 @@ position = Vector2(384, 48)
 shape = SubResource("shape_41")
 
 [node name="Art" type="Sprite2D" parent="Solid40"]
+visible = false
 position = Vector2(0, 0)
 texture = ExtResource("stone")
 centered = false
@@ -1134,6 +1135,7 @@ position = Vector2(944, 32)
 shape = SubResource("shape_43")
 
 [node name="Art" type="Sprite2D" parent="Solid42"]
+visible = false
 position = Vector2(0, 0)
 texture = ExtResource("stone")
 centered = false
@@ -1154,6 +1156,7 @@ position = Vector2(496, 32)
 shape = SubResource("shape_44")
 
 [node name="Art" type="Sprite2D" parent="Solid43"]
+visible = false
 position = Vector2(0, 0)
 texture = ExtResource("stone")
 centered = false
@@ -1174,6 +1177,7 @@ position = Vector2(2464, 32)
 shape = SubResource("shape_45")
 
 [node name="Art" type="Sprite2D" parent="Solid44"]
+visible = false
 position = Vector2(0, 0)
 texture = ExtResource("stone")
 centered = false
@@ -1194,6 +1198,7 @@ position = Vector2(32, 16)
 shape = SubResource("shape_46")
 
 [node name="Art" type="Sprite2D" parent="Solid45"]
+visible = false
 position = Vector2(0, 0)
 texture = ExtResource("stone")
 centered = false
@@ -1214,6 +1219,7 @@ position = Vector2(944, 16)
 shape = SubResource("shape_47")
 
 [node name="Art" type="Sprite2D" parent="Solid46"]
+visible = false
 position = Vector2(0, 0)
 texture = ExtResource("stone")
 centered = false
@@ -1234,6 +1240,7 @@ position = Vector2(1904, 16)
 shape = SubResource("shape_48")
 
 [node name="Art" type="Sprite2D" parent="Solid47"]
+visible = false
 position = Vector2(0, 0)
 texture = ExtResource("stone")
 centered = false
@@ -1254,6 +1261,7 @@ position = Vector2(3552, 16)
 shape = SubResource("shape_49")
 
 [node name="Art" type="Sprite2D" parent="Solid48"]
+visible = false
 position = Vector2(0, 0)
 texture = ExtResource("stone")
 centered = false

@@ -1,4 +1,5 @@
 [gd_scene format=3]
+[ext_resource type="Script" path="res://src/world/grounded_camera.gd" id="grounded_camera"]
 [ext_resource type="PackedScene" path="res://scenes/audio/level_soundscape.tscn" id="soundscape"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/delivery/blemios.mp3" id="quarry_loop"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/delivery/blemios.mp3" id="boss_loop"]
@@ -1427,6 +1428,7 @@ maximum_air_jumps = 1
 can_ground_pound = false
 can_poison = false
 [node name="Camera2D" type="Camera2D" parent="Elizabeth"]
+script = ExtResource("grounded_camera")
 position = Vector2(0,-264)
 limit_left = 0
 limit_right = 13056

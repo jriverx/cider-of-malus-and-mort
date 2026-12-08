@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/cracked_rabbit_statue.tscn" id="decor"]
 
 [ext_resource type="PackedScene" path="res://scenes/world/cave_growth.tscn" id="growth"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/cave/terrain/fill.png" id="fill"]
+[ext_resource type="Texture2D" path="res://assets/delivery/environments/burrow_subsoil.png" id="fill"]
 [ext_resource type="Texture2D" path="res://assets/delivery/environments/burrow_floor_tile.png" id="edge"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/rabbit.tscn" id="rabbit"]
 [ext_resource type="PackedScene" path="res://scenes/world/burrow_entrance.tscn" id="door"]
@@ -261,38 +261,38 @@ z_index = -1
 
 
 [node name="Edge001" type="Polygon2D" parent="Contours"]
-polygon = PackedVector2Array(32, 192, 1744, 192, 1744, 176, 32, 176)
+polygon = PackedVector2Array(32, 216, 1744, 216, 1744, 176, 32, 176)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(64, 0, 3488, 0, 3488, 128, 64, 128)
+uv = PackedVector2Array(0, 128, 2396.8, 128, 2396.8, 0, 0, 0)
 z_index = -1
 
 [node name="Edge002" type="Polygon2D" parent="Contours"]
-polygon = PackedVector2Array(1744, 192, 1840, 192, 1840, 176, 1744, 176)
+polygon = PackedVector2Array(1744, 216, 1840, 216, 1840, 176, 1744, 176)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(3488, 0, 3680, 0, 3680, 128, 3488, 128)
+uv = PackedVector2Array(0, 128, 134.4, 128, 134.4, 0, 0, 0)
 z_index = -1
 
 [node name="Edge003" type="Polygon2D" parent="Contours"]
-polygon = PackedVector2Array(1840, 192, 3280, 192, 3280, 176, 1840, 176)
+polygon = PackedVector2Array(1840, 216, 3280, 216, 3280, 176, 1840, 176)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(3680, 0, 6560, 0, 6560, 128, 3680, 128)
+uv = PackedVector2Array(0, 128, 2016, 128, 2016, 0, 0, 0)
 z_index = -1
 
 [node name="Edge004" type="Polygon2D" parent="Contours"]
-polygon = PackedVector2Array(3280, 192, 3376, 192, 3376, 176, 3280, 176)
+polygon = PackedVector2Array(3280, 216, 3376, 216, 3376, 176, 3280, 176)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(6560, 0, 6752, 0, 6752, 128, 6560, 128)
+uv = PackedVector2Array(0, 128, 134.4, 128, 134.4, 0, 0, 0)
 z_index = -1
 
 [node name="Edge005" type="Polygon2D" parent="Contours"]
-polygon = PackedVector2Array(3376, 192, 4064, 192, 4064, 176, 3376, 176)
+polygon = PackedVector2Array(3376, 216, 4064, 216, 4064, 176, 3376, 176)
 texture = ExtResource("delivery_burrow_platform_tile")
 texture_repeat = 3
-uv = PackedVector2Array(6752, 0, 8128, 0, 8128, 128, 6752, 128)
+uv = PackedVector2Array(0, 128, 963.2, 128, 963.2, 0, 0, 0)
 z_index = -1
 
 [node name="Edge006" type="Polygon2D" parent="Contours"]
@@ -310,17 +310,17 @@ uv = PackedVector2Array(384, 0, 1248, 0, 1248, 128, 384, 128)
 z_index = -1
 
 [node name="Edge008" type="Polygon2D" parent="Contours"]
-polygon = PackedVector2Array(32, 624, 1744, 624, 1744, 640, 32, 640)
+polygon = PackedVector2Array(32, 624, 1744, 624, 1744, 664, 32, 664)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(64, 0, 3488, 0, 3488, 128, 64, 128)
+uv = PackedVector2Array(0, 0, 2396.8, 0, 2396.8, 128, 0, 128)
 z_index = -1
 
 [node name="Edge009" type="Polygon2D" parent="Contours"]
-polygon = PackedVector2Array(32, 688, 1744, 688, 1744, 672, 32, 672)
+polygon = PackedVector2Array(32, 712, 1744, 712, 1744, 672, 32, 672)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(64, 0, 3488, 0, 3488, 128, 64, 128)
+uv = PackedVector2Array(0, 128, 2396.8, 128, 2396.8, 0, 0, 0)
 z_index = -1
 
 [node name="Edge010" type="Polygon2D" parent="Contours"]
@@ -331,17 +331,17 @@ uv = PackedVector2Array(1248, 0, 1376, 0, 1376, 128, 1248, 128)
 z_index = -1
 
 [node name="Edge011" type="Polygon2D" parent="Contours"]
-polygon = PackedVector2Array(1840, 624, 3280, 624, 3280, 640, 1840, 640)
+polygon = PackedVector2Array(1840, 624, 3280, 624, 3280, 664, 1840, 664)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(3680, 0, 6560, 0, 6560, 128, 3680, 128)
+uv = PackedVector2Array(0, 0, 2016, 0, 2016, 128, 0, 128)
 z_index = -1
 
 [node name="Edge012" type="Polygon2D" parent="Contours"]
-polygon = PackedVector2Array(1840, 688, 3280, 688, 3280, 672, 1840, 672)
+polygon = PackedVector2Array(1840, 712, 3280, 712, 3280, 672, 1840, 672)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(3680, 0, 6560, 0, 6560, 128, 3680, 128)
+uv = PackedVector2Array(0, 128, 2016, 128, 2016, 0, 0, 0)
 z_index = -1
 
 [node name="Edge013" type="Polygon2D" parent="Contours"]
@@ -352,31 +352,31 @@ uv = PackedVector2Array(1248, 0, 1376, 0, 1376, 128, 1248, 128)
 z_index = -1
 
 [node name="Edge014" type="Polygon2D" parent="Contours"]
-polygon = PackedVector2Array(3280, 624, 3376, 624, 3376, 640, 3280, 640)
+polygon = PackedVector2Array(3280, 624, 3376, 624, 3376, 664, 3280, 664)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(6560, 0, 6752, 0, 6752, 128, 6560, 128)
+uv = PackedVector2Array(0, 0, 134.4, 0, 134.4, 128, 0, 128)
 z_index = -1
 
 [node name="Edge015" type="Polygon2D" parent="Contours"]
-polygon = PackedVector2Array(3280, 688, 3376, 688, 3376, 672, 3280, 672)
+polygon = PackedVector2Array(3280, 712, 3376, 712, 3376, 672, 3280, 672)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(6560, 0, 6752, 0, 6752, 128, 6560, 128)
+uv = PackedVector2Array(0, 128, 134.4, 128, 134.4, 0, 0, 0)
 z_index = -1
 
 [node name="Edge016" type="Polygon2D" parent="Contours"]
-polygon = PackedVector2Array(3376, 624, 4064, 624, 4064, 640, 3376, 640)
+polygon = PackedVector2Array(3376, 624, 4064, 624, 4064, 664, 3376, 664)
 texture = ExtResource("delivery_burrow_platform_tile")
 texture_repeat = 3
-uv = PackedVector2Array(6752, 0, 8128, 0, 8128, 128, 6752, 128)
+uv = PackedVector2Array(0, 0, 963.2, 0, 963.2, 128, 0, 128)
 z_index = -1
 
 [node name="Edge017" type="Polygon2D" parent="Contours"]
-polygon = PackedVector2Array(3376, 688, 4064, 688, 4064, 672, 3376, 672)
+polygon = PackedVector2Array(3376, 712, 4064, 712, 4064, 672, 3376, 672)
 texture = ExtResource("delivery_burrow_platform_tile")
 texture_repeat = 3
-uv = PackedVector2Array(6752, 0, 8128, 0, 8128, 128, 6752, 128)
+uv = PackedVector2Array(0, 128, 963.2, 128, 963.2, 0, 0, 0)
 z_index = -1
 
 [node name="Edge018" type="Polygon2D" parent="Contours"]
@@ -401,45 +401,45 @@ uv = PackedVector2Array(1376, 0, 2272, 0, 2272, 128, 1376, 128)
 z_index = -1
 
 [node name="Edge021" type="Polygon2D" parent="Contours"]
-polygon = PackedVector2Array(32, 1136, 1744, 1136, 1744, 1152, 32, 1152)
+polygon = PackedVector2Array(32, 1136, 1744, 1136, 1744, 1176, 32, 1176)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(64, 0, 3488, 0, 3488, 128, 64, 128)
+uv = PackedVector2Array(0, 0, 2396.8, 0, 2396.8, 128, 0, 128)
 z_index = -1
 
 [node name="Edge022" type="Polygon2D" parent="Contours"]
-polygon = PackedVector2Array(32, 1200, 1744, 1200, 1744, 1184, 32, 1184)
+polygon = PackedVector2Array(32, 1224, 1744, 1224, 1744, 1184, 32, 1184)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(64, 0, 3488, 0, 3488, 128, 64, 128)
+uv = PackedVector2Array(0, 128, 2396.8, 128, 2396.8, 0, 0, 0)
 z_index = -1
 
 [node name="Edge023" type="Polygon2D" parent="Contours"]
-polygon = PackedVector2Array(1744, 1136, 1840, 1136, 1840, 1152, 1744, 1152)
+polygon = PackedVector2Array(1744, 1136, 1840, 1136, 1840, 1176, 1744, 1176)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(3488, 0, 3680, 0, 3680, 128, 3488, 128)
+uv = PackedVector2Array(0, 0, 134.4, 0, 134.4, 128, 0, 128)
 z_index = -1
 
 [node name="Edge024" type="Polygon2D" parent="Contours"]
-polygon = PackedVector2Array(1744, 1200, 1840, 1200, 1840, 1184, 1744, 1184)
+polygon = PackedVector2Array(1744, 1224, 1840, 1224, 1840, 1184, 1744, 1184)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(3488, 0, 3680, 0, 3680, 128, 3488, 128)
+uv = PackedVector2Array(0, 128, 134.4, 128, 134.4, 0, 0, 0)
 z_index = -1
 
 [node name="Edge025" type="Polygon2D" parent="Contours"]
-polygon = PackedVector2Array(1840, 1136, 3280, 1136, 3280, 1152, 1840, 1152)
+polygon = PackedVector2Array(1840, 1136, 3280, 1136, 3280, 1176, 1840, 1176)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(3680, 0, 6560, 0, 6560, 128, 3680, 128)
+uv = PackedVector2Array(0, 0, 2016, 0, 2016, 128, 0, 128)
 z_index = -1
 
 [node name="Edge026" type="Polygon2D" parent="Contours"]
-polygon = PackedVector2Array(1840, 1200, 3280, 1200, 3280, 1184, 1840, 1184)
+polygon = PackedVector2Array(1840, 1224, 3280, 1224, 3280, 1184, 1840, 1184)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(3680, 0, 6560, 0, 6560, 128, 3680, 128)
+uv = PackedVector2Array(0, 128, 2016, 128, 2016, 0, 0, 0)
 z_index = -1
 
 [node name="Edge027" type="Polygon2D" parent="Contours"]
@@ -450,17 +450,17 @@ uv = PackedVector2Array(2272, 0, 2400, 0, 2400, 128, 2272, 128)
 z_index = -1
 
 [node name="Edge028" type="Polygon2D" parent="Contours"]
-polygon = PackedVector2Array(3376, 1136, 4064, 1136, 4064, 1152, 3376, 1152)
+polygon = PackedVector2Array(3376, 1136, 4064, 1136, 4064, 1176, 3376, 1176)
 texture = ExtResource("delivery_burrow_platform_tile")
 texture_repeat = 3
-uv = PackedVector2Array(6752, 0, 8128, 0, 8128, 128, 6752, 128)
+uv = PackedVector2Array(0, 0, 963.2, 0, 963.2, 128, 0, 128)
 z_index = -1
 
 [node name="Edge029" type="Polygon2D" parent="Contours"]
-polygon = PackedVector2Array(3376, 1200, 4064, 1200, 4064, 1184, 3376, 1184)
+polygon = PackedVector2Array(3376, 1224, 4064, 1224, 4064, 1184, 3376, 1184)
 texture = ExtResource("delivery_burrow_platform_tile")
 texture_repeat = 3
-uv = PackedVector2Array(6752, 0, 8128, 0, 8128, 128, 6752, 128)
+uv = PackedVector2Array(0, 128, 963.2, 128, 963.2, 0, 0, 0)
 z_index = -1
 
 [node name="Edge030" type="Polygon2D" parent="Contours"]
@@ -485,38 +485,38 @@ uv = PackedVector2Array(2400, 0, 3296, 0, 3296, 128, 2400, 128)
 z_index = -1
 
 [node name="Edge033" type="Polygon2D" parent="Contours"]
-polygon = PackedVector2Array(32, 1648, 1744, 1648, 1744, 1664, 32, 1664)
+polygon = PackedVector2Array(32, 1648, 1744, 1648, 1744, 1688, 32, 1688)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(64, 0, 3488, 0, 3488, 128, 64, 128)
+uv = PackedVector2Array(0, 0, 2396.8, 0, 2396.8, 128, 0, 128)
 z_index = -1
 
 [node name="Edge034" type="Polygon2D" parent="Contours"]
-polygon = PackedVector2Array(1744, 1648, 1840, 1648, 1840, 1664, 1744, 1664)
+polygon = PackedVector2Array(1744, 1648, 1840, 1648, 1840, 1688, 1744, 1688)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(3488, 0, 3680, 0, 3680, 128, 3488, 128)
+uv = PackedVector2Array(0, 0, 134.4, 0, 134.4, 128, 0, 128)
 z_index = -1
 
 [node name="Edge035" type="Polygon2D" parent="Contours"]
-polygon = PackedVector2Array(1840, 1648, 3280, 1648, 3280, 1664, 1840, 1664)
+polygon = PackedVector2Array(1840, 1648, 3280, 1648, 3280, 1688, 1840, 1688)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(3680, 0, 6560, 0, 6560, 128, 3680, 128)
+uv = PackedVector2Array(0, 0, 2016, 0, 2016, 128, 0, 128)
 z_index = -1
 
 [node name="Edge036" type="Polygon2D" parent="Contours"]
-polygon = PackedVector2Array(3280, 1648, 3376, 1648, 3376, 1664, 3280, 1664)
+polygon = PackedVector2Array(3280, 1648, 3376, 1648, 3376, 1688, 3280, 1688)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(6560, 0, 6752, 0, 6752, 128, 6560, 128)
+uv = PackedVector2Array(0, 0, 134.4, 0, 134.4, 128, 0, 128)
 z_index = -1
 
 [node name="Edge037" type="Polygon2D" parent="Contours"]
-polygon = PackedVector2Array(3376, 1648, 4064, 1648, 4064, 1664, 3376, 1664)
+polygon = PackedVector2Array(3376, 1648, 4064, 1648, 4064, 1688, 3376, 1688)
 texture = ExtResource("delivery_burrow_platform_tile")
 texture_repeat = 3
-uv = PackedVector2Array(6752, 0, 8128, 0, 8128, 128, 6752, 128)
+uv = PackedVector2Array(0, 0, 963.2, 0, 963.2, 128, 0, 128)
 z_index = -1
 
 [node name="Connections" type="Node2D" parent="."]

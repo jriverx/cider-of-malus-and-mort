@@ -84,7 +84,7 @@ func _release() -> void:
 	var projectile := DeliveryProjectile.new()
 	projectile.appearance = species
 	projectile.acceleration_y = 90.0 if species == "fish" else 0.0
-	var origin := global_position + Vector2(facing * 32, -104 if species == "fish" else -132)
+	var origin := global_position + Vector2(facing * (32 if species == "fish" else 61), -104 if species == "fish" else -67)
 	projectile.configure(self, _player, origin, _aim, projectile_speed)
 	var container: Node = get_node_or_null(projectiles_path) if not projectiles_path.is_empty() else null
 	if container == null: container = get_tree().current_scene

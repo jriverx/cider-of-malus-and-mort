@@ -5,7 +5,7 @@ import hashlib
 import json
 import re
 import shutil
-from PIL import Image, ImageOps
+from PIL import Image, ImageChops, ImageEnhance
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets/delivery/environments"
@@ -34,6 +34,36 @@ FLOORS = {
 
 def numbers(text):
     return [float(n) for n in re.findall(r"-?\d+(?:\.\d+)?", text)]
+
+
+def build_tiles():
+    # Cut to the visible ground face before sizing for the references.
+    crops = {
+        "forest_floor": (0, 50, 1920, 274),
+        "burrow_floor": (0, 0, 1536, 215),
+        "church_floor": (0, 138, 1536, 343),
+        "eden_floor": (0, 524, 1920, 789),
+    }
+    for name, crop in crops.items():
+        with Image.open(OUT / (name + ".png")) as im:
+            im.crop(crop).convert("RGBA").resize((768, 128), Image.Resampling.LANCZOS).save(OUT / (name + "_tile.png"))
+    with Image.open(OUT / "forest_floor.png") as im:
+        im.crop((4625, 151, 4690, 265)).resize((160, 208), Image.Resampling.LANCZOS).save(OUT / "forest_water_tile.png")
+        rock = im.crop((4290, 0, 4628, 146)).convert("RGBA")
+        red, _, blue, alpha = rock.split()
+        stone = ImageChops.subtract(blue, red).point(lambda p: 255 if p < 15 else 0)
+        rock.putalpha(ImageChops.multiply(alpha, stone))
+        rock.crop(rock.getbbox()).resize((320, 140), Image.Resampling.LANCZOS).save(OUT / "forest_pond_rock.png")
+        soil = im.crop((488, 189, 1128, 274)).convert("RGB")
+        ImageEnhance.Brightness(soil).enhance(0.33).save(OUT / "forest_soil.png")
+    with Image.open(OUT / "burrow_platforms.png") as im:
+        im.crop((2, 2, 370, 125)).resize((384, 128), Image.Resampling.LANCZOS).save(OUT / "burrow_platform_tile.png")
+    for name, source, crop in [
+        ("burrow_subsoil", "burrow_floor", (280, 155, 485, 209)),
+        ("eden_subsoil", "eden_floor", (32, 768, 800, 789)),
+    ]:
+        with Image.open(OUT / (source + ".png")) as im:
+            im.crop(crop).save(OUT / (name + ".png"))
 
 
 def integrate_terrain(text, path):
@@ -87,18 +117,12 @@ def main():
         manifest[name] = {"source": str(source.relative_to(args.delivery)), "sha256": hashlib.sha256(source.read_bytes()).hexdigest()}
     # Derive repeatable terrain caps from the supplied panoramic strips. The
     # untouched panoramas are kept above for the source correspondence.
-    for name in ["forest_floor", "burrow_floor", "church_floor", "eden_floor"]:
-        with Image.open(OUT / (name + ".png")) as im:
-            im = im.convert("RGBA")
-            tile = im.crop((0, 0, min(im.width, 1536), im.height))
-            tile.resize((768, 128), Image.Resampling.LANCZOS).save(OUT / (name + "_tile.png"))
+    build_tiles()
     # Preserve the original ladder's repeat interval and gate atlas dimensions.
     with Image.open(OUT / "burrow_ladder.png") as im:
         im.resize((724, 1614), Image.Resampling.LANCZOS).save(OUT / "ladder_repeat.png")
     with Image.open(OUT / "royal_door.png") as im:
         im.resize((628, 1027), Image.Resampling.LANCZOS).save(OUT / "royal_door_leaf.png")
-    with Image.open(OUT / "burrow_platforms.png") as im:
-        im.crop((0, 0, 430, im.height)).resize((768, 128), Image.Resampling.LANCZOS).save(OUT / "burrow_platform_tile.png")
     changed = []
     for path in (ROOT / "scenes").rglob("*.tscn"):
         text = path.read_text(encoding="utf-8")

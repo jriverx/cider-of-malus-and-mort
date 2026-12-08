@@ -382,7 +382,10 @@ func _update_locomotion() -> void:
 		else:
 			art.play(&"roll")
 			var radius: float = (ball_body.shape as CircleShape2D).radius
-			art.speed_scale = absf(actual_motion.x) * art.sprite_frames.get_frame_count(&"roll") / (TAU * radius * art.sprite_frames.get_animation_speed(&"roll"))
+			var exposure: float = 0.0
+			for frame: int in art.sprite_frames.get_frame_count(&"roll"):
+				exposure += art.sprite_frames.get_frame_duration(&"roll", frame)
+			art.speed_scale = absf(actual_motion.x) * exposure / (TAU * radius * art.sprite_frames.get_animation_speed(&"roll"))
 			if not dust.is_playing():
 				_play_effect(dust, &"dust")
 

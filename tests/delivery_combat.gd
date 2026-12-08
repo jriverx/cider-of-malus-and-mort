@@ -51,14 +51,22 @@ func _run() -> void:
 		hero.current_hearts = hero.maximum_hearts
 		var boss: DeliveryBoss = arena.lord if kind == "dark" else arena.boss
 		var seen: Dictionary = {}
-		var shots_seen: bool = false
+		var shot_directions: Dictionary = {}
+		var last_shot_id: int = 0
 		for tick: int in 1050:
 			await get_tree().physics_frame
 			seen[boss.state] = true
-			if not boss._shots.is_empty(): shots_seen = true
+			if not boss._shots.is_empty():
+				var shot := boss._shots.back().get_ref() as DeliveryProjectile
+				if is_instance_valid(shot) and shot.get_instance_id() != last_shot_id:
+					last_shot_id = shot.get_instance_id()
+					shot_directions[boss.facing] = true
+					check(shot.velocity.x * boss.facing > 0, "Dark lord: projectile follows casting direction")
 			# Keep Elizabeth in reach without input, allowing real damage/reactions.
 			if tick % 120 == 0 and tick > 90:
-				hero.global_position.x = boss.global_position.x - (260 if kind == "dark" else 100)
+				var distance: float = 260.0 if kind == "dark" else (68.0 if kind == "blemio" else 100.0)
+				if kind == "dark" and tick % 240 == 0: distance = -distance
+				hero.global_position.x = boss.global_position.x - distance
 			if capture and tick == 200:
 				var camera := Camera2D.new()
 				world.add_child(camera)
@@ -68,7 +76,7 @@ func _run() -> void:
 				get_viewport().get_texture().get_image().save_png("res://.artifacts/combat-"+kind+".png")
 		check(seen.has(&"attack"), kind+": reaches attack")
 		if kind in ["hare","spider"]: check(seen.has(&"jump"),kind+": jumps")
-		if kind == "dark": check(shots_seen, "dark: emits projectiles")
+		if kind == "dark": check(shot_directions.has(-1) and shot_directions.has(1), "Dark lord: casts to both sides")
 		check(hero.current_hearts < hero.maximum_hearts,kind+": attack damages player")
 		# Wait for the dark lord's documented vulnerability window.
 		for tick: int in 300:
@@ -126,31 +134,51 @@ func exercise_enemies() -> void:
 		world.add_child(enemy)
 		var seen: Dictionary = {}
 		var emitted: bool = false
+		var faced_target: bool = false
 		for tick: int in 540:
 			await get_tree().physics_frame
 			if not is_instance_valid(enemy): break
 			seen[enemy.get("state")] = true
 			if enemy is DeliveryShooter and not enemy._shots.is_empty(): emitted = true
+			if enemy is BlemioLimbThrower and enemy.state == &"throw":
+				faced_target = faced_target or (enemy.art.flip_h == (hero.global_position.x > enemy.global_position.x))
 		if kind in ["rabbit","arachnid_medium","orange_moth"]: check(seen.has(&"attack"),kind+": delivered attack used")
+		if kind == "rabbit_statue":
+			check(seen.has(&"big_jump") and seen.has(&"recover"), "Statue: attack lands and recovers")
+		if kind == "blemio_limb_thrower":
+			check(faced_target, "Mini blemio: throw animation faces Elizabeth")
+			check(enemy.hits_to_defeat == 6, "Mini blemio: two fewer upgraded sword hits")
 		if enemy is DeliveryShooter:
 			check(emitted,kind+": emits projectile")
 			enemy.receive_hit(hero.global_position,1000)
 			check(enemy._shots.is_empty(),kind+": cancels projectiles on death")
+			if kind == "fish_man": check(enemy.hits_to_defeat == 6, "Fish: two fewer upgraded sword hits")
 		if is_instance_valid(enemy): enemy.queue_free()
 		await frames(5)
-	# Exercise the authored attack lead-in and recovery through the real player.
+	# Check the restored player attack and a real jump with the gameplay camera.
 	hero.position = Vector2(500,624)
 	hero.controls_enabled = true
 	hero.can_attack = true
 	hero._immune_left = 0
 	await frames(90)
 	hero._start_attack()
-	var actions: Dictionary = {}
-	for tick: int in 90:
-		actions[hero.action] = true
-		if hero.action in [&"attack_start",&"attack_end"]: check(not hero._damage_window,"Elizabeth: no damage outside attack")
-		await get_tree().physics_frame
-	for action: StringName in [&"attack_start",&"attack",&"attack_end"]: check(actions.has(action),"Elizabeth: "+str(action))
+	check(hero.action == &"attack", "Elizabeth: restored sword attack")
+	await frames(90)
 	check(hero.action == &"","Elizabeth: attack returns to locomotion")
+	var camera := preload("res://src/world/grounded_camera.gd").new() as Camera2D
+	hero.add_child(camera)
+	await frames(3)
+	var ground_view := camera.global_position.y
+	var start_y := hero.global_position.y
+	Input.action_press(&"jump")
+	await frames(4)
+	Input.action_release(&"jump")
+	await frames(6)
+	check(hero.global_position.y < start_y - 15, "Elizabeth: actually jumped")
+	check(is_equal_approx(camera.global_position.y, ground_view), "Camera: stays at ground height during a jump")
+	await frames(60)
+	hero.global_position.y -= 320
+	await frames(2)
+	check(camera.global_position.y < ground_view - 200, "Camera: follows a significant elevation change")
 	world.queue_free()
 	await frames(5)

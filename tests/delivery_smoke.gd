@@ -37,12 +37,12 @@ func _run() -> void:
 			camera.process_mode = Node.PROCESS_MODE_ALWAYS
 			level.add_child(camera)
 			var points: Array[Vector2] = [Vector2(640,360)]
-			if name == "rabbit_burrow": points = [Vector2(640,360),Vector2(640,1960),Vector2(8448,3752)]
-			if name == "church": points = [Vector2(640,120),Vector2(4200,120),Vector2(14592,120)]
-			if name == "eden_garden": points = [Vector2(640,360),Vector2(5100,1304)]
+			if name == "rabbit_burrow": points = [Vector2(640,360),Vector2(640,1960),Vector2(8448,3752),Vector2(12128,451)]
+			if name == "church": points = [Vector2(640,120),Vector2(3060,120),Vector2(4200,120),Vector2(14592,120)]
+			if name == "eden_garden": points = [Vector2(640,360),Vector2(3700,520),Vector2(5100,1000),Vector2(8704,360)]
 			for index: int in points.size():
-				if name == "rabbit_burrow" and index > 0:
-					level.get_node("Quest").set_sector(&"royal")
+				if name == "rabbit_burrow":
+					level.get_node("Quest").set_sector(&"royal" if index in [1, 2] else &"forest")
 				camera.global_position = points[index]
 				camera.make_current()
 				camera.force_update_scroll()

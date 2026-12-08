@@ -1,7 +1,7 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://src/world/delivery_backdrop.gd" id="delivery_backdrop"]
 
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/cave/terrain/fill.png" id="fill"]
+[ext_resource type="Texture2D" path="res://assets/delivery/environments/burrow_subsoil.png" id="fill"]
 [ext_resource type="Texture2D" path="res://assets/delivery/environments/burrow_floor_tile.png" id="edge"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/rabbit_king_arena.tscn" id="arena"]
 [ext_resource type="PackedScene" path="res://scenes/world/exit_gate.tscn" id="gate"]
@@ -71,10 +71,10 @@ uv = PackedVector2Array(0, 0, 7680, 0, 7680, 192, 0, 192)
 z_index = -1
 
 [node name="Edge" type="Polygon2D" parent="Terrain/Floor"]
-polygon = PackedVector2Array(0, 0, 3840, 0, 3840, 20, 0, 20)
+polygon = PackedVector2Array(0, 0, 3840, 0, 3840, 40, 0, 40)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(0, 0, 7680, 0, 7680, 128, 0, 128)
+uv = PackedVector2Array(0, 0, 5376, 0, 5376, 128, 0, 128)
 z_index = -1
 
 [node name="Ceiling" type="StaticBody2D" parent="Terrain"]
@@ -93,10 +93,10 @@ uv = PackedVector2Array(0, 0, 7680, 0, 7680, 48, 0, 48)
 z_index = -1
 
 [node name="Edge" type="Polygon2D" parent="Terrain/Ceiling"]
-polygon = PackedVector2Array(0, 0, 3840, 0, 3840, 20, 0, 20)
+polygon = PackedVector2Array(0, 0, 3840, 0, 3840, 40, 0, 40)
 texture = ExtResource("edge")
 texture_repeat = 3
-uv = PackedVector2Array(0, 0, 7680, 0, 7680, 128, 0, 128)
+uv = PackedVector2Array(0, 0, 5376, 0, 5376, 128, 0, 128)
 z_index = -1
 
 [node name="LeftFrame" type="StaticBody2D" parent="Terrain"]

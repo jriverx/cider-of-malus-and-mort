@@ -6,9 +6,9 @@ con la carpeta «Assets». Los archivos originales de Downloads no se modifican.
 characters/sources.json registra procedencia, hashes y excepciones por recurso.
 
 PERSONAJES
-- Elizabeth: correr, caminar durante presentaciones, salto, caída, aterrizaje,
-  agacharse, arrastrarse, escalera, daño, derrota y ataques. Entrada/salida de
-  ataque y escalera conectadas al controlador; daño solo durante el golpe.
+- Elizabeth vuelve a usar su diseño, animaciones y controlador anteriores a la
+  entrega. La cámara conserva la altura durante los saltos normales y acompaña
+  los cambios de altura del recorrido.
 - Se actualizan las secuencias del bicho bola, conejo, estatua, las dos variantes
   de mandrágora, conejo de la tienda, araña mediana, caballo del diablo, polilla,
   blemio lanzador, espíritu y hongo, conservando sus sistemas de encuentros.
@@ -33,7 +33,9 @@ Los archivos antiguos quedan disponibles como biblioteca, fuera de esas arenas.
 ESCENARIOS
 Se integran las 21 imágenes entregadas: bosque, madriguera, habitación del rey,
 iglesia y Edén, incluidos pisos, plataformas, escalera, puerta y capas de ramas,
-ventanas, pared, telarañas, muro, rejas y plantas. Los vídeos se usan como
+ventanas, pared, telarañas, muro y plantas. Las rejas del Edén quedan fuera
+de la composición y el tramo de plataformas usa el fondo del jardín.
+Los vídeos se usan como
 referencia; la geometría de colisión y los recorridos existentes se conservan.
 No se entregó escenario nuevo para Blemios: se mantiene su entorno existente.
 environments/sources.json identifica las fuentes. Los tiles derivados preservan
@@ -58,6 +60,6 @@ VALIDACIÓN
   godot --headless --path . --fixed-fps 60 tests/delivery_combat.tscn
 Smoke: carga de las cuatro zonas, seis pistas en bucle y escenas nuevas.
 Combat: ataques y fases de los cuatro bosses, daño real, derrota aérea,
-recompensas/salidas, limpieza de proyectiles, once enemigos y ciclo de ataque
-de Elizabeth. Las pruebas redirigen el guardado a .artifacts, sin usar la partida.
+recompensas/salidas, limpieza de proyectiles, once enemigos, salto con cámara
+estable y ataque de Elizabeth. Las pruebas redirigen el guardado a .artifacts.
 La opción -- --capture, sin --headless, guarda capturas para revisión visual.

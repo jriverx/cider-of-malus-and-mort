@@ -1511,14 +1511,16 @@
           "alias": "jump_land",
           "selection": [
             2,
-            3
+            3,
+            4
           ]
         },
         "small_land": {
           "alias": "jump_land",
           "selection": [
-            4,
-            5
+            5,
+            6,
+            7
           ]
         },
         "charge": {
@@ -1530,14 +1532,15 @@
           ]
         },
         "big_jump": {
-          "alias": "jump_land",
+          "alias": "attack",
           "selection": [
-            2,
-            3
+            3,
+            4,
+            5
           ]
         },
         "recover": {
-          "alias": "attack",
+          "alias": "jump_land",
           "selection": [
             5,
             6,
@@ -1547,7 +1550,7 @@
         "fall": {
           "alias": "jump_land",
           "selection": [
-            3
+            4
           ]
         }
       }
@@ -1717,7 +1720,8 @@
           "alias": "emerge",
           "selection": [
             6,
-            7
+            7,
+            8
           ]
         },
         "tired": {
@@ -1729,13 +1733,25 @@
           ]
         },
         "hurt_buried": {
-          "alias": "hurt",
+          "alias": "bury",
           "selection": [
-            0,
-            1
+            7,
+            8
           ]
         },
         "hurt_exposed": {
+          "alias": "hurt",
+          "selection": null
+        },
+        "defeat_buried": {
+          "alias": "bury",
+          "selection": [
+            6,
+            7,
+            8
+          ]
+        },
+        "defeat_exposed": {
           "alias": "hurt",
           "selection": null
         }
@@ -1815,8 +1831,8 @@
         ],
         "buried": [
           {
-            "file": "Assets correcciones FINALES\\NIVEL 1_ REINO CONEJO\\Mandragora\\MANDRAGORA BUENA\\Planta fantástica de pétalos rosados (1).png",
-            "sha256": "af7dc62c596164c350ebb61fd3d6331fa03b75aa21ad0c2a3763b6c2f35c1755"
+            "file": "Assets correcciones FINALES\\NIVEL 1_ REINO CONEJO\\Mandragora\\MANDRAGORA MALA SUELO\\Mandragoramala.png",
+            "sha256": "5c6db64dfce5c24bf14f74736b5e302abbc96a950c90ae680e5d4ba3c10aef09"
           }
         ],
         "bury": [
@@ -1906,7 +1922,8 @@
           "alias": "emerge",
           "selection": [
             6,
-            7
+            7,
+            8
           ]
         },
         "tired": {
@@ -1918,15 +1935,71 @@
           ]
         },
         "hurt_buried": {
-          "alias": "hurt",
+          "alias": "bury",
           "selection": [
-            0,
-            1
+            7,
+            8
           ]
         },
         "hurt_exposed": {
           "alias": "hurt",
           "selection": null
+        },
+        "defeat_buried": {
+          "alias": "bury",
+          "selection": [
+            6,
+            7,
+            8
+          ]
+        },
+        "defeat_exposed": {
+          "alias": "hurt",
+          "selection": null
+        },
+        "jump": {
+          "alias": "emerge",
+          "selection": [
+            6,
+            7,
+            8
+          ]
+        },
+        "fall": {
+          "alias": "scream",
+          "selection": [
+            7,
+            6,
+            5
+          ]
+        },
+        "land": {
+          "alias": "bury",
+          "selection": [
+            0,
+            1,
+            2
+          ]
+        },
+        "defeat_air": {
+          "alias": "hurt",
+          "selection": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "defeat_land": {
+          "alias": "bury",
+          "selection": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
         }
       }
     },
@@ -4661,16 +4734,6 @@
       "gif_frame": 7
     },
     {
-      "kind": "duplicate_frame",
-      "selected": "Assets correcciones FINALES\\NIVEL 1_ REINO CONEJO\\Mandragora\\EMERGE\\mandragora-emerge-01.png",
-      "alternate": "Assets correcciones FINALES\\NIVEL 1_ REINO CONEJO\\Mandragora\\EMERGE\\mandragora-emerge-01-2.png"
-    },
-    {
-      "kind": "missing_png_from_gif",
-      "file": "Assets correcciones FINALES\\NIVEL 1_ REINO CONEJO\\Mandragora\\SCREAM\\GIF DE REFERENCIA.gif",
-      "gif_frame": 7
-    },
-    {
       "kind": "missing_png_from_gif",
       "file": "Assets correcciones FINALES\\NIVEL 3_ BLEMIOS\\HOMBRE PEZ\\HURT\\GIF DE REFERENCIA.gif",
       "gif_frame": 6
@@ -4689,16 +4752,6 @@
       "kind": "missing_png_from_gif",
       "file": "Assets correcciones FINALES\\NIVEL 1_ REINO CONEJO\\Rey Conejo\\HURT\\GIF DE REFERENCIA.gif",
       "gif_frame": 6
-    },
-    {
-      "kind": "missing_png_from_gif",
-      "file": "Assets correcciones FINALES\\NIVEL 3_ BLEMIOS\\HOMBRE PEZ\\HURT\\GIF DE REFERENCIA.gif",
-      "gif_frame": 6
-    },
-    {
-      "kind": "missing_png_from_gif",
-      "file": "Assets correcciones FINALES\\NIVEL 3_ BLEMIOS\\HOMBRE PEZ\\WALK\\Hombre_Pez_WALK.gif",
-      "gif_frame": 7
     }
   ]
 }

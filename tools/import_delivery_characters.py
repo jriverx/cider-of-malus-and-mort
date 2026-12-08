@@ -25,7 +25,10 @@ def key(text):
 
 def clear_matte(image):
     image = image.convert("RGBA")
-    if image.getchannel("A").getextrema()[0] < 255:
+    original_alpha = image.getchannel("A")
+    corners = [image.getpixel(point) for point in [(0, 0), (image.width - 1, 0), (0, image.height - 1), (image.width - 1, image.height - 1)]]
+    opaque_matte = sum(a > 220 and min(r, g, b) > 170 and max(r, g, b) - min(r, g, b) < 48 for r, g, b, a in corners) >= 2
+    if not opaque_matte and original_alpha.getextrema()[0] < 255:
         return image
     # Flood only near-neutral exterior pixels. Enclosed eye/teeth highlights
     # remain opaque; a global white color key would remove those details.
@@ -33,14 +36,15 @@ def clear_matte(image):
     red, green, blue = rgb.split()
     low = ImageChops.darker(ImageChops.darker(red, green), blue)
     high = ImageChops.lighter(ImageChops.lighter(red, green), blue)
-    neutral = ImageChops.subtract(high, low).point(lambda p: 255 if p < 32 else 0)
-    bright = low.point(lambda p: 255 if p > 175 else 0)
-    candidate = ImageChops.multiply(neutral, bright)
+    neutral = ImageChops.subtract(high, low).point(lambda p: 255 if p < 48 else 0)
+    bright = low.point(lambda p: 255 if p > 150 else 0)
+    transparent = original_alpha.point(lambda a: 255 if a < 16 else 0)
+    candidate = ImageChops.lighter(ImageChops.multiply(neutral, bright), transparent)
     mask = ImageOps.expand(candidate, border=1, fill=255)
     ImageDraw.floodfill(mask, (0, 0), 128, thresh=0)
     mask = mask.crop((1, 1, image.width + 1, image.height + 1))
     alpha = mask.point(lambda p: 0 if p == 128 else 255)
-    image.putalpha(alpha)
+    image.putalpha(ImageChops.multiply(alpha, original_alpha))
     return image
 
 
@@ -103,7 +107,7 @@ def load_sequence(directory):
     return frames, durations, records
 
 
-def normalized_frames(frames, height, baseline=448, canvas=512, preserve_canvas=False, width_limit=464):
+def normalized_frames(frames, height, baseline=448, canvas=512, preserve_canvas=False, width_limit=464, register_feet=False):
     if preserve_canvas:
         return [im.copy() if im.size == (canvas, canvas) else ImageOps.pad(im, (canvas, canvas)) for im in frames]
     # One affine transform per sequence, never independently recenter every pose.
@@ -130,7 +134,9 @@ def normalized_frames(frames, height, baseline=448, canvas=512, preserve_canvas=
         size = (max(1, round(512 * scale)), max(1, round(512 * scale)))
         resized = frame.resize(size, Image.Resampling.LANCZOS)
         image = Image.new("RGBA", (canvas, canvas))
-        image.alpha_composite(resized, (round(canvas / 2 - center * scale), round(baseline - floor * scale)))
+        frame_bounds = frame.getbbox()
+        foot = frame_bounds[3] if register_feet and frame_bounds else floor
+        image.alpha_composite(resized, (round(canvas / 2 - center * scale), round(baseline - foot * scale)))
         result.append(image)
     return result
 
@@ -164,6 +170,29 @@ def write_resource(path, animations):
 
 LOOPS = {"idle", "walk", "run", "fly", "roll", "crouch_idle", "crawl", "climb", "climb_idle", "hover", "rest", "watch_left", "alert_idle"}
 
+# The detached drawings on the release exposures become moving sprites.
+PROJECTILES = {
+    "eye_flower": (4, (14, 250, 153, 331), {
+        3: (0, 250, 130, 333), 4: (14, 250, 153, 331),
+        5: (14, 250, 155, 333), 6: (14, 250, 83, 331),
+    }),
+    "dark_lord": (4, (110, 252, 276, 352), {
+        4: (110, 252, 278, 352), 5: (72, 252, 196, 352),
+    }),
+}
+
+MANDRAKE_POSES = {
+    "warn": ("emerge", [0, 1]), "hover": ("emerge", [6, 7, 8]),
+    "tired": ("hurt", [5, 6, 7]), "hurt_buried": ("bury", [7, 8]),
+    "hurt_exposed": "hurt", "defeat_buried": ("bury", [6, 7, 8]),
+    "defeat_exposed": "hurt",
+}
+HOPPING_MANDRAKE_POSES = {
+    "jump": ("emerge", [6, 7, 8]), "fall": ("scream", [7, 6, 5]),
+    "land": ("bury", [0, 1, 2]), "defeat_air": ("hurt", [2, 3, 4, 5]),
+    "defeat_land": ("bury", [3, 4, 5, 6, 7, 8]),
+}
+
 
 def build(name, source_name, target_resource, height, mapping=None, aliases=None, overrides=None, canvas=512, baseline=448):
     if ONLY and name not in ONLY:
@@ -181,7 +210,15 @@ def build(name, source_name, target_resource, height, mapping=None, aliases=None
             continue
         frames, durations, origins = load_sequence(directory)
         clip_height = overrides.get(label, height)
-        prepared = normalized_frames(frames, clip_height, baseline, canvas, name == "elizabeth", canvas - 32)
+        prepared = normalized_frames(frames, clip_height, baseline, canvas, False, canvas - 32,
+                                     name == "rabbit_statue" and label in {"attack", "jump_land"})
+        if label == "attack" and name in PROJECTILES:
+            frame, rectangle, masks = PROJECTILES[name]
+            shot = prepared[frame].crop(rectangle)
+            (OUT / name).mkdir(parents=True, exist_ok=True)
+            shot.crop(shot.getbbox()).save(OUT / name / "projectile.png")
+            for index, mask in masks.items():
+                prepared[index].paste((0, 0, 0, 0), mask)
         exported = []
         for i, frame in enumerate(prepared):
             destination = OUT / name / label / f"{i:02}.png"
@@ -220,18 +257,19 @@ def main():
         REPORT.update(json.loads((OUT / "sources.json").read_text(encoding="utf-8")))
     FINAL = SOURCE / "Assets correcciones FINALES"
     ORIGINALS = {key(str(p.relative_to(SOURCE / "Assets"))): p for p in (SOURCE / "Assets").rglob("*") if p.is_dir()}
-    build("elizabeth", "Elizabeth", "assets/characters/elizabeth/elizabeth_frames.tres", 320,
-          {"JUMP_LAND": "land"})
     build("pillbug", "Bicho bola", "assets/enemies/pillbug/pillbug_frames.tres", 110,
           {"CURL UP": "curl"}, {"idle": ("walk", [0]), "alert": ("curl", [0, 1]), "brake": ("roll", [6, 7]), "uncurl": ("curl", list(range(7, -1, -1))), "fall": ("roll", [0]), "hurt_air": "hurt", "defeat_air": "defeat", "defeat_land": ("defeat", [6, 7])})
     build("rabbit", "CONEJO MALO 1", "assets/enemies/rabbit/rabbit_frames.tres", 165,
-          {"CROUCH": "prepare"}, {"hurt_air": "hurt", "defeat_air": "defeat"}, {"prepare": 105})
+          {"CROUCH": "prepare"}, {"hurt_air": "hurt", "defeat_air": "defeat"},
+          {"prepare": 165, "fall": 136, "land": 144, "jump": 142, "hurt": 162, "defeat": 165})
     build("rabbit_statue", "CONEJO PIEDRA", "assets/enemies/rabbit_statue/statue_frames.tres", 400,
-          {"JUMP AND LAND": "jump_land"}, {"idle": ("attack", [0]), "small_prepare": ("jump_land", [0, 1]), "small_jump": ("jump_land", [2, 3]), "small_land": ("jump_land", [4, 5]), "charge": ("attack", [0, 1, 2]), "big_jump": ("jump_land", [2, 3]), "recover": ("attack", [5, 6, 7]), "fall": ("jump_land", [3])})
+          {"JUMP AND LAND": "jump_land"}, {"idle": ("attack", [0]), "small_prepare": ("jump_land", [0, 1]), "small_jump": ("jump_land", [2, 3, 4]), "small_land": ("jump_land", [5, 6, 7]), "charge": ("attack", [0, 1, 2]), "big_jump": ("attack", [3, 4, 5]), "recover": ("jump_land", [5, 6, 7]), "fall": ("jump_land", [4])})
     for name in ["mandrake", "mandrake_aggressive"]:
         build(name, "Mandragora", f"assets/enemies/{name}/mandrake_frames.tres", 245,
-              {"MANDRAGORA BUENA": "buried", "MANDRAGORA MALA SUELO": None, "RETREAT": "bury"},
-              {"warn": ("emerge", [0, 1]), "hover": ("emerge", [6, 7]), "tired": ("hurt", [5, 6, 7]), "hurt_buried": ("hurt", [0, 1]), "hurt_exposed": "hurt"}, {"buried": 112})
+              {"MANDRAGORA BUENA": "buried" if name == "mandrake" else None,
+               "MANDRAGORA MALA SUELO": "buried" if name == "mandrake_aggressive" else None, "RETREAT": "bury"},
+              MANDRAKE_POSES if name == "mandrake" else MANDRAKE_POSES | HOPPING_MANDRAKE_POSES,
+              {"buried": 112})
     build("burrow_rabbit", "Conejo bueno (tienda)", "assets/npcs/burrow_rabbit/balanced/frames.tres", 326, aliases={"greet": "talk"})
     build("arachnid_medium", "ARAÑA MEDIANA", "assets/enemies/arachnid_medium/arachnid_frames.tres", 196,
           aliases={"prepare": ("jump", [0, 1]), "fall": ("jump", [4, 5]), "land": ("jump", [6, 7]), "defeat_air": "defeat"})

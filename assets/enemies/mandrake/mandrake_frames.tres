@@ -35,20 +35,6 @@
 [ext_resource type="Texture2D" path="res://assets/delivery/characters/mandrake/scream/05.png" id="t32"]
 [ext_resource type="Texture2D" path="res://assets/delivery/characters/mandrake/scream/06.png" id="t33"]
 [ext_resource type="Texture2D" path="res://assets/delivery/characters/mandrake/scream/07.png" id="t34"]
-[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/redesign/defeat_buried/00.png" id="t35"]
-[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/redesign/defeat_buried/01.png" id="t36"]
-[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/redesign/defeat_buried/02.png" id="t37"]
-[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/redesign/defeat_buried/03.png" id="t38"]
-[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/redesign/defeat_buried/04.png" id="t39"]
-[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/redesign/defeat_buried/05.png" id="t40"]
-[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/redesign/defeat_exposed/00.png" id="t41"]
-[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/redesign/defeat_exposed/01.png" id="t42"]
-[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/redesign/defeat_exposed/02.png" id="t43"]
-[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/redesign/defeat_exposed/03.png" id="t44"]
-[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/redesign/defeat_exposed/04.png" id="t45"]
-[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/redesign/defeat_exposed/05.png" id="t46"]
-[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/redesign/defeat_exposed/06.png" id="t47"]
-[ext_resource type="Texture2D" path="res://assets/enemies/mandrake/redesign/defeat_exposed/07.png" id="t48"]
 
 [resource]
 animations = [
@@ -59,9 +45,9 @@ animations = [
 {"name": &"scream", "loop": false, "speed": 100.0, "frames": [{"duration": 18.0, "texture": ExtResource("t27")}, {"duration": 18.0, "texture": ExtResource("t28")}, {"duration": 18.0, "texture": ExtResource("t29")}, {"duration": 18.0, "texture": ExtResource("t30")}, {"duration": 18.0, "texture": ExtResource("t31")}, {"duration": 18.0, "texture": ExtResource("t32")}, {"duration": 18.0, "texture": ExtResource("t33")}, {"duration": 18.0, "texture": ExtResource("t34")}]},
 {"name": &"tired", "loop": false, "speed": 100.0, "frames": [{"duration": 10.0, "texture": ExtResource("t24")}, {"duration": 10.0, "texture": ExtResource("t25")}, {"duration": 10.0, "texture": ExtResource("t26")}]},
 {"name": &"bury", "loop": false, "speed": 100.0, "frames": [{"duration": 18.0, "texture": ExtResource("t1")}, {"duration": 18.0, "texture": ExtResource("t2")}, {"duration": 18.0, "texture": ExtResource("t3")}, {"duration": 18.0, "texture": ExtResource("t4")}, {"duration": 18.0, "texture": ExtResource("t5")}, {"duration": 18.0, "texture": ExtResource("t6")}, {"duration": 18.0, "texture": ExtResource("t7")}, {"duration": 18.0, "texture": ExtResource("t8")}, {"duration": 18.0, "texture": ExtResource("t9")}, {"duration": 30.0, "texture": ExtResource("t10")}]},
-{"name": &"hurt_buried", "loop": false, "speed": 100.0, "frames": [{"duration": 10.0, "texture": ExtResource("t19")}, {"duration": 10.0, "texture": ExtResource("t20")}]},
+{"name": &"hurt_buried", "loop": false, "speed": 100.0, "frames": [{"duration": 18.0, "texture": ExtResource("t8")}, {"duration": 18.0, "texture": ExtResource("t9")}]},
 {"name": &"hurt_exposed", "loop": false, "speed": 100.0, "frames": [{"duration": 10.0, "texture": ExtResource("t19")}, {"duration": 10.0, "texture": ExtResource("t20")}, {"duration": 10.0, "texture": ExtResource("t21")}, {"duration": 10.0, "texture": ExtResource("t22")}, {"duration": 10.0, "texture": ExtResource("t23")}, {"duration": 10.0, "texture": ExtResource("t24")}, {"duration": 10.0, "texture": ExtResource("t25")}, {"duration": 10.0, "texture": ExtResource("t26")}]},
-{"name": &"defeat_buried", "loop": false, "speed": 10.0, "frames": [{"duration": 1.0, "texture": ExtResource("t35")}, {"duration": 1.0, "texture": ExtResource("t36")}, {"duration": 1.0, "texture": ExtResource("t37")}, {"duration": 1.0, "texture": ExtResource("t38")}, {"duration": 1.0, "texture": ExtResource("t39")}, {"duration": 1.0, "texture": ExtResource("t40")}]},
-{"name": &"defeat_exposed", "loop": false, "speed": 10.0, "frames": [{"duration": 1.0, "texture": ExtResource("t41")}, {"duration": 1.0, "texture": ExtResource("t42")}, {"duration": 1.0, "texture": ExtResource("t43")}, {"duration": 1.0, "texture": ExtResource("t44")}, {"duration": 1.0, "texture": ExtResource("t45")}, {"duration": 1.0, "texture": ExtResource("t46")}, {"duration": 1.0, "texture": ExtResource("t47")}, {"duration": 1.0, "texture": ExtResource("t48")}]},
+{"name": &"defeat_buried", "loop": false, "speed": 100.0, "frames": [{"duration": 18.0, "texture": ExtResource("t7")}, {"duration": 18.0, "texture": ExtResource("t8")}, {"duration": 18.0, "texture": ExtResource("t9")}]},
+{"name": &"defeat_exposed", "loop": false, "speed": 100.0, "frames": [{"duration": 10.0, "texture": ExtResource("t19")}, {"duration": 10.0, "texture": ExtResource("t20")}, {"duration": 10.0, "texture": ExtResource("t21")}, {"duration": 10.0, "texture": ExtResource("t22")}, {"duration": 10.0, "texture": ExtResource("t23")}, {"duration": 10.0, "texture": ExtResource("t24")}, {"duration": 10.0, "texture": ExtResource("t25")}, {"duration": 10.0, "texture": ExtResource("t26")}]},
 {"name": &"hurt", "loop": false, "speed": 100.0, "frames": [{"duration": 10.0, "texture": ExtResource("t19")}, {"duration": 10.0, "texture": ExtResource("t20")}, {"duration": 10.0, "texture": ExtResource("t21")}, {"duration": 10.0, "texture": ExtResource("t22")}, {"duration": 10.0, "texture": ExtResource("t23")}, {"duration": 10.0, "texture": ExtResource("t24")}, {"duration": 10.0, "texture": ExtResource("t25")}, {"duration": 10.0, "texture": ExtResource("t26")}]}
 ]

@@ -1,4 +1,6 @@
 [gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/delivery/environments/eden_subsoil.png" id="eden_subsoil"]
+[ext_resource type="Script" path="res://src/world/grounded_camera.gd" id="grounded_camera"]
 [ext_resource type="Script" path="res://src/world/delivery_backdrop.gd" id="delivery_backdrop"]
 [ext_resource type="Script" path="res://src/levels/eden_garden.gd" id="level"]
 [ext_resource type="PackedScene" path="res://scenes/characters/elizabeth.tscn" id="elizabeth"]
@@ -101,6 +103,7 @@ z_index = -100
 script = ExtResource("delivery_backdrop")
 theme = "eden"
 bounds = Rect2(-64, -896, 9600, 2560)
+garden_layer_ranges = PackedVector2Array(-64, 1328, 5520, 9536)
 
 [node name="Terrain" type="Node2D" parent="."]
 
@@ -113,9 +116,9 @@ collision_mask = 0
 shape = SubResource("shape_StartBank")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/StartBank"]
-texture = ExtResource("stone")
+texture = ExtResource("eden_subsoil")
 texture_repeat = 2
-texture_scale = Vector2(2.5,2.5)
+texture_scale = Vector2(2, 1)
 polygon = PackedVector2Array(-384.0,-456.0,384.0,-456.0,384.0,456.0,-384.0,456.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/StartBank"]
@@ -123,9 +126,9 @@ texture = ExtResource("trim_edge")
 texture_repeat = 2
 centered = false
 region_enabled = true
-region_rect = Rect2(0,0,1920.0,132)
+region_rect = Rect2(0,0,1920.0, 128)
 position = Vector2(-384.0,-457.6)
-scale = Vector2(0.4,0.4)
+scale = Vector2(0.4, 0.46)
 
 [node name="FirstLanding" type="StaticBody2D" parent="Terrain"]
 position = Vector2(1080.0,1080.0)
@@ -136,9 +139,9 @@ collision_mask = 0
 shape = SubResource("shape_FirstLanding")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/FirstLanding"]
-texture = ExtResource("stone")
+texture = ExtResource("eden_subsoil")
 texture_repeat = 2
-texture_scale = Vector2(2.5,2.5)
+texture_scale = Vector2(2, 1)
 polygon = PackedVector2Array(-248.0,-456.0,248.0,-456.0,248.0,456.0,-248.0,456.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/FirstLanding"]
@@ -146,9 +149,9 @@ texture = ExtResource("trim_edge")
 texture_repeat = 2
 centered = false
 region_enabled = true
-region_rect = Rect2(0,0,1240.0,132)
+region_rect = Rect2(0,0,1240.0, 128)
 position = Vector2(-248.0,-457.6)
-scale = Vector2(0.4,0.4)
+scale = Vector2(0.4, 0.46)
 
 [node name="UpperFirst" type="StaticBody2D" parent="Terrain"]
 position = Vector2(1960,648)
@@ -159,9 +162,9 @@ collision_mask = 0
 shape = SubResource("shape_UpperFirst")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/UpperFirst"]
-texture = ExtResource("stone")
+texture = ExtResource("eden_subsoil")
 texture_repeat = 2
-texture_scale = Vector2(2.5,2.5)
+texture_scale = Vector2(2, 1)
 polygon = PackedVector2Array(-536.0,-24.0,536.0,-24.0,536.0,24.0,-536.0,24.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/UpperFirst"]
@@ -169,9 +172,9 @@ texture = ExtResource("trim_edge")
 texture_repeat = 2
 centered = false
 region_enabled = true
-region_rect = Rect2(0,0,2680.0,132)
+region_rect = Rect2(0,0,2680.0, 128)
 position = Vector2(-536.0,-25.6)
-scale = Vector2(0.4,0.4)
+scale = Vector2(0.4, 0.46)
 
 [node name="LowerGarden" type="StaticBody2D" parent="Terrain"]
 position = Vector2(1872.0,1272.0)
@@ -182,9 +185,9 @@ collision_mask = 0
 shape = SubResource("shape_LowerGarden")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/LowerGarden"]
-texture = ExtResource("stone")
+texture = ExtResource("eden_subsoil")
 texture_repeat = 2
-texture_scale = Vector2(2.5,2.5)
+texture_scale = Vector2(2, 1)
 polygon = PackedVector2Array(-624.0,-264.0,624.0,-264.0,624.0,264.0,-624.0,264.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/LowerGarden"]
@@ -192,9 +195,9 @@ texture = ExtResource("trim_edge")
 texture_repeat = 2
 centered = false
 region_enabled = true
-region_rect = Rect2(0,0,3120.0,132)
+region_rect = Rect2(0,0,3120.0, 128)
 position = Vector2(-624.0,-265.6)
-scale = Vector2(0.4,0.4)
+scale = Vector2(0.4, 0.46)
 
 [node name="ThresholdFirst" type="StaticBody2D" parent="Terrain"]
 position = Vector2(2552.0,1272.0)
@@ -205,9 +208,9 @@ collision_mask = 0
 shape = SubResource("shape_ThresholdFirst")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/ThresholdFirst"]
-texture = ExtResource("stone")
+texture = ExtResource("eden_subsoil")
 texture_repeat = 2
-texture_scale = Vector2(2.5,2.5)
+texture_scale = Vector2(2, 1)
 polygon = PackedVector2Array(-56.0,-264.0,56.0,-264.0,56.0,264.0,-56.0,264.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/ThresholdFirst"]
@@ -215,9 +218,9 @@ texture = ExtResource("trim_edge")
 texture_repeat = 2
 centered = false
 region_enabled = true
-region_rect = Rect2(0,0,280.0,132)
+region_rect = Rect2(0,0,280.0, 128)
 position = Vector2(-56.0,-265.6)
-scale = Vector2(0.4,0.4)
+scale = Vector2(0.4, 0.46)
 
 [node name="MiddlePath" type="StaticBody2D" parent="Terrain"]
 position = Vector2(2872,1080)
@@ -228,9 +231,9 @@ collision_mask = 0
 shape = SubResource("shape_MiddlePath")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/MiddlePath"]
-texture = ExtResource("stone")
+texture = ExtResource("eden_subsoil")
 texture_repeat = 2
-texture_scale = Vector2(2.5,2.5)
+texture_scale = Vector2(2, 1)
 polygon = PackedVector2Array(-264,-456,264,-456,264,456,-264,456)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/MiddlePath"]
@@ -238,9 +241,9 @@ texture = ExtResource("trim_edge")
 texture_repeat = 2
 centered = false
 region_enabled = true
-region_rect = Rect2(0,0,1320.0,132)
+region_rect = Rect2(0,0,1320.0, 128)
 position = Vector2(-264.0,-457.6)
-scale = Vector2(0.4,0.4)
+scale = Vector2(0.4, 0.46)
 
 [node name="LowerPath" type="StaticBody2D" parent="Terrain"]
 position = Vector2(3648.0,1176.0)
@@ -250,9 +253,9 @@ collision_mask = 0
 [node name="Collision" type="CollisionShape2D" parent="Terrain/LowerPath"]
 shape = SubResource("shape_LowerPath")
 [node name="Stone" type="Polygon2D" parent="Terrain/LowerPath"]
-texture = ExtResource("stone")
+texture = ExtResource("eden_subsoil")
 texture_repeat = 2
-texture_scale = Vector2(2.5,2.5)
+texture_scale = Vector2(2, 1)
 polygon = PackedVector2Array(-384.0,-360.0,384.0,-360.0,384.0,360.0,-384.0,360.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/LowerPath"]
@@ -260,9 +263,9 @@ texture = ExtResource("trim_edge")
 texture_repeat = 2
 centered = false
 region_enabled = true
-region_rect = Rect2(0,0,1920.0,132)
+region_rect = Rect2(0,0,1920.0, 128)
 position = Vector2(-384.0,-361.6)
-scale = Vector2(0.4,0.4)
+scale = Vector2(0.4, 0.46)
 
 [node name="Step00" type="StaticBody2D" parent="Terrain"]
 position = Vector2(3344.0,569.8018018018018)
@@ -275,8 +278,8 @@ shape = SubResource("shape_Step00")
 [node name="Stone" type="Sprite2D" parent="Terrain/Step00"]
 texture = ExtResource("trim_platform")
 centered = false
-position = Vector2(-80.0,-9.801801801801801)
-scale = Vector2(0.14414414414414414,0.14414414414414414)
+position = Vector2(-80, -9.8018)
+scale = Vector2(0.208333, 0.203125)
 
 [node name="Step01" type="StaticBody2D" parent="Terrain"]
 position = Vector2(3504,505.8018018018018)
@@ -289,8 +292,8 @@ shape = SubResource("shape_Step01")
 [node name="Stone" type="Sprite2D" parent="Terrain/Step01"]
 texture = ExtResource("trim_platform")
 centered = false
-position = Vector2(-80.0,-9.801801801801801)
-scale = Vector2(0.14414414414414414,0.14414414414414414)
+position = Vector2(-80, -9.8018)
+scale = Vector2(0.208333, 0.203125)
 
 [node name="Step02" type="StaticBody2D" parent="Terrain"]
 position = Vector2(3728,441.8018018018018)
@@ -303,8 +306,8 @@ shape = SubResource("shape_Step02")
 [node name="Stone" type="Sprite2D" parent="Terrain/Step02"]
 texture = ExtResource("trim_platform")
 centered = false
-position = Vector2(-80.0,-9.801801801801801)
-scale = Vector2(0.14414414414414414,0.14414414414414414)
+position = Vector2(-80, -9.8018)
+scale = Vector2(0.208333, 0.203125)
 
 [node name="Step03" type="StaticBody2D" parent="Terrain"]
 position = Vector2(3952,377.8018018018018)
@@ -317,8 +320,8 @@ shape = SubResource("shape_Step03")
 [node name="Stone" type="Sprite2D" parent="Terrain/Step03"]
 texture = ExtResource("trim_platform")
 centered = false
-position = Vector2(-80.0,-9.801801801801801)
-scale = Vector2(0.14414414414414414,0.14414414414414414)
+position = Vector2(-80, -9.8018)
+scale = Vector2(0.208333, 0.203125)
 
 [node name="Step04" type="StaticBody2D" parent="Terrain"]
 position = Vector2(4176,313.8018018018018)
@@ -331,8 +334,8 @@ shape = SubResource("shape_Step04")
 [node name="Stone" type="Sprite2D" parent="Terrain/Step04"]
 texture = ExtResource("trim_platform")
 centered = false
-position = Vector2(-80.0,-9.801801801801801)
-scale = Vector2(0.14414414414414414,0.14414414414414414)
+position = Vector2(-80, -9.8018)
+scale = Vector2(0.208333, 0.203125)
 
 [node name="Step05" type="StaticBody2D" parent="Terrain"]
 position = Vector2(4400,249.8018018018018)
@@ -345,8 +348,8 @@ shape = SubResource("shape_Step05")
 [node name="Stone" type="Sprite2D" parent="Terrain/Step05"]
 texture = ExtResource("trim_platform")
 centered = false
-position = Vector2(-80.0,-9.801801801801801)
-scale = Vector2(0.14414414414414414,0.14414414414414414)
+position = Vector2(-80, -9.8018)
+scale = Vector2(0.208333, 0.203125)
 
 [node name="UpperWalk" type="StaticBody2D" parent="Terrain"]
 position = Vector2(4816.0,256.0)
@@ -357,9 +360,9 @@ collision_mask = 0
 shape = SubResource("shape_UpperWalk")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/UpperWalk"]
-texture = ExtResource("stone")
+texture = ExtResource("eden_subsoil")
 texture_repeat = 2
-texture_scale = Vector2(2.5,2.5)
+texture_scale = Vector2(2, 1)
 polygon = PackedVector2Array(-272.0,-16.0,272.0,-16.0,272.0,16.0,-272.0,16.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/UpperWalk"]
@@ -367,9 +370,9 @@ texture = ExtResource("trim_edge")
 texture_repeat = 2
 centered = false
 region_enabled = true
-region_rect = Rect2(0,0,1360.0,132)
+region_rect = Rect2(0,0,1360.0, 128)
 position = Vector2(-272.0,-17.6)
-scale = Vector2(0.4,0.4)
+scale = Vector2(0.4, 0.46)
 
 [node name="Pillar00" type="StaticBody2D" parent="Terrain"]
 position = Vector2(4240.0,1112.0)
@@ -380,9 +383,9 @@ collision_mask = 0
 shape = SubResource("shape_Pillar00")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/Pillar00"]
-texture = ExtResource("stone")
+texture = ExtResource("eden_subsoil")
 texture_repeat = 2
-texture_scale = Vector2(2.5,2.5)
+texture_scale = Vector2(2, 1)
 polygon = PackedVector2Array(-80.0,-424.0,80.0,-424.0,80.0,424.0,-80.0,424.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/Pillar00"]
@@ -390,9 +393,9 @@ texture = ExtResource("trim_edge")
 texture_repeat = 2
 centered = false
 region_enabled = true
-region_rect = Rect2(0,0,400.0,132)
+region_rect = Rect2(0,0,400.0, 128)
 position = Vector2(-80.0,-425.6)
-scale = Vector2(0.4,0.4)
+scale = Vector2(0.4, 0.46)
 
 [node name="Pillar01" type="StaticBody2D" parent="Terrain"]
 position = Vector2(4528.0,1144.0)
@@ -403,9 +406,9 @@ collision_mask = 0
 shape = SubResource("shape_Pillar01")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/Pillar01"]
-texture = ExtResource("stone")
+texture = ExtResource("eden_subsoil")
 texture_repeat = 2
-texture_scale = Vector2(2.5,2.5)
+texture_scale = Vector2(2, 1)
 polygon = PackedVector2Array(-80.0,-392.0,80.0,-392.0,80.0,392.0,-80.0,392.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/Pillar01"]
@@ -413,9 +416,9 @@ texture = ExtResource("trim_edge")
 texture_repeat = 2
 centered = false
 region_enabled = true
-region_rect = Rect2(0,0,400.0,132)
+region_rect = Rect2(0,0,400.0, 128)
 position = Vector2(-80.0,-393.6)
-scale = Vector2(0.4,0.4)
+scale = Vector2(0.4, 0.46)
 
 [node name="Pillar02" type="StaticBody2D" parent="Terrain"]
 position = Vector2(4816.0,1112.0)
@@ -426,9 +429,9 @@ collision_mask = 0
 shape = SubResource("shape_Pillar02")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/Pillar02"]
-texture = ExtResource("stone")
+texture = ExtResource("eden_subsoil")
 texture_repeat = 2
-texture_scale = Vector2(2.5,2.5)
+texture_scale = Vector2(2, 1)
 polygon = PackedVector2Array(-80.0,-424.0,80.0,-424.0,80.0,424.0,-80.0,424.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/Pillar02"]
@@ -436,9 +439,9 @@ texture = ExtResource("trim_edge")
 texture_repeat = 2
 centered = false
 region_enabled = true
-region_rect = Rect2(0,0,400.0,132)
+region_rect = Rect2(0,0,400.0, 128)
 position = Vector2(-80.0,-425.6)
-scale = Vector2(0.4,0.4)
+scale = Vector2(0.4, 0.46)
 
 [node name="Pillar03" type="StaticBody2D" parent="Terrain"]
 position = Vector2(5120.0,1080.0)
@@ -449,9 +452,9 @@ collision_mask = 0
 shape = SubResource("shape_Pillar03")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/Pillar03"]
-texture = ExtResource("stone")
+texture = ExtResource("eden_subsoil")
 texture_repeat = 2
-texture_scale = Vector2(2.5,2.5)
+texture_scale = Vector2(2, 1)
 polygon = PackedVector2Array(-96.0,-456.0,96.0,-456.0,96.0,456.0,-96.0,456.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/Pillar03"]
@@ -459,9 +462,9 @@ texture = ExtResource("trim_edge")
 texture_repeat = 2
 centered = false
 region_enabled = true
-region_rect = Rect2(0,0,480.0,132)
+region_rect = Rect2(0,0,480.0, 128)
 position = Vector2(-96.0,-457.6)
-scale = Vector2(0.4,0.4)
+scale = Vector2(0.4, 0.46)
 
 [node name="Pillar04" type="StaticBody2D" parent="Terrain"]
 position = Vector2(5464.0,1080.0)
@@ -472,9 +475,9 @@ collision_mask = 0
 shape = SubResource("shape_Pillar04")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/Pillar04"]
-texture = ExtResource("stone")
+texture = ExtResource("eden_subsoil")
 texture_repeat = 2
-texture_scale = Vector2(2.5,2.5)
+texture_scale = Vector2(2, 1)
 polygon = PackedVector2Array(-120.0,-456.0,120.0,-456.0,120.0,456.0,-120.0,456.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/Pillar04"]
@@ -482,9 +485,9 @@ texture = ExtResource("trim_edge")
 texture_repeat = 2
 centered = false
 region_enabled = true
-region_rect = Rect2(0,0,600.0,132)
+region_rect = Rect2(0,0,600.0, 128)
 position = Vector2(-120.0,-457.6)
-scale = Vector2(0.4,0.4)
+scale = Vector2(0.4, 0.46)
 
 [node name="ThresholdSecond" type="StaticBody2D" parent="Terrain"]
 position = Vector2(5632.0,1080.0)
@@ -495,9 +498,9 @@ collision_mask = 0
 shape = SubResource("shape_ThresholdSecond")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/ThresholdSecond"]
-texture = ExtResource("stone")
+texture = ExtResource("eden_subsoil")
 texture_repeat = 2
-texture_scale = Vector2(2.5,2.5)
+texture_scale = Vector2(2, 1)
 polygon = PackedVector2Array(-48.0,-456.0,48.0,-456.0,48.0,456.0,-48.0,456.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/ThresholdSecond"]
@@ -505,9 +508,9 @@ texture = ExtResource("trim_edge")
 texture_repeat = 2
 centered = false
 region_enabled = true
-region_rect = Rect2(0,0,240.0,132)
+region_rect = Rect2(0,0,240.0, 128)
 position = Vector2(-48.0,-457.6)
-scale = Vector2(0.4,0.4)
+scale = Vector2(0.4, 0.46)
 
 [node name="StatueWalk" type="StaticBody2D" parent="Terrain"]
 position = Vector2(6752.0,1080.0)
@@ -518,9 +521,9 @@ collision_mask = 0
 shape = SubResource("shape_StatueWalk")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/StatueWalk"]
-texture = ExtResource("stone")
+texture = ExtResource("eden_subsoil")
 texture_repeat = 2
-texture_scale = Vector2(2.5,2.5)
+texture_scale = Vector2(2, 1)
 polygon = PackedVector2Array(-1072.0,-456.0,1072.0,-456.0,1072.0,456.0,-1072.0,456.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/StatueWalk"]
@@ -528,9 +531,9 @@ texture = ExtResource("trim_edge")
 texture_repeat = 2
 centered = false
 region_enabled = true
-region_rect = Rect2(0,0,5360.0,132)
+region_rect = Rect2(0,0,5360.0, 128)
 position = Vector2(-1072.0,-457.6)
-scale = Vector2(0.4,0.4)
+scale = Vector2(0.4, 0.46)
 
 [node name="FinalThreshold" type="StaticBody2D" parent="Terrain"]
 position = Vector2(7872.0,1080.0)
@@ -541,9 +544,9 @@ collision_mask = 0
 shape = SubResource("shape_FinalThreshold")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/FinalThreshold"]
-texture = ExtResource("stone")
+texture = ExtResource("eden_subsoil")
 texture_repeat = 2
-texture_scale = Vector2(2.5,2.5)
+texture_scale = Vector2(2, 1)
 polygon = PackedVector2Array(-48.0,-456.0,48.0,-456.0,48.0,456.0,-48.0,456.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/FinalThreshold"]
@@ -551,9 +554,9 @@ texture = ExtResource("trim_edge")
 texture_repeat = 2
 centered = false
 region_enabled = true
-region_rect = Rect2(0,0,240.0,132)
+region_rect = Rect2(0,0,240.0, 128)
 position = Vector2(-48.0,-457.6)
-scale = Vector2(0.4,0.4)
+scale = Vector2(0.4, 0.46)
 
 [node name="Transition" type="StaticBody2D" parent="Terrain"]
 position = Vector2(8056.0,1080.0)
@@ -564,9 +567,9 @@ collision_mask = 0
 shape = SubResource("shape_Transition")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/Transition"]
-texture = ExtResource("stone")
+texture = ExtResource("eden_subsoil")
 texture_repeat = 2
-texture_scale = Vector2(2.5,2.5)
+texture_scale = Vector2(2, 1)
 polygon = PackedVector2Array(-136.0,-456.0,136.0,-456.0,136.0,456.0,-136.0,456.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/Transition"]
@@ -574,9 +577,9 @@ texture = ExtResource("trim_edge")
 texture_repeat = 2
 centered = false
 region_enabled = true
-region_rect = Rect2(0,0,680.0,132)
+region_rect = Rect2(0,0,680.0, 128)
 position = Vector2(-136.0,-457.6)
-scale = Vector2(0.4,0.4)
+scale = Vector2(0.4, 0.46)
 
 [node name="LeftBoundary" type="StaticBody2D" parent="Terrain"]
 position = Vector2(-32,320)
@@ -587,9 +590,9 @@ collision_mask = 0
 shape = SubResource("shape_LeftBoundary")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/LeftBoundary"]
-texture = ExtResource("stone")
+texture = ExtResource("eden_subsoil")
 texture_repeat = 2
-texture_scale = Vector2(2.5,2.5)
+texture_scale = Vector2(2, 1)
 polygon = PackedVector2Array(-32.0,-1024.0,32.0,-1024.0,32.0,1024.0,-32.0,1024.0)
 
 [node name="Edge" type="Line2D" parent="Terrain/LeftBoundary"]
@@ -711,6 +714,7 @@ enabled = true
 rooms = Array[NodePath]([NodePath("../../RelicZone")])
 
 [node name="Camera2D" type="Camera2D" parent="."]
+script = ExtResource("grounded_camera")
 position = Vector2(640,360)
 limit_left = 0
 limit_right = 9472
@@ -811,13 +815,6 @@ visible = false
 [node name="LeftWall" parent="FinalArena/Terrain" index="1"]
 collision_layer = 0
 
-[node name="Art" parent="FinalArena/Terrain/Floor" index="1"]
-polygon = PackedVector2Array(-704,-96,704,-96,704,96,-704,96)
-texture = ExtResource("stone")
-texture_repeat = 2
-texture_scale = Vector2(2.5,2.5)
-color = Color(1,1,1,1)
-
 [node name="LowerAccess01" type="StaticBody2D" parent="Terrain"]
 position = Vector2(3168.0,1112.0)
 collision_layer = 1
@@ -827,9 +824,9 @@ collision_mask = 0
 shape = SubResource("shape_LowerAccess01")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/LowerAccess01"]
-texture = ExtResource("stone")
+texture = ExtResource("eden_subsoil")
 texture_repeat = 2
-texture_scale = Vector2(2.5,2.5)
+texture_scale = Vector2(2, 1)
 polygon = PackedVector2Array(-32.0,-424.0,32.0,-424.0,32.0,424.0,-32.0,424.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/LowerAccess01"]
@@ -837,9 +834,9 @@ texture = ExtResource("trim_edge")
 texture_repeat = 2
 centered = false
 region_enabled = true
-region_rect = Rect2(0,0,160.0,132)
+region_rect = Rect2(0,0,160.0, 128)
 position = Vector2(-32.0,-425.6)
-scale = Vector2(0.4,0.4)
+scale = Vector2(0.4, 0.46)
 
 [node name="LowerAccess02" type="StaticBody2D" parent="Terrain"]
 position = Vector2(3232.0,1144.0)
@@ -850,9 +847,9 @@ collision_mask = 0
 shape = SubResource("shape_LowerAccess02")
 
 [node name="Stone" type="Polygon2D" parent="Terrain/LowerAccess02"]
-texture = ExtResource("stone")
+texture = ExtResource("eden_subsoil")
 texture_repeat = 2
-texture_scale = Vector2(2.5,2.5)
+texture_scale = Vector2(2, 1)
 polygon = PackedVector2Array(-32.0,-392.0,32.0,-392.0,32.0,392.0,-32.0,392.0)
 
 [node name="Edge" type="Sprite2D" parent="Terrain/LowerAccess02"]
@@ -860,9 +857,9 @@ texture = ExtResource("trim_edge")
 texture_repeat = 2
 centered = false
 region_enabled = true
-region_rect = Rect2(0,0,160.0,132)
+region_rect = Rect2(0,0,160.0, 128)
 position = Vector2(-32.0,-393.6)
-scale = Vector2(0.4,0.4)
+scale = Vector2(0.4, 0.46)
 
 [node name="ReturnLanding" type="StaticBody2D" parent="Terrain"]
 position = Vector2(5232.0,245.88108108108108)
@@ -875,8 +872,8 @@ shape = SubResource("shape_ReturnLanding")
 [node name="Stone" type="Sprite2D" parent="Terrain/ReturnLanding"]
 texture = ExtResource("trim_platform")
 centered = false
-position = Vector2(-48.0,-5.881081081081081)
-scale = Vector2(0.08648648648648649,0.08648648648648649)
+position = Vector2(-48, -5.88108)
+scale = Vector2(0.125, 0.203125)
 
 [node name="ReturnLadder" type="Area2D" parent="." groups=["ladders"]]
 position = Vector2(5136,624)
@@ -899,15 +896,6 @@ scale = Vector2(0.625,0.625)
 z_index = -2
 
 [node name="Edge" type="Sprite2D" parent="FinalArena/Terrain/Floor"]
-texture = ExtResource("trim_edge")
-texture_repeat = 2
-centered = false
-region_enabled = true
-region_rect = Rect2(0,0,3520,132)
-position = Vector2(-704,-97.6)
-scale = Vector2(0.4,0.4)
-
-[editable path="FinalArena"]
 
 [node name="RoomLightStatus" type="Control" parent="Interface"]
 offset_left = 68.0

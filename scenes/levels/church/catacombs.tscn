@@ -1,4 +1,5 @@
 [gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/delivery/environments/church_floor_tile.png" id="delivery_church_floor_tile"]
 [ext_resource type="PackedScene" path="res://scenes/levels/church/cryptlanding.tscn" id="e0"]
 [ext_resource type="PackedScene" path="res://scenes/levels/church/cryptgallery.tscn" id="e1"]
 [ext_resource type="PackedScene" path="res://scenes/levels/church/crypttrial.tscn" id="e2"]
@@ -149,13 +150,13 @@ position = Vector2(192.0, 24.0)
 shape = SubResource("s0")
 [node name="Art" type="Sprite2D" parent="LowPlatform0"]
 position = Vector2(0, 0)
-texture = ExtResource("e3")
+texture = ExtResource("delivery_church_floor_tile")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(10112, 3008, 768, 96)
-scale = Vector2(0.5, 0.5)
+region_rect = Rect2(0, 0, 640, 128)
+scale = Vector2(0.6, 0.375)
 z_index = 0
 modulate = Color(0.66, 0.68, 0.69, 1)
 [node name="RefugeLadder0" type="Area2D" parent="." groups=["ladders"]]
@@ -190,13 +191,13 @@ position = Vector2(192.0, 24.0)
 shape = SubResource("s5")
 [node name="Art" type="Sprite2D" parent="LowPlatform1"]
 position = Vector2(0, 0)
-texture = ExtResource("e3")
+texture = ExtResource("delivery_church_floor_tile")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(11520, 3008, 768, 96)
-scale = Vector2(0.5, 0.5)
+region_rect = Rect2(0, 0, 640, 128)
+scale = Vector2(0.6, 0.375)
 z_index = 0
 modulate = Color(0.66, 0.68, 0.69, 1)
 [node name="RefugeLadder1" type="Area2D" parent="." groups=["ladders"]]
@@ -231,13 +232,13 @@ position = Vector2(192.0, 24.0)
 shape = SubResource("s10")
 [node name="Art" type="Sprite2D" parent="LowPlatform2"]
 position = Vector2(0, 0)
-texture = ExtResource("e3")
+texture = ExtResource("delivery_church_floor_tile")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(12928, 3008, 768, 96)
-scale = Vector2(0.5, 0.5)
+region_rect = Rect2(0, 0, 640, 128)
+scale = Vector2(0.6, 0.375)
 z_index = 0
 modulate = Color(0.66, 0.68, 0.69, 1)
 [node name="RefugeLadder2" type="Area2D" parent="." groups=["ladders"]]
@@ -272,13 +273,13 @@ position = Vector2(264.0, 24.0)
 shape = SubResource("s15")
 [node name="Art" type="Sprite2D" parent="WestBalcony0"]
 position = Vector2(0, 0)
-texture = ExtResource("e3")
+texture = ExtResource("delivery_church_floor_tile")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(14848, 1408, 1056, 96)
-scale = Vector2(0.5, 0.5)
+region_rect = Rect2(0, 0, 880, 128)
+scale = Vector2(0.6, 0.375)
 z_index = 0
 modulate = Color(0.66, 0.68, 0.69, 1)
 [node name="EastBalcony0" type="StaticBody2D" parent="." groups=["trial_balconies"]]
@@ -290,13 +291,13 @@ position = Vector2(472.0, 24.0)
 shape = SubResource("s16")
 [node name="Art" type="Sprite2D" parent="EastBalcony0"]
 position = Vector2(0, 0)
-texture = ExtResource("e3")
+texture = ExtResource("delivery_church_floor_tile")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(16800, 1472, 1888, 96)
-scale = Vector2(0.5, 0.5)
+region_rect = Rect2(0, 0, 1573.33, 128)
+scale = Vector2(0.6, 0.375)
 z_index = 0
 modulate = Color(0.66, 0.68, 0.69, 1)
 [node name="WestBalcony1" type="StaticBody2D" parent="." groups=["trial_balconies"]]
@@ -308,13 +309,13 @@ position = Vector2(264.0, 24.0)
 shape = SubResource("s17")
 [node name="Art" type="Sprite2D" parent="WestBalcony1"]
 position = Vector2(0, 0)
-texture = ExtResource("e3")
+texture = ExtResource("delivery_church_floor_tile")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(14848, 1984, 1056, 96)
-scale = Vector2(0.5, 0.5)
+region_rect = Rect2(0, 0, 880, 128)
+scale = Vector2(0.6, 0.375)
 z_index = 0
 modulate = Color(0.66, 0.68, 0.69, 1)
 [node name="EastBalcony1" type="StaticBody2D" parent="." groups=["trial_balconies"]]
@@ -326,13 +327,13 @@ position = Vector2(472.0, 24.0)
 shape = SubResource("s18")
 [node name="Art" type="Sprite2D" parent="EastBalcony1"]
 position = Vector2(0, 0)
-texture = ExtResource("e3")
+texture = ExtResource("delivery_church_floor_tile")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(16800, 2048, 1888, 96)
-scale = Vector2(0.5, 0.5)
+region_rect = Rect2(0, 0, 1573.33, 128)
+scale = Vector2(0.6, 0.375)
 z_index = 0
 modulate = Color(0.66, 0.68, 0.69, 1)
 [node name="WestBalcony2" type="StaticBody2D" parent="." groups=["trial_balconies"]]
@@ -344,13 +345,13 @@ position = Vector2(264.0, 24.0)
 shape = SubResource("s19")
 [node name="Art" type="Sprite2D" parent="WestBalcony2"]
 position = Vector2(0, 0)
-texture = ExtResource("e3")
+texture = ExtResource("delivery_church_floor_tile")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(14848, 2560, 1056, 96)
-scale = Vector2(0.5, 0.5)
+region_rect = Rect2(0, 0, 880, 128)
+scale = Vector2(0.6, 0.375)
 z_index = 0
 modulate = Color(0.66, 0.68, 0.69, 1)
 [node name="EastBalcony2" type="StaticBody2D" parent="." groups=["trial_balconies"]]
@@ -362,13 +363,13 @@ position = Vector2(472.0, 24.0)
 shape = SubResource("s20")
 [node name="Art" type="Sprite2D" parent="EastBalcony2"]
 position = Vector2(0, 0)
-texture = ExtResource("e3")
+texture = ExtResource("delivery_church_floor_tile")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(16800, 2624, 1888, 96)
-scale = Vector2(0.5, 0.5)
+region_rect = Rect2(0, 0, 1573.33, 128)
+scale = Vector2(0.6, 0.375)
 z_index = 0
 modulate = Color(0.66, 0.68, 0.69, 1)
 [node name="AscentLadder" type="Area2D" parent="." groups=["ladders"]]

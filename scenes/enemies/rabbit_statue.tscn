@@ -1,5 +1,4 @@
 [gd_scene format=3]
-[ext_resource type="Material" path="res://assets/materials/rose_stone.tres" id="palette_rose_stone"]
 
 [ext_resource type="Script" path="res://src/enemies/rabbit_statue.gd" id="1_controller"]
 [ext_resource type="SpriteFrames" path="res://assets/enemies/rabbit_statue/statue_frames.tres" id="2_frames"]
@@ -7,7 +6,6 @@
 [ext_resource type="SpriteFrames" path="res://assets/effects/pillbug/effects_frames.tres" id="4_reused"]
 [ext_resource type="Script" path="res://src/enemies/enemy_contact.gd" id="5_contact"]
 [ext_resource type="PackedScene" path="res://scenes/effects/statue_shockwave.tscn" id="6_wave"]
-[ext_resource type="SpriteFrames" path="res://assets/enemies/rabbit_statue/cracks/crack_frames.tres" id="7_cracks"]
 
 [ext_resource type="Script" path="res://src/enemies/healing_drop.gd" id="heart_drop"]
 [ext_resource type="Script" path="res://src/enemies/encounter_limit.gd" id="encounter_limit"]
@@ -103,19 +101,9 @@ scale = Vector2(0.45, 0.45)
 [node name="HitVisual" type="Node2D" parent="Visual"]
 
 [node name="Art" type="AnimatedSprite2D" parent="Visual/HitVisual"]
-material = ExtResource("palette_rose_stone")
 texture_filter = 2
 sprite_frames = ExtResource("2_frames")
 animation = &"idle"
-centered = false
-offset = Vector2(-256, -448)
-
-[node name="Cracks" type="AnimatedSprite2D" parent="Visual/HitVisual"]
-material = ExtResource("palette_rose_stone")
-visible = false
-texture_filter = 2
-sprite_frames = ExtResource("7_cracks")
-animation = &"damage"
 centered = false
 offset = Vector2(-256, -448)
 

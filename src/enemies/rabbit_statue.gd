@@ -10,21 +10,7 @@ signal engaged
 	set(value):
 		hits_to_defeat = maxi(1, value)
 		remaining_hits = mini(remaining_hits, hits_to_defeat)
-		_refresh_cracks()
 
-@export_group("Grietas: fraccion de golpes recibidos")
-@export_range(0, 1, 0.01) var first_crack_threshold: float = 0.25:
-	set(value):
-		first_crack_threshold = clampf(value, 0.0, 1.0)
-		_refresh_cracks()
-@export_range(0, 1, 0.01) var second_crack_threshold: float = 0.50:
-	set(value):
-		second_crack_threshold = clampf(value, 0.0, 1.0)
-		_refresh_cracks()
-@export_range(0, 1, 0.01) var third_crack_threshold: float = 0.75:
-	set(value):
-		third_crack_threshold = clampf(value, 0.0, 1.0)
-		_refresh_cracks()
 
 @export_group("Decisiones")
 @export_range(0, 1, 0.01) var small_jump_probability: float = 0.60
@@ -75,7 +61,7 @@ signal engaged
 @export_enum("Izquierda:-1", "Derecha:1") var initial_direction: int = -1
 
 @onready var art: AnimatedSprite2D = $Visual/HitVisual/Art
-@onready var cracks: AnimatedSprite2D = $Visual/HitVisual/Cracks
+
 @onready var hit_reaction: AnimationPlayer = $HitReaction
 @onready var motion: AnimationPlayer = $Motion
 @onready var body: CollisionShape2D = $Body
@@ -121,7 +107,7 @@ func _ready() -> void:
 		return
 	_rng.randomize()
 	remaining_hits = hits_to_defeat
-	_refresh_cracks()
+
 	art.frame_changed.connect(_on_frame_changed)
 	art.animation_finished.connect(_on_art_finished)
 	motion.animation_finished.connect(_on_motion_finished)
@@ -135,25 +121,9 @@ func _refresh_visual() -> void:
 	$Visual.scale = Vector2.ONE * artwork_scale
 	art.centered = false
 	art.offset = -frame_origin
-	cracks.centered = false
-	cracks.offset = -frame_origin
+
+
 	if animation_frames != null: art.sprite_frames = animation_frames
-	_refresh_cracks()
-
-
-func _refresh_cracks() -> void:
-	if not is_inside_tree() or cracks == null:
-		return
-	var received_fraction: float = float(hits_to_defeat - remaining_hits) / hits_to_defeat
-	var stage: int = -1
-	var thresholds: Array[float] = [first_crack_threshold, second_crack_threshold, third_crack_threshold]
-	for index: int in thresholds.size():
-		if received_fraction >= thresholds[index]: stage = index
-	cracks.stop()
-	cracks.visible = not dead and stage >= 0 and cracks.sprite_frames != null and cracks.sprite_frames.has_animation(&"damage") and stage < cracks.sprite_frames.get_frame_count(&"damage")
-	if cracks.visible:
-		cracks.animation = &"damage"
-		cracks.frame = stage
 
 
 func _physics_process(delta: float) -> void:
@@ -213,9 +183,11 @@ func _physics_process(delta: float) -> void:
 			velocity.x = 0.0
 	_move_with_gravity(delta)
 	if state in [&"small_jump", &"big_jump"]:
-		if is_on_wall() or is_on_ceiling():
+		if is_on_wall():
 			_flight_speed = 0.0
 			_flight_cancelled = true
+		if is_on_ceiling():
+			velocity.y = maxf(velocity.y, 1.0)
 		if is_on_floor() and velocity.y >= 0.0: _finish_jump()
 	elif not is_on_floor():
 		_stop_motion()
@@ -350,7 +322,8 @@ func _launch_jump(big: bool, destination: Vector2) -> void:
 	velocity = Vector2(signf(destination.x - global_position.x) * _flight_speed, -impulse)
 	_face_target(destination.x)
 	state = &"big_jump" if big else &"small_jump"
-	_show_pose(state)
+	var flight_clip := &"big_jump" if big else &"small_jump"
+	_show_pose(flight_clip, flight_time)
 	_play_effect(dust, &"dust")
 
 
@@ -405,7 +378,7 @@ func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 	remaining_hits = maxi(0, remaining_hits - maxi(1, damage))
 	GameAudio.enemy_damaged()
 	_announce_encounter()
-	_refresh_cracks()
+
 	hit_reaction.stop()
 	hit_reaction.play(&"hit")
 	hit_reaction.advance(0.0)
@@ -417,7 +390,7 @@ func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 	if remaining_hits == 0:
 		dead = true
 		GameAudio.play_effect(&"stone_break", self)
-		_refresh_cracks()
+
 		collision_layer = 0
 		_cancel_waves()
 		_stop_motion()
@@ -481,7 +454,6 @@ func _face_target(x: float) -> void:
 func _set_facing(direction: int) -> void:
 	facing = -1 if direction < 0 else 1
 	if art != null: art.flip_h = facing > 0
-	if cracks != null: cracks.flip_h = facing > 0
 
 
 func _stop_motion() -> void:
@@ -489,11 +461,12 @@ func _stop_motion() -> void:
 	$Visual.position = _visual_origin
 
 
-func _show_pose(clip: StringName) -> void:
+func _show_pose(clip: StringName, duration: float = 0.0) -> void:
 	art.stop()
 	art.speed_scale = 1.0
 	if not art.sprite_frames.has_animation(clip): return
-	var duration: float = charge_time if clip == &"charge" else big_landing_recovery if clip == &"recover" else small_preparation if clip == &"small_prepare" else small_landing_recovery if clip == &"small_land" else 0.0
+	if duration <= 0.0:
+		duration = charge_time if clip == &"charge" else big_landing_recovery if clip == &"recover" else small_preparation if clip == &"small_prepare" else small_landing_recovery if clip == &"small_land" else 0.0
 	if duration > 0:
 		var exposure: float = 0
 		for index: int in art.sprite_frames.get_frame_count(clip): exposure += art.sprite_frames.get_frame_duration(clip, index)

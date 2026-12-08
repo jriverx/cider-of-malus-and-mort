@@ -1,4 +1,5 @@
 [gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/delivery/environments/church_floor_tile.png" id="delivery_church_floor_tile"]
 [ext_resource type="Script" path="res://src/world/delivery_backdrop.gd" id="delivery_backdrop"]
 [ext_resource type="Script" path="res://src/bosses/spectral_spider_arena.gd" id="controller"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/spider_queen.tscn" id="boss"]
@@ -29,15 +30,17 @@ collision_mask = 0
 position = Vector2(1408,672)
 shape = SubResource("floor")
 [node name="Art" type="Sprite2D" parent="Terrain/Floor"]
+scale = Vector2(0.6, 0.49)
 z_index = 5
 position = Vector2(0,624)
-texture = ExtResource("floor_art")
+texture = ExtResource("delivery_church_floor_tile")
 texture_repeat = 2
 centered = false
 region_enabled = true
-region_rect = Rect2(0,0,2816,96)
+region_rect = Rect2(0, 0, 4693.33, 128)
 modulate = Color(0.55,0.58,0.54,1)
 [node name="Edge" type="Sprite2D" parent="Terrain/Floor"]
+visible = false
 z_index = 6
 position = Vector2(0,600)
 texture = ExtResource("edge")
