@@ -1,4 +1,6 @@
 [gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/delivery/environments/church_floor_tile.png" id="delivery_church_floor_tile"]
+[ext_resource type="Script" path="res://src/world/delivery_backdrop.gd" id="delivery_backdrop"]
 [ext_resource type="Script" path="res://src/levels/church_puzzles.gd" id="code"]
 [ext_resource type="PackedScene" path="res://scenes/levels/church/puzzles/naverear.tscn" id="NaveRear"]
 [ext_resource type="PackedScene" path="res://scenes/levels/church/puzzles/antechamber.tscn" id="Antechamber"]
@@ -16,7 +18,6 @@
 [ext_resource type="Texture2D" path="res://assets/environments/church/props/ladder.png" id="ladder"]
 [ext_resource type="Texture2D" path="res://assets/environments/church/terrain/stone.png" id="wood"]
 [ext_resource type="Texture2D" path="res://assets/environments/church/terrain/stone.png" id="stone"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/nave.png" id="background"]
 [ext_resource type="Texture2D" path="res://assets/environments/church/items/bell_crank_loose.png" id="crank"]
 [ext_resource type="AudioStream" path="res://assets/audio/world/church_bell.mp3" id="bell_sound"]
 [ext_resource type="Texture2D" path="res://assets/environments/church/puzzles/crown.png" id="crown"]
@@ -201,13 +202,13 @@ shape = SubResource("shape_1")
 
 [node name="Art" type="Sprite2D" parent="NaveRear/Floor0"]
 position = Vector2(0, 0)
-texture = ExtResource("stone")
+texture = ExtResource("delivery_church_floor_tile")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(16000, 768, 416, 128)
-scale = Vector2(0.5, 0.5)
+region_rect = Rect2(0,0,416.0,128)
+scale = Vector2(0.5,0.5)
 z_index = 0
 
 [node name="Floor1" type="StaticBody2D" parent="NaveRear"]
@@ -221,13 +222,13 @@ shape = SubResource("shape_2")
 
 [node name="Art" type="Sprite2D" parent="NaveRear/Floor1"]
 position = Vector2(0, 0)
-texture = ExtResource("stone")
+texture = ExtResource("delivery_church_floor_tile")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(16672, 768, 928, 128)
-scale = Vector2(0.5, 0.5)
+region_rect = Rect2(0,0,928.0,128)
+scale = Vector2(0.5,0.5)
 z_index = 0
 
 [node name="Floor2" type="StaticBody2D" parent="NaveRear"]
@@ -241,13 +242,13 @@ shape = SubResource("shape_3")
 
 [node name="Art" type="Sprite2D" parent="NaveRear/Floor2"]
 position = Vector2(0, 0)
-texture = ExtResource("stone")
+texture = ExtResource("delivery_church_floor_tile")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(17984, 768, 1024, 128)
-scale = Vector2(0.5, 0.5)
+region_rect = Rect2(0,0,1024.0,128)
+scale = Vector2(0.5,0.5)
 z_index = 0
 
 [node name="Floor3" type="StaticBody2D" parent="NaveRear"]
@@ -261,13 +262,13 @@ shape = SubResource("shape_4")
 
 [node name="Art" type="Sprite2D" parent="NaveRear/Floor3"]
 position = Vector2(0, 0)
-texture = ExtResource("stone")
+texture = ExtResource("delivery_church_floor_tile")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(19392, 768, 896, 128)
-scale = Vector2(0.5, 0.5)
+region_rect = Rect2(0,0,896.0,128)
+scale = Vector2(0.5,0.5)
 z_index = 0
 
 [node name="Floor4" type="StaticBody2D" parent="NaveRear"]
@@ -281,13 +282,13 @@ shape = SubResource("shape_5")
 
 [node name="Art" type="Sprite2D" parent="NaveRear/Floor4"]
 position = Vector2(0, 0)
-texture = ExtResource("stone")
+texture = ExtResource("delivery_church_floor_tile")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(20672, 768, 832, 128)
-scale = Vector2(0.5, 0.5)
+region_rect = Rect2(0,0,832.0,128)
+scale = Vector2(0.5,0.5)
 z_index = 0
 
 [node name="Floor" type="StaticBody2D" parent="Antechamber"]
@@ -301,13 +302,13 @@ shape = SubResource("shape_6")
 
 [node name="Art" type="Sprite2D" parent="Antechamber/Floor"]
 position = Vector2(0, 0)
-texture = ExtResource("wood")
+texture = ExtResource("delivery_church_floor_tile")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(21504, 768, 1408, 128)
-scale = Vector2(0.5, 0.5)
+region_rect = Rect2(0,0,1408.0,128)
+scale = Vector2(0.5,0.5)
 z_index = 0
 
 [node name="Floor" type="StaticBody2D" parent="Sacristy"]
@@ -321,13 +322,13 @@ shape = SubResource("shape_7")
 
 [node name="Art" type="Sprite2D" parent="Sacristy/Floor"]
 position = Vector2(0, 0)
-texture = ExtResource("wood")
+texture = ExtResource("delivery_church_floor_tile")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(16224, -512, 2528, 128)
-scale = Vector2(0.5, 0.5)
+region_rect = Rect2(0,0,2528.0,128)
+scale = Vector2(0.5,0.5)
 z_index = 0
 
 [node name="Floor" type="StaticBody2D" parent="Archive"]
@@ -341,13 +342,13 @@ shape = SubResource("shape_8")
 
 [node name="Art" type="Sprite2D" parent="Archive/Floor"]
 position = Vector2(0, 0)
-texture = ExtResource("wood")
+texture = ExtResource("delivery_church_floor_tile")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(18752, -512, 2176, 128)
-scale = Vector2(0.5, 0.5)
+region_rect = Rect2(0,0,2176.0,128)
+scale = Vector2(0.5,0.5)
 z_index = 0
 
 [node name="Floor" type="StaticBody2D" parent="Mechanism"]
@@ -361,13 +362,13 @@ shape = SubResource("shape_9")
 
 [node name="Art" type="Sprite2D" parent="Mechanism/Floor"]
 position = Vector2(0, 0)
-texture = ExtResource("wood")
+texture = ExtResource("delivery_church_floor_tile")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(20928, -512, 1696, 128)
-scale = Vector2(0.5, 0.5)
+region_rect = Rect2(0,0,1696.0,128)
+scale = Vector2(0.5,0.5)
 z_index = 0
 
 [node name="Floor" type="StaticBody2D" parent="Belfry"]
@@ -381,13 +382,13 @@ shape = SubResource("shape_10")
 
 [node name="Art" type="Sprite2D" parent="Belfry/Floor"]
 position = Vector2(0, 0)
-texture = ExtResource("wood")
+texture = ExtResource("delivery_church_floor_tile")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(16256, -1792, 3264, 128)
-scale = Vector2(0.5, 0.5)
+region_rect = Rect2(0,0,3264.0,128)
+scale = Vector2(0.5,0.5)
 z_index = 0
 
 [node name="MiddleRoof" type="StaticBody2D" parent="."]
@@ -530,38 +531,32 @@ region_rect = Rect2(18720, -1792, 64, 864)
 scale = Vector2(0.5, 0.5)
 z_index = 0
 
-[node name="LeftStairBackground" type="Sprite2D" parent="."]
+[node name="LeftStairBackground" type="Node2D" parent="."]
 position = Vector2(8000, -896)
-texture = ExtResource("background")
-centered = false
-texture_repeat = 2
-region_enabled = true
-region_rect = Rect2(9411.76, 271.059, 150.588, 752.941)
 scale = Vector2(0.85, 0.85)
 z_index = -20
 modulate = Color(0.78,0.74,0.69,1)
+script = ExtResource("delivery_backdrop")
+theme = "church"
+bounds = Rect2(0, 0, 150.588, 752.941)
 
-[node name="RightStairBackground" type="Sprite2D" parent="."]
+[node name="RightStairBackground" type="Node2D" parent="."]
 position = Vector2(11328, -256)
-texture = ExtResource("background")
-centered = false
-texture_repeat = 2
-region_enabled = true
-region_rect = Rect2(13327.1, 271.059, 150.588, 752.941)
 scale = Vector2(0.85, 0.85)
 z_index = -20
 modulate = Color(0.78,0.74,0.69,1)
+script = ExtResource("delivery_backdrop")
+theme = "church"
+bounds = Rect2(0, 0, 150.588, 752.941)
 
-[node name="BellStairUpperBackground" type="Sprite2D" parent="."]
+[node name="BellStairUpperBackground" type="Node2D" parent="."]
 position = Vector2(8000, -1536)
-texture = ExtResource("background")
-centered = false
-texture_repeat = 2
-region_enabled = true
-region_rect = Rect2(9411.765, 271.059, 150.588, 752.941)
 scale = Vector2(0.85, 0.85)
 z_index = -20
 modulate = Color(0.78,0.74,0.69,1)
+script = ExtResource("delivery_backdrop")
+theme = "church"
+bounds = Rect2(0, 0, 150.588, 752.941)
 
 [node name="RightStair" type="Area2D" parent="." groups=["ladders"]]
 position = Vector2(11392, -256)
@@ -1228,16 +1223,15 @@ texture = ExtResource("altar")
 scale = Vector2(0.08233276, 0.08233276)
 z_index = -3
 
-[node name="WestStairBackground" type="Sprite2D" parent="."]
+[node name="WestStairBackground" type="Node2D" parent="."]
 position = Vector2(8000, -256)
-texture = ExtResource("background")
-centered = false
-texture_repeat = 2
-region_enabled = true
-region_rect = Rect2(9411.76, 271.059, 150.588, 752.941)
 scale = Vector2(0.85, 0.85)
 z_index = -20
 modulate = Color(0.78, 0.74, 0.69, 1)
+script = ExtResource("delivery_backdrop")
+theme = "church"
+bounds = Rect2(0, 0, 150.588, 752.941)
+
 [node name="Art" parent="Switch1" index="1"]
 position = Vector2(0, -104)
 z_index = -4

@@ -6,27 +6,9 @@ func _ready() -> void:
 	$Exit.destination_scene_path = exit_destination
 
 func start(hero: Elizabeth) -> void:
-	player = hero
-	active = true
 	$Terrain/LeftWall/Collision.set_deferred("disabled", false)
 	prepare_view(hero)
-	player.stop_for_presentation()
-	boss = boss_scene.instantiate() as SpectralSpider
-	boss.position = $BossSpawn.position
-	boss.horizontal_limits = Vector2(448, combat_width - 448)
-	add_child(boss)
-	boss.silk_requested.connect(_on_silk)
-	boss.summon_requested.connect(_on_summon)
-	boss.landed.connect(_on_landing)
-	boss.combat_started.connect(_on_combat_started)
-	boss.died.connect(_on_boss_died)
-	boss.defeat_finished.connect(_on_finished)
-	boss.ghost_duration = 0.5
-	boss.begin(player)
-	$Exit.enabled = false
-	$Exit.destination_scene_path = exit_destination
-	$Dust.hide()
-	title.hide()
+	super.start(hero)
 
 func prepare_view(hero: Elizabeth) -> void:
 	player = hero

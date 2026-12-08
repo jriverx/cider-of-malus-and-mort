@@ -1,5 +1,5 @@
 extends "res://src/audio/level_soundscape.gd"
-## Catacomb music belongs only to the existing spider trial.
+## The trial owns its music voice; exploration shares the delivered church loop.
 
 @export_range(-40, 0, 0.5) var cave_volume_db: float = -3.0
 @export_range(0.1, 2.0, 0.1) var cave_fade_duration: float = 0.4
@@ -15,7 +15,7 @@ func _process(_delta: float) -> void:
 	if level._flag("house_arrived"):
 		desired = underground_music
 	elif level.get("_crypt_fall_active") == true or level._flag("sword_lost"):
-		desired = null
+		desired = underground_music
 	var trial: Node = level.get("trial")
 	if is_instance_valid(trial) and trial.active: desired = null
 	var arena: Node = level.get("arena")

@@ -17,7 +17,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/arachnid_small.tscn" id="e15"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/arachnid_medium.tscn" id="e16"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/arachnid_large.tscn" id="e17"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/boss_loop.ogg" id="e18"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/delivery/church.mp3" id="e18"]
 
 [sub_resource type="RectangleShape2D" id="s0"]
 size = Vector2(384, 48)

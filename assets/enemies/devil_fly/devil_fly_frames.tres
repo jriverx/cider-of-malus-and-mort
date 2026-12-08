@@ -1,43 +1,55 @@
 [gd_resource type="SpriteFrames" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/fly/00.png" id="fly_00"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/fly/01.png" id="fly_01"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/fly/02.png" id="fly_02"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/fly/03.png" id="fly_03"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/fly/04.png" id="fly_04"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/fly/05.png" id="fly_05"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/fly/06.png" id="fly_06"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/fly/07.png" id="fly_07"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/windup/00.png" id="windup_00"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/windup/01.png" id="windup_01"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/windup/02.png" id="windup_02"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/windup/03.png" id="windup_03"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/sting/00.png" id="sting_00"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/sting/01.png" id="sting_01"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/sting/02.png" id="sting_02"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/sting/03.png" id="sting_03"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/recover/00.png" id="recover_00"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/recover/01.png" id="recover_01"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/recover/02.png" id="recover_02"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/recover/03.png" id="recover_03"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/hurt/00.png" id="hurt_00"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/hurt/01.png" id="hurt_01"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/hurt/02.png" id="hurt_02"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/hurt/03.png" id="hurt_03"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/defeat_air/00.png" id="defeat_air_00"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/defeat_air/01.png" id="defeat_air_01"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/defeat_air/02.png" id="defeat_air_02"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/defeat_air/03.png" id="defeat_air_03"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/defeat/00.png" id="defeat_00"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/defeat/01.png" id="defeat_01"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/defeat/02.png" id="defeat_02"]
-[ext_resource type="Texture2D" path="res://assets/enemies/devil_fly/defeat/03.png" id="defeat_03"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/attack/00.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/attack/01.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/attack/02.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/attack/03.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/attack/04.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/attack/05.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/attack/06.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/attack/07.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/defeat/00.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/defeat/01.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/defeat/02.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/defeat/03.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/defeat/04.png" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/defeat/05.png" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/defeat/06.png" id="t14"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/defeat/07.png" id="t15"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/fly/00.png" id="t16"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/fly/01.png" id="t17"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/fly/02.png" id="t18"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/fly/03.png" id="t19"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/fly/04.png" id="t20"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/fly/05.png" id="t21"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/fly/06.png" id="t22"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/fly/07.png" id="t23"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/hurt/00.png" id="t24"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/hurt/01.png" id="t25"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/hurt/02.png" id="t26"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/hurt/03.png" id="t27"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/hurt/04.png" id="t28"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/hurt/05.png" id="t29"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/hurt/06.png" id="t30"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/hurt/07.png" id="t31"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/idle/00.png" id="t32"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/idle/01.png" id="t33"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/idle/02.png" id="t34"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/idle/03.png" id="t35"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/idle/04.png" id="t36"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/idle/05.png" id="t37"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/idle/06.png" id="t38"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/devil_fly/idle/07.png" id="t39"]
 
 [resource]
-animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("fly_00")}, {"duration": 1.0, "texture": ExtResource("fly_01")}, {"duration": 1.0, "texture": ExtResource("fly_02")}, {"duration": 1.0, "texture": ExtResource("fly_03")}, {"duration": 1.0, "texture": ExtResource("fly_04")}, {"duration": 1.0, "texture": ExtResource("fly_05")}, {"duration": 1.0, "texture": ExtResource("fly_06")}, {"duration": 1.0, "texture": ExtResource("fly_07")}], "loop": true, "name": &"fly", "speed": 96.0},
-{"frames": [{"duration": 1.0, "texture": ExtResource("windup_00")}, {"duration": 1.0, "texture": ExtResource("windup_01")}, {"duration": 1.0, "texture": ExtResource("windup_02")}, {"duration": 1.0, "texture": ExtResource("windup_03")}], "loop": false, "name": &"windup", "speed": 16.0},
-{"frames": [{"duration": 1.0, "texture": ExtResource("sting_00")}, {"duration": 1.0, "texture": ExtResource("sting_01")}, {"duration": 1.0, "texture": ExtResource("sting_02")}, {"duration": 1.0, "texture": ExtResource("sting_03")}], "loop": false, "name": &"sting", "speed": 16.0},
-{"frames": [{"duration": 1.0, "texture": ExtResource("recover_00")}, {"duration": 1.0, "texture": ExtResource("recover_01")}, {"duration": 1.0, "texture": ExtResource("recover_02")}, {"duration": 1.0, "texture": ExtResource("recover_03")}], "loop": false, "name": &"recover", "speed": 16.0},
-{"frames": [{"duration": 1.0, "texture": ExtResource("hurt_00")}, {"duration": 1.0, "texture": ExtResource("hurt_01")}, {"duration": 1.0, "texture": ExtResource("hurt_02")}, {"duration": 1.0, "texture": ExtResource("hurt_03")}], "loop": false, "name": &"hurt", "speed": 16.0},
-{"frames": [{"duration": 1.0, "texture": ExtResource("defeat_air_00")}, {"duration": 1.0, "texture": ExtResource("defeat_air_01")}, {"duration": 1.0, "texture": ExtResource("defeat_air_02")}, {"duration": 1.0, "texture": ExtResource("defeat_air_03")}], "loop": false, "name": &"defeat_air", "speed": 16.0},
-{"frames": [{"duration": 1.0, "texture": ExtResource("defeat_00")}, {"duration": 1.0, "texture": ExtResource("defeat_01")}, {"duration": 1.0, "texture": ExtResource("defeat_02")}, {"duration": 1.0, "texture": ExtResource("defeat_03")}], "loop": false, "name": &"defeat", "speed": 16.0}]
+animations = [
+{"name": &"fly", "loop": true, "speed": 100.0, "frames": [{"duration": 10.0, "texture": ExtResource("t16")}, {"duration": 10.0, "texture": ExtResource("t17")}, {"duration": 10.0, "texture": ExtResource("t18")}, {"duration": 10.0, "texture": ExtResource("t19")}, {"duration": 10.0, "texture": ExtResource("t20")}, {"duration": 10.0, "texture": ExtResource("t21")}, {"duration": 10.0, "texture": ExtResource("t22")}, {"duration": 10.0, "texture": ExtResource("t23")}]},
+{"name": &"windup", "loop": false, "speed": 100.0, "frames": [{"duration": 9.0, "texture": ExtResource("t0")}, {"duration": 9.0, "texture": ExtResource("t1")}]},
+{"name": &"sting", "loop": false, "speed": 100.0, "frames": [{"duration": 9.0, "texture": ExtResource("t2")}, {"duration": 7.0, "texture": ExtResource("t3")}, {"duration": 5.0, "texture": ExtResource("t4")}]},
+{"name": &"recover", "loop": false, "speed": 100.0, "frames": [{"duration": 9.0, "texture": ExtResource("t5")}, {"duration": 10.0, "texture": ExtResource("t6")}, {"duration": 18.0, "texture": ExtResource("t7")}]},
+{"name": &"hurt", "loop": false, "speed": 100.0, "frames": [{"duration": 10.0, "texture": ExtResource("t24")}, {"duration": 10.0, "texture": ExtResource("t25")}, {"duration": 10.0, "texture": ExtResource("t26")}, {"duration": 10.0, "texture": ExtResource("t27")}, {"duration": 10.0, "texture": ExtResource("t28")}, {"duration": 10.0, "texture": ExtResource("t29")}, {"duration": 10.0, "texture": ExtResource("t30")}, {"duration": 10.0, "texture": ExtResource("t31")}]},
+{"name": &"defeat_air", "loop": false, "speed": 100.0, "frames": [{"duration": 15.0, "texture": ExtResource("t8")}, {"duration": 15.0, "texture": ExtResource("t9")}, {"duration": 15.0, "texture": ExtResource("t10")}, {"duration": 15.0, "texture": ExtResource("t11")}, {"duration": 15.0, "texture": ExtResource("t12")}, {"duration": 15.0, "texture": ExtResource("t13")}, {"duration": 15.0, "texture": ExtResource("t14")}, {"duration": 120.0, "texture": ExtResource("t15")}]},
+{"name": &"defeat", "loop": false, "speed": 100.0, "frames": [{"duration": 15.0, "texture": ExtResource("t8")}, {"duration": 15.0, "texture": ExtResource("t9")}, {"duration": 15.0, "texture": ExtResource("t10")}, {"duration": 15.0, "texture": ExtResource("t11")}, {"duration": 15.0, "texture": ExtResource("t12")}, {"duration": 15.0, "texture": ExtResource("t13")}, {"duration": 15.0, "texture": ExtResource("t14")}, {"duration": 120.0, "texture": ExtResource("t15")}]},
+{"name": &"attack", "loop": false, "speed": 100.0, "frames": [{"duration": 9.0, "texture": ExtResource("t0")}, {"duration": 9.0, "texture": ExtResource("t1")}, {"duration": 9.0, "texture": ExtResource("t2")}, {"duration": 7.0, "texture": ExtResource("t3")}, {"duration": 5.0, "texture": ExtResource("t4")}, {"duration": 9.0, "texture": ExtResource("t5")}, {"duration": 10.0, "texture": ExtResource("t6")}, {"duration": 18.0, "texture": ExtResource("t7")}]},
+{"name": &"idle", "loop": true, "speed": 100.0, "frames": [{"duration": 10.0, "texture": ExtResource("t32")}, {"duration": 10.0, "texture": ExtResource("t33")}, {"duration": 10.0, "texture": ExtResource("t34")}, {"duration": 10.0, "texture": ExtResource("t35")}, {"duration": 10.0, "texture": ExtResource("t36")}, {"duration": 10.0, "texture": ExtResource("t37")}, {"duration": 10.0, "texture": ExtResource("t38")}, {"duration": 10.0, "texture": ExtResource("t39")}]}
+]

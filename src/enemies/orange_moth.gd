@@ -25,6 +25,12 @@ signal died
 @export var frame_origin := Vector2(256, 320)
 @export var gravity: float = 1450.0
 @export var corpse_duration: float = 0.8
+@export_group("Embestida")
+@export var attack_distance: float = 200.0
+@export var attack_preparation: float = 0.5
+@export var attack_speed: float = 250.0
+@export var attack_duration: float = 0.4
+@export var attack_recovery: float = 1.3
 
 @onready var art: AnimatedSprite2D = $Presentation/Visual/Art
 @onready var contact: EnemyContactDamage = $Contact
@@ -41,6 +47,8 @@ var _elapsed: float = 0.0
 var _suspended: bool = false
 var _corpse_fading: bool = false
 var _falling: bool = false
+var _attack_wait: float = 0.8
+var _attack_direction := Vector2.LEFT
 
 
 func _ready() -> void:
@@ -70,6 +78,7 @@ func _physics_process(delta: float) -> void:
 		global_position = _bounded(_home)
 		velocity = Vector2.ZERO
 	_clock += delta
+	_attack_wait = maxf(0.0, _attack_wait - delta)
 	if poison.is_paralyzed() or _falling:
 		motion_mode = CharacterBody2D.MOTION_MODE_GROUNDED
 		velocity.x = move_toward(velocity.x, 0, acceleration * delta)
@@ -84,6 +93,39 @@ func _physics_process(delta: float) -> void:
 		_move_flying(delta)
 		if _elapsed >= hurt_recovery: _enter(&"fly")
 		return
+	if state in [&"prepare", &"attack", &"recover"]:
+		_elapsed += delta
+		if state == &"prepare":
+			velocity = Vector2.ZERO
+			if _elapsed >= attack_preparation:
+				_enter(&"attack")
+				_play(&"attack", attack_duration)
+		elif state == &"attack":
+			velocity = _attack_direction * attack_speed
+			_move_flying(delta)
+			if _elapsed >= attack_duration:
+				_enter(&"recover")
+				_play(&"fly")
+		else:
+			velocity = ( _home - global_position).limit_length(flight_speed * 2.0)
+			_move_flying(delta)
+			if _elapsed >= attack_recovery:
+				_attack_wait = 1.0
+				_enter(&"fly")
+		return
+	if _attack_wait <= 0 and is_instance_valid(hero) and not hero.dead and not EncounterLimit.is_protected(hero):
+		var aim := hero.global_position + Vector2(0, -64)
+		var origin := global_position + Vector2(0, -8)
+		if origin.distance_to(aim) <= attack_distance and flight_bounds.has_point(aim):
+			var ray := PhysicsRayQueryParameters2D.create(origin, aim, 1, [get_rid()])
+			if get_world_2d().direct_space_state.intersect_ray(ray).is_empty():
+				_attack_direction = origin.direction_to(aim)
+				_set_facing(1 if _attack_direction.x > 0 else -1)
+				_enter(&"prepare")
+				art.animation = &"attack"
+				art.frame = 0
+				art.pause()
+				return
 	# The route depends only on its origin and elapsed time, never on Elizabeth.
 	var left: float = maxf(_home.x - patrol_distance, flight_bounds.position.x)
 	var right: float = minf(_home.x + patrol_distance, flight_bounds.end.x)
@@ -182,7 +224,7 @@ func _step_defeat(delta: float) -> void:
 
 
 func can_deal_contact_damage() -> bool:
-	if dead or _suspended: return false
+	if dead or _suspended or state != &"attack": return false
 	var hero := get_tree().get_first_node_in_group("player") as Elizabeth
 	return not is_instance_valid(hero) or not hero.dead
 

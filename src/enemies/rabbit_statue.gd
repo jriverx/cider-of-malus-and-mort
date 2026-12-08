@@ -409,6 +409,9 @@ func receive_hit(hit_origin: Vector2 = Vector2.INF, damage: int = 1) -> bool:
 	hit_reaction.stop()
 	hit_reaction.play(&"hit")
 	hit_reaction.advance(0.0)
+	if remaining_hits > 0 and art.sprite_frames.has_animation(&"hurt"):
+		art.speed_scale = 1.0
+		art.play(&"hurt")
 	_place_impact(impact, _impact_origin, hit_origin)
 	_play_effect(impact, &"impact")
 	if remaining_hits == 0:
@@ -463,6 +466,8 @@ func _on_frame_changed() -> void:
 
 func _on_art_finished() -> void:
 	if dead and art.animation == &"defeat": _death_finished = true
+	elif not dead and art.animation == &"hurt":
+		_show_pose(state if art.sprite_frames.has_animation(state) else &"idle")
 
 
 func _on_motion_finished(clip: StringName) -> void:
@@ -487,8 +492,13 @@ func _stop_motion() -> void:
 func _show_pose(clip: StringName) -> void:
 	art.stop()
 	art.speed_scale = 1.0
-	art.animation = clip
-	art.frame = 0
+	if not art.sprite_frames.has_animation(clip): return
+	var duration: float = charge_time if clip == &"charge" else big_landing_recovery if clip == &"recover" else small_preparation if clip == &"small_prepare" else small_landing_recovery if clip == &"small_land" else 0.0
+	if duration > 0:
+		var exposure: float = 0
+		for index: int in art.sprite_frames.get_frame_count(clip): exposure += art.sprite_frames.get_frame_duration(clip, index)
+		art.speed_scale = exposure / art.sprite_frames.get_animation_speed(clip) / duration
+	art.play(clip)
 
 
 func _play_effect(effect: AnimatedSprite2D, clip: StringName) -> void:

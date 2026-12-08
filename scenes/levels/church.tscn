@@ -33,10 +33,10 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="e31"]
 [ext_resource type="PackedScene" path="res://scenes/audio/level_soundscape.tscn" id="soundscape"]
 [ext_resource type="Script" path="res://src/audio/church_soundscape.gd" id="church_soundscape"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/church_journey_loop.ogg" id="journey_music"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/church_safe_space_loop.ogg" id="safe_music"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/delivery/church.mp3" id="journey_music"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/delivery/church.mp3" id="safe_music"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/church_cave_loop.ogg" id="cave_ambience"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/boss_loop.ogg" id="boss_music"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/delivery/church.mp3" id="boss_music"]
 
 [ext_resource type="Script" path="res://src/levels/church_spider_population.gd" id="population"]
 [sub_resource type="RectangleShape2D" id="s0"]

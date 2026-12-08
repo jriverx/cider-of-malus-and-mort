@@ -170,6 +170,12 @@ func _physics_process(delta: float) -> void:
 			velocity.x = 0
 			_elapsed += delta
 			if _elapsed >= landing_duration: _enter(&"idle")
+		&"attack":
+			_elapsed += delta
+			velocity.x = facing * 75.0 if _elapsed > 0.25 and _elapsed < 0.5 and _safe_path(facing, 16) else 0.0
+			if _elapsed >= 0.8:
+				_cooldown = jump_cooldown
+				_enter(&"idle")
 		_:
 			var direction: int = facing
 			if target != null:
@@ -189,7 +195,11 @@ func _physics_process(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, desired, acceleration * delta)
 			var flight_time := 2.0 * jump_impulse / gravity
 			var travel := minf(absf(target.global_position.x - global_position.x), jump_speed * flight_time) if target != null else 0.0
-			if grounded and direction != 0 and jump_enabled and target != null and _cooldown <= 0 and travel > turn_margin and absf(target.global_position.x - global_position.x) <= jump_distance and _safe_path(facing, travel):
+			if grounded and target != null and _cooldown <= 0 and absf(target.global_position.x - global_position.x) <= 80 and absf(target.global_position.y - global_position.y) < 80:
+				_set_facing(1 if target.global_position.x > global_position.x else -1)
+				velocity.x = 0
+				_enter(&"attack")
+			elif grounded and direction != 0 and jump_enabled and target != null and _cooldown <= 0 and travel > turn_margin and absf(target.global_position.x - global_position.x) <= jump_distance and _safe_path(facing, travel):
 				_jump_velocity = facing * travel / flight_time
 				velocity.x = 0
 				_enter(&"prepare")
@@ -263,7 +273,7 @@ func _enter(next: StringName) -> void:
 	if not art.sprite_frames.has_animation(clip): clip = &"idle"
 	art.stop()
 	art.speed_scale = 1.0
-	var duration: float = emergence_duration if next == &"emerge" else preparation_duration if next == &"prepare" else landing_duration if next == &"land" else hurt_recovery if next == &"hurt" else 0.0
+	var duration: float = 0.8 if next == &"attack" else emergence_duration if next == &"emerge" else preparation_duration if next == &"prepare" else landing_duration if next == &"land" else hurt_recovery if next == &"hurt" else 0.0
 	if duration > 0:
 		var exposures: float = 0
 		for i: int in art.sprite_frames.get_frame_count(clip): exposures += art.sprite_frames.get_frame_duration(clip, i)

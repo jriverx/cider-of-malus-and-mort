@@ -355,12 +355,15 @@ func _play_clip(clip: StringName, duration: float = 0.0) -> void:
 		return
 	art.stop()
 	art.speed_scale = 1.0
+	# Skip the emergence lead-in while the plant is already airborne.
+	var first: int = maxi(0, art.sprite_frames.get_frame_count(clip) - 3) if clip == &"scream" else 0
 	if duration > 0:
 		var units: float = 0.0
-		for frame in art.sprite_frames.get_frame_count(clip):
+		for frame in range(first, art.sprite_frames.get_frame_count(clip)):
 			units += art.sprite_frames.get_frame_duration(clip, frame)
 		art.speed_scale = units / maxf(art.sprite_frames.get_animation_speed(clip), 0.01) / duration
 	art.play(clip)
+	art.frame = first
 
 
 func _play_effect(effect: AnimatedSprite2D, clip: StringName) -> void:

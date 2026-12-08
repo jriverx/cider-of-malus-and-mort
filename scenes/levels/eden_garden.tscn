@@ -1,4 +1,5 @@
 [gd_scene format=3]
+[ext_resource type="Script" path="res://src/world/delivery_backdrop.gd" id="delivery_backdrop"]
 [ext_resource type="Script" path="res://src/levels/eden_garden.gd" id="level"]
 [ext_resource type="PackedScene" path="res://scenes/characters/elizabeth.tscn" id="elizabeth"]
 [ext_resource type="PackedScene" path="res://scenes/ui/forest_hud.tscn" id="hud"]
@@ -23,13 +24,13 @@
 [ext_resource type="Script" path="res://src/enemies/encounter_limit.gd" id="limit"]
 
 
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/terrain/edge.png" id="trim_edge"]
-[ext_resource type="Texture2D" path="res://assets/environments/eden_garden/terrain/platform.png" id="trim_platform"]
+[ext_resource type="Texture2D" path="res://assets/delivery/environments/eden_floor_tile.png" id="trim_edge"]
+[ext_resource type="Texture2D" path="res://assets/delivery/environments/eden_floor_tile.png" id="trim_platform"]
 [ext_resource type="Script" path="res://src/ui/room_light_status.gd" id="light_status"]
 [ext_resource type="Texture2D" path="res://assets/ui/abilities/light_lit.png" id="light_lit"]
 [ext_resource type="Texture2D" path="res://assets/ui/abilities/light_unlit.png" id="light_unlit"]
 [ext_resource type="Texture2D" path="res://assets/ui/abilities/light_unavailable.png" id="light_unavailable"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/eden_pre_boss_loop.mp3" id="exploration_music"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/delivery/eden.mp3" id="exploration_music"]
 [sub_resource type="ShaderMaterial" id="background"]
 shader = ExtResource("background_shader")
 shader_parameter/dark_garden = ExtResource("dark_bg")
@@ -95,10 +96,11 @@ size = Vector2(96.0,11.762162162162163)
 size = Vector2(96,560)
 [node name="EdenGarden" type="Node2D"]
 script = ExtResource("level")
-[node name="Background" type="Polygon2D" parent="."]
+[node name="Background" type="Node2D" parent="."]
 z_index = -100
-material = SubResource("background")
-polygon = PackedVector2Array(-64,-896,9536,-896,9536,1664,-64,1664)
+script = ExtResource("delivery_backdrop")
+theme = "eden"
+bounds = Rect2(-64, -896, 9600, 2560)
 
 [node name="Terrain" type="Node2D" parent="."]
 

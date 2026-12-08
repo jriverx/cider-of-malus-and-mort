@@ -69,6 +69,7 @@ var _home: Vector2
 var _patrolling: bool = false
 var _random := RandomNumberGenerator.new()
 var _player: Elizabeth
+var _attack_wait: float = 0.0
 
 
 func _ready() -> void:
@@ -110,6 +111,7 @@ func _physics_process(delta: float) -> void:
 		return
 
 	var was_grounded: bool = is_on_floor()
+	_attack_wait = maxf(0, _attack_wait - delta)
 	match state:
 		&"idle":
 			velocity.x = move_toward(velocity.x, 0, hurt_braking * delta)
@@ -118,9 +120,15 @@ func _physics_process(delta: float) -> void:
 				_aim_x = target.global_position.x
 				if absf(_aim_x - global_position.x) > 0.1:
 					_set_facing(1 if _aim_x > global_position.x else -1)
-				state = &"prepare"
-				_phase_left = preparation_time
-				_play_clip(&"prepare", preparation_time)
+				if absf(_aim_x - global_position.x) <= 72 and _attack_wait <= 0:
+					state = &"attack"
+					_phase_left = 0.65
+					_attack_wait = 1.1
+					_play_clip(&"attack", 0.65)
+				else:
+					state = &"prepare"
+					_phase_left = preparation_time
+					_play_clip(&"prepare", preparation_time)
 			elif was_grounded and patrol_enabled:
 				_phase_left = maxf(0, _phase_left - delta)
 				if _phase_left <= 0:
@@ -146,6 +154,10 @@ func _physics_process(delta: float) -> void:
 				_set_idle()
 			elif _phase_left <= 0 and was_grounded:
 				_launch_hop()
+		&"attack":
+			_phase_left = maxf(0, _phase_left - delta)
+			velocity.x = facing * 90.0 if _phase_left < 0.4 and _phase_left > 0.2 and _can_patrol(facing) else 0.0
+			if _phase_left <= 0: _set_idle()
 		&"air":
 			velocity.x = _hop_x
 		&"land":
@@ -310,10 +322,8 @@ func _set_idle() -> void:
 	_phase_left = _random.randf_range(patrol_pause_min, maxf(patrol_pause_min, patrol_pause_max))
 	if art.sprite_frames == null or not art.sprite_frames.has_animation(&"idle"):
 		return
-	art.stop()
-	art.animation = &"idle"
-	art.frame = 0
 	art.speed_scale = 1.0
+	art.play(&"idle")
 
 
 func _play_clip(clip: StringName, duration: float = 0.0) -> void:

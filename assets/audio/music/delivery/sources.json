@@ -1,0 +1,38 @@
+{
+  "menu": {
+    "source": "Música\\PANTALLA INICIO - The Wicked Ones.mp3",
+    "resource": "res://assets/audio/music/delivery/menu.mp3",
+    "sha256": "4988e14009e975b64bd4efb639691dbe96f12715d4970c70f6e85f41d8b29b9d",
+    "loop": true
+  },
+  "tutorial": {
+    "source": "Música\\TUTORIAL - Enya - Caribbean Blue (Dracula 2025) EPIC VERSION.mp3",
+    "resource": "res://assets/audio/music/delivery/tutorial.mp3",
+    "sha256": "21472f30931089f71e94fb32e0c5ad711d50fd56b4e6f3a08108569b1b1cdc50",
+    "loop": true
+  },
+  "burrow": {
+    "source": "Música\\NIVEL 1_ CONEJOS - Celtic Medieval Music - Chivalry.mp3",
+    "resource": "res://assets/audio/music/delivery/burrow.mp3",
+    "sha256": "33175761773b90f9d7674d0dba4229091845bd7ddbb095b8492a7c31e4b4f695",
+    "loop": true
+  },
+  "church": {
+    "source": "Música\\NIVEL 2_ ARAÑA IGLESIA.mp3",
+    "resource": "res://assets/audio/music/delivery/church.mp3",
+    "sha256": "7143ba2bc1ed1549d9e5c065fc2fa9cb93b7cb1067322b1b36029017a7a410c9",
+    "loop": true
+  },
+  "blemios": {
+    "source": "Música\\NIVEL 3_ BLEMIOS.mp3",
+    "resource": "res://assets/audio/music/delivery/blemios.mp3",
+    "sha256": "9280db4f435edc8d63545df4ed234df002bed5daa52b452a99c422e49dcbe351",
+    "loop": true
+  },
+  "eden": {
+    "source": "Música\\NIVEL 4_ SEÑOR OSCURO - Lucifer_s Hymn.mp3",
+    "resource": "res://assets/audio/music/delivery/eden.mp3",
+    "sha256": "74afcf56d4caddd90dfe2555f1f4e10f7a11d9dbc02207862f181a13569e0820",
+    "loop": true
+  }
+}

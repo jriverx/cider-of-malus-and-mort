@@ -1,7 +1,6 @@
 [gd_scene format=3]
+[ext_resource type="Script" path="res://src/world/delivery_backdrop.gd" id="delivery_backdrop"]
 [ext_resource type="Script" path="res://src/world/church_room.gd" id="room"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/nave.png" id="bg"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/terrain/stone.png" id="wood"]
 [ext_resource type="Texture2D" path="res://assets/environments/church/props/torch_off.png" id="off"]
 [ext_resource type="Texture2D" path="res://assets/environments/church/props/torch_on.png" id="on"]
 
@@ -20,16 +19,13 @@ interior_inset = Vector4(0, 64, 0, 64)
 enemies_path = NodePath("../../../Enemies")
 camera_bounds = Rect2(7968, -1568, 3552, 2048)
 
-[node name="Background" type="Sprite2D" parent="."]
-texture = ExtResource("bg")
-centered = false
-texture_repeat = 2
-texture_filter = 2
-region_enabled = true
-region_rect = Rect2(10666.66666667, 66.66666667, 3669.33333333, 853.33333333)
+[node name="Background" type="Node2D" parent="."]
 scale = Vector2(0.75, 0.75)
 z_index = -20
 modulate = Color(1, 1, 1, 1)
+script = ExtResource("delivery_backdrop")
+theme = "church"
+bounds = Rect2(0, 0, 3669.33, 853.333)
 
 [node name="Darkness" type="Polygon2D" parent="."]
 z_index = 90

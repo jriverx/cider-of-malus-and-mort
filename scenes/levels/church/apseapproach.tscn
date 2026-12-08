@@ -1,6 +1,7 @@
 [gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/delivery/environments/church_floor_tile.png" id="delivery_church_floor_tile"]
+[ext_resource type="Script" path="res://src/world/delivery_backdrop.gd" id="delivery_backdrop"]
 [ext_resource type="Script" path="res://src/world/church_room.gd" id="e0"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/nave.png" id="e1"]
 [ext_resource type="Texture2D" path="res://assets/environments/church/terrain/stone.png" id="e2"]
 [ext_resource type="Texture2D" path="res://assets/environments/church/props/torch_off.png" id="e3"]
 [ext_resource type="Texture2D" path="res://assets/environments/church/props/torch_on.png" id="e4"]
@@ -30,17 +31,15 @@ darkness_opacity = 0.52
 interior_inset = Vector4(42,64,42,64)
 enemies_path = NodePath("../../../Enemies")
 camera_bounds = Rect2(10560, -1088, 5824, 1568)
-[node name="Background" type="Sprite2D" parent="."]
+[node name="Background" type="Node2D" parent="."]
 position = Vector2(0, 0)
-texture = ExtResource("e1")
-centered = false
-texture_repeat = 2
-texture_filter = 2
-region_enabled = true
 scale = Vector2(0.75, 0.75)
 z_index = -20
 modulate = Color(1, 1, 1, 1)
-region_rect = Rect2(15360.00000000, -189.33333333, 2389.33333333, 1109.33333333)
+script = ExtResource("delivery_backdrop")
+theme = "church"
+bounds = Rect2(0, 0, 2389.33, 1109.33)
+
 [node name="Floor0" type="StaticBody2D" parent="."]
 position = Vector2(0, 832)
 collision_layer = 1
@@ -50,13 +49,13 @@ position = Vector2(896.0, 32.0)
 shape = SubResource("s0")
 [node name="Art" type="Sprite2D" parent="Floor0"]
 position = Vector2(0, 0)
-texture = ExtResource("e2")
+texture = ExtResource("delivery_church_floor_tile")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(23040, 768, 3584, 128)
-scale = Vector2(0.5, 0.5)
+region_rect = Rect2(0,0,3584.0,128)
+scale = Vector2(0.5,0.5)
 z_index = 0
 [node name="Roof0" type="StaticBody2D" parent="."]
 position = Vector2(0, 0)

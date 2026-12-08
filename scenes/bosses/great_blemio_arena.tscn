@@ -1,8 +1,6 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://src/bosses/great_blemio_arena.gd" id="controller"]
-[ext_resource type="PackedScene" path="res://scenes/bosses/great_blemio.tscn" id="boss"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/blemio_basic.tscn" id="minion"]
-[ext_resource type="PackedScene" path="res://scenes/bosses/great_blemio_rock.tscn" id="rock"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/tall_blemio.tscn" id="boss"]
 [ext_resource type="Texture2D" path="res://assets/environments/blemios_kingdom/backgrounds/cave.png" id="background"]
 [ext_resource type="Texture2D" path="res://assets/environments/blemios_kingdom/terrain/fill.png" id="floor_art"]
 [ext_resource type="Texture2D" path="res://assets/environments/blemios_kingdom/terrain/edge.png" id="edge"]
@@ -16,9 +14,6 @@ size = Vector2(16,1024)
 [node name="GreatBlemioArena" type="Node2D"]
 script = ExtResource("controller")
 boss_scene = ExtResource("boss")
-minion_scene = ExtResource("minion")
-minion_scenes = Array[PackedScene]([ExtResource("minion")])
-rock_scene = ExtResource("rock")
 [node name="Background" type="Sprite2D" parent="."]
 z_index = -20
 texture = ExtResource("background")

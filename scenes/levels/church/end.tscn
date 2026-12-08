@@ -1,15 +1,13 @@
 [gd_scene format=3]
+[ext_resource type="Script" path="res://src/world/delivery_backdrop.gd" id="delivery_backdrop"]
 [ext_resource type="PackedScene" path="res://scenes/levels/church/apseapproach.tscn" id="approach"]
 [ext_resource type="PackedScene" path="res://scenes/levels/church/bosschamber.tscn" id="boss"]
 [ext_resource type="Texture2D" path="res://assets/environments/church/terrain/stone.png" id="wood"]
 
-[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/nave.png" id="threshold_bg"]
 
-[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/nave.png" id="exit_background"]
 [ext_resource type="Texture2D" path="res://assets/environments/church/terrain/stone.png" id="stone"]
 
 [ext_resource type="Texture2D" path="res://assets/environments/church/props/exit_vault.png" id="exit_vault"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/exterior.png" id="garden_distance"]
 
 [sub_resource type="RectangleShape2D" id="passage_roof"]
 size = Vector2(768, 32)
@@ -48,31 +46,25 @@ region_rect = Rect2(22912, 768, 128, 128)
 scale = Vector2(0.5, 0.5)
 z_index = 0
 
-[node name="ThresholdBackground" type="Sprite2D" parent="."]
+[node name="ThresholdBackground" type="Node2D" parent="."]
 position = Vector2(11456,-256)
-texture = ExtResource("threshold_bg")
-texture_repeat = 2
-centered = false
-region_enabled = true
-region_rect = Rect2(13477.65,271.06,75.29412,752.94118)
 scale = Vector2(0.85,0.85)
 z_index = -20
 modulate = Color(0.86,0.82,0.79,1)
-
+script = ExtResource("delivery_backdrop")
+theme = "church"
+bounds = Rect2(0, 0, 75.2941, 752.941)
 
 [node name="ExitPassage" type="Node2D" parent="."]
 position = Vector2(16128, 160)
 
-[node name="Background" type="Sprite2D" parent="ExitPassage"]
-texture = ExtResource("exit_background")
-centered = false
-texture_repeat = 2
-texture_filter = 2
-region_enabled = true
-region_rect = Rect2(18974.117647058825, 760.4705882352941, 903.5294117647059, 263.5294117647059)
+[node name="Background" type="Node2D" parent="ExitPassage"]
 scale = Vector2(0.85, 0.85)
 z_index = -20
 modulate = Color(0.84, 0.84, 0.86, 1)
+script = ExtResource("delivery_backdrop")
+theme = "church"
+bounds = Rect2(0, 0, 903.529, 263.529)
 
 [node name="Roof" type="StaticBody2D" parent="ExitPassage"]
 position = Vector2(0, -32)
@@ -102,17 +94,14 @@ shape = SubResource("passage_end")
 
 [node name="ExitDressing" type="Node2D" parent="."]
 
-[node name="DistantGarden" type="Sprite2D" parent="ExitDressing"]
+[node name="DistantGarden" type="Node2D" parent="ExitDressing"]
 position = Vector2(16080, -600)
-texture = ExtResource("garden_distance")
-centered = false
 scale = Vector2(1.2, 1.2)
 z_index = -19
-texture_filter = 2
-texture_repeat = 3
-region_enabled = true
-region_rect = Rect2(0, 0, 680, 820)
 modulate = Color(0.55,0.55,0.60,1)
+script = ExtResource("delivery_backdrop")
+theme = "church_exterior"
+bounds = Rect2(0, 0, 680, 820)
 
 [node name="TunnelDepth" type="Polygon2D" parent="ExitDressing"]
 z_index = -8

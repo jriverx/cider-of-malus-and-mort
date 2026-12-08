@@ -1,0 +1,63 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://src/enemies/delivery_shooter.gd" id="script"]
+[ext_resource type="SpriteFrames" path="res://assets/delivery/characters/fish_man/frames.tres" id="frames"]
+[ext_resource type="Script" path="res://src/enemies/enemy_contact.gd" id="contact"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_hit_response.tscn" id="response"]
+[ext_resource type="PackedScene" path="res://scenes/effects/enemy_poison_status.tscn" id="poison"]
+
+[ext_resource type="Script" path="res://src/enemies/healing_drop.gd" id="loot"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(58, 164)
+[sub_resource type="RectangleShape2D" id="touch"]
+size = Vector2(54, 156)
+[sub_resource type="RectangleShape2D" id="attack"]
+size = Vector2(20, 20)
+
+[node name="HombrePez" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 8
+collision_mask = 1
+floor_snap_length = 8.0
+script = ExtResource("script")
+gravity = 1450.0
+species = "fish"
+
+[node name="Presentation" type="Node2D" parent="."]
+[node name="Facing" type="Node2D" parent="Presentation"]
+[node name="Visual" type="Node2D" parent="Presentation/Facing"]
+scale = Vector2(0.45, 0.45)
+[node name="Art" type="AnimatedSprite2D" parent="Presentation/Facing/Visual"]
+texture_filter = 2
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+centered = false
+offset = Vector2(-256, -448)
+[node name="Attack" type="Node2D" parent="Presentation/Facing"]
+position = Vector2(0, -70)
+[node name="Collision" type="CollisionShape2D" parent="Presentation/Facing/Attack"]
+shape = SubResource("attack")
+disabled = true
+[node name="Mouth" type="Marker2D" parent="Presentation/Facing"]
+position = Vector2(60, -91)
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0, -82.0)
+shape = SubResource("body")
+[node name="Contact" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+script = ExtResource("contact")
+[node name="Collision" type="CollisionShape2D" parent="Contact"]
+position = Vector2(0, -78.0)
+shape = SubResource("touch")
+[node name="HitResponse" parent="." instance=ExtResource("response")]
+[node name="PoisonStatus" parent="." instance=ExtResource("poison")]
+position = Vector2(0, -82.0)
+scale = Vector2(0.65, 0.65)
+[node name="Poses" type="AnimationPlayer" parent="."]
+
+[node name="HealingDrop" type="Node" parent="."]
+script = ExtResource("loot")
+probability = 0.35

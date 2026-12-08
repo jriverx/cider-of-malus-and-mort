@@ -1,11 +1,7 @@
 [gd_scene format=3]
+[ext_resource type="Script" path="res://src/world/delivery_backdrop.gd" id="delivery_backdrop"]
 [ext_resource type="Script" path="res://src/bosses/spectral_spider_arena.gd" id="controller"]
-[ext_resource type="PackedScene" path="res://scenes/bosses/spectral_spider.tscn" id="boss"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/arachnid_small.tscn" id="minion"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/arachnid_medium.tscn" id="small_arm"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/arachnid_large.tscn" id="small_axe"]
-[ext_resource type="PackedScene" path="res://scenes/bosses/spectral_silk.tscn" id="rock"]
-[ext_resource type="Texture2D" path="res://assets/environments/blemios_kingdom/backgrounds/cave.png" id="background"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/spider_queen.tscn" id="boss"]
 [ext_resource type="Texture2D" path="res://assets/environments/blemios_kingdom/terrain/fill.png" id="floor_art"]
 [ext_resource type="Texture2D" path="res://assets/environments/blemios_kingdom/terrain/edge.png" id="edge"]
 [ext_resource type="FontFile" path="res://assets/fonts/UnifrakturCook-Bold.ttf" id="font"]
@@ -18,16 +14,13 @@ size = Vector2(16,1024)
 [node name="SpectralSpiderArena" type="Node2D"]
 script = ExtResource("controller")
 boss_scene = ExtResource("boss")
-minion_scenes = Array[PackedScene]([ExtResource("minion"),ExtResource("small_arm"),ExtResource("small_axe")])
-silk_scene = ExtResource("rock")
-[node name="Background" type="Sprite2D" parent="."]
+[node name="Background" type="Node2D" parent="."]
 z_index = -20
-texture = ExtResource("background")
-texture_repeat = 2
-centered = false
-region_enabled = true
-region_rect = Rect2(0,0,2816,720)
 modulate = Color(0.22,0.24,0.23,1)
+script = ExtResource("delivery_backdrop")
+theme = "church_boss"
+bounds = Rect2(0, 0, 2816, 720)
+
 [node name="Terrain" type="Node2D" parent="."]
 [node name="Floor" type="StaticBody2D" parent="Terrain"]
 collision_layer = 1

@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/world/ladder_zone.gd" id="1_hvakq"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/props/ladder.png" id="2_usq4h"]
+[ext_resource type="Texture2D" path="res://assets/delivery/environments/ladder_repeat.png" id="2_usq4h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_shhx7"]
 resource_local_to_scene = true

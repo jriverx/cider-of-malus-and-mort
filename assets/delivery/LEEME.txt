@@ -1,0 +1,63 @@
+ENTREGA VIDEOJUEGO — INTEGRACIÓN EN version-dis
+
+Se importaron los PNG y GIF de «Assets correcciones FINALES». Las secuencias
+incompletas se completaron con fotogramas de sus GIF y, cuando fue necesario,
+con la carpeta «Assets». Los archivos originales de Downloads no se modifican.
+characters/sources.json registra procedencia, hashes y excepciones por recurso.
+
+PERSONAJES
+- Elizabeth: correr, caminar durante presentaciones, salto, caída, aterrizaje,
+  agacharse, arrastrarse, escalera, daño, derrota y ataques. Entrada/salida de
+  ataque y escalera conectadas al controlador; daño solo durante el golpe.
+- Se actualizan las secuencias del bicho bola, conejo, estatua, las dos variantes
+  de mandrágora, conejo de la tienda, araña mediana, caballo del diablo, polilla,
+  blemio lanzador, espíritu y hongo, conservando sus sistemas de encuentros.
+- Conejo y araña mediana usan su ataque cercano. La polilla prepara una
+  embestida, ataca y regresa a su zona. La estatua usa sus poses de ataque/daño.
+- Hombre Pez sustituye las instancias del blemio básico; dispara el pez de su
+  secuencia entregada. Flor con un Ojo sustituye las flores campana y dispara
+  tras una preparación visible. Se conservan las demás especies sin entrega.
+- Los recursos de habilidades de Elizabeth sin sustituto se conservan.
+
+BOSSES NUEVOS
+Escenas independientes: hare_king, tall_blemio, spider_queen, dark_lord_reborn.
+Comparten un controlador nuevo, sin heredar los controladores de bosses antiguos.
+- Rey Conejo: embestida, arañazo y salto; segunda fase con combinación de golpes.
+- Gran Blemio: acercamiento y puñetazos; combos según su fase.
+- Reina Araña: ataques de patas y saltos con impacto al caer.
+- Señor Oscuro: energía desde la mano, ráfagas por fase y vulnerabilidad al
+  recuperarse. Su derrota conserva el árbol, la manzana y el final.
+Se mantienen las señales de progreso, liberación del rey y apertura de salidas.
+Los archivos antiguos quedan disponibles como biblioteca, fuera de esas arenas.
+
+ESCENARIOS
+Se integran las 21 imágenes entregadas: bosque, madriguera, habitación del rey,
+iglesia y Edén, incluidos pisos, plataformas, escalera, puerta y capas de ramas,
+ventanas, pared, telarañas, muro, rejas y plantas. Los vídeos se usan como
+referencia; la geometría de colisión y los recorridos existentes se conservan.
+No se entregó escenario nuevo para Blemios: se mantiene su entorno existente.
+environments/sources.json identifica las fuentes. Los tiles derivados preservan
+las dimensiones físicas de plataformas y accesos.
+
+MÚSICA
+Las seis grabaciones se encuentran en assets/audio/music/delivery: menú,
+tutorial/bosque, madriguera, Blemios, iglesia y Edén. Se importan con loop=true;
+la iglesia incluye la prueba de las catacumbas. Se mantiene el orden de campaña
+Conejos → Blemios → Arañas → Edén, aunque la entrega enumera Arañas antes.
+La interfaz existente se conserva.
+
+REIMPORTACIÓN
+Requiere Python y Pillow. Ejecutar desde el proyecto, pasando la carpeta VIDEOJUEGO:
+  python tools/import_delivery_characters.py "RUTA/VIDEOJUEGO"
+  python tools/import_delivery_scenery.py "RUTA/VIDEOJUEGO"
+  python tools/import_delivery_music.py "RUTA/VIDEOJUEGO"
+Después abrir el proyecto en Godot 4.7 para importar los recursos.
+
+VALIDACIÓN
+  godot --headless --path . --fixed-fps 60 tests/delivery_smoke.tscn
+  godot --headless --path . --fixed-fps 60 tests/delivery_combat.tscn
+Smoke: carga de las cuatro zonas, seis pistas en bucle y escenas nuevas.
+Combat: ataques y fases de los cuatro bosses, daño real, derrota aérea,
+recompensas/salidas, limpieza de proyectiles, once enemigos y ciclo de ataque
+de Elizabeth. Las pruebas redirigen el guardado a .artifacts, sin usar la partida.
+La opción -- --capture, sin --headless, guarda capturas para revisión visual.

@@ -1,0 +1,116 @@
+{
+  "eden_fence": {
+    "source": "Escenarios\\Nivel 4_ Señor oscuro\\Jardin Edén\\entrada del jardín, Rejas.png",
+    "sha256": "e064aebcd78dd5751e46d3cf7072935ae3bb4e620e4d4d78588c8b152c84654d"
+  },
+  "eden_background": {
+    "source": "Escenarios\\Nivel 4_ Señor oscuro\\Jardin Edén\\Fondo Jardin.png",
+    "sha256": "a8dd82d48289d9142d42658e2ac2292a26f832c6aead156ba9bef82a4c692027"
+  },
+  "eden_wall": {
+    "source": "Escenarios\\Nivel 4_ Señor oscuro\\Jardin Edén\\Muro lejano jardín.png",
+    "sha256": "a7f881494f2530348c544b7ab5f1b5db9e32f720a48e94642115555d5a5bdbae"
+  },
+  "eden_floor": {
+    "source": "Escenarios\\Nivel 4_ Señor oscuro\\Jardin Edén\\Piso Jardin.png",
+    "sha256": "af9013d1be0608516ea656b9d328d3ebf9cf858cbc193c2f379a24f26e798e40"
+  },
+  "eden_plants": {
+    "source": "Escenarios\\Nivel 4_ Señor oscuro\\Jardin Edén\\Plantas cercanas.png",
+    "sha256": "ea67bfc224aa08aae0df838a759393382556f806ad2e26a4a7dcf0bb92e2a20c"
+  },
+  "church_wall": {
+    "source": "Escenarios\\Nivel 3_ Arañas\\iglesia arañas\\Fonfo iglesia pared.png",
+    "sha256": "bb0bb607796384a1c4fe8ec61432f243281e18ec152fd06861aee44a622e4d9d"
+  },
+  "church_exterior": {
+    "source": "Escenarios\\Nivel 3_ Arañas\\iglesia arañas\\iglesia entrada exterior.png",
+    "sha256": "dfdde834742d37866ddff5d064b8aacf854443a05ffa875daa0b2b762aa6040c"
+  },
+  "church_boss": {
+    "source": "Escenarios\\Nivel 3_ Arañas\\iglesia arañas\\Iglesia escenario gefe final.png",
+    "sha256": "61cae0a0f80afb6c16b72ed9e59b8002d8f1a4cf41de10329140b712b8adee85"
+  },
+  "church_windows": {
+    "source": "Escenarios\\Nivel 3_ Arañas\\iglesia arañas\\Iglesia fondo ventanas.png",
+    "sha256": "bfeb8ee0f380f739bfe87ee15171edf1e3b8194e8db301f5c09f608ca021344c"
+  },
+  "church_floor": {
+    "source": "Escenarios\\Nivel 3_ Arañas\\iglesia arañas\\Piso Iglesia.png",
+    "sha256": "8e8b2742f2d3fbfd54b6e49b8025fda474a5daf878b07401b12c0499e1d39e59"
+  },
+  "church_web": {
+    "source": "Escenarios\\Nivel 3_ Arañas\\iglesia arañas\\tela de araña delantera.png",
+    "sha256": "bb8fdfa3c0fde597c1d55d491b9a7f5e3a674619fff615a58be56d5594a12a09"
+  },
+  "forest_trees": {
+    "source": "Escenarios\\Nivel 1_ Conejos\\Bosque superior _ Tutorial\\Bosque Manzano Arboles.png",
+    "sha256": "5eb2486242ca561e4deb60343fe20abacb04747eade5f80e7e7c0ec6647f1340"
+  },
+  "forest_background": {
+    "source": "Escenarios\\Nivel 1_ Conejos\\Bosque superior _ Tutorial\\Bosque Manzano Fondo.png",
+    "sha256": "a40f1b3386ca04caf49962e2efd8923e939c0fa852c808b2bd249f73f4d9709d"
+  },
+  "forest_floor": {
+    "source": "Escenarios\\Nivel 1_ Conejos\\Bosque superior _ Tutorial\\Bosque Manzano Piso 1.png",
+    "sha256": "5d136e6db8889af6ebc86dcc501b02c539e1582698b0e0648f9494a7878c1dac"
+  },
+  "royal_background": {
+    "source": "Escenarios\\Nivel 1_ Conejos\\Conejos\\Cuarto rey fondo.png",
+    "sha256": "429539d7f7a58dedc5d8bb4ba69f9585af47310f98582e019947008b0e17c23c"
+  },
+  "burrow_ladder": {
+    "source": "Escenarios\\Nivel 1_ Conejos\\Conejos\\Escalera.png",
+    "sha256": "9168b398e664736d7139ab57c229e2ab48224071a7b54fb619e41830ecefba5f"
+  },
+  "burrow_background": {
+    "source": "Escenarios\\Nivel 1_ Conejos\\Conejos\\fondo madriguera del conejo.png",
+    "sha256": "22a64ee5399cdbdb2a695146f7913e0683acd5cfd03f4d96bbf06937016b9a17"
+  },
+  "burrow_floor": {
+    "source": "Escenarios\\Nivel 1_ Conejos\\Conejos\\Piso madriguera del conejo.png",
+    "sha256": "0a1c1ad7ac43776f1acd8ff7d0bd6de3a9841af037ff24e09cda9ba644756a7e"
+  },
+  "burrow_platforms": {
+    "source": "Escenarios\\Nivel 1_ Conejos\\Conejos\\Plataformas madriguera del conejo.png",
+    "sha256": "3c69eb1465b94d1a76ab59e18dde7a2ea01db3ea27460e7fe80b1746f3fae903"
+  },
+  "royal_door": {
+    "source": "Escenarios\\Nivel 1_ Conejos\\Conejos\\puerta rey.png",
+    "sha256": "3fd56d7d28eb025bdfbbc6435359b98010009c91fe2aedf324391efd47dc79be"
+  },
+  "burrow_branches": {
+    "source": "Escenarios\\Nivel 1_ Conejos\\Conejos\\Ramas.png",
+    "sha256": "2952ecf467ae3509f9ce770c663033e890c2de57526ed53a07e15dcaf3b15ed5"
+  },
+  "integration": {
+    "scenes": [
+      "scenes\\bosses\\eden_final_arena.tscn",
+      "scenes\\bosses\\spectral_spider_arena.tscn",
+      "scenes\\levels\\burrow_galleries.tscn",
+      "scenes\\levels\\burrow_quest_house.tscn",
+      "scenes\\levels\\eden_garden.tscn",
+      "scenes\\levels\\mouse_house.tscn",
+      "scenes\\levels\\rabbit_burrow.tscn",
+      "scenes\\levels\\royal_arena_room.tscn",
+      "scenes\\levels\\royal_galleries.tscn",
+      "scenes\\world\\burrow_ladder.tscn",
+      "scenes\\world\\royal_door.tscn",
+      "scenes\\levels\\church\\apseapproach.tscn",
+      "scenes\\levels\\church\\bosschamber.tscn",
+      "scenes\\levels\\church\\boss_arena.tscn",
+      "scenes\\levels\\church\\end.tscn",
+      "scenes\\levels\\church\\entryhall.tscn",
+      "scenes\\levels\\church\\exterior.tscn",
+      "scenes\\levels\\church\\house.tscn",
+      "scenes\\levels\\church\\traproom.tscn",
+      "scenes\\levels\\church\\puzzles\\antechamber.tscn",
+      "scenes\\levels\\church\\puzzles\\archive.tscn",
+      "scenes\\levels\\church\\puzzles\\belfry.tscn",
+      "scenes\\levels\\church\\puzzles\\mechanism.tscn",
+      "scenes\\levels\\church\\puzzles\\naverear.tscn",
+      "scenes\\levels\\church\\puzzles\\sacristy.tscn"
+    ],
+    "preserves_collision_geometry": true
+  }
+}

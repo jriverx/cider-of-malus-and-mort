@@ -1,4 +1,5 @@
 [gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/delivery/environments/royal_door_leaf.png" id="delivery_door"]
 
 [ext_resource type="Script" path="res://src/world/burrow_gate.gd" id="1_lu211"]
 [ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/house/exterior.png" id="2_fydj2"]
@@ -7,8 +8,8 @@
 size = Vector2(32, 260)
 
 [sub_resource type="AtlasTexture" id="leaf"]
-atlas = ExtResource("2_fydj2")
-region = Rect2(314, 130, 628, 1027)
+atlas = ExtResource("delivery_door")
+region = Rect2(0, 0, 628, 1027)
 
 [sub_resource type="Animation" id="reset"]
 length = 0.001

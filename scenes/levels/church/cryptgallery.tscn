@@ -1,9 +1,8 @@
 [gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/delivery/environments/church_floor_tile.png" id="delivery_church_floor_tile"]
 [ext_resource type="Script" path="res://src/world/church_room.gd" id="e0"]
 [ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/catacomb.png" id="e1"]
 [ext_resource type="Texture2D" path="res://assets/environments/church/terrain/stone.png" id="e2"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/props/torch_off.png" id="e3"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/props/torch_on.png" id="e4"]
 
 [sub_resource type="RectangleShape2D" id="s0"]
 size = Vector2(2688, 64)
@@ -51,13 +50,13 @@ position = Vector2(1344.0, 32.0)
 shape = SubResource("s0")
 [node name="Art" type="Sprite2D" parent="Floor0"]
 position = Vector2(0, 0)
-texture = ExtResource("e2")
+texture = ExtResource("delivery_church_floor_tile")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(9472, 3648, 5376, 128)
-scale = Vector2(0.5, 0.5)
+region_rect = Rect2(0,0,5376.0,128)
+scale = Vector2(0.5,0.5)
 z_index = 0
 modulate = Color(0.66, 0.68, 0.69, 1)
 [node name="Roof0" type="StaticBody2D" parent="."]

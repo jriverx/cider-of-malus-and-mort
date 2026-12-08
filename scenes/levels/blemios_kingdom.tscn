@@ -1,7 +1,7 @@
 [gd_scene format=3]
 [ext_resource type="PackedScene" path="res://scenes/audio/level_soundscape.tscn" id="soundscape"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/quarry_loop.ogg" id="quarry_loop"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/boss_loop.ogg" id="boss_loop"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/delivery/blemios.mp3" id="quarry_loop"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/delivery/blemios.mp3" id="boss_loop"]
 
 [ext_resource type="Script" path="res://src/ui/interaction_markers.gd" id="interaction_markers"]
 [ext_resource type="Script" path="res://src/levels/blemios_kingdom.gd" id="controller"]
@@ -22,7 +22,7 @@
 [ext_resource type="Script" path="res://src/world/peace_zone.gd" id="peace"]
 [ext_resource type="Script" path="res://src/enemies/encounter_limit.gd" id="limit"]
 [ext_resource type="Script" path="res://src/world/quarry_mist.gd" id="mist"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/blemio_basic.tscn" id="basic"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/fish_man.tscn" id="basic"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/blemio_limb_thrower.tscn" id="limb_thrower"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/blemio_warrior.tscn" id="warrior"]
 [ext_resource type="Texture2D" path="res://assets/environments/blemios_kingdom/backgrounds/sky.png" id="sky"]

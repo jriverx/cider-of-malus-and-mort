@@ -1,5 +1,5 @@
 [gd_scene format=3]
-[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/exterior.png" id="e0"]
+[ext_resource type="Script" path="res://src/world/delivery_backdrop.gd" id="delivery_backdrop"]
 [ext_resource type="Texture2D" path="res://assets/environments/church/terrain/stone.png" id="e1"]
 [ext_resource type="Texture2D" path="res://assets/environments/church/terrain/sand.png" id="e2"]
 [ext_resource type="Script" path="res://src/world/church_entrance_ladder.gd" id="e3"]
@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" path="res://assets/environments/church/props/lectern.png" id="e6"]
 [ext_resource type="PackedScene" path="res://scenes/world/quarry_structure.tscn" id="e7"]
 [ext_resource type="Texture2D" path="res://assets/environments/church/terrain/sand.png" id="e8"]
-[ext_resource type="Texture2D" path="res://assets/environments/church/backgrounds/catacomb.png" id="e9"]
 [ext_resource type="Script" path="res://src/world/church_trigger.gd" id="e10"]
 
 [ext_resource type="Texture2D" path="res://assets/environments/church/terrain/earth_rim.png" id="earth_rim"]
@@ -87,37 +86,30 @@ shader_parameter/erode_left = true
 shader_parameter/erode_right = false
 
 [node name="Exterior" type="Node2D"]
-[node name="Sky" type="Sprite2D" parent="."]
+[node name="Sky" type="Node2D" parent="."]
 position = Vector2(0, -512)
-texture = ExtResource("e0")
-centered = false
-texture_repeat = 3
-texture_filter = 2
-region_enabled = true
-region_rect = Rect2(0, 0, 1333.33333333, 1546.66666667)
 scale = Vector2(1.2, 1.2)
 z_index = -30
-[node name="SkyEntranceBlend" type="Sprite2D" parent="."]
+script = ExtResource("delivery_backdrop")
+theme = "church_exterior"
+bounds = Rect2(0, 0, 1333.33, 1546.67)
+
+[node name="SkyEntranceBlend" type="Node2D" parent="."]
 position = Vector2(1600, -512)
-texture = ExtResource("e0")
-centered = false
-texture_repeat = 3
-texture_filter = 2
-region_enabled = true
-region_rect = Rect2(1333.33333333, 0, 160, 800)
 scale = Vector2(1.2, 1.2)
 z_index = -30
-[node name="BuriedPassageBackground" type="Sprite2D" parent="."]
+script = ExtResource("delivery_backdrop")
+theme = "church_exterior"
+bounds = Rect2(0, 0, 160, 800)
+
+[node name="BuriedPassageBackground" type="Node2D" parent="."]
 position = Vector2(1472, 384)
-texture = ExtResource("e0")
-centered = false
-texture_repeat = 3
-texture_filter = 2
-region_enabled = true
-region_rect = Rect2(1226.66666667, 746.66666667, 106.66666667, 800)
 scale = Vector2(1.2, 1.2)
 modulate = Color(1, 1, 1, 1)
 z_index = -25
+script = ExtResource("delivery_backdrop")
+theme = "church_exterior"
+bounds = Rect2(0, 0, 106.667, 800)
 
 [node name="StartGround" type="StaticBody2D" parent="."]
 position = Vector2(0, 384)

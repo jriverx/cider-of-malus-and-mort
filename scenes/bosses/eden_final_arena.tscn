@@ -1,16 +1,15 @@
 [gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/delivery/environments/eden_floor_tile.png" id="delivery_floor"]
+[ext_resource type="Script" path="res://src/world/delivery_backdrop.gd" id="delivery_backdrop"]
 [ext_resource type="Script" path="res://src/bosses/eden_final_arena.gd" id="script"]
-[ext_resource type="PackedScene" path="res://scenes/bosses/eden_dark_lord.tscn" id="lord"]
-[ext_resource type="PackedScene" path="res://scenes/bosses/eden_hazard.tscn" id="hazard"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/eden_specter.tscn" id="specter"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/dark_lord_reborn.tscn" id="lord"]
 [ext_resource type="PackedScene" path="res://scenes/ui/eden_epilogue.tscn" id="ending"]
 [ext_resource type="Texture2D" path="res://assets/effects/eden_final/sacred_apple.png" id="apple"]
 [ext_resource type="FontFile" path="res://assets/fonts/UnifrakturCook-Bold.ttf" id="font"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/boss_loop.ogg" id="music"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/delivery/eden.mp3" id="music"]
 [ext_resource type="Script" path="res://src/ui/input_glyph.gd" id="glyph"]
 [ext_resource type="PackedScene" path="res://scenes/ui/eden_audience.tscn" id="audience"]
 
-[ext_resource type="PackedScene" path="res://scenes/bosses/eden_rot_stream.tscn" id="stream"]
 
 [sub_resource type="RectangleShape2D" id="floor"]
 size = Vector2(1408,192)
@@ -19,14 +18,12 @@ size = Vector2(64,2048)
 
 [node name="EdenFinalArena" type="Node2D"]
 script = ExtResource("script")
-hazard_scene = ExtResource("hazard")
-specter_scene = ExtResource("specter")
-stream_scene = ExtResource("stream")
 
-[node name="Background" type="Polygon2D" parent="."]
+[node name="Background" type="Node2D" parent="."]
 z_index = -100
-polygon = PackedVector2Array(-128, -1024, 1408, -1024, 1408, 1024, -128, 1024)
-color = Color(0.94, 0.94, 0.92, 1)
+script = ExtResource("delivery_backdrop")
+theme = "eden"
+bounds = Rect2(-128, -720, 1536, 1344)
 
 [node name="Terrain" type="Node2D" parent="."]
 [node name="Floor" type="StaticBody2D" parent="Terrain"]
@@ -37,7 +34,9 @@ collision_mask = 0
 shape = SubResource("floor")
 [node name="Art" type="Polygon2D" parent="Terrain/Floor"]
 polygon = PackedVector2Array(-704, -96, 704, -96, 704, 96, -704, 96)
-color = Color(0.73, 0.75, 0.74, 1)
+texture = ExtResource("delivery_floor")
+texture_repeat = 2
+uv = PackedVector2Array(0, 0, 1408, 0, 1408, 128, 0, 128)
 [node name="LeftWall" type="StaticBody2D" parent="Terrain"]
 position = Vector2(-32,0)
 collision_layer = 1

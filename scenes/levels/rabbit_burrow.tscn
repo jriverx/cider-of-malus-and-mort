@@ -1,8 +1,9 @@
 [gd_scene format=3]
+[ext_resource type="Script" path="res://src/world/delivery_backdrop.gd" id="delivery_backdrop"]
 [ext_resource type="PackedScene" path="res://scenes/audio/level_soundscape.tscn" id="soundscape"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/burrow_loop.ogg" id="burrow_loop"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/boss_loop.ogg" id="boss_loop"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/forest_loop.ogg" id="forest_loop"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/delivery/burrow.mp3" id="burrow_loop"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/delivery/burrow.mp3" id="boss_loop"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/delivery/tutorial.mp3" id="forest_loop"]
 
 [ext_resource type="Script" path="res://src/ui/interaction_markers.gd" id="interaction_markers"]
 
@@ -15,9 +16,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/forest_water.tscn" id="water"]
 [ext_resource type="PackedScene" path="res://scenes/world/acorn_tree.tscn" id="oak"]
 [ext_resource type="PackedScene" path="res://scenes/ui/interaction_hint.tscn" id="hint"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/background.png" id="forest"]
 [ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/terrain/soil.png" id="soil"]
-[ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/terrain/grass.png" id="grass"]
+[ext_resource type="Texture2D" path="res://assets/delivery/environments/forest_floor_tile.png" id="grass"]
 [ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/props/low_roots.png" id="roots"]
 [ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/props/rock_platform.png" id="rock"]
 [ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/forest/props/entry_tree.png" id="tree"]
@@ -158,14 +158,12 @@ size = Vector2(220, 700)
 [node name="RabbitBurrow" type="Node2D"]
 script = ExtResource("level")
 
-[node name="Background" type="Sprite2D" parent="."]
+[node name="Background" type="Node2D" parent="."]
 z_index = -15
-texture = ExtResource("forest")
-texture_repeat = 3
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 40000, 900)
 scale = Vector2(0.8, 0.8)
+script = ExtResource("delivery_backdrop")
+theme = "forest"
+bounds = Rect2(0, 0, 40000, 900)
 
 [node name="Terrain" type="Node2D" parent="."]
 
@@ -182,7 +180,7 @@ z_index = 2
 polygon = PackedVector2Array(-5800, -12, 5800, -12, 5800, 12, -5800, 12)
 texture = ExtResource("grass")
 texture_repeat = 3
-uv = PackedVector2Array(0, 0, 123733, 0, 123733, 256, 0, 256)
+uv = PackedVector2Array(0, 0, 123733, 0, 123733, 128, 0, 128)
 
 [node name="Earth" type="Sprite2D" parent="Terrain/Ground1"]
 position = Vector2(-5800, 12)
@@ -206,7 +204,7 @@ z_index = 2
 polygon = PackedVector2Array(-972, -12, 972, -12, 972, 12, -972, 12)
 texture = ExtResource("grass")
 texture_repeat = 3
-uv = PackedVector2Array(134997, 0, 155733, 0, 155733, 256, 134997, 256)
+uv = PackedVector2Array(134997, 0, 155733, 0, 155733, 128, 134997, 128)
 
 [node name="Earth" type="Sprite2D" parent="Terrain/Ground2"]
 position = Vector2(-972, 12)
@@ -230,7 +228,7 @@ z_index = 2
 polygon = PackedVector2Array(-5702, -12, 5702, -12, 5702, 12, -5702, 12)
 texture = ExtResource("grass")
 texture_repeat = 3
-uv = PackedVector2Array(169557, 0, 291200, 0, 291200, 256, 169557, 256)
+uv = PackedVector2Array(169557, 0, 291200, 0, 291200, 128, 169557, 128)
 
 [node name="Earth" type="Sprite2D" parent="Terrain/Ground3"]
 position = Vector2(-5702, 12)
@@ -254,7 +252,7 @@ z_index = 2
 polygon = PackedVector2Array(-1822, -12, 1822, -12, 1822, 12, -1822, 12)
 texture = ExtResource("grass")
 texture_repeat = 3
-uv = PackedVector2Array(302464, 0, 341333, 0, 341333, 256, 302464, 256)
+uv = PackedVector2Array(302464, 0, 341333, 0, 341333, 128, 302464, 128)
 
 [node name="Earth" type="Sprite2D" parent="Terrain/Ground4"]
 position = Vector2(-1822, 12)
