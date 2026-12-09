@@ -301,7 +301,7 @@ def build(name, source_name, target_resource, height, mapping=None, aliases=None
         else:
             prepared = normalized_frames(frames, clip_height, baseline, canvas, canvas - 32,
                                          register_feet, common_scale=common_scale)
-        if name in {"spider_queen", "dark_lord"} and label == "defeat":
+        if name in {"fish_man", "spider_queen", "dark_lord"} and label == "defeat":
             prepared = [align_ground_contact(frame, baseline) for frame in prepared]
         if name == "hare_king" and label in HARE_JUMP_OFFSETS:
             prepared = register_hare_jump(prepared, label)

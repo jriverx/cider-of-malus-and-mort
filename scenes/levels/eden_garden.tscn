@@ -104,7 +104,7 @@ z_index = -100
 script = ExtResource("delivery_backdrop")
 theme = "eden"
 bounds = Rect2(-64, -896, 9600, 2560)
-garden_layer_ranges = PackedVector2Array(-64, 1328, 5344, 9536)
+garden_layer_ranges = PackedVector2Array(-64, 704, 832, 1328, 5344, 9536)
 
 [node name="Terrain" type="Node2D" parent="."]
 

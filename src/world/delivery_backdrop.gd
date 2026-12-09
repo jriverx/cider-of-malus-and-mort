@@ -9,7 +9,7 @@ extends Node2D
 @export var forest_bank_ranges: PackedVector2Array
 var _textures: Dictionary = {}
 var _scroll: float = 0.0
-var _blemios_view_y: float = 360.0
+var _view := Rect2()
 
 const LAYERS: Dictionary = {
 	"forest": ["forest_background", "forest_trees"],
@@ -21,6 +21,15 @@ const LAYERS: Dictionary = {
 	"eden": ["eden_background", "eden_wall", "eden_plants"],
 	"blemios": ["blemios_open"],
 }
+
+# Outline in forest_trees.png pixels, between the intact trees and the
+# incomplete groups painted against either edge of the source image.
+const FOREST_TREE_OUTLINE := [
+	Vector2(625, 0), Vector2(3820, 0), Vector2(3820, 385),
+	Vector2(3807, 430), Vector2(3765, 467), Vector2(3748, 515), Vector2(3748, 805),
+	Vector2(755, 805), Vector2(755, 620), Vector2(731, 558),
+	Vector2(715, 516), Vector2(697, 471), Vector2(652, 433), Vector2(625, 389),
+]
 
 func _ready() -> void:
 	for id: String in LAYERS.get(theme, []):
@@ -38,14 +47,12 @@ func _ready() -> void:
 	queue_redraw()
 
 func _process(_delta: float) -> void:
+	var view := get_global_transform_with_canvas().affine_inverse() * get_viewport_rect()
+	if view.is_equal_approx(_view): return
+	_view = view
 	var camera := get_viewport().get_camera_2d()
-	if camera == null: return
-	var center := to_local(camera.get_screen_center_position())
-	var next_y := center.y if theme == "blemios" else _blemios_view_y
-	if absf(center.x - _scroll) > 0.5 or absf(next_y - _blemios_view_y) > 0.5:
-		_scroll = center.x
-		_blemios_view_y = next_y
-		queue_redraw()
+	if camera != null: _scroll = to_local(camera.get_screen_center_position()).x
+	queue_redraw()
 
 func _draw() -> void:
 	if _textures.is_empty(): return
@@ -54,56 +61,75 @@ func _draw() -> void:
 		return
 	match theme:
 		"forest":
-			_strip("forest_background", bounds.size.y, 0.06)
+			_draw_view_image("forest_background")
 			_draw_forest_trees()
 		"burrow", "royal":
-			_strip("burrow_background" if theme == "burrow" else "royal_background", bounds.size.y, 0.02)
+			_draw_view_image("burrow_background" if theme == "burrow" else "royal_background")
 		"church":
-			# Adjacent rooms sample the same wall and landscape in world space.
-			var story_height: float = 832.0 / absf(global_scale.y)
-			_strip("church_windows", story_height, 0.06)
+			_draw_view_image("church_windows")
+			# The reference wall reaches the ground at 624 pixels of a 720px frame.
+			var story_height: float = 624.0 / absf(global_scale.y)
 			_strip("church_wall", story_height, 0)
-		"church_exterior": _strip("church_exterior", bounds.size.y, 0.015)
-		"church_boss": _strip("church_boss", bounds.size.y, 0.015)
-		"blemios":
-			draw_rect(bounds, Color(0.78, 0.79, 0.79))
-			_strip("blemios_open", 840, 0.045, Color.WHITE, false, 0, _blemios_view_y + 384.0)
+		"church_exterior": _draw_view_image("church_exterior")
+		"church_boss": _draw_view_image("church_boss", true, 936.0)
+		"blemios": _draw_view_image("blemios_open", false)
 		"eden":
-			_strip("eden_background", bounds.size.y, 0.055)
+			_draw_view_image("eden_background")
 			for horizontal_range: Vector2 in garden_layer_ranges:
-				_strip("eden_wall", 250, 0.025, Color.WHITE, false, 0, 624, horizontal_range)
+				_strip("eden_wall", 384, 0.025, Color.WHITE, false, 0, 576, horizontal_range)
 				_strip("eden_plants", 116, 0.035, Color.WHITE, false, 0, 624, horizontal_range)
+
+func _draw_view_image(id: String, clip_to_room: bool = true, source_bottom: float = INF) -> void:
+	var texture := _textures.get(id) as Texture2D
+	if texture == null: return
+	# The demonstrations use the full 16:9 painting as one screen. Apply the
+	# room mask after framing it so taller rooms cannot magnify the artwork.
+	var view: Rect2 = _view if _view.has_area() else Rect2(bounds.position, get_viewport_rect().size / global_scale.abs())
+	var texture_size := texture.get_size()
+	var visible_area: Rect2 = view.intersection(bounds) if clip_to_room else view
+	if is_finite(source_bottom):
+		var artwork := Rect2(view.position, view.size * Vector2(1.0, source_bottom / texture_size.y))
+		visible_area = visible_area.intersection(artwork)
+	if not visible_area.has_area(): return
+	var source_scale := texture_size / view.size
+	var source := Rect2((visible_area.position - view.position) * source_scale, visible_area.size * source_scale)
+	draw_texture_rect_region(texture, visible_area, source)
 
 func _draw_forest_trees() -> void:
 	var texture := _textures.get("forest_trees") as Texture2D
 	if texture == null: return
-	var height := bounds.size.y * 0.40
-	var source := Rect2(Vector2.ZERO, texture.get_size())
+	var height := 650.0
+	var root_line := 816.0
+	var source := Rect2(625, 0, 3195, 805)
+	var texture_size := texture.get_size()
+	var uv := PackedVector2Array()
+	var outline := PackedVector2Array()
+	for point: Vector2 in FOREST_TREE_OUTLINE:
+		uv.append(point / texture_size)
+		outline.append(point - source.position)
 	var natural_width := height * source.size.aspect()
+	var natural_step := natural_width + 96.0
+	var colors := PackedColorArray([Color.WHITE])
 	for bank: Vector2 in forest_bank_ranges:
-		# Fit whole groups to each bank. Their trunks stay on the ground as the
-		# distant backdrop scrolls independently.
-		var count := maxi(1, roundi((bank.y - bank.x) / natural_width))
+		var count := maxi(1, roundi((bank.y - bank.x) / natural_step))
 		var step := (bank.y - bank.x) / count
-		var margin := minf(36.0, step * 0.06)
+		var margin := minf(48.0, step * 0.06)
+		var width := minf(natural_width, step - 2.0 * margin)
+		var texture_scale := Vector2(width / source.size.x, height / source.size.y)
 		for index: int in count:
-			var x := bank.x + index * step + margin
-			var rect := Rect2(x, 780.0 - height, step - 2.0 * margin, height)
-			_draw_range_transition(texture, rect, source, Vector2(rect.position.x, rect.end.x), margin)
+			var x := bank.x + index * step + (step - width) * 0.5
+			draw_set_transform(Vector2(x, root_line - height), 0.0, texture_scale)
+			draw_polygon(outline, colors, uv, texture)
+	draw_set_transform(Vector2.ZERO)
 
 func _strip(id: String, height: float, parallax: float, tint: Color = Color.WHITE, top: bool = false, spacing: float = 0.0, baseline: float = INF, horizontal_range: Vector2 = Vector2(-INF, INF)) -> void:
 	var texture: Texture2D = _textures.get(id)
 	if texture == null or height <= 0: return
 	var source_size := texture.get_size()
-	# The stone foreground painted into these backdrops ends at the pillars.
+	# The architectural wall stops above the floor painted into its source.
 	if id == "church_wall": source_size.y = 417
-	if id == "church_boss": source_size.y = 923
-	# Use the open field, stopping before the distant tree painted at the right.
-	if id == "blemios_open": source_size.x = 1370
 	var width: float = source_size.x * height / source_size.y
-	# Blend adjacent cave panels where their painted roots and rocks meet.
-	var overlap: float = height * 0.28 if id in ["burrow_background", "royal_background", "blemios_open"] else 0.0
-	var step: float = maxf(width - overlap, spacing)
+	var step: float = maxf(width, spacing)
 	var origin: float = bounds.position.x
 	var scroll: float = _scroll
 	if theme == "church" and id != "church_web":
@@ -114,7 +140,7 @@ func _strip(id: String, height: float, parallax: float, tint: Color = Color.WHIT
 	if is_finite(baseline): y = baseline - height
 	var clip := bounds.intersection(Rect2(Vector2(maxf(bounds.position.x, horizontal_range.x), bounds.position.y),
 		Vector2(minf(bounds.end.x, horizontal_range.y) - maxf(bounds.position.x, horizontal_range.x), bounds.size.y)))
-	var x: float = origin - offset + floorf((clip.position.x - origin + offset - overlap) / step) * step
+	var x: float = origin - offset + floorf((clip.position.x - origin + offset) / step) * step
 	while x < clip.end.x:
 		var destination := Rect2(x, y, width, height)
 		var clipped := destination.intersection(clip)
@@ -124,8 +150,6 @@ func _strip(id: String, height: float, parallax: float, tint: Color = Color.WHIT
 				var fade := Vector2(horizontal_range.x if horizontal_range.x > bounds.position.x else -INF,
 					horizontal_range.y if horizontal_range.y < bounds.end.x else INF)
 				_draw_range_transition(texture, clipped, source, fade, 96.0)
-			elif clipped.position.x < x + overlap:
-				_draw_range_transition(texture, clipped, source, Vector2(x, INF), overlap)
 			else:
 				draw_texture_rect_region(texture, clipped, source, tint)
 		x += step

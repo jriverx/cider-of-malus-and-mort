@@ -207,7 +207,7 @@ bounds = Rect2(-64, -896, 13312, 2240)
 [node name="GroundedTrees" type="Node2D" parent="Backgrounds"]
 z_index = -1
 [node name="EntranceOak" type="Sprite2D" parent="Backgrounds/GroundedTrees"]
-position = Vector2(20, 85.040)
+position = Vector2(20, 109.040)
 scale = Vector2(0.92, 0.92)
 texture = ExtResource("dry_trees")
 centered = false
@@ -216,7 +216,7 @@ region_filter_clip_enabled = true
 region_rect = Rect2(0, 0, 352, 589)
 
 [node name="EntranceSapling" type="Sprite2D" parent="Backgrounds/GroundedTrees"]
-position = Vector2(400, 78.230)
+position = Vector2(400, 102.230)
 scale = Vector2(0.93, 0.93)
 texture = ExtResource("dry_trees")
 centered = false
@@ -225,7 +225,7 @@ region_filter_clip_enabled = true
 region_rect = Rect2(416, 0, 285, 589)
 
 [node name="UpperBankOak" type="Sprite2D" parent="Backgrounds/GroundedTrees"]
-position = Vector2(3760, 23.360)
+position = Vector2(3760, 47.360)
 scale = Vector2(0.78, 0.78)
 texture = ExtResource("dry_trees")
 centered = false
@@ -234,7 +234,7 @@ region_filter_clip_enabled = true
 region_rect = Rect2(0, 0, 352, 589)
 
 [node name="ReturnSapling" type="Sprite2D" parent="Backgrounds/GroundedTrees"]
-position = Vector2(5920, -48.100)
+position = Vector2(5920, -24.100)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("dry_trees")
 centered = false
@@ -243,7 +243,7 @@ region_filter_clip_enabled = true
 region_rect = Rect2(416, 0, 285, 589)
 
 [node name="RidgeOak" type="Sprite2D" parent="Backgrounds/GroundedTrees"]
-position = Vector2(7460, -509.560)
+position = Vector2(7460, -485.560)
 scale = Vector2(0.87, 0.87)
 texture = ExtResource("dry_trees")
 centered = false
@@ -252,7 +252,7 @@ region_filter_clip_enabled = true
 region_rect = Rect2(0, 0, 352, 589)
 
 [node name="RidgeSapling" type="Sprite2D" parent="Backgrounds/GroundedTrees"]
-position = Vector2(8070, -516.320)
+position = Vector2(8070, -492.320)
 scale = Vector2(0.88, 0.88)
 texture = ExtResource("dry_trees")
 centered = false
