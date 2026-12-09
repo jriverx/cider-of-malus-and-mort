@@ -417,17 +417,13 @@ collision_mask = 0
 [node name="Collision" type="CollisionShape2D" parent="Terrain/BridgeCave/BridgeApproach"]
 position = Vector2(224.0,48.0)
 shape = SubResource("s7")
-[node name="FinishedLedge" type="NinePatchRect" parent="Terrain/BridgeCave/BridgeApproach"]
-offset_right = 2240.00000000
-offset_bottom = 480.0
-scale = Vector2(0.20000000, 0.20000000)
-mouse_filter = 2
+[node name="FinishedLedge" type="Sprite2D" parent="Terrain/BridgeCave/BridgeApproach"]
 z_index = 1
 texture = ExtResource("finished_ledge")
-region_rect = Rect2(0, 128, 2172, 480)
-patch_margin_left = 256
-patch_margin_right = 256
-axis_stretch_horizontal = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 132, 2171, 480)
+scale = Vector2(0.2063565, 0.2)
 
 [node name="LowerStrata" type="Sprite2D" parent="Terrain/BridgeCave/BridgeApproach"]
 position = Vector2(0, 80)
@@ -445,17 +441,14 @@ collision_mask = 0
 [node name="Collision" type="CollisionShape2D" parent="Terrain/BridgeCave/UpperFar"]
 position = Vector2(1064,48)
 shape = SubResource("s8")
-[node name="FinishedLedge" type="NinePatchRect" parent="Terrain/BridgeCave/UpperFar"]
-offset_right = 10640.00000000
-offset_bottom = 480.0
-scale = Vector2(0.20000000, 0.20000000)
-mouse_filter = 2
+[node name="Edge" type="Sprite2D" parent="Terrain/BridgeCave/UpperFar"]
 z_index = 1
-texture = ExtResource("finished_ledge")
-region_rect = Rect2(0, 128, 2172, 480)
-patch_margin_left = 256
-patch_margin_right = 256
-axis_stretch_horizontal = 1
+texture = ExtResource("edge")
+scale = Vector2(0.25, 0.25)
+centered = false
+texture_repeat = 3
+region_enabled = true
+region_rect = Rect2(0, 132, 8512, 384)
 
 [node name="UpperLadderRight" type="StaticBody2D" parent="Terrain/BridgeCave"]
 position = Vector2(5552,480)
@@ -464,17 +457,14 @@ collision_mask = 0
 [node name="Collision" type="CollisionShape2D" parent="Terrain/BridgeCave/UpperLadderRight"]
 position = Vector2(40.0,48.0)
 shape = SubResource("s9")
-[node name="FinishedLedge" type="NinePatchRect" parent="Terrain/BridgeCave/UpperLadderRight"]
-offset_right = 400.00000000
-offset_bottom = 480.0
-scale = Vector2(0.20000000, 0.20000000)
-mouse_filter = 2
+[node name="Edge" type="Sprite2D" parent="Terrain/BridgeCave/UpperLadderRight"]
 z_index = 1
-texture = ExtResource("finished_ledge")
-region_rect = Rect2(0, 128, 2172, 480)
-patch_margin_left = 133
-patch_margin_right = 133
-axis_stretch_horizontal = 1
+texture = ExtResource("edge")
+scale = Vector2(0.25, 0.25)
+centered = false
+texture_repeat = 3
+region_enabled = true
+region_rect = Rect2(0, 132, 320, 384)
 
 [node name="RefugeFloorLeft" type="StaticBody2D" parent="Terrain/BridgeCave"]
 position = Vector2(2816,864)
@@ -621,9 +611,9 @@ texture = ExtResource("edge")
 scale = Vector2(0.25, 0.25)
 centered = false
 z_index = 1
-texture_repeat = 2
+texture_repeat = 3
 region_enabled = true
-region_rect = Rect2(0,116,2560,512)
+region_rect = Rect2(320, 132, 2560, 384)
 [node name="AscentIsland0" type="StaticBody2D" parent="Terrain/Ascent"]
 position = Vector2(6480,480)
 collision_layer = 1
@@ -1729,18 +1719,18 @@ uv = PackedVector2Array(1204, 856, 1220, 831, 1297, 816, 1303, 788, 1331, 760, 1
 
 [node name="QuarryStatues" type="Node2D" parent="."]
 [node name="BeforeBridge" type="Sprite2D" parent="QuarryStatues"]
-position = Vector2(2560, 480)
+position = Vector2(2552, 480)
 texture = ExtResource("new_statue")
-offset = Vector2(-512, -1536)
+offset = Vector2(-512, -1520)
 centered = false
-scale = Vector2(0.24, 0.24)
+scale = Vector2(0.15, 0.15)
 z_index = -7
 [node name="BeforeBoss" type="Sprite2D" parent="QuarryStatues"]
 position = Vector2(10370, 480)
 texture = ExtResource("new_statue")
-offset = Vector2(-512, -1536)
+offset = Vector2(-512, -1520)
 centered = false
-scale = Vector2(0.24, 0.24)
+scale = Vector2(0.15, 0.15)
 z_index = -7
 
 [node name="Timber0" type="Sprite2D" parent="Ambient/Supports"]

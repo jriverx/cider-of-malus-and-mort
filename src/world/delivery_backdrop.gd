@@ -55,8 +55,7 @@ func _draw() -> void:
 	match theme:
 		"forest":
 			_strip("forest_background", bounds.size.y, 0.06)
-			for bank: Vector2 in forest_bank_ranges:
-				_strip("forest_trees", bounds.size.y * 0.40, 0.025, Color.WHITE, false, 0, 780, bank)
+			_draw_forest_trees()
 		"burrow", "royal":
 			_strip("burrow_background" if theme == "burrow" else "royal_background", bounds.size.y, 0.02)
 		"church":
@@ -74,6 +73,23 @@ func _draw() -> void:
 			for horizontal_range: Vector2 in garden_layer_ranges:
 				_strip("eden_wall", 250, 0.025, Color.WHITE, false, 0, 624, horizontal_range)
 				_strip("eden_plants", 116, 0.035, Color.WHITE, false, 0, 624, horizontal_range)
+
+func _draw_forest_trees() -> void:
+	var texture := _textures.get("forest_trees") as Texture2D
+	if texture == null: return
+	var height := bounds.size.y * 0.40
+	var source := Rect2(Vector2.ZERO, texture.get_size())
+	var natural_width := height * source.size.aspect()
+	for bank: Vector2 in forest_bank_ranges:
+		# Fit whole groups to each bank. Their trunks stay on the ground as the
+		# distant backdrop scrolls independently.
+		var count := maxi(1, roundi((bank.y - bank.x) / natural_width))
+		var step := (bank.y - bank.x) / count
+		var margin := minf(36.0, step * 0.06)
+		for index: int in count:
+			var x := bank.x + index * step + margin
+			var rect := Rect2(x, 780.0 - height, step - 2.0 * margin, height)
+			_draw_range_transition(texture, rect, source, Vector2(rect.position.x, rect.end.x), margin)
 
 func _strip(id: String, height: float, parallax: float, tint: Color = Color.WHITE, top: bool = false, spacing: float = 0.0, baseline: float = INF, horizontal_range: Vector2 = Vector2(-INF, INF)) -> void:
 	var texture: Texture2D = _textures.get(id)
@@ -104,7 +120,7 @@ func _strip(id: String, height: float, parallax: float, tint: Color = Color.WHIT
 		var clipped := destination.intersection(clip)
 		if clipped.has_area():
 			var source := Rect2((clipped.position - destination.position) / destination.size * source_size, clipped.size / destination.size * source_size)
-			if id in ["eden_wall", "eden_plants", "forest_trees"]:
+			if id in ["eden_wall", "eden_plants"]:
 				var fade := Vector2(horizontal_range.x if horizontal_range.x > bounds.position.x else -INF,
 					horizontal_range.y if horizontal_range.y < bounds.end.x else INF)
 				_draw_range_transition(texture, clipped, source, fade, 96.0)

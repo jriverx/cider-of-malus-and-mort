@@ -151,6 +151,17 @@ def normalized_frames(frames, height, baseline=448, canvas=512, width_limit=464,
         result.append(image)
     return result
 
+def align_ground_contact(frame, baseline):
+    # Ignore the faint matte around the artwork when measuring ground contact.
+    alpha = frame.getchannel("A")
+    contact = alpha.point(lambda opacity: 255 if opacity >= 96 else 0).getbbox()
+    if not contact or contact[3] == baseline:
+        return frame
+    aligned = Image.new("RGBA", frame.size)
+    aligned.alpha_composite(frame, (0, baseline - contact[3]))
+    return aligned
+
+
 def normalize_elizabeth(frames, clip):
     # The smaller source sheets share a 315 px upright body and origin.
     # Walk and run were delivered on larger artwork even after canvas padding.
@@ -290,6 +301,8 @@ def build(name, source_name, target_resource, height, mapping=None, aliases=None
         else:
             prepared = normalized_frames(frames, clip_height, baseline, canvas, canvas - 32,
                                          register_feet, common_scale=common_scale)
+        if name in {"spider_queen", "dark_lord"} and label == "defeat":
+            prepared = [align_ground_contact(frame, baseline) for frame in prepared]
         if name == "hare_king" and label in HARE_JUMP_OFFSETS:
             prepared = register_hare_jump(prepared, label)
         if label == "attack" and name in PROJECTILES:
