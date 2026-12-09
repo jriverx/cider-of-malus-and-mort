@@ -98,6 +98,7 @@ func restore_completed(hero: Elizabeth) -> void:
 	completed = true
 	active = false
 	_intro_finished = true
+	$Background.show()
 	open_passage()
 	$Exit.hide()
 

@@ -19,7 +19,7 @@ const LAYERS: Dictionary = {
 	"church_exterior": ["church_exterior"],
 	"church_boss": ["church_boss", "church_web"],
 	"eden": ["eden_background", "eden_wall", "eden_plants"],
-	"blemios": ["blemios_open", "blemios_trees"],
+	"blemios": ["blemios_open"],
 }
 
 func _ready() -> void:
@@ -69,9 +69,6 @@ func _draw() -> void:
 		"blemios":
 			draw_rect(bounds, Color(0.78, 0.79, 0.79))
 			_strip("blemios_open", 840, 0.045, Color.WHITE, false, 0, _blemios_view_y + 384.0)
-			_strip("blemios_trees", 540, 0.018, Color.WHITE, false, 1800, 626, Vector2(-64, 2784))
-			_strip("blemios_trees", 390, 0.018, Color.WHITE, false, 1640, 481, Vector2(5632, 7328))
-			_strip("blemios_trees", 465, 0.018, Color.WHITE, false, 1650, 2, Vector2(7328, 8896))
 		"eden":
 			_strip("eden_background", bounds.size.y, 0.055)
 			for horizontal_range: Vector2 in garden_layer_ranges:
@@ -85,6 +82,8 @@ func _strip(id: String, height: float, parallax: float, tint: Color = Color.WHIT
 	# The stone foreground painted into these backdrops ends at the pillars.
 	if id == "church_wall": source_size.y = 417
 	if id == "church_boss": source_size.y = 923
+	# Use the open field, stopping before the distant tree painted at the right.
+	if id == "blemios_open": source_size.x = 1370
 	var width: float = source_size.x * height / source_size.y
 	# Blend adjacent cave panels where their painted roots and rocks meet.
 	var overlap: float = height * 0.28 if id in ["burrow_background", "royal_background", "blemios_open"] else 0.0
@@ -105,7 +104,7 @@ func _strip(id: String, height: float, parallax: float, tint: Color = Color.WHIT
 		var clipped := destination.intersection(clip)
 		if clipped.has_area():
 			var source := Rect2((clipped.position - destination.position) / destination.size * source_size, clipped.size / destination.size * source_size)
-			if id in ["eden_wall", "eden_plants", "forest_trees", "blemios_trees"]:
+			if id in ["eden_wall", "eden_plants", "forest_trees"]:
 				var fade := Vector2(horizontal_range.x if horizontal_range.x > bounds.position.x else -INF,
 					horizontal_range.y if horizontal_range.y < bounds.end.x else INF)
 				_draw_range_transition(texture, clipped, source, fade, 96.0)

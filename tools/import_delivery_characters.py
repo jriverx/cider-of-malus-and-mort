@@ -221,6 +221,40 @@ HOPPING_MANDRAKE_POSES = {
     "defeat_land": ("bury", [3, 4, 5, 6, 7, 8]),
 }
 
+# The airborne drawings move the hind legs across the source canvas while the
+# pelvis drifts. Register the pelvis to the animated body instead of putting
+# every dangling toe on the same line. Offsets are in the 768 px game canvas.
+HARE_JUMP_OFFSETS = {
+    "jump": [(-6, 0), (-18, 18), (-20, 30), (-25, -48), (-29, -75)],
+    "fall": [(0, -74), (-1, -19), (28, -2), (95, 22), (105, 0)],
+    "land": [(30, 0), (18, 0), (0, 0), (-6, 0), (-3, 0)],
+}
+
+
+def register_hare_jump(frames, label):
+    offsets = HARE_JUMP_OFFSETS[label]
+    if len(frames) != len(offsets):
+        raise ValueError(f"Expected {len(offsets)} hare {label} poses, got {len(frames)}")
+    registered = []
+    for frame, offset in zip(frames, offsets):
+        sprite = Image.new("RGBA", frame.size)
+        sprite.alpha_composite(frame, offset)
+        registered.append(sprite)
+    return registered
+
+
+def assemble_hare_jump(animations):
+    landing = animations["land"]["frames"][:len(HARE_JUMP_OFFSETS["land"])]
+    standing = animations["idle"]["frames"][0]
+    crouch = animations["crouch"]["frames"]
+    # Lower through the existing landing poses in reverse before the takeoff.
+    prepare = [standing, *reversed(landing[2:]), crouch[1], crouch[4], crouch[-1]]
+    animations["jump_prepare"] = {
+        "name": "jump_prepare", "loop": False, "speed": 100.0,
+        "frames": [{**frame, "duration": time} for frame, time in zip(prepare, [6, 7, 8, 9, 10, 14, 18])],
+    }
+    animations["land"]["frames"] = [*landing, {**standing, "duration": 10.0}]
+
 
 def build(name, source_name, target_resource, height, mapping=None, aliases=None, overrides=None, canvas=512, baseline=448):
     if ONLY and name not in ONLY:
@@ -256,6 +290,8 @@ def build(name, source_name, target_resource, height, mapping=None, aliases=None
         else:
             prepared = normalized_frames(frames, clip_height, baseline, canvas, canvas - 32,
                                          register_feet, common_scale=common_scale)
+        if name == "hare_king" and label in HARE_JUMP_OFFSETS:
+            prepared = register_hare_jump(prepared, label)
         if label == "attack" and name in PROJECTILES:
             frame, rectangle, masks = PROJECTILES[name]
             shot = prepared[frame].crop(rectangle)
@@ -283,6 +319,8 @@ def build(name, source_name, target_resource, height, mapping=None, aliases=None
             raise ValueError(f"Empty alias {name}/{name_alias}")
         animations[name_alias] = {**original, "name": name_alias, "loop": name_alias in LOOPS, "frames": frames}
         record["animations"][name_alias] = {"alias": source_clip, "selection": selection}
+    if name == "hare_king":
+        assemble_hare_jump(animations)
     write_resource(target, animations)
     REPORT["characters"][name] = record
     (OUT / "sources.json").write_text(json.dumps(REPORT, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

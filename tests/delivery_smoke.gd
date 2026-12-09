@@ -49,6 +49,16 @@ func _run() -> void:
 			check(PhysicsServer2D.body_test_motion(hero.get_rid(), probe, wall_hit)
 				and probe.from.origin.x + wall_hit.get_travel().x < 9344.0,
 				"Crypt: collision stops Elizabeth at the finished wall")
+			var painted_floor: Sprite2D = level.get_node("Geometry/House/NaveRear/Floor0/Art")
+			var trial: Node2D = level.get_node("Geometry/Catacombs/CryptTrial")
+			var trial_shadow: Polygon2D = trial.get_node("Darkness")
+			var trial_wall: Sprite2D = trial.get_node("RightWall/Art")
+			var crypt_shade: Polygon2D = level.get_node("Geometry/Catacombs/CatacombShade")
+			var floor_bottom: float = painted_floor.to_global(painted_floor.get_rect().end).y
+			check(trial_shadow.to_global(trial_shadow.polygon[0]).y >= floor_bottom
+				and trial_wall.global_position.y >= floor_bottom, "Church: trial shading and walls start below the nave floor")
+			for point: Vector2 in crypt_shade.polygon:
+				check(crypt_shade.to_global(point).y >= floor_bottom, "Church: underground shade clears the full tile face")
 			for size: String in ["small", "medium", "large"]:
 				var spider_scene := load("res://scenes/enemies/arachnid_" + size + ".tscn") as PackedScene
 				var spider := spider_scene.instantiate() as OchreArachnid
@@ -76,13 +86,14 @@ func _run() -> void:
 			level.add_child(camera)
 			var points: Array[Vector2] = [Vector2(640,360)]
 			if name == "blemios_kingdom":
-				level.get_node("Arena/Background").show()
+				level.get_node("Arena").restore_completed(hero)
 				level.get_node("Backgrounds/DryForest").process_mode = Node.PROCESS_MODE_ALWAYS
-				points = [Vector2(640,360), Vector2(11136,216), Vector2(8100,-250)]
+				points = [Vector2(640,360), Vector2(11136,216), Vector2(8100,-250),
+					Vector2(1280,360), Vector2(2920,600), Vector2(5630,664), Vector2(12368,216)]
 			if name == "rabbit_burrow": points = [Vector2(640,360),Vector2(640,1960),Vector2(8448,3752),Vector2(12128,451),Vector2(5952,3752),Vector2(5824,2464),Vector2(7060,360),Vector2(7168,3752),Vector2(15248,451),Vector2(27828,451)]
 			if name == "rabbit_burrow":
 				points.append_array([Vector2(8832,1960), Vector2(6424,2712), Vector2(5904,2712), Vector2(4744,2712)])
-			if name == "church": points = [Vector2(640,120),Vector2(3060,120),Vector2(4200,120),Vector2(14592,120),Vector2(9400,120),Vector2(9040,-1160),Vector2(8160,-370),Vector2(11920,120),Vector2(8620,-1160),Vector2(9250,-1160),Vector2(8560,120),Vector2(11112,120),Vector2(8864,1560)]
+			if name == "church": points = [Vector2(640,120),Vector2(3060,120),Vector2(4200,120),Vector2(14592,120),Vector2(9400,120),Vector2(9040,-1160),Vector2(8160,-370),Vector2(11920,120),Vector2(8620,-1160),Vector2(9250,-1160),Vector2(8560,120),Vector2(11112,120),Vector2(8864,1560),Vector2(4032,1560)]
 			if name == "eden_garden": points = [Vector2(640,360),Vector2(3700,520),Vector2(5100,1000),Vector2(8704,360),Vector2(5500,360),Vector2(5140,640),Vector2(1376,782)]
 			var hero_origin := hero.global_position
 			for index: int in points.size():
@@ -123,6 +134,13 @@ func _run() -> void:
 			check(not patrol.visible and not patrol.can_process(), "Blemio arena hides the approach patrol")
 			check(not thrower.visible and not thrower.can_process(), "Blemio arena hides the approach thrower")
 			check(throw_audio.stream_paused or not throw_audio.playing, "Blemio arena silences the approach thrower")
+			var quarry_floor: Sprite2D = level.get_node("Terrain/BridgeCave/RefugeFloorLeft/Edge")
+			check(quarry_floor.texture.resource_path.ends_with("terrain/edge.png"), "Blemio quarry uses the original floor")
+			var final_background: Sprite2D = level.get_node("Arena/Background")
+			final_background.hide()
+			level.get_node("Arena").restore_completed(hero)
+			check(final_background.visible and final_background.to_global(final_background.get_rect().end).x > level.get_node("LevelExit").global_position.x,
+				"Blemio's second background reaches the exit after restoring a completed fight")
 		level.queue_free()
 		get_tree().current_scene = null
 		for i: int in 3: await get_tree().process_frame

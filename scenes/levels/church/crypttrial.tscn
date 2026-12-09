@@ -18,7 +18,7 @@ size = Vector2(32, 1440)
 code = "shader_type canvas_item; varying vec2 local_position; uniform vec2 bounds_start; uniform vec2 bounds_end; void vertex(){local_position=VERTEX;} void fragment(){vec2 a=local_position-bounds_start; vec2 b=bounds_end-local_position; float d=min(min(a.x,a.y),min(b.x,b.y)); COLOR.a*=smoothstep(0.0,28.0,d); }"
 [sub_resource type="ShaderMaterial" id="room_shadow_material"]
 shader = SubResource("room_shadow")
-shader_parameter/bounds_start = Vector2(42,64)
+shader_parameter/bounds_start = Vector2(42,96)
 shader_parameter/bounds_end = Vector2(1878, 1440)
 
 [node name="CryptTrial" type="Node2D" groups=["church_rooms"]]
@@ -31,7 +31,7 @@ enabled = false
 ambient_shadow = 0.0
 starts_lit = true
 darkness_opacity = 0.52
-interior_inset = Vector4(42,64,42,64)
+interior_inset = Vector4(42,96,42,64)
 enemies_path = NodePath("../../../Enemies")
 camera_bounds = Rect2(3392, -512, 6112, 2432)
 [node name="Background" type="Sprite2D" parent="."]
@@ -89,13 +89,13 @@ collision_mask = 0
 position = Vector2(16.0, 720.0)
 shape = SubResource("s3")
 [node name="Art" type="Sprite2D" parent="RightWall"]
-position = Vector2(0, 0)
+position = Vector2(0, 96)
 texture = ExtResource("e2")
 centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(18688, 768, 320, 3072)
+region_rect = Rect2(18688, 960, 320, 2880)
 scale = Vector2(0.5, 0.5)
 z_index = 10
 modulate = Color(0.66, 0.68, 0.69, 1)
@@ -103,7 +103,7 @@ modulate = Color(0.66, 0.68, 0.69, 1)
 material = SubResource("room_shadow_material")
 z_index = 90
 color = Color(0.025, 0.035, 0.075, 0)
-polygon = PackedVector2Array(0,0,1920,0,1920,1504,0,1504)
+polygon = PackedVector2Array(42,96,1878,96,1878,1440,42,1440)
 [node name="Dust" type="CPUParticles2D" parent="."]
 z_index = -5
 amount = 8

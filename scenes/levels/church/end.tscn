@@ -43,8 +43,8 @@ centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(19093.3, 0, 106.667, 76)
-scale = Vector2(0.6, 1.263157895)
+region_rect = Rect2(19093.3, 0, 106.667, 64)
+scale = Vector2(0.6, 1.5)
 z_index = 0
 
 [node name="ThresholdBackground" type="Node2D" parent="."]

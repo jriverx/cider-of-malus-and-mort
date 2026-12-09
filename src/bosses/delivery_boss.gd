@@ -145,7 +145,9 @@ func _physics_process(delta: float) -> void:
 		_targets.clear()
 		_damage_area(Vector2(0,-24), Vector2(220,48))
 		ground_impact.emit(global_position)
-		_enter(&"recover", &"land" if art.sprite_frames.has_animation(&"land") else &"idle", recovery_duration)
+		var landing_clip := &"land" if art.sprite_frames.has_animation(&"land") else &"idle"
+		_enter(&"recover", landing_clip, recovery_duration)
+		if species == "hare": art.speed_scale *= maxf(1.0, recovery_duration / 0.65)
 
 func _choose_action() -> void:
 	_face_player()
@@ -154,7 +156,7 @@ func _choose_action() -> void:
 	if species in ["hare", "spider"] and _turn % 3 == 0 and is_on_floor():
 		var destination: float = clampf(to_local(player.global_position).x, -340, 340)
 		_jump_direction = destination * gravity / (2.0 * jump_impulse)
-		_enter(&"jump_prepare", &"crouch" if species == "hare" else &"idle", 0.72 if species == "hare" else 0.55)
+		_enter(&"jump_prepare", &"jump_prepare" if species == "hare" else &"idle", 0.72 if species == "hare" else 0.55)
 		return
 	_action = &"scratch" if species == "hare" and _turn % 2 == 0 else &"attack"
 	if species != "hare" and absf(player.global_position.x - global_position.x) > attack_distance:

@@ -113,6 +113,9 @@ func _run() -> void:
 		if kind == "hare":
 			if dodge_action != &"": Input.action_release(dodge_action)
 			check(dodged_hare_jump, "Hare: first jump can be dodged")
+			check(boss.art.sprite_frames.get_frame_count(&"jump_prepare") > 0
+				and boss.art.sprite_frames.get_frame_texture(&"land", 5) == boss.art.sprite_frames.get_frame_texture(&"idle", 0),
+				"Hare: takeoff has anticipation frames and lands back in its idle silhouette")
 		if kind in ["hare","spider"]: check(seen.has(&"jump"),kind+": jumps")
 		if kind == "dark": check(shot_directions.has(-1) and shot_directions.has(1), "Dark lord: casts to both sides")
 		check(hero.current_hearts < hero.maximum_hearts,kind+": attack damages player")
