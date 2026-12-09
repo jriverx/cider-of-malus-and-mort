@@ -95,9 +95,9 @@ centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(18688, 768, 64, 2880)
+region_rect = Rect2(18688, 768, 320, 3072)
 scale = Vector2(0.5, 0.5)
-z_index = 0
+z_index = 10
 modulate = Color(0.66, 0.68, 0.69, 1)
 [node name="Darkness" type="Polygon2D" parent="."]
 material = SubResource("room_shadow_material")

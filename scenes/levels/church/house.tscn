@@ -207,8 +207,8 @@ centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(13333.3, 0, 346.667, 128)
-scale = Vector2(0.6, 0.75)
+region_rect = Rect2(13333.3, 0, 346.667, 76)
+scale = Vector2(0.6, 1.263157895)
 z_index = 0
 
 [node name="Floor1" type="StaticBody2D" parent="NaveRear"]
@@ -227,8 +227,8 @@ centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(13893.3, 0, 773.333, 128)
-scale = Vector2(0.6, 0.75)
+region_rect = Rect2(13893.3, 0, 773.333, 76)
+scale = Vector2(0.6, 1.263157895)
 z_index = 0
 
 [node name="Floor2" type="StaticBody2D" parent="NaveRear"]
@@ -247,8 +247,8 @@ centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(14986.7, 0, 853.333, 128)
-scale = Vector2(0.6, 0.75)
+region_rect = Rect2(14986.7, 0, 853.333, 76)
+scale = Vector2(0.6, 1.263157895)
 z_index = 0
 
 [node name="Floor3" type="StaticBody2D" parent="NaveRear"]
@@ -267,8 +267,8 @@ centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(16160, 0, 746.667, 128)
-scale = Vector2(0.6, 0.75)
+region_rect = Rect2(16160, 0, 746.667, 76)
+scale = Vector2(0.6, 1.263157895)
 z_index = 0
 
 [node name="Floor4" type="StaticBody2D" parent="NaveRear"]
@@ -287,8 +287,8 @@ centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(17226.7, 0, 693.333, 128)
-scale = Vector2(0.6, 0.75)
+region_rect = Rect2(17226.7, 0, 693.333, 76)
+scale = Vector2(0.6, 1.263157895)
 z_index = 0
 
 [node name="Floor" type="StaticBody2D" parent="Antechamber"]
@@ -307,8 +307,8 @@ centered = false
 texture_repeat = 2
 texture_filter = 2
 region_enabled = true
-region_rect = Rect2(17920, 0, 1173.33, 128)
-scale = Vector2(0.6, 0.75)
+region_rect = Rect2(17920, 0, 1173.33, 76)
+scale = Vector2(0.6, 1.263157895)
 z_index = 0
 
 [node name="Floor" type="StaticBody2D" parent="Sacristy"]
@@ -1023,18 +1023,18 @@ scale = Vector2(0.1,0.1)
 z_index = -4
 
 [node name="Stone" parent="Slab_snake/Art" index="0"]
-region_rect = Rect2(14666.7, 0, 320, 128)
-scale = Vector2(0.6, 0.75)
+region_rect = Rect2(14666.7, 0, 320, 76)
+scale = Vector2(0.6, 1.263157895)
 modulate = Color(1,1,1,1)
 
 [node name="Stone" parent="Slab_crown/Art" index="0"]
-region_rect = Rect2(15840, 0, 320, 128)
-scale = Vector2(0.6, 0.75)
+region_rect = Rect2(15840, 0, 320, 76)
+scale = Vector2(0.6, 1.263157895)
 modulate = Color(1,1,1,1)
 
 [node name="Stone" parent="Slab_apple/Art" index="0"]
-region_rect = Rect2(16906.7, 0, 320, 128)
-scale = Vector2(0.6, 0.75)
+region_rect = Rect2(16906.7, 0, 320, 76)
+scale = Vector2(0.6, 1.263157895)
 modulate = Color(1,1,1,1)
 [node name="LeftUpperLip" type="StaticBody2D" parent="."]
 position = Vector2(8000, -256)

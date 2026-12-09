@@ -96,6 +96,9 @@ func _restore() -> void:
 		_last_checkpoint = StringName(data.checkpoint)
 		SaveManager.restore_abilities(elizabeth, data)
 		elizabeth.respawn_at($Checkpoints.get_node(str(_last_checkpoint)).global_position, data.hearts, data.charges)
+	# Every church route includes the upgraded sword, even when an old save
+	# carries the base damage from another level.
+	elizabeth.grant_sword_upgrade()
 	for item: ChurchInteractable in _interactions:
 		if item.kind == 0 and _flag("item_" + String(item.item_id)):
 			items[String(item.item_id)] = true; item.finish()

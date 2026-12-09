@@ -144,8 +144,36 @@ def extract_poses(path, poses, scale):
         canvas.save(directory / f"{name}.png")
 
 
+def register_idle_braid(path):
+    # Isolate the generated braid and register its join under each existing
+    # bun. The rest of each original 512 px canvas is kept pixel for pixel.
+    sheet = Image.open(path).convert("RGBA")
+    directory = SPRITES / "poses"
+    guides = {
+        "idle": ([(447, 232), (460, 230), (473, 245), (478, 270), (486, 306),
+                  (489, 340), (487, 356), (478, 354), (470, 330), (465, 298),
+                  (458, 272), (452, 258)], (253, 165)),
+        "idle_unarmed": ([(1348, 232), (1359, 229), (1371, 241), (1376, 266),
+                          (1384, 301), (1387, 333), (1386, 354), (1377, 355),
+                          (1369, 330), (1364, 294), (1358, 270), (1354, 251)], (263, 164)),
+    }
+    for pose, (polygon, origin) in guides.items():
+        mask = Image.new("L", sheet.size)
+        ImageDraw.Draw(mask).polygon(polygon, fill=255)
+        mask = mask.filter(ImageFilter.GaussianBlur(1.5))
+        box = mask.getbbox()
+        hair = sheet.crop(box)
+        hair.putalpha(ImageChops.multiply(hair.getchannel("A"), mask.crop(box)))
+        hair = hair.resize(tuple(round(length * .52) for length in hair.size), Image.Resampling.LANCZOS)
+        sprite = Image.open(directory / f"{pose}.png").convert("RGBA")
+        sprite.alpha_composite(hair, origin)
+        sprite.save(directory / f"{pose}_braid.png")
+
+
 def assemble_resources(read_resource, write_resource):
     def pose(name):
+        if name in {"idle", "idle_unarmed"}:
+            name += "_braid"
         return "res://" + (SPRITES / "poses" / f"{name}.png").relative_to(ROOT).as_posix()
 
     def clip(name, textures, speed=10.0, loop=False):
@@ -208,6 +236,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("pose_sheet", type=Path)
     parser.add_argument("secondary_sheet", type=Path)
+    parser.add_argument("--idle-braid-sheet", type=Path)
     args = parser.parse_args()
     extract_poses(args.pose_sheet, POSES, 1.03)
     extract_poses(args.secondary_sheet, MORE_POSES, 0.96)
+    if args.idle_braid_sheet:
+        register_idle_braid(args.idle_braid_sheet)

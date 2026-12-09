@@ -15,6 +15,7 @@ phase_thresholds = PackedInt32Array(30)
 horizontal_limits = Vector2(-640,1536)
 movement_speed = 100.0
 attack_distance = 180.0
+jump_impulse = 865.0
 source_faces_right = true
 [node name="Facing" type="Node2D" parent="."]
 [node name="Art" type="AnimatedSprite2D" parent="Facing"]

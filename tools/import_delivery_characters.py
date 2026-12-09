@@ -48,13 +48,13 @@ def clear_matte(image):
     return image
 
 
-def clear_rabbit_cutouts(image):
-    # These red sheets also have pale matte trapped between legs, where the
-    # exterior flood can't reach. The eyes and red ear highlights are chromatic.
+def clear_trapped_matte(image, min_luma=110):
+    # Gray matte can be trapped between limbs or painted beneath the feet.
+    # The red shells, eyes and highlights are chromatic.
     red, green, blue = image.convert("RGB").split()
     low = ImageChops.darker(ImageChops.darker(red, green), blue)
     high = ImageChops.lighter(ImageChops.lighter(red, green), blue)
-    bright = low.point(lambda p: max(0, min(255, round((p - 110) * 255 / 60))))
+    bright = low.point(lambda p: max(0, min(255, round((p - min_luma) * 255 / 55))))
     neutral = ImageChops.subtract(high, low).point(lambda p: max(0, min(255, round((70 - p) * 255 / 38))))
     matte = ImageChops.multiply(bright, neutral)
     image.putalpha(ImageChops.multiply(image.getchannel("A"), ImageChops.invert(matte)))
@@ -240,14 +240,17 @@ def build(name, source_name, target_resource, height, mapping=None, aliases=None
         clip_height = overrides.get(label, height)
         # The hare sheets share the same proportions as idle. Calibrating to
         # each clip's silhouette makes folded ears and crouches scale up.
-        register_feet = (name in {"arachnid_medium", "hare_king"}
+        register_feet = (name in {"arachnid_medium", "hare_king", "burrow_rabbit"}
+                         or name == "rabbit" and label in {"idle", "defeat", "land"}
                          or name == "rabbit_statue" and label in {"attack", "jump_land"})
         common_scale = {"hare_king": 1.2, "arachnid_medium": 0.80}.get(name)
         if name == "arachnid_medium":
             # The abdomen was drawn larger in the damage and defeat sheets.
             common_scale = {"hurt": 0.73, "defeat": 0.72}.get(label, common_scale)
         if name in {"rabbit", "rabbit_statue"}:
-            frames = [clear_rabbit_cutouts(frame) for frame in frames]
+            frames = [clear_trapped_matte(frame) for frame in frames]
+        if name == "pillbug":
+            frames = [clear_trapped_matte(frame, 64) for frame in frames]
         if name == "elizabeth":
             prepared = normalize_elizabeth(frames, label)
         else:
@@ -307,7 +310,7 @@ def main():
           {"CURL UP": "curl"}, {"idle": ("walk", [0]), "alert": ("curl", [0, 1]), "brake": ("roll", [6, 7]), "uncurl": ("curl", list(range(7, -1, -1))), "fall": ("roll", [0]), "hurt_air": "hurt", "defeat_air": "defeat", "defeat_land": ("defeat", [6, 7])})
     build("rabbit", "CONEJO MALO 1", "assets/enemies/rabbit/rabbit_frames.tres", 165,
           {"CROUCH": "prepare"}, {"hurt_air": "hurt", "defeat_air": "defeat"},
-          {"prepare": 165, "fall": 136, "land": 144, "jump": 142, "hurt": 162, "defeat": 165})
+          {"prepare": 165, "fall": 136, "land": 144, "jump": 142, "hurt": 162, "defeat": 165}, baseline=455)
     build("rabbit_statue", "CONEJO PIEDRA", "assets/enemies/rabbit_statue/statue_frames.tres", 400,
           {"JUMP AND LAND": "jump_land"}, {"idle": ("attack", [0]), "small_prepare": ("jump_land", [0, 1]), "small_jump": ("jump_land", [2, 3, 4]), "small_land": ("jump_land", [5, 6, 7]), "charge": ("attack", [0, 1, 2]), "big_jump": ("attack", [3, 4, 5]), "recover": ("jump_land", [5, 6, 7]), "fall": ("jump_land", [4])})
     for name in ["mandrake", "mandrake_aggressive"]:
@@ -316,7 +319,7 @@ def main():
                "MANDRAGORA MALA SUELO": "buried" if name == "mandrake_aggressive" else None, "RETREAT": "bury"},
               MANDRAKE_POSES if name == "mandrake" else MANDRAKE_POSES | HOPPING_MANDRAKE_POSES,
               {"buried": 112})
-    build("burrow_rabbit", "Conejo bueno (tienda)", "assets/npcs/burrow_rabbit/balanced/frames.tres", 326, aliases={"greet": "talk"})
+    build("burrow_rabbit", "Conejo bueno (tienda)", "assets/npcs/burrow_rabbit/balanced/frames.tres", 326, aliases={"greet": "talk"}, baseline=455)
     build("arachnid_medium", "ARAÑA MEDIANA", "assets/enemies/arachnid_medium/arachnid_frames.tres", 196,
           aliases={"prepare": ("jump", [0, 1]), "fall": ("jump", [4, 5]), "land": ("jump", [6, 7]), "defeat_air": "defeat"})
     build("devil_fly", "CABALLO DEL DIABLO", "assets/enemies/devil_fly/devil_fly_frames.tres", 315,

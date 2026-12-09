@@ -926,17 +926,6 @@ speed_scale = 1.1
 [node name="Leaves" parent="Scenery/Leaves14/Pivot" index="0"]
 flip_h = false
 
-[node name="Leaves15" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(800, 1392)
-species = 0
-tone = 1
-
-[node name="Wind" parent="Scenery/Leaves15" index="1"]
-speed_scale = 1.2
-
-[node name="Leaves" parent="Scenery/Leaves15/Pivot" index="0"]
-flip_h = true
-
 [node name="Leaves16" parent="Scenery" instance=ExtResource("growth")]
 position = Vector2(1024, 1392)
 species = 1
@@ -946,17 +935,6 @@ tone = 2
 speed_scale = 0.8
 
 [node name="Leaves" parent="Scenery/Leaves16/Pivot" index="0"]
-flip_h = false
-
-[node name="Leaves17" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(1568, 1392)
-species = 0
-tone = 2
-
-[node name="Wind" parent="Scenery/Leaves17" index="1"]
-speed_scale = 0.9
-
-[node name="Leaves" parent="Scenery/Leaves17/Pivot" index="0"]
 flip_h = false
 
 [node name="Leaves18" parent="Scenery" instance=ExtResource("growth")]
@@ -979,17 +957,6 @@ tone = 0
 speed_scale = 1.1
 
 [node name="Leaves" parent="Scenery/Leaves19/Pivot" index="0"]
-flip_h = false
-
-[node name="Leaves20" parent="Scenery" instance=ExtResource("growth")]
-position = Vector2(2928, 1392)
-species = 1
-tone = 1
-
-[node name="Wind" parent="Scenery/Leaves20" index="1"]
-speed_scale = 1.2
-
-[node name="Leaves" parent="Scenery/Leaves20/Pivot" index="0"]
 flip_h = false
 
 [node name="Leaves21" parent="Scenery" instance=ExtResource("growth")]
@@ -1238,17 +1205,11 @@ position = Vector2(816, 1392)
 
 [editable path="Scenery/Leaves14"]
 
-[editable path="Scenery/Leaves15"]
-
 [editable path="Scenery/Leaves16"]
-
-[editable path="Scenery/Leaves17"]
 
 [editable path="Scenery/Leaves18"]
 
 [editable path="Scenery/Leaves19"]
-
-[editable path="Scenery/Leaves20"]
 
 [editable path="Scenery/Leaves21"]
 

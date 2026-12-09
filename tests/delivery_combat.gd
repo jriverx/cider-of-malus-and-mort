@@ -46,16 +46,51 @@ func _run() -> void:
 			arena.get_node("Camera2D").limit_top = -2000
 			arena.get_node("Camera2D").limit_bottom = 2000
 		await frames(5)
-		if kind == "dark": arena.begin(hero,{"boss_intro_seen":true})
+		if kind == "hare":
+			arena.start(hero, true, true)
+			var staged: DeliveryBoss = arena.boss
+			var floor_y: float = arena.global_position.y
+			await frames(8)
+			check(staged.global_position.y < floor_y - 700 and arena.get_node("Entry/Thought").visible,
+				"Hare: audience starts empty while the thought plays")
+			await frames(90)
+			check(staged.art.animation == &"fall" and staged.velocity.y > 0 and not staged.active,
+				"Hare: visible descent precedes combat")
+			await arena.entry_finished
+			check(staged.is_on_floor() and staged.art.animation == &"land", "Hare: lands before handing control back")
+			arena.begin_combat()
+		elif kind == "dark": arena.begin(hero,{"boss_intro_seen":true})
 		else: arena.start(hero)
 		hero.current_hearts = hero.maximum_hearts
 		var boss: DeliveryBoss = arena.lord if kind == "dark" else arena.boss
 		var seen: Dictionary = {}
 		var shot_directions: Dictionary = {}
 		var last_shot_id: int = 0
+		var jump_frames := 0
+		var jump_height := 0.0
+		var dodge_action: StringName = &""
+		var dodged_hare_jump := false
+		var hearts_at_takeoff := 0
 		for tick: int in 1050:
 			await get_tree().physics_frame
 			seen[boss.state] = true
+			if kind == "hare" and boss.state == &"jump":
+				if jump_frames == 0 and not dodged_hare_jump:
+					dodge_action = &"move_left" if hero.global_position.x < boss.global_position.x else &"move_right"
+					hero._immune_left = 0
+					hearts_at_takeoff = hero.current_hearts
+					Input.action_press(dodge_action)
+				jump_frames += 1
+				jump_height = maxf(jump_height, arena.global_position.y - boss.global_position.y)
+			elif kind == "hare" and jump_frames > 0:
+				check(jump_frames >= 65 and jump_height > 235, "Hare: higher jump gives at least one second to dodge")
+				if dodge_action != &"":
+					Input.action_release(dodge_action)
+					dodge_action = &""
+					dodged_hare_jump = true
+					check(hero.current_hearts == hearts_at_takeoff, "Hare: moving after takeoff avoids the landing")
+				jump_frames = 0
+				jump_height = 0.0
 			if not boss._shots.is_empty():
 				var shot := boss._shots.back().get_ref() as DeliveryProjectile
 				if is_instance_valid(shot) and shot.get_instance_id() != last_shot_id:
@@ -63,7 +98,7 @@ func _run() -> void:
 					shot_directions[boss.facing] = true
 					check(shot.velocity.x * boss.facing > 0, "Dark lord: projectile follows casting direction")
 			# Keep Elizabeth in reach without input, allowing real damage/reactions.
-			if tick % 120 == 0 and tick > 90:
+			if tick % 120 == 0 and tick > 90 and dodge_action == &"":
 				var distance: float = 260.0 if kind == "dark" else (68.0 if kind == "blemio" else 100.0)
 				if kind == "dark" and tick % 240 == 0: distance = -distance
 				hero.global_position.x = boss.global_position.x - distance
@@ -75,6 +110,9 @@ func _run() -> void:
 				await RenderingServer.frame_post_draw
 				get_viewport().get_texture().get_image().save_png("res://.artifacts/combat-"+kind+".png")
 		check(seen.has(&"attack"), kind+": reaches attack")
+		if kind == "hare":
+			if dodge_action != &"": Input.action_release(dodge_action)
+			check(dodged_hare_jump, "Hare: first jump can be dodged")
 		if kind in ["hare","spider"]: check(seen.has(&"jump"),kind+": jumps")
 		if kind == "dark": check(shot_directions.has(-1) and shot_directions.has(1), "Dark lord: casts to both sides")
 		check(hero.current_hearts < hero.maximum_hearts,kind+": attack damages player")
@@ -207,6 +245,24 @@ func exercise_enemies() -> void:
 			check(seen.has(&"jump") and seen.has(&"land"), "Medium spider: jumps and lands")
 		if kind == "eden_mushroom":
 			check(mushroom_directions.has(-1) and mushroom_directions.has(1), "Mushroom: attacks toward both sides")
+			var mushroom := enemy as EdenEnemy
+			var limit := EncounterLimit.new()
+			limit.bounds = Rect2(-108, -256, 216, 288)
+			limit.recover_offscreen = false
+			enemy.add_child(limit)
+			mushroom.set("encounter_limit", limit)
+			mushroom.global_position = limit.home + Vector2(79, 0)
+			hero.global_position = limit.home + Vector2(200, 0)
+			mushroom._enter(&"idle")
+			check(mushroom.receive_hit(hero.global_position, 1) and mushroom.state == &"hurt", "Mushroom: survives and reacts to sword damage")
+			var resumed_hop := false
+			for tick: int in 165:
+				await frames(1)
+				if mushroom.state == &"hop":
+					resumed_hop = true
+					check(mushroom.facing == 1 and mushroom.velocity.x > 0, "Mushroom: shortens its first hop near the edge and faces Elizabeth")
+					break
+			check(resumed_hop, "Mushroom: resumes movement after a hit")
 		if kind == "blemio_limb_thrower":
 			check(faced_target, "Mini blemio: throw animation faces Elizabeth")
 			check(enemy.hits_to_defeat == 6, "Mini blemio: two fewer upgraded sword hits")

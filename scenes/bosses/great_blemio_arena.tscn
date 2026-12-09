@@ -1,9 +1,9 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://src/bosses/great_blemio_arena.gd" id="controller"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/tall_blemio.tscn" id="boss"]
-[ext_resource type="Texture2D" path="res://assets/environments/blemios_kingdom/backgrounds/cave.png" id="background"]
-[ext_resource type="Texture2D" path="res://assets/environments/blemios_kingdom/terrain/fill.png" id="floor_art"]
-[ext_resource type="Texture2D" path="res://assets/environments/blemios_kingdom/terrain/edge.png" id="edge"]
+[ext_resource type="Texture2D" path="res://assets/delivery/environments/blemios_arena.png" id="background"]
+[ext_resource type="Texture2D" path="res://assets/delivery/environments/blemios_rocks.png" id="rocks"]
+[ext_resource type="Texture2D" path="res://assets/delivery/environments/blemios_floor_tile.png" id="floor_art"]
 [ext_resource type="Texture2D" path="res://assets/environments/rabbit_burrow/props/royal_door.png" id="door"]
 [ext_resource type="FontFile" path="res://assets/fonts/UnifrakturCook-Bold.ttf" id="font"]
 [ext_resource type="PackedScene" path="res://scenes/ui/interaction_hint.tscn" id="hint"]
@@ -17,11 +17,12 @@ boss_scene = ExtResource("boss")
 [node name="Background" type="Sprite2D" parent="."]
 z_index = -20
 texture = ExtResource("background")
-texture_repeat = 2
 centered = false
-region_enabled = true
-region_rect = Rect2(0,0,1280,720)
-modulate = Color(0.22,0.24,0.23,1)
+scale = Vector2(0.666666667, 0.666666667)
+[node name="Rocks" type="Sprite2D" parent="Background"]
+position = Vector2(0, 556)
+centered = false
+texture = ExtResource("rocks")
 [node name="Terrain" type="Node2D" parent="."]
 [node name="Floor" type="StaticBody2D" parent="Terrain"]
 collision_layer = 1
@@ -36,17 +37,8 @@ texture = ExtResource("floor_art")
 texture_repeat = 2
 centered = false
 region_enabled = true
-region_rect = Rect2(0,0,1280,96)
-modulate = Color(0.55,0.58,0.54,1)
-[node name="Edge" type="Sprite2D" parent="Terrain/Floor"]
-z_index = 6
-position = Vector2(0,600)
-texture = ExtResource("edge")
-texture_repeat = 2
-centered = false
-region_enabled = true
-region_rect = Rect2(0,0,1280,128)
-modulate = Color(0.55,0.58,0.54,1)
+region_rect = Rect2(0, 0, 2133.333333, 128)
+scale = Vector2(0.6, 0.75)
 [node name="LeftWall" type="StaticBody2D" parent="Terrain"]
 position = Vector2(8,208)
 collision_layer = 1

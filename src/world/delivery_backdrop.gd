@@ -2,13 +2,14 @@
 extends Node2D
 ## Layered delivery artwork, clipped to the existing room's visual bounds.
 ## This node never creates or changes collision geometry.
-@export_enum("forest", "burrow", "royal", "church", "church_exterior", "church_boss", "eden") var theme: String = "forest"
+@export_enum("forest", "burrow", "royal", "church", "church_exterior", "church_boss", "eden", "blemios") var theme: String = "forest"
 @export var bounds := Rect2(0, 0, 1280, 720)
 @export var foreground_only: bool = false
 @export var garden_layer_ranges: PackedVector2Array = PackedVector2Array([Vector2(-128, 1408)])
 @export var forest_bank_ranges: PackedVector2Array
 var _textures: Dictionary = {}
 var _scroll: float = 0.0
+var _blemios_view_y: float = 360.0
 
 const LAYERS: Dictionary = {
 	"forest": ["forest_background", "forest_trees"],
@@ -18,6 +19,7 @@ const LAYERS: Dictionary = {
 	"church_exterior": ["church_exterior"],
 	"church_boss": ["church_boss", "church_web"],
 	"eden": ["eden_background", "eden_wall", "eden_plants"],
+	"blemios": ["blemios_open", "blemios_trees"],
 }
 
 func _ready() -> void:
@@ -38,9 +40,11 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	var camera := get_viewport().get_camera_2d()
 	if camera == null: return
-	var next: float = to_local(camera.get_screen_center_position()).x
-	if absf(next - _scroll) > 0.5:
-		_scroll = next
+	var center := to_local(camera.get_screen_center_position())
+	var next_y := center.y if theme == "blemios" else _blemios_view_y
+	if absf(center.x - _scroll) > 0.5 or absf(next_y - _blemios_view_y) > 0.5:
+		_scroll = center.x
+		_blemios_view_y = next_y
 		queue_redraw()
 
 func _draw() -> void:
@@ -62,6 +66,12 @@ func _draw() -> void:
 			_strip("church_wall", story_height, 0)
 		"church_exterior": _strip("church_exterior", bounds.size.y, 0.015)
 		"church_boss": _strip("church_boss", bounds.size.y, 0.015)
+		"blemios":
+			draw_rect(bounds, Color(0.78, 0.79, 0.79))
+			_strip("blemios_open", 840, 0.045, Color.WHITE, false, 0, _blemios_view_y + 384.0)
+			_strip("blemios_trees", 540, 0.018, Color.WHITE, false, 1800, 626, Vector2(-64, 2784))
+			_strip("blemios_trees", 390, 0.018, Color.WHITE, false, 1640, 481, Vector2(5632, 7328))
+			_strip("blemios_trees", 465, 0.018, Color.WHITE, false, 1650, 2, Vector2(7328, 8896))
 		"eden":
 			_strip("eden_background", bounds.size.y, 0.055)
 			for horizontal_range: Vector2 in garden_layer_ranges:
@@ -77,7 +87,7 @@ func _strip(id: String, height: float, parallax: float, tint: Color = Color.WHIT
 	if id == "church_boss": source_size.y = 923
 	var width: float = source_size.x * height / source_size.y
 	# Blend adjacent cave panels where their painted roots and rocks meet.
-	var overlap: float = height * 0.28 if id in ["burrow_background", "royal_background"] else 0.0
+	var overlap: float = height * 0.28 if id in ["burrow_background", "royal_background", "blemios_open"] else 0.0
 	var step: float = maxf(width - overlap, spacing)
 	var origin: float = bounds.position.x
 	var scroll: float = _scroll
@@ -95,7 +105,7 @@ func _strip(id: String, height: float, parallax: float, tint: Color = Color.WHIT
 		var clipped := destination.intersection(clip)
 		if clipped.has_area():
 			var source := Rect2((clipped.position - destination.position) / destination.size * source_size, clipped.size / destination.size * source_size)
-			if id in ["eden_wall", "eden_plants", "forest_trees"]:
+			if id in ["eden_wall", "eden_plants", "forest_trees", "blemios_trees"]:
 				var fade := Vector2(horizontal_range.x if horizontal_range.x > bounds.position.x else -INF,
 					horizontal_range.y if horizontal_range.y < bounds.end.x else INF)
 				_draw_range_transition(texture, clipped, source, fade, 96.0)

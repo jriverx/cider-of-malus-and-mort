@@ -112,5 +112,25 @@
       "scenes\\levels\\church\\puzzles\\sacristy.tscn"
     ],
     "preserves_collision_geometry": true
+  },
+  "blemios_trees": {
+    "source": "Escenarios\\Nivel 2_ Blemios\\Blemios\\Blemios\\Arvboles secos blemios.png",
+    "sha256": "f93f6bd0a2c5db857a0c4f388a62b38a60f189053042b2ed1fc780bef748539c"
+  },
+  "blemios_open": {
+    "source": "Escenarios\\Nivel 2_ Blemios\\Blemios\\Blemios\\Fondo escenario 1.png",
+    "sha256": "035da94516ba933951cb42e661240b6f2aca4f9aec0d25801836e4f00af71864"
+  },
+  "blemios_arena": {
+    "source": "Escenarios\\Nivel 2_ Blemios\\Blemios\\Blemios\\Fondo escenario 2.png",
+    "sha256": "1d0a98584711397e1b9eaf3de8ee2b919d69f56adec353c3b7cade3d6b51295d"
+  },
+  "blemios_floor_tile": {
+    "source": "Escenarios\\Nivel 2_ Blemios\\Blemios\\Blemios\\Piso Blemios.png",
+    "sha256": "329e5b1ddefc22e2424a550361b469db9b3d34bfb57bd77a55bba0577e6d3182"
+  },
+  "blemios_rocks": {
+    "source": "Escenarios\\Nivel 2_ Blemios\\Blemios\\Blemios\\Rocas Blemios.png",
+    "sha256": "64880d1e82c623a10a45d03bf957c0547507e3457ed33d8d431c77726874aaa3"
   }
 }

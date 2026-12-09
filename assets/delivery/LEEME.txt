@@ -28,7 +28,8 @@ añade una carga a la reserva. Para recuperar vida hay que usar el control
 de curación. Solo se mantiene uno disponible por arena.
 Escenas independientes: hare_king, tall_blemio, spider_queen, dark_lord_reborn.
 Comparten un controlador nuevo, sin heredar los controladores de bosses antiguos.
-- Rey Conejo: embestida, arañazo y salto; segunda fase con combinación de golpes.
+- Rey Conejo: entra desde lo alto tras el pensamiento de Elizabeth. Usa
+  embestida, arañazo y un salto alto con aviso antes de despegar.
 - Gran Blemio: acercamiento y puñetazos; combos según su fase.
 - Reina Araña: ataques de patas y saltos con impacto al caer.
 - Señor Oscuro: energía desde la mano, ráfagas por fase y vulnerabilidad al
@@ -43,7 +44,9 @@ ventanas, pared, telarañas, muro y plantas. Las rejas del Edén quedan fuera
 de la composición y el tramo de plataformas usa el fondo del jardín.
 Los vídeos se usan como
 referencia; la geometría de colisión y los recorridos existentes se conservan.
-No se entregó escenario nuevo para Blemios: se mantiene su entorno existente.
+La cantera de Blemios usa el bosque seco de la primera demostración en la
+exploración y el paisaje rocoso de la segunda en la arena. Ambos escenarios
+usan el mismo piso.
 environments/sources.json identifica las fuentes. Los tiles derivados preservan
 las dimensiones físicas de plataformas y accesos.
 

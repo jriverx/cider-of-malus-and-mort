@@ -1,6 +1,6 @@
 [gd_resource type="SpriteFrames" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/delivery/characters/elizabeth/poses/idle.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/elizabeth/poses/idle_braid.png" id="t0"]
 [ext_resource type="Texture2D" path="res://assets/delivery/characters/elizabeth/poses/light.png" id="t1"]
 [ext_resource type="Texture2D" path="res://assets/delivery/characters/elizabeth/poses/light_prepare.png" id="t2"]
 

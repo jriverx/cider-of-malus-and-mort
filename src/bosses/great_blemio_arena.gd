@@ -49,6 +49,7 @@ func start(hero: Elizabeth) -> void:
 	title.show()
 
 func _focus() -> void:
+	$Background.show()
 	camera.limit_left = int(global_position.x)
 	camera.limit_right = int(global_position.x+room_size.x)
 	camera.limit_top = int(global_position.y)

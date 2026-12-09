@@ -16,6 +16,8 @@ NAMES = {
     "Fonfo iglesia pared": "church_wall", "Iglesia fondo ventanas": "church_windows", "Piso Iglesia": "church_floor", "tela de araña delantera": "church_web",
     "iglesia entrada exterior": "church_exterior", "Iglesia escenario gefe final": "church_boss",
     "Fondo Jardin": "eden_background", "Muro lejano jardín": "eden_wall", "Piso Jardin": "eden_floor", "Plantas cercanas": "eden_plants", "entrada del jardín, Rejas": "eden_fence",
+    "Fondo escenario 1": "blemios_open", "Arvboles secos blemios": "blemios_trees",
+    "Fondo escenario 2": "blemios_arena", "Rocas Blemios": "blemios_rocks", "Piso Blemios": "blemios_floor_tile",
 }
 BACKGROUNDS = {
     "assets/environments/rabbit_burrow/forest/background.png": "forest",
@@ -30,6 +32,15 @@ FLOORS = {
     "assets/environments/eden_garden/terrain/edge.png": "eden_floor",
     "assets/environments/eden_garden/terrain/platform.png": "eden_floor",
 }
+
+
+def import_image(source, target, name):
+    if name == "blemios_floor_tile":
+        # One repeat of the supplied rock face, inside the opaque rows.
+        with Image.open(source) as im:
+            im.crop((20, 41, 2923, 281)).convert("RGB").resize((1536, 128), Image.Resampling.LANCZOS).save(target)
+    else:
+        shutil.copyfile(source, target)
 
 
 def numbers(text):
@@ -110,7 +121,7 @@ def main():
     for source in (args.delivery / "Escenarios").rglob("*.png"):
         name = NAMES[source.stem]
         target = OUT / (name + ".png")
-        shutil.copyfile(source, target)
+        import_image(source, target, name)
         manifest[name] = {"source": str(source.relative_to(args.delivery)), "sha256": hashlib.sha256(source.read_bytes()).hexdigest()}
     # Derive repeatable terrain caps from the supplied panoramic strips. The
     # untouched panoramas are kept above for the source correspondence.

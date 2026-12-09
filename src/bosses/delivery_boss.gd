@@ -131,10 +131,11 @@ func _physics_process(delta: float) -> void:
 			velocity.x = 0
 			if _elapsed >= _duration:
 				velocity = Vector2(_jump_direction, -jump_impulse)
-				_enter(&"jump", &"jump", 0.45)
+				_enter(&"jump", &"jump", jump_impulse / gravity if species == "hare" else 0.45)
 		&"jump":
 			velocity.x = _jump_direction
-			if velocity.y >= 0 and art.sprite_frames.has_animation(&"fall") and art.animation != &"fall": play_clip(&"fall", 0.4)
+			if velocity.y >= 0 and art.sprite_frames.has_animation(&"fall") and art.animation != &"fall":
+				play_clip(&"fall", jump_impulse / gravity if species == "hare" else 0.4)
 		&"hurt":
 			velocity.x = 0
 			if _elapsed >= _duration: _enter(&"recover", &"idle", 0.45)
@@ -153,7 +154,7 @@ func _choose_action() -> void:
 	if species in ["hare", "spider"] and _turn % 3 == 0 and is_on_floor():
 		var destination: float = clampf(to_local(player.global_position).x, -340, 340)
 		_jump_direction = destination * gravity / (2.0 * jump_impulse)
-		_enter(&"jump_prepare", &"crouch" if species == "hare" else &"idle", 0.55)
+		_enter(&"jump_prepare", &"crouch" if species == "hare" else &"idle", 0.72 if species == "hare" else 0.55)
 		return
 	_action = &"scratch" if species == "hare" and _turn % 2 == 0 else &"attack"
 	if species != "hare" and absf(player.global_position.x - global_position.x) > attack_distance:

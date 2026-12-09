@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/delivery/characters/elizabeth/poses/cast_prepare.png" id="t0"]
 [ext_resource type="Texture2D" path="res://assets/delivery/characters/elizabeth/poses/cast_unarmed.png" id="t1"]
-[ext_resource type="Texture2D" path="res://assets/delivery/characters/elizabeth/poses/idle_unarmed.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/delivery/characters/elizabeth/poses/idle_unarmed_braid.png" id="t2"]
 
 [resource]
 animations = [

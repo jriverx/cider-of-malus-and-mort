@@ -19,7 +19,9 @@ var active: bool = false
 var completed: bool = false
 var presenting: bool = false
 var _entry_elapsed: float = 0.0
-var _entry_duration: float = 2.4
+var _entry_pause: float = 1.2
+var _entry_landing_left: float = 0.0
+var _entry_falling: bool = false
 var _player_camera: Camera2D
 var _shake_left: float = 0.0
 
@@ -34,15 +36,19 @@ func start(hero: Elizabeth, with_entry: bool = false, full_entry: bool = true, _
 	camera.make_current()
 	camera.reset_smoothing()
 	boss = boss_scene.instantiate() as DeliveryBoss
-	boss.position = $KingSpawn.position
+	boss.position = $KingSpawn.position + (Vector2(0, -790) if with_entry else Vector2.ZERO)
 	add_child(boss)
+	boss.player = player
+	boss._face_player()
 	boss.died.connect(func(): $Entry/Title.hide())
 	boss.defeat_finished.connect(_release_king)
 	boss.ground_impact.connect(func(_point: Vector2): _shake_left = 0.3)
 	player.died.connect(_on_player_defeated)
 	presenting = with_entry
-	_entry_duration = 2.4 if full_entry else 0.65
+	_entry_pause = 1.2 if full_entry else 0.16
 	_entry_elapsed = 0.0
+	_entry_falling = false
+	_entry_landing_left = 0.0
 	$Entry/Thought/Text.text = entry_thought
 	$Entry/Title.text = boss_title
 	if not with_entry: begin_combat()
@@ -51,14 +57,26 @@ func start(hero: Elizabeth, with_entry: bool = false, full_entry: bool = true, _
 func _physics_process(delta: float) -> void:
 	if not presenting: return
 	_entry_elapsed += delta
-	$Entry/Thought.visible = _entry_duration > 1.0 and _entry_elapsed < 1.2
-	$Entry/Title.visible = _entry_elapsed >= 1.2 or _entry_duration <= 1.0
-	camera.global_position.x = lerpf(camera.global_position.x, boss.global_position.x - 150, 1.0 - exp(-delta * 3))
-	if _entry_elapsed >= _entry_duration:
+	$Entry/Thought.visible = _entry_pause > 1.0 and _entry_elapsed < _entry_pause
+	if _entry_landing_left > 0.0:
+		_entry_landing_left = maxf(0.0, _entry_landing_left - delta)
+		if _entry_landing_left > 0.0: return
 		presenting = false
-		$Entry/Thought.hide()
 		$Entry/Title.hide()
 		entry_finished.emit()
+		return
+	if _entry_elapsed < _entry_pause: return
+	if not _entry_falling:
+		_entry_falling = true
+		boss.play_clip(&"fall", 1.05)
+	camera.global_position.x = lerpf(camera.global_position.x, boss.global_position.x - 150, 1.0 - exp(-delta * 4))
+	boss.velocity.y += boss.gravity * delta
+	boss.move_and_slide()
+	if boss.is_on_floor():
+		_entry_landing_left = 0.75
+		boss.play_clip(&"land", 0.55)
+		_shake_left = 0.22
+		$Entry/Title.show()
 
 func begin_combat() -> void:
 	if active or not is_instance_valid(boss) or boss.dead: return

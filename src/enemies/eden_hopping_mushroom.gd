@@ -16,10 +16,18 @@ func _set_facing(direction: int) -> void:
 	art.flip_h = true
 
 func _safe_landing(distance: float) -> bool:
+	var feet := global_position + Vector2(0, -32)
+	if not _line_clear(feet, feet + Vector2(float(facing) * distance, 0)): return false
 	if not _floor_ahead(distance): return false
 	if encounter_limit == null or not encounter_limit.bounds.has_area(): return true
 	var destination := global_position + Vector2(float(facing) * distance, 0)
 	return Rect2(encounter_limit.home + encounter_limit.bounds.position, encounter_limit.bounds.size).has_point(destination)
+
+func _safe_stride_fraction() -> float:
+	var stride := hop_speed * 2.0 * hop_impulse / gravity
+	for fraction: float in [1.0, 0.55, 0.25]:
+		if _safe_landing(stride * fraction): return fraction
+	return 0.0
 
 func _tick_species(delta: float) -> void:
 	_cycle_left = maxf(0.0, _cycle_left - delta)
@@ -40,7 +48,7 @@ func _tick_species(delta: float) -> void:
 				var moving_outward := (global_position.x - _origin.x) * float(facing) >= 0.0
 				if not chasing and (is_on_wall() or not _safe_landing(stride) or (outside_patrol and moving_outward)):
 					_set_facing(-facing)
-				if not _safe_landing(stride):
+				if not chasing and _safe_stride_fraction() == 0.0:
 					_cycle_left = hop_interval
 					return
 				_enter(&"compress")
@@ -52,10 +60,9 @@ func _tick_species(delta: float) -> void:
 				if _target():
 					var difference: float = _player.global_position.x - global_position.x
 					if absf(difference) > 1.0: _set_facing(int(signf(difference)))
-				if not _safe_landing(hop_speed * 2.0 * hop_impulse / gravity):
-					_enter(&"idle")
-					return
-				velocity = Vector2(float(facing) * hop_speed, -hop_impulse)
+				# A full stride can end beyond the ledge after a hit interrupts
+				# the last hop. Shorten the next hop without turning away.
+				velocity = Vector2(float(facing) * hop_speed * _safe_stride_fraction(), -hop_impulse)
 				_enter(&"hop")
 				_play(&"launch", 0.125)
 		&"hop":
